@@ -1,0 +1,6 @@
+Manifest-Version: 1.0
+Implementation-Title: MRNT-WEB
+Implementation-Version: 01.05.00
+Build-Jdk-Spec: 1.8
+Created-By: Maven Integration for Eclipse
+

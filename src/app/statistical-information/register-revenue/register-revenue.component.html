@@ -1,0 +1,226 @@
+<div class="main-content">
+    <div class="container-fluid">
+            <div class="col-md-10 mr-auto ml-auto">
+                <div class="card">
+                    <form [formGroup]="revenueForm" (ngSubmit)="onSubmit()">
+                        <div class="card-header ">
+                            <h4 class="card-title">Receita Mensal</h4>
+                        </div>
+                        <div class="card-body"> 
+							<fieldset class="form-control">
+                                <legend>Informação referentes ao empreendimento Turístico</legend>
+								<div class="form-row">
+									<div class="form-group col-md-6">
+										<label for="inputEmail4">Empreendimento Turístico</label>
+										<select (change)="changeNuit($event)" class="form-control" name="enterpriseId" formControlName="enterpriseId" id="enterpriseId" aria-label="Default select example">
+											<option selected>Selecione o Empreendimento</option>
+											<option  *ngFor="let enterprise of enterprises" value="{{enterprise.uuid}}"> {{enterprise.commercialName}}</option>
+										 </select>
+									</div>
+
+                                    <div class="form-group col-md-3">
+                                        <label for="monthRoom">Mês</label>
+                                        <input 
+                                          type="month" 
+                                          class="form-control" 
+                                          name="dateSent" 
+                                          formControlName="dateSent" 
+                                          id="dateSent"
+                                          [max]="todaysdate" 
+                                          [(ngModel)]="dateSent"
+                                          (input)="changeDate()"
+                                        />
+                                    </div> 
+                                    <div class="form-group col-md-3">
+                                      <label for="day">Dia</label>
+                                      <input 
+                                        type="date" 
+                                        class="form-control" 
+                                        name="day" 
+                                        formControlName="day" 
+                                        [disabled]="!dateSent" 
+                                        [min]="dateSent" 
+                                        [max]="todaysdate" 
+                                        [value]="dateReceived"
+                                        >
+                                  </div> 
+								</div>
+							</fieldset>
+						</div>
+                        <div class="card-body"> 
+							<fieldset class="form-control">
+                                <legend>Informação referentes aos Receita</legend>
+								<div class="form-row">
+									<div class="form-group col-md-12">
+										<label for="inputPassword4">Tipo de Receita</label>
+										<select class="form-control" name="revenue_type" formControlName="revenue_type" id="revenue_type" aria-label="Default select example" required>
+                                            <option></option>
+                                            <option
+                                            *ngFor="let type of types"
+                                            [value]="type.code"
+                                            >
+                                            {{ type.description }}
+                                            </option>
+                                        </select>
+									</div>
+								</div>
+							</fieldset>
+						</div>
+                        <div class="card-body">
+                         
+                                    <fieldset class="form-control">
+                                        <!--<legend>Pagamento nacional</legend>-->
+                                        <legend>Pagamento</legend>
+                                            <div class="form-group">
+                                                <!--<label for="inputEmail4">País  </label>
+                                                <input type="text" class="form-control" id="inputEmail4" placeholder="Moçambique" disabled>-->
+                                                <label for="inputEmail4">Tipo de Banco</label>
+                                                <select class="form-control" name="banks" formControlName="banks" id="banks" aria-label="Default select example" required>
+                                                    <option>Nacional</option>
+                                                    <option>Estrangeiro</option>
+                                                </select>
+                                                <label for="inputEmail4">Banco</label>
+                                                <select class="form-control" name="banks" formControlName="banks" id="banks" aria-label="Default select example" required>
+                                                    <option *ngFor="let bank of banks" value="{{ bank.id }}" > {{bank.bankName}}</option>
+                                                </select>
+                                                <label for="inputEmail4">Valor  </label>
+                                                <input type="number" class="form-control" name="value" formControlName="value" id="value" placeholder="">
+                                            </div>
+                                            <div class="card-footer text-center">
+                                                <button  type="button" class="btn bg-secondary btn-fill" (click)="showAddRevenueNational()">Adicionar</button>
+                                            </div>
+                                             
+                                    </fieldset>
+                                    <div class="card-body">
+                                        <table class="table border" *ngIf="showNationalBanktotal">
+                                            <thead>
+                                              <tr>
+                                                <th scope="col">Receita</th>
+                                                <th scope="col">Tipo de Banco</th>
+                                                <th scope="col">Banco</th>
+                                                <th scope="col">Valor</th>
+                                              </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let revenuesNational of revenueNational">
+                                                    <th>{{revenuesNational.revenue_type}}</th>
+                                                    <td>---</td>
+                                                    <td>{{revenuesNational.banks}}</td>
+                                                    <td>{{revenuesNational.value}}</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Total</td>
+                                                    <td></td>
+                                                    <td></td>
+                                                    <td>{{getSumRevenueNational()}}</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>   
+                                    </div>
+                                
+
+                                <!--<div class="col">
+                                    <fieldset class="form-control">
+                                        <legend>Pagamentos no estrangeiro</legend>
+                                            <div class="form-group">
+                                                <label for="inputEmail4">Banco Estrangeiro</label>
+                                                <select class="form-control" name="foreign_bank" formControlName="foreign_bank" id="foreign_bank" aria-label="Default select example" required >
+                                                    <option *ngFor="let bank of banks" value="{{ bank.id }}" > {{bank.foreignBank}}</option>
+                                                </select>
+                                                <label for="inputEmail4">Valor  </label>
+                                                <input type="number" class="form-control" name="foreignervalue" formControlName="foreignervalue" id="foreignervalue"  placeholder="">
+                                            </div>   
+                                            <div class="card-footer text-right">
+                                                <button  type="button" class="btn bg-secondary btn-fill" (click)="showAddRevenueForeigner()">Adicionar</button>
+                                            </div>
+                                            <table class="table border" *ngIf="showNationalForeignertotal">
+                                                <thead>
+                                                  <tr>
+                                                    <th scope="col">Receita</th>
+                                                    <th scope="col">Banco</th>
+                                                    <th scope="col">Valor</th>
+                                                  </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr *ngFor="let revenues of revenueForeign">
+                                                        <th>{{revenues.revenue_type}}</th>
+                                                        <td>{{revenues.foreign_bank}}</td>
+                                                        <td>{{revenues.foreignervalue}}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Total</td>
+                                                        <td></td>
+                                                        <td>{{getSumRevenueForeigner()}}</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>    
+                                    </fieldset> 
+                                </div>-->
+                            
+                        </div>
+                        <!--<div class="card-footer text-center">
+                            <button  type="button" class="btn bg-secondary btn-fill" (click)="showTotalRevenue()">Adicionar</button>
+                        </div>-->
+                        <div class="card-body" *ngIf="showtotal">
+                            <fieldset>
+                                <div class="col-md-12">
+                                    <!--<div class="card-header ">
+                                        <h5 class="info-text">Resumo </h5> 
+                                    </div>-->
+                                    <table class="table border">
+                                        <thead>
+                                          <tr>
+                                            <th scope="col">Mês</th>
+                                            <th scope="col">Total de Pagamento nacional</th>
+                                            <th scope="col">Total de Pagamento Estrangeiro</th>
+                                            <th scope="col">Total</th>
+                                          </tr>
+                                        </thead>
+                                        <tbody>
+                                          <tr>
+                                            <th scope="row"></th>
+                                            <td>{{getSumRevenueNational()}}</td>
+                                            <td>{{getSumRevenueForeigner()}}</td>
+                                            <td>{{getSumTotalRevenue()}}</td>
+                                          </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </fieldset>
+                        </div>
+                        <div class="card-footer mb-3">
+                            <div class="btn-group">
+                                <!--<button 
+                                    type="submit" 
+                                    class="btn btn-success btn-fill mr-1" 
+                                    [disabled]="!revenueForm.valid" 
+                                >
+                                    Registar
+                                </button>-->
+
+                                <button 
+                                    type="submit" 
+                                    class="btn btn-success btn-fill mr-1" 
+                                    [disabled]="revenueForm.valid" 
+                                >
+                                    Registar
+                                </button>
+                            </div>
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-default btn-fill" onClick="window.location.reload()">Cancelar</button>
+                                <!--<button
+                                    type="button" 
+                                    class="btn bg-danger btn-fill"
+                                >
+                                    Cancelar
+                                </button>-->
+                            </div>
+						</div>
+                    </form>
+                </div>
+            </div>
+    </div>
+</div>
+
+
+

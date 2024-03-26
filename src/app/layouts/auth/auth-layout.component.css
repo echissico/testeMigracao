@@ -1,0 +1,29 @@
+.auth-page nav a {
+  /* color: #66615b; */
+}
+
+.auth-page .card {
+  border: 1px solid #dedede;
+}
+
+.auth-page .footer {
+  text-align: center;
+}
+
+.auth-page .form-group input[type="file"] {
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 4px;
+  color: #66615b;
+  line-height: normal;
+  height: auto;
+  font-size: 14px;
+  transition: color 0.3s ease-in-out, border-color 0.3s ease-in-out,
+    background-color 0.3s ease-in-out;
+  box-shadow: none;
+  opacity: 1;
+  bottom: auto;
+  display: block;
+  clear: both;
+  margin-top: 1.2em;
+}

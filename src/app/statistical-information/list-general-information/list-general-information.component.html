@@ -1,0 +1,162 @@
+<div class="main-content">
+  <div class="row">
+      <div class="col-md-12">
+
+          <div class="card">
+            <div class="card-header">
+              <h4 class="card-title">Consultar Quartos</h4>
+            </div>
+              <div class="card-body">
+                <div class="toolbar">
+                      <!--        Here you can write extra buttons/actions for the toolbar              -->
+                  </div>
+                    <!-- id="revenueService"  -->
+                    <table class="table table-striped table-bordered" cellspacing="0" width="100%">
+                          <thead>
+                              <tr>
+                                <th>Nome do empreendimento</th>
+                                <th>Dia/Mês/Ano</th>
+                                <th>Tipo de quarto</th>
+                                <th>ocupação dos quartos</th>
+                                <!--<th>preços</th>-->
+                                <th>Nível de ocupação</th>
+                                <th>Acção</th>
+                              </tr>
+                          </thead>
+                          <tfoot>
+                              <tr>
+                                <th>Nome do empreendimento</th>
+                                <th>Dia/Mês/Ano</th>
+                                <th>Tipo de quartos</th>
+                                <th>ocupação dos quarto</th>
+                                <!--<th>preços</th>-->
+                                <th>Nível de ocupação</th>
+                                <th>Acção</th>
+                              </tr>
+                          </tfoot>
+                          <tbody>
+                              <tr *ngFor="let RoomOccupancy of RoomOccupancys">
+                                <td>{{RoomOccupancy.enterprise.commercialName}}</td>
+                                <td>{{RoomOccupancy.month}}</td>
+                                <td>{{RoomOccupancy.roomType.description}}</td>
+                                <td>{{RoomOccupancy.occupancyLevel}}</td>
+                                <!--<td>{{RoomOccupancy.pricePerRoom}} MT</td>-->
+                                <td>{{RoomOccupancy.occupiedBeds}}</td>
+                                <td class="text-center">
+                                  <a routerLink="/admin/stats/edit-roomoccupancy" type="button" class="btn btn-warning btn-sm" title="Actualizar">Actualizar</a>
+                                  <button type="button" (click)="inactiveroomoccupancy()" class="btn btn-danger btn-sm" title="Inativar">Inativar</button>
+                                </td>
+                              </tr>
+                          </tbody>
+                      </table>
+              </div>
+              <!-- end content-->
+          </div>
+
+          <div class="card">
+              <div class="card-header">
+                <h4 class="card-title">Consultar Hospedes</h4>
+              </div>
+                <div class="card-body">
+                  <div class="toolbar">
+                        <!--        Here you can write extra buttons/actions for the toolbar              -->
+                    </div>
+                      <!-- id="revenueService"  -->
+                      <table class="table table-striped table-bordered" cellspacing="0" width="100%">
+                            <thead>
+                                <tr>
+                                  <th>Empreendimento</th>
+                                  <th>Mês</th>
+                                  <th>Residentes</th>
+                                  <th>Não Residentes</th>
+                                  <th>Nacionalidade</th>
+                                  <th>Acção</th>
+                                </tr>
+                            </thead>
+                            <tfoot>
+                                <tr>
+                                  <th>Empreendimento</th>
+                                  <th>Mês</th>
+                                  <th>Residentes</th>
+                                  <th>Não Residentes</th>
+                                  <th>Nacionalidade</th>
+                                  <th>Acção</th>
+                                </tr>
+                            </tfoot>
+                            <tbody>
+                                <tr *ngFor="let guestovernight of guestsovernights">
+                                    <td>{{guestovernight.enterprise.commercialName}}</td>
+                                    <td>{{guestovernight.month}}</td>
+                                    <td>{{guestovernight.residentGuests}}</td>
+                                    <td>{{guestovernight.nonResidentGuests}}</td>
+                                    <td>{{guestovernight.countryOfOrigin.name}}</td>
+                                    <td class="text-center">
+                                      <a routerLink="/admin/stats/edit-guest" type="button" class="btn btn-warning btn-sm" title="Actualizar">Actualizar</a>
+                                      <button type="button" (click)="inactiveguest()" class="btn btn-danger btn-sm" title="Inativar">Inativar</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                </div>
+                <!-- end content-->
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h4 class="card-title">Consultar Dormidas</h4>
+              </div>
+                <div class="card-body">
+                  <div class="toolbar">
+                        <!--        Here you can write extra buttons/actions for the toolbar              -->
+                    </div>
+                      <!-- id="revenueService"  -->
+                      <table class="table table-striped table-bordered" cellspacing="0" width="100%">
+                            <thead>
+                                <tr>
+                                  <th>Empreendimento</th>
+                                  <th>Mês</th>
+                                  <th>Residentes</th>
+                                  <th>Não Residentes</th>
+                                  <th>País de Origem</th>
+                                  <th>Acção</th>
+                                </tr>
+                            </thead>
+                            <tfoot>
+                                <tr>
+                                  <th>Empreendimento</th>
+                                  <th>Mês</th>
+                                  <th>Residentes</th>
+                                  <th>Não Residentess</th>
+                                  <th>País de Origem</th>
+                                  <th>Acção</th>
+                                </tr>
+                            </tfoot>
+                            <tbody>
+                              <tr *ngFor="let guestovernight of guestsovernights">
+                                  <td>{{guestovernight.enterprise.commercialName}}</td>
+                                  <td>{{guestovernight.month}}</td>
+                                  <td>{{guestovernight.residentOvernights}}</td>
+                                  <td>{{guestovernight.nonResidentOvernights}}</td>
+                                  <td>{{guestovernight.countryOfOrigin.name}}</td>
+                                  <td class="text-center">
+                                    <a routerLink="/admin/stats/edit-guest" type="button" class="btn btn-warning btn-sm" title="Actualizar">Actualizar</a>
+                                    <button type="button" (click)="inactiveguest()" class="btn btn-danger btn-sm" title="Inativar">Inativar</button>
+                                  </td>
+                              </tr>
+                          </tbody>
+                        </table>
+                </div>
+                <!-- end content-->
+            </div>
+
+
+
+
+      </div>
+      <!-- end col-md-12 -->
+  </div>
+  <!-- end row -->
+</div>
+
+
+

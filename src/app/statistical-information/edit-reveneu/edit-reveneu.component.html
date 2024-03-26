@@ -1,0 +1,115 @@
+<div class="main-content">
+    <div class="container-fluid">
+            <div class="col-md-10 mr-auto ml-auto">
+                <div class="card" id="add-form-reveneu">
+                    <form>
+                        <div class="card-header ">
+                            <h4 class="card-title">Receita Mensal</h4>
+                        </div>
+                        <div class="card-body"> 
+							<fieldset class="form-control">
+                                <legend>Informação referentes aos Empreendimento</legend>
+								<div class="form-row">
+									<div class="form-group col-md-6">
+										<label for="inputEmail4">Empreendimento Turístico</label>
+										<!--<select (change)="changeNuit($event)" class="form-control" id="enterpriseId" aria-label="Default select example">
+											<option selected>Selecione o Empreendimento</option>
+											<option  *ngFor="let enterprise of enterprises" value="{{enterprise.id}}"> {{enterprise.commercialName}}</option>
+										 </select>-->
+									</div>
+
+                                    <div class="form-group col-md-6">
+                                        <label for="inputPassword4">Mês</label>
+                                        <input type="month" class="form-control" id="month" placeholder="" required>
+                                    </div>
+								</div>
+							</fieldset>
+						</div>
+                        <div class="card-body"> 
+							<fieldset class="form-control">
+                                <legend>Informação referentes aos Receita</legend>
+								<div class="form-row">
+									<div class="form-group col-md-12">
+										<label for="inputPassword4">Tipo de Receita</label>
+										<select class="form-control" id="revenue_type" aria-label="Default select example" required>
+                                            <option value="Receita de alojamento">Receita de alojamento</option>
+                                            <option value="Receita de restauração">Receita de restauração</option>
+                                            <option value="Receita de sala de conferencia">Receita de sala de conferencia</option>
+                                            <option value="Receita de caça desportiva">Receita de caça desportiva</option>
+                                            <option value="Outras receitas">Outras receitas</option>
+                                        </select>
+									</div>
+								</div>
+							</fieldset>
+						</div>
+                        <div class="card-body">
+                            
+                            <div class="row">
+                                <div class="col">
+                                    <fieldset class="form-control">
+                                        <legend>Pagamentos no estrangeiro</legend>
+                                            <div class="form-group">
+                                                <label for="inputEmail4">País  </label>
+                                               <!-- <select class="form-control" aria-label="Default select example">
+                                                    <option  *ngFor="let countrie of countries" value="{{countrie.id}}"> {{countrie.name}}</option>
+                                                </select>-->
+                                                <label for="inputEmail4">Banco Estrangeiro</label>
+                                                <input type="text" class="form-control" id="inputEmail4"  placeholder="">
+                                                <label for="inputEmail4">Valor  </label>
+                                                <input type="text" class="form-control" id="inputEmail4" placeholder="">
+                                            </div> 
+                                    </fieldset> 
+                                </div>
+                                <div class="col">
+                                    <fieldset class="form-control">
+                                        <legend>Pagamento nacional</legend>
+                                            <div class="form-group">
+                                                <label for="inputEmail4">País  </label>
+                                                <input type="text" class="form-control" id="inputEmail4" placeholder="Moçambique" disabled>
+                                                <label for="inputEmail4">Banco  </label>
+                                                <select class="form-control" id="banks" aria-label="Default select example" required>
+                                                    <option selected="true" disabled="disabled">Selecione o Banco</option>
+                                                    <option value="Access Bank Mozambique S.A">Access Bank Mozambique S.A</option>
+                                                    <option value="Absa Bank Mozambique">Absa Bank Mozambique</option>
+                                                    <option value="Banco Comercial e de Investimentos (BCI)">Banco Comercial e de Investimentos (BCI)</option>
+                                                    <option value="Banco de Investimentos Global (BIG)">Banco de Investimentos Global (BIG)</option>
+                                                    <option value="Banco Mercantil e de Investimentos (BMI)">Banco Mercantil e de Investimentos (BMI)</option>
+                                                    <option value="Banco MAIS">Banco MAIS</option>
+                                                    <option value="Moza Banco">Moza Banco</option>
+                                                    <option value="Banco Nacional de Investimentos (BNI)">Banco Nacional de Investimentos (BNI)</option>
+                                                    <option value="Banco Société Générale Moçambique (SGM)">Banco Société Générale Moçambique (SGM)</option>
+                                                    <option value="Banco Terra (BTM)">Banco Terra (BTM)</option>
+                                                    <option value="Ecobank Mozambique">Ecobank Mozambique</option>
+                                                    <option value="First National Bank Mozambique">First National Bank Mozambique</option>
+                                                    <option value="First Capital Bank Mozambique (FCB)">First Capital Bank Mozambique (FCB)</option>
+                                                    <option value="Letshego Bank Mozambique">Letshego Bank Mozambique</option>
+                                                    <option value="Millennium BIM (BIM)">Millennium BIM (BIM)</option>
+                                                    <option value="Nedbank Mozambique (NBM">Nedbank Mozambique (NBM)</option>
+                                                    <option value="Opportunity Bank Mozambique (OBM)">Opportunity Bank Mozambique (OBM)</option>
+                                                    <option value="Socremo Microfinance Bank">Socremo Microfinance Bank</option>
+                                                    <option value="Standard Bank">Standard Bank</option>
+                                                    <option value="United Bank for Africa">United Bank for Africa</option>
+                                                </select>
+                                                <label for="inputEmail4">Valor  </label>
+                                                <input type="text" class="form-control" id="inputEmail4" id="cateringRevenue" placeholder="">
+                                            </div> 
+                                    </fieldset>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer text-center">
+                            <div class="btn-group">
+                                <button  type="submit" class="btn btn-info btn-fill">Registar</button>
+                            </div>
+                            <div class="btn-group">
+                                <button type="button" class="btn bg-danger btn-fill">Cancelar</button>
+                            </div>
+						</div>
+                    </form>
+                </div>
+            </div>
+    </div>
+</div>
+
+
+

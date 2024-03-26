@@ -1,0 +1,1588 @@
+<div class="container-fluid">
+    <!--      Wizard container        -->
+    <div class="wizard-container">
+      <div class="card card-wizard" data-color="primary" id="wizardProfile">
+        <!--<form [formGroup]="enterpriseForm" (ngSubmit)="onSubmit()">-->
+        <form>
+          <!--        You can switch " data-color="primary" "  with one of the next bright colors: "green", "orange", "red", "blue"       -->
+          <div class="card-header">
+            <h3 class="card-title ml-3">Licenciamento Turístico</h3>
+            <!--<h5 class="description">informação estatística mensal de empreendimento turistico</h5>-->
+            <div class="wizard-navigation">
+              <ul>
+                <li class="nav-item">
+                  <a
+                    class="nav-link active"
+                    href="#requerente"
+                    data-toggle="tab"
+                    role="tab"
+                    aria-controls="requerente"
+                    aria-selected="true"
+                  >
+                    <i class="fa fa-pencil-square-o"></i>Requerente
+                  </a>
+                </li>
+  
+                <li class="nav-item">
+                  <a
+                    class="nav-link"
+                    href="#empresa "
+                    data-toggle="tab"
+                    role="tab"
+                    aria-controls="empresa"
+                    aria-selected="true"
+                  >
+                    <i class="fa fa-building"></i>Empresa
+                  </a>
+                </li>
+  
+                <li class="nav-item">
+                  <a
+                    class="nav-link"
+                    href="#actividade"
+                    data-toggle="tab"
+                    role="tab"
+                    aria-controls="actividade"
+                    aria-selected="true"
+                  >
+                    <i class="nc-icon nc-bullet-list-67"></i> Actividade
+                  </a>
+                </li>
+  
+                <li class="nav-item">
+                  <a
+                    class="nav-link"
+                    href="#managers"
+                    data-toggle="tab"
+                    role="tab"
+                    aria-controls="Gestores"
+                    aria-selected="true"
+                  >
+                    <i class="nc-icon nc-pin-3"></i> Estabelecimento
+                  </a>
+                </li>
+  
+                <li class="nav-item">
+                  <a
+                    class="nav-link"
+                    href="#banking"
+                    data-toggle="tab"
+                    role="tab"
+                    aria-controls="Informação Bancária"
+                    aria-selected="true"
+                  >
+                    <i class="nc-icon nc-credit-card"></i>Pagamentos
+                  </a>
+                </li>
+                <!--<li class="nav-item">
+                  <a
+                    class="nav-link"
+                    href="#documents"
+                    data-toggle="tab"
+                    role="tab"
+                    aria-controls="documents"
+                    aria-selected="true"
+                  >
+                    <i class="fa fa-file-pdf-o"></i> Documentos
+                  </a>
+                </li>-->
+              </ul>
+            </div>
+          </div>
+  
+          <div class="card-body">
+            <div class="tab-content">
+              <div class="tab-pane show active" id="requerente">
+                <fieldset class="form-control">
+                  <legend>Informação do Requerente</legend>
+                  <fieldset class="form-control mt-2 mb-4">
+                    <legend>Identificação do Requerente</legend>
+                    <div class="form-row">
+                      <div class="form-group col-md-6">
+                        <label for="nuit">NUIT</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="nuit"
+                          formControlName="nuit"
+                          maxlength="9"
+
+                        />
+                        
+                      </div>
+                      <div class="form-group col-md-6">
+                        <label for="commercialName">Nome do Empreendimento Turistico</label>
+                        <select
+                        class="form-control"
+                        aria-label="Default select example"
+                        id="expirationDate"
+                        formControlName="expirationDate"
+                      >
+                        <option
+                          Value="Administrador"
+                        >
+                          Administrador
+                        </option>
+                        <option
+                          Value="Procurador"
+                        >
+                          Procurador
+                      </option>
+                      <option
+                          Value="Socio"
+                        >
+                        Socio
+                      </option>
+                      </select>
+
+                        
+                      </div>
+                      
+                    </div>
+                      <div class="form-row">
+                        <div class="form-group col-md-4">
+                          <label for="licenseNumber">Nome </label>
+                          <input
+                            type="text"
+                            class="form-control"
+                            id="licenseNumber"
+                            maxlength="20"
+                            disabled
+                          />
+                        
+                        </div>
+                        <!--<div class="form-group col-md-3">
+                          <label for="licenseHolder">Gestor </label>
+                          <input
+                            type="text"
+                            class="form-control"
+                            id="licenseHolder"
+                            formControlName="licenseHolder"
+                            maxlength="128"
+                          />
+                        </div>-->
+                        <div class="form-group col-md-4">
+                          <label for="issueDate">Apelido</label>
+                          <input
+                            type="text"
+                            class="form-control"
+                            id="licenseNumber"
+                            maxlength="20"
+                            disabled
+                          />
+                        
+                          
+                        </div>
+                        <div class="form-group col-md-4">
+                          <label for="expirationDate">Genero</label>
+                          <input
+                            type="text"
+                            class="form-control"
+                            id="licenseNumber"
+                            maxlength="20"
+                            disabled
+                          />
+                        
+                          <!--<input
+                            type="date"
+                            class="form-control"
+                            id="expirationDate"
+                            formControlName="expirationDate"
+                          />
+                          <p
+                            *ngIf="onValidateForm('expirationDate')"
+                            class="error-message"
+                          >
+                            {{ getFormErrorMessages("expirationDate") }}
+                          </p>-->
+                        </div>
+                      </div>
+                      <div class="form-row">
+                        <div class="form-group col-md-4">
+                          <label for="shareCapital">Nacionalidade</label>
+                          <input
+                            type="text"
+                            class="form-control"
+                            id="explorationActivity"
+                            maxlength="255"
+                            disabled
+                          />
+                        
+                        </div>
+                        <div class="form-group col-md-4">
+                          <label for="investedValue">Tipo de documento</label>
+                          <select
+                            class="form-control"
+                            aria-label="Default select example"
+                            id="expirationDate"
+                            formControlName="expirationDate"
+                          >
+                            <option
+                              Value="b.i"
+                            >
+                              Bilhete de Identidade
+                            </option>
+                            <option
+                              Value="dire"
+                            >
+                              DIRE
+                          </option>
+                          <option
+                              Value="cartao-eleitor"
+                            >
+                            Cartão de Eleitor
+                          </option>
+                          <option
+                              Value="carta-de-conducao"
+                            >
+                            Carta de Condução
+                          </option>
+                          <option
+                              Value="passaporte"
+                            >
+                            Passaporte
+                          </option>
+                          <option
+                              Value="residencia-precaria"
+                            >
+                            Residencia Precaria
+                          </option>
+                          </select>
+                        
+                        </div>
+                        <div class="form-group col-md-4">
+                          <label for="explorationActivity"
+                            >Nº de Documento
+                          </label>
+                          <input
+                            type="text"
+                            class="form-control"
+                            id="explorationActivity"
+                            formControlName="explorationActivity"
+                            maxlength="255"
+                          />
+                        </div>
+
+                        <div class="form-group col-md-4">
+                          <label for="explorationActivity"
+                            >Documento Vitalicio?
+                          </label>
+                          <div class="form-check">
+                            <label class="form-radio-label">
+                              <input class="form-radion-input" type="radio" name="isLifeTime">
+                              <span class="form-radio-sign"></span> Sim
+                            </label> 
+                  
+                            <label class="form-radio-label ml-4 mt-2">
+                              <input class="form-radion-input" type="radio" name="isLifeTime">
+                              <span class="form-radio-sign"></span> Nao
+                            </label>
+                          </div>
+                        </div>
+
+                        <div class="form-group col-md-4">
+                          <label for="explorationActivity"
+                            >Validade
+                          </label>
+                          <input
+                            type="date"
+                            class="form-control"
+                            id="explorationActivity"
+                            formControlName="explorationActivity"
+                          />
+                        </div>
+                      </div>
+                  </fieldset>  
+                  <fieldset class="form-control mt-2 mb-4">
+                    <legend class="inner">Endereço</legend>
+                    <div class="form-row">
+                      <div class="form-group col-md-12">
+                        <label for="explorationActivity"
+                          >Selecione uma das opções abaixo:
+                        </label>
+                        <div class="form-check">
+                          <label class="form-radio-label">
+                            <input class="form-radion-input" type="radio" name="isLifeTime">
+                            <span class="form-radio-sign"></span> Distrito
+                          </label> 
+                
+                          <label class="form-radio-label ml-4 mt-2">
+                            <input class="form-radion-input" type="radio" name="isLifeTime">
+                            <span class="form-radio-sign"></span> Município
+                          </label>
+                        </div>
+                      </div>
+                      <div class="form-group col-md-6">
+                        <label for="operationalSituation"
+                          >País
+                        </label>
+                        <select
+                          class="form-control"
+                          aria-label="Default select example"
+                          name="operationalSituation"
+                          formControlName="operationalSituation"
+                          
+                        >
+                          <option></option>
+                          <option
+                            
+                          >
+                           
+                          </option>
+                        </select>
+                      </div>
+                      <div class="form-group col-md-6">
+                        <label for="operationalSituationStatus"
+                          >Província 
+                        </label>
+                        <select
+                          class="form-control"
+                          aria-label="Default select example"
+                          name="operationalSituationStatus"
+                          formControlName="operationalSituationStatus"
+                        >
+                          <option></option>
+                          <option >
+                            
+                          </option>
+                        </select>
+                      </div>
+                      <div class="form-group col-md-4">
+                        <label for="typeId">Município</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="explorationActivity"
+                          formControlName="explorationActivity"
+                          maxlength="255"
+                        />
+                      </div>
+                      <div class="form-group col-md-4">
+                        <label for="typeId">Distrito Municipal</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="explorationActivity"
+                          formControlName="explorationActivity"
+                          maxlength="255"
+                        />
+                      </div>
+                      <div class="form-group col-md-4">
+                        <label for="typeId">Bairro</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="explorationActivity"
+                          formControlName="explorationActivity"
+                          maxlength="255"
+                        />
+                      </div>
+                      <div class="form-group col-md-4">
+                        <label for="typeId">Célula</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="explorationActivity"
+                          formControlName="explorationActivity"
+                          maxlength="255"
+                        />
+                      </div>
+                      <div class="form-group col-md-4">
+                        <label for="typeId">Quarteirão</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="explorationActivity"
+                          formControlName="explorationActivity"
+                          maxlength="255"
+                        />
+                      </div>
+                      <div class="form-group col-md-4">
+                        <label for="typeId">Rua/Avenida</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="explorationActivity"
+                          formControlName="explorationActivity"
+                          maxlength="255"
+                        />
+                      </div>
+                      <div class="form-group col-md-4">
+                        <label for="typeId">Andar</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="explorationActivity"
+                          formControlName="explorationActivity"
+                          maxlength="255"
+                        />
+                      </div>
+                      <div class="form-group col-md-4">
+                        <label for="typeId">Flat</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="explorationActivity"
+                          formControlName="explorationActivity"
+                          maxlength="255"
+                        />
+                      </div>
+                      <div class="form-group col-md-4">
+                        <label for="typeId">Nº de Casa</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="explorationActivity"
+                          formControlName="explorationActivity"
+                          maxlength="255"
+                        />
+                      </div>
+                      <div class="form-group col-md-4">
+                        <label for="typeId">Caixa Postal</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="explorationActivity"
+                          formControlName="explorationActivity"
+                          maxlength="255"
+                        />
+                      </div>
+                      <div class="form-group col-md-4">
+                        <label for="typeId">Código Postal</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="explorationActivity"
+                          formControlName="explorationActivity"
+                          maxlength="255"
+                        />
+                      </div>
+                    </div>
+                  </fieldset>
+
+
+                  <fieldset class="form-control mt-2 mb-4">
+                    <legend class="inner">Contacto</legend>
+                    <div class="form-row">
+                      <div class="form-group col-md-4">
+                        <label for="typeId">Telefone</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="explorationActivity"
+                          formControlName="explorationActivity"
+                          maxlength="255"
+                        />
+                      </div>
+                      <div class="form-group col-md-4">
+                        <label for="categoryId">telemóvel</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="explorationActivity"
+                          formControlName="explorationActivity"
+                          maxlength="255"
+                        />
+                      </div>
+                      <div class="form-group col-md-4">
+                        <label for="categoryId">Telemóvel Alternativo</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="explorationActivity"
+                          formControlName="explorationActivity"
+                          maxlength="255"
+                        />
+                      </div>
+                      <div class="form-group col-md-4">
+                        <label for="categoryId">Fax</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="explorationActivity"
+                          formControlName="explorationActivity"
+                          maxlength="255"
+                        />
+                      </div>
+                      <div class="form-group col-md-4">
+                        <label for="categoryId">Email</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="explorationActivity"
+                          formControlName="explorationActivity"
+                          maxlength="255"
+                        />
+                      </div>
+                      <div class="form-group col-md-4">
+                        <label for="categoryId">Website</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="explorationActivity"
+                          formControlName="explorationActivity"
+                          maxlength="255"
+                        />
+                      </div>
+                    </div>
+                  </fieldset>
+
+
+                  <fieldset class="form-control mt-2 mb-4">
+                    <legend class="inner">Documentos</legend>
+                    <div class="row" formGroupName="docInfo">
+                      <label class="col-md-2 col-form-label" for="inputEmail4"
+                        >Tipo de Documento</label
+                      >
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <select
+                            class="form-control"
+                            name="documentType"
+                            id="documentType"
+                            aria-label="Default select example"
+                            formControlName="documentType"
+                          >
+                          <option
+                          Value="b.i"
+                        >
+                          Bilhete de Identidade
+                        </option>
+                        <option
+                          Value="dire"
+                        >
+                          DIRE
+                      </option>
+                      <option
+                          Value="cartao-eleitor"
+                        >
+                        Cartão de Eleitor
+                      </option>
+                      <option
+                          Value="carta-de-conducao"
+                        >
+                        Carta de Condução
+                      </option>
+                      <option
+                          Value="passaporte"
+                        >
+                        Passaporte
+                      </option>
+                      <option
+                          Value="residencia-precaria"
+                        >
+                        Residencia Precaria
+                      </option>
+                          </select>
+                        </div>
+                        <input
+                          type="file"
+                          class="form-control"
+                          id="file"
+                          formControlName="file"
+                          accept=".pdf"
+                        />
+                      </div>
+                    </div>
+                    <div class="card-footer text-right">
+                      <button
+                        class="btn btn-primary"
+                        type="button"
+                      >
+                        Carregar
+                      </button>
+                    </div>
+                    <legend>Resumo</legend>
+                    <table class="table border">
+                      <thead>
+                        <tr>
+                          <th scope="col">Tipo de Documento Carregado</th>
+                          <th scope="col">Ficheiro</th>
+                          <th></th>
+                          <th></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr >
+                          <th></th>
+                          <td></td>
+                          <td>
+                            <button
+                              type="button"
+                              class="btn btn-pcp btn-sm"
+                             
+                            >
+                              Baixar
+                            </button>
+                          </td>
+                          <td>
+                            <a
+                              class="btn btn-danger btn-link btn-icon edit"
+                              title="Remover"
+                              
+                              ><i class="fa fa-times"></i
+                            ></a>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </fieldset>
+
+                </fieldset>
+              </div>
+  
+              <!-- general enterprise info-->
+              <div class="tab-pane" id="empresa">
+                <fieldset class="form-control">
+                  <legend>Informação da Empresa</legend>
+                  <fieldset class="form-control mt-2 mb-4">
+                    <legend class="inner">NUIT</legend>
+                    <div class="form-row">
+                      <div class="form-group col-md-6">
+                        <label for="explorationActivity"
+                          >NUIT do Requerente é igual ao da empresa?
+                        </label>
+                        <div class="form-check">
+                          <label class="form-radio-label">
+                            <input class="form-radion-input" type="radio" name="isLifeTime">
+                            <span class="form-radio-sign"></span> Sim
+                          </label> 
+                
+                          <label class="form-radio-label ml-4 mt-2">
+                            <input class="form-radion-input" type="radio" name="isLifeTime">
+                            <span class="form-radio-sign"></span> Não
+                          </label>
+                        </div>
+                      </div>
+                      <div class="form-group col-md-6">
+                        <label for="explorationActivity"
+                          >A Empresa tem nome comercial?
+                        </label>
+                        <div class="form-check">
+                          <label class="form-radio-label">
+                            <input class="form-radion-input" type="radio" name="isLifeTime">
+                            <span class="form-radio-sign"></span> Sim
+                          </label> 
+                
+                          <label class="form-radio-label ml-4 mt-2">
+                            <input class="form-radion-input" type="radio" name="isLifeTime">
+                            <span class="form-radio-sign"></span> Não
+                          </label>
+                        </div>
+                      </div>
+
+                      <div class="form-group col-md-6">
+                        <label for="nuit">NUIT</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="nuit"
+                          formControlName="nuit"
+                          maxlength="9"
+                        />
+                      </div>
+
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="form-control mt-2 mb-4">
+                    <legend class="inner">Identificação da Empresa</legend>
+                    <div class="form-row">
+                      <div class="form-group col-md-4">
+                        <label for="address">Nº da certidão de entidade legal</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="address"
+                        />
+                      </div>
+                      <div class="form-group col-md-4">
+                        <label for="address">Nº da certidão da reserva do nome</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="address"
+                        />
+                      </div>
+                      <div class="form-group col-md-4">
+                        <label for="address">Nº do BR</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="address"
+                        />
+                      </div>
+                    </div>
+                  </fieldset>
+                  <fieldset class="form-control mt-2 mb-4">
+                    <legend class="inner">Identificação do requerente</legend>
+                    <div class="form-row">
+                      <div class="form-group col-md-4">
+                        <label for="provinceId">Primeiro Nome</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="licenseNumber"
+                          maxlength="20"
+                          disabled
+                        />
+                      </div>
+                      <div class="form-group col-md-4">
+                        <label for="districtId">Apelido</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="licenseNumber"
+                            maxlength="20"
+                            disabled
+                          />
+                      </div>
+                      <div class="form-group col-md-4">
+                        <label for="administrativePostId"
+                          >Data de nascimento</label
+                        >
+                        <input
+                            type="date"
+                            class="form-control"
+                            id="explorationActivity"
+                            formControlName="explorationActivity"
+                          />
+                      </div>
+                    </div>
+                    <div class="form-row">
+                      <div class="form-group col-md-4">
+                        <label for="latitude">Genero</label>
+                        <input
+                          type="number"
+                          step="0.01"
+                          class="form-control"
+                          id="latitude"
+                          disabled
+                        />
+                      </div>
+                      <div class="form-group col-md-4">
+                        <label for="longitude">Nome da Mãe </label>
+                        <input
+                          type="number"
+                          step="0.01"
+                          class="form-control"
+                          id="longitude"
+                          disabled
+                        />
+                      </div>
+                      <div class="form-group col-md-4">
+                        <label for="address">Nome do Pai</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="address"
+                          disabled
+                        />
+                      </div>
+                      <div class="form-group col-md-4">
+                        <label for="mailbox">Naturalidade</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="mailbox"
+                          disabled
+                        />
+                      </div>
+                      <div class="form-group col-md-4">
+                        <label for="mailbox">Nacionalidade</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="mailbox"
+                          disabled
+                        />
+                      </div>
+                      <div class="form-group col-md-4">
+                        <label for="mailbox">Estado Civil</label>
+                        <select
+                            class="form-control"
+                            name="documentType"
+                            id="documentType"
+                            aria-label="Default select example"
+                            formControlName="documentType"
+                          >
+                            <option></option>
+                            <option value="Solteiro">Solteiro</option>
+                            <option value="Casado">Casado</option>
+                            <option value="Divorciado">Divorciado</option>
+                            <option value="Viuvo">Viuvo</option>
+                            <option value="Outro">Outro</option>
+                          </select>
+                      </div>
+                    </div>
+                    <div class="form-row">
+                      <div class="form-group col-md-4">
+                        <label for="cep">Tipo de Documento</label>
+                        <select
+                            class="form-control"
+                            name="documentType"
+                            id="documentType"
+                            aria-label="Default select example"
+                            formControlName="documentType"
+                          >
+                          <option
+                          Value="b.i"
+                        >
+                          Bilhete de Identidade
+                        </option>
+                        <option
+                          Value="dire"
+                        >
+                          DIRE
+                      </option>
+                      <option
+                          Value="cartao-eleitor"
+                        >
+                        Cartão de Eleitor
+                      </option>
+                      <option
+                          Value="carta-de-conducao"
+                        >
+                        Carta de Condução
+                      </option>
+                      <option
+                          Value="passaporte"
+                        >
+                        Passaporte
+                      </option>
+                      <option
+                          Value="residencia-precaria"
+                        >
+                        Residencia Precaria
+                      </option>
+                          </select>
+                      </div>
+                      <div class="form-group col-md-4">
+                        <label for="phone">Número do Documento</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="phone"
+                          formControlName="phone"
+                        />
+                      </div>
+                      <div class="form-group col-md-4">
+                        <label for="email">Data de Validade</label>
+                        <input
+                            type="date"
+                            class="form-control"
+                            id="explorationActivity"
+                            formControlName="explorationActivity"
+                          />
+                      </div>
+                    </div>
+                  </fieldset>
+                  
+                  <!--<fieldset class="form-control">
+                    <legend class="inner">Contactos do Operador Turístico</legend>
+                    <div class="form-row">
+                      <div class="form-group col-md-4">
+                        <label for="operatorPhone">Telefone</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="operatorPhone"
+                          formControlName="operatorPhone"
+                        />
+                      </div>
+                      <div class="form-group col-md-4">
+                        <label for="operatorEmail">Email</label>
+                        <input
+                          type="email"
+                          class="form-control"
+                          id="operatorEmail"
+                          formControlName="operatorEmail"
+                        />
+                      </div>
+                      <div class="form-group col-md-4">
+                        <label for="operatorWebsite">Website </label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="operatorWebsite"
+                          formControlName="operatorWebsite"
+                        />
+                      </div>
+                    </div>
+                  </fieldset>-->
+                </fieldset>
+              </div>
+  
+              <!-- Location -->
+              <div class="tab-pane" id="managers">
+                <fieldset class="form-control">
+                  <fieldset class="form-control mt-2 mb-4">
+                    <legend class="inner">Investimento</legend>
+                    <div class="form-row">
+                      <div class="form-group col-md-6">
+                        <label for="shareCapital">Capital Social</label>
+                        <input
+                          type="number"
+                          step="0.01"
+                          min="0"
+                          class="form-control"
+                          id="shareCapital"
+                          formControlName="shareCapital"
+                        />
+                      </div>
+                      <div class="form-group col-md-6">
+                        <label for="investedValue">Valor Investido</label>
+                        <input
+                          type="number"
+                          step="0.01"
+                          min="0"
+                          class="form-control"
+                          id="investedValue"
+                          formControlName="investedValue"
+                        />
+                      </div>
+                    </div>
+                  </fieldset>
+                  <legend>Capacidade do Empreendimento Turístico</legend>
+                  <fieldset class="form-control mb-4">
+                    <legend class="inner">Trabalhadores</legend>
+                    <div class="form-row" formGroupName="workersInfo">
+                      <div class="form-group col-md-2">
+                        <label for="workerCountryId">Nacionalidade</label>
+                        <select
+                          class="form-control"
+                          aria-label="Default select example"
+                          id="workerCountryId"
+                          formControlName="workerCountryId"
+                          
+                        >
+                          <option
+                            value="3709"
+                          >
+                          Moçambique
+                          </option>
+                          <option
+                            
+                          >
+    
+                          </option>
+                        </select>
+                      </div>
+                      <div class="form-group col-md-2">
+                        <label for="workerCareerId">Serviços</label>
+                        <select
+                          class="form-control"
+                          aria-label="Default select example"
+                          id="workerCareerId"
+                          formControlName="workerCareerId"
+                          
+                        >
+                          <option
+                            
+                          >
+                            
+                          </option>
+                        </select>
+                      </div>
+                      <div class="form-group col-md-2">
+                        <label for="">Carreira</label>
+                        <select
+                          class="form-control"
+                          aria-label="Default select example"
+                          id=""
+                          id="careerClassificationId"
+                          formControlName="careerClassificationId"
+                          
+                        >
+                        <option
+                        
+                        >
+                         
+                        </option>
+                        </select>
+                      </div>
+                      <div class="form-group col-md-2">
+                        <label for="workerGender">Genero</label>
+                        <select
+                          class="form-control"
+                          aria-label="Default select example"
+                          id="workerGender"
+                          formControlName="workerGender"
+                        >
+                          <option></option>
+                          <option value="F">Feminino</option>
+                          <option value="M">Masculino</option>
+                        </select>
+                      </div>
+  
+                      <div class="form-group col-md-2">
+                        <label for="numberOfWorkersSeasonal"
+                          >Número de Trabalhadores Sazonais</label
+                        >
+                        <input
+                          type="number"
+                          min="0"
+                          class="form-control"
+                          name="numberOfWorkersSeasonal"
+                          formControlName="numberOfWorkersSeasonal"
+                        />
+                      </div>
+  
+                      <div class="form-group col-md-2">
+                        <label for="numberOfWorkers"
+                          >Número de Trabalhadores Permanentes</label
+                        >
+                        <input
+                          type="number"
+                          min="0"
+                          class="form-control"
+                          name="numberOfWorkers"
+                          formControlName="numberOfWorkers"
+                        />
+                      </div>
+                    </div>
+                    <div class="card-footer text-right">
+                      <button
+                        type="button"
+                        class="btn bg-secondary btn-fill"
+                      >
+                        Adicionar
+                      </button>
+                    </div>
+                    <table class="table border">
+                      <thead>
+                        <tr>
+                          <th scope="col">Nacionalidade</th>
+                          <th scope="col">Serviços</th>
+                          <th scope="col">Carreira</th>
+                          <th scope="col">Genero</th> 
+                          <th scope="col">Nr de Trabalhadores Sazonais</th> 
+                          <th scope="col">Nr de Trabalhadores Permanentes</th>
+                          <th></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <!--<tr *ngFor="let worker of workers; index as i" ng-init="$parent.total=total+worker.numberOfWorkers">-->
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                          <td></td> 
+                           
+                          <td>
+                            <a
+                              class="btn btn-danger btn-link btn-icon edit"
+                              title="Remover"
+                              
+                              ><i class="fa fa-times"></i
+                            ></a>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Total</td>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                          <td></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </fieldset>
+  
+                  <!--<fieldset class="form-control mb-4">
+                    <legend class="inner">Estagiários</legend>
+                    <div class="form-row" formGroupName="workersInfo">
+                      <div class="form-group col-md-3">
+                        <label for="workerCountryId">Nacionalidade</label>
+  
+  
+  
+  
+                        
+                        <select
+                          class="form-control"
+                          aria-label="Default select example"
+                          
+                        >-->
+                          <!--<option
+                            value="3709"
+                          >
+                            Mocambique
+                          </option>-->
+                          <!--<option
+                            *ngFor="let country of countries | async" 
+                            value="{{ country.id }}"
+                          >
+                            {{ country.name }}
+                          </option>
+                        </select>
+                      </div>
+                      <div class="form-group col-md-3">
+                        <label for="workerCountryId">Instituição de ensino</label>
+                        <select
+                          class="form-control"
+                          aria-label="Default select example"
+                        >
+                          <option
+                            *ngFor="let university of universitys | async" 
+                              value="{{ university.id }}"
+                          >
+                            {{ university.description }}
+                          </option>
+  
+                        </select>
+                      </div>
+                      <div class="form-group col-md-2">
+                        <label for="workerCareerId">Curso</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                        />
+                      </div>-->
+                      <!--<div class="form-group col-md-2">
+                        <label for="">Carreira</label>
+                        <select
+                          class="form-control"
+                          aria-label="Default select example"
+                          id=""
+                          
+                        >
+                          <option
+                            
+                          >
+                        
+                          </option>
+                        </select>
+                      </div>-->
+                      <!--<div class="form-group col-md-2">
+                        <label for="workerGender">Genero</label>
+                        <select
+                          class="form-control"
+                          aria-label="Default select example"
+                          id="workerGender"
+                          formControlName="workerGender"
+                        >
+                          <option></option>
+                          <option value="F">Feminino</option>
+                          <option value="M">Masculino</option>
+                        </select>
+                      </div>
+  
+                      <div class="form-group col-md-2">
+                        <label for="numberOfWorkers"
+                          >Número de Estagiários</label
+                        >
+                        <input
+                          type="number"
+                          min="0"
+                          class="form-control"
+                          name="numberOfWorkers"
+                          formControlName="numberOfWorkers"
+                        />
+                      </div>
+                    </div>
+                    <div class="card-footer text-right">
+                      <button
+                        type="button"
+                        class="btn bg-secondary btn-fill"
+                        [disabled]="!enterpriseForm.get('workersInfo').valid"
+                      >
+                        Adicionar
+                      </button>
+                    </div>-->
+                    <!--<table class="table border" *ngIf="workers.length > 0">
+                      <thead>
+                        <tr>
+                          <th scope="col">Instituição de ensino</th>
+                          <th scope="col">Serviços</th>-->
+                          <!--<th scope="col">Carreira</th>-->
+                          <!--<th scope="col">Genero</th>
+                          <th scope="col">Nr de Estagiários</th>
+                          <th></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let worker of workers; index as i">-->
+                          <!--<tr *ngFor="let worker of workers; index as i" ng-init="$parent.total=total+worker.numberOfWorkers">-->
+                          <!--<td>{{ worker.countryName }}</td>
+                          <td>{{ worker.careerDescription }}</td>-->
+                          <!--<td></td>-->
+                          <!--<td>{{ worker.gender }}</td>
+                          <td>{{ worker.numberOfWorkers }}</td>
+                          
+                          <td>
+                            <a
+                              class="btn btn-danger btn-link btn-icon edit"
+                              title="Remover"
+                              (click)="onRemoveWorker(i)"
+                              ><i class="fa fa-times"></i
+                            ></a>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Total</td>
+                          <td></td>
+                          <td></td>
+                          <td></td>-->
+                          <!--<td>{{getSumWorkers()}}</td>
+                          <td></td>
+                        </tr>
+                      </tbody>
+                    </table>-->
+                  <!--</fieldset>-->
+  
+                  <div class="row">
+                    <div class="col-md-6">
+                      <fieldset
+                        class="form-control mb-4"
+                        
+                      >
+                        <legend class="inner">Mesas e Cadeiras</legend>
+                        <div class="form-row">
+                          <div class="form-group col-md-6">
+                            <label for="numberOfTables">Numero de mesas</label>
+                            <input
+                              type="number"
+                              min="0"
+                              class="form-control"
+                              id="numberOfTables"
+                              formControlName="numberOfTables"
+                            />
+                          </div>
+                          <div class="form-group col-md-6">
+                            <label for="numberOfChairs">Numero de cadeiras</label>
+                            <input
+                              type="number"
+                              min="0"
+                              class="form-control"
+                              id="numberOfChairs"
+                              formControlName="numberOfChairs"
+                            />
+                          </div>
+                        </div>
+                      </fieldset>
+                      <fieldset class="form-control">
+                        <legend class="inner">Salas de Conferência</legend>
+                        <div class="form-row">
+                          <div class="form-group col-md-6">
+                            <label for="maximumConferenceRoomCapacity"
+                              >Capacidade máxima da sala</label
+                            >
+                            <input
+                              type="number"
+                              min="0"
+                              class="form-control"
+                              id="maximumConferenceRoomCapacity"
+                              formControlName="maximumConferenceRoomCapacity"
+                            />
+                          </div>
+                          <div class="form-group col-md-6">
+                            <label for="numberOfConferenceRooms"
+                              >Número de Salas de Conferência</label
+                            >
+                            <input
+                              type="number"
+                              min="0"
+                              class="form-control"
+                              id="numberOfConferenceRooms"
+                              formControlName="numberOfConferenceRooms"
+                            />
+                          </div>
+                        </div>
+                      </fieldset>
+                    </div>
+                    <div class="col-md-6">
+                      <fieldset
+                        class="form-control"
+                        
+                      >
+                        <legend class="inner">Quartos</legend>
+                        <div class="form-row" formGroupName="roomsInfo">
+                          <div class="form-group col-md-4">
+                            <label for="roomTypeId">Tipo de Quarto</label>
+                            <select
+                              class="form-control"
+                              aria-label="Default select example"
+                              id="roomTypeId"
+                              formControlName="roomTypeId"
+                              
+                            >
+                              <option
+                                
+                              >
+                               
+                              </option>
+                            </select>
+                          </div>
+                          <div class="form-group col-md-4">
+                            <label for="numberOfRooms">Nr de quartos</label>
+                            <input
+                              type="number"
+                              min="10"
+                              class="form-control"
+                              name="numberOfRooms"
+                              formControlName="numberOfRooms"
+                            />
+                          </div>
+                          <div class="form-group col-md-4">
+                            <label for="numberOfRooms">Nr de camas</label>
+                            <input
+                              type="number"
+                              min="10"
+                              class="form-control"
+                              name="numberOfRooms"
+                              formControlName="numberOfRooms"
+                            />
+                          </div>
+                        </div>
+                        <div class="card-footer text-right">
+                          <button
+                            type="button"
+                            class="btn bg-secondary btn-fill"
+                            
+                           
+                          >
+                            Adicionar
+                          </button>
+                        </div>
+                        <table class="table border" >
+                          <thead>
+                            <tr>
+                              <th scope="col">Tipo de Quarto</th>
+                              <th scope="col">Nr de quartos</th>
+                              <th scope="col">Nr de camas</th>
+                              <th></th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr >
+                              <td></td>
+                              <td></td>
+                              <td></td>
+                              <td>
+                                <a
+                                  class="btn btn-danger btn-link btn-icon edit"
+                                  title="Remover"
+                                  
+                                  ><i class="fa fa-times"></i
+                                ></a>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>Total</td>
+                              <td></td>
+                              <td></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </fieldset>
+                    </div>
+                  </div>
+                </fieldset>
+              </div>
+  
+              <!-- Capacity -->
+              <div class="tab-pane" id="actividade">
+                <fieldset class="form-control">
+                  <legend>Actividade</legend>
+                  <fieldset class="form-control mt-3">
+                    <div class="form-row">
+                      <div class="form-group col-md-12">
+                        <label for="managerNuit">Actividade</label>
+                        <select
+                        class="form-control"
+                        aria-label="Default select example"
+                        id="typeId"
+                        formControlName="typeId"
+                      >
+                        <option>Alojamento</option>
+                        <option>Estabelecimento de Restauracao e Bebidas</option>
+                        <option>Estabelecimento de Danca</option>
+                        <option>Catering Industrial</option>
+                        <option>Catering Funcional</option>
+                        <option>Alojamento Local</option>
+                      </select>
+                      </div>
+                    </div>
+                  </fieldset>
+
+                </fieldset>
+              </div>
+              <!-- Bank Information-->
+  
+              <div class="tab-pane" id="banking">
+                <fieldset class="form-control">
+                  <legend>Informação de Pagamento</legend>
+                  <fieldset class="form-control">
+                    <legend>Aviso de Pagamento</legend>
+                    <div class="info text-left">
+                      <p><b>Nº de Processo:</b> 41L000LS1578123 </p>
+                      <p><b>Empresa/Empresario:</b> Hildebrando Joao Gani Jeque </p>
+                      <p><b>NUIT:</b> 128654798 </p>
+                      <p><b>Beneficiario:</b> Instituto Nacional de Turismo - INATUR </p>
+                      <p><b>Tipo de Licenciamento:</b> Turístico</p>
+                      <p><b>Valor:</b> 2345 MT</p>
+                    </div>
+                  </fieldset>
+                  <p></p>
+                  <fieldset class="form-control">
+                    <legend>Detalhe do aviso de Pagamento</legend>
+                    <div class="info text-left">
+                      <p><b>Nº de Factura:</b> 41L000LS1578123 </p>
+                      <p><b>Data Limite de Pagamento:</b> 18-07-2023 </p>
+                    </div>
+                    <table class="table border" >
+                      <thead>
+                        <tr>
+                          <th scope="col">Referência</th>
+                          <th scope="col">Codigo da Entidade</th>
+                          <th scope="col">Estado de Pagamento</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr >
+                          <th>20000002379</th>
+                          <th>1234</th>
+                          <th>Não Pago</th>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <button type="button" class="btn btn-primary mr-1">Gerar Dados de Pagamento</button> 
+                    <button class="btn btn-danger" type="button" > Pagar Agora</button>
+                    <button type="button" class="btn btn-secondary mr-1">Emitir Aviso de Pagamento</button>
+                    <button type="button" class="btn btn-secondary">Gerar Recibo</button>
+                    <button type="button" class="btn btn-secondary">Voltar</button>
+                  </fieldset>
+                </fieldset>
+              </div>
+  
+              <!-- Documents-->
+              <div class="tab-pane" id="documents">
+                <fieldset class="form-control">
+                  <legend>Anexar documento</legend>
+                  <div class="row" formGroupName="docInfo">
+                    <label class="col-md-2 col-form-label" for="inputEmail4"
+                      >Tipo de Documento</label
+                    >
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <select
+                          class="form-control"
+                          name="documentType"
+                          id="documentType"
+                          aria-label="Default select example"
+                          formControlName="documentType"
+                        >
+                          <option></option>
+                          <option value="BI">Bilhete de Identidade</option>
+                          <option value="ALVARA_LICENCA">Alvará</option>
+                          <option value="DIRE">DIRE</option>
+                        </select>
+                      </div>
+                      <input
+                        type="file"
+                        class="form-control"
+                        id="file"
+                        formControlName="file"
+                        accept=".pdf"
+                      />
+                    </div>
+                  </div>
+                  <div class="card-footer text-right">
+                    <button
+                      class="btn btn-primary"
+                      type="button"
+                    >
+                      Carregar
+                    </button>
+                  </div>
+                  <legend>Resumo</legend>
+                  <table class="table border">
+                    <thead>
+                      <tr>
+                        <th scope="col">Tipo de Documento Carregado</th>
+                        <th scope="col">Ficheiro</th>
+                        <th></th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr >
+                        <th></th>
+                        <td></td>
+                        <td>
+                          <button
+                            type="button"
+                            class="btn btn-pcp btn-sm"
+                           
+                          >
+                            Baixar
+                          </button>
+                        </td>
+                        <td>
+                          <a
+                            class="btn btn-danger btn-link btn-icon edit"
+                            title="Remover"
+                            
+                            ><i class="fa fa-times"></i
+                          ></a>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </fieldset>
+              </div>
+            </div>
+          </div>
+  
+          <div class="card-footer">
+            <div class="pull-right">
+              <input
+                type="button"
+                class="btn btn-next btn-fill btn-rose btn-wd"
+                name="next"
+                value="Proximo"
+              />
+              <!-- <input
+                type="submit"
+                class="btn btn-finish btn-fill btn-rose btn-wd"
+                name="finish"
+                value="Registar"
+              /> -->
+            </div>
+            <div class="pull-left">
+              <input
+                type="button"
+                class="btn btn-previous btn-fill btn-default btn-wd"
+                name="previous"
+                value="Voltar"
+              />
+            </div>
+            <div class="clearfix"></div>
+            <div class="form-actions mb-5 mt-4">
+              <div class="pull-left">
+                <button type="submit" class="btn btn-success btn-fill mr-1">
+                  Salvar
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-default btn-fill"
+                  
+                >
+                  Cancelar
+                </button>
+              </div>
+            </div>
+            <div class="clearfix mb-3"></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  
+    <!-- wizard container -->
+  </div>
+  

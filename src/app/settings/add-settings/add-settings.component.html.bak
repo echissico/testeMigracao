@@ -1,0 +1,237 @@
+<div class="main-content">
+    <div class="col-md-10 mr-auto ml-auto">
+        
+      <!--      Wizard container        -->
+      <div class="wizard-container">
+        <div class="card card-wizard" data-color="primary" id="wizardProfile">
+            
+
+            
+            <!--        You can switch " data-color="primary" "  with one of the next bright colors: "green", "orange", "red", "blue"       -->
+            <div class="card-header text-center">
+              <h3 class="card-title">
+                Confugurações
+              </h3>
+              <!--<h5 class="description"></h5>-->
+              <div class="wizard-navigation">
+                <ul>
+                  <!--<li class="nav-item">
+                    <a class="nav-link active" href="#empreendimento" data-toggle="tab" role="tab" aria-controls="empreendimento" aria-selected="true">
+                      <i class="fa fa-building"></i> Empreendimento
+                    </a>
+                  </li>-->
+                  <li class="nav-item">
+                    <a class="nav-link" href="#quartos" data-toggle="tab" role="tab" aria-controls="quartos" aria-selected="true">
+                      <i class="fa fa-key"></i> Províncias
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="#hospedes" data-toggle="tab" role="tab" aria-controls="hospedes" aria-selected="true">
+                        <i class="nc-icon nc-single-02"></i> Cidades  
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="#dormidas" data-toggle="tab" role="tab" aria-controls="dormidas" aria-selected="true">
+                        <i class="fa fa-bed"></i> Posto Administrativo 
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="tab-content">
+               
+                <div class="tab-pane" id="quartos">
+                    <div class="card-header ">
+                        <h5 class="info-text">Registe Províncias </h5>
+                    </div>
+                    <form class="form-horizontal">
+                        <div class="card-body">
+                            <fieldset>
+                                <div class="form-row"><div class="form-group col-md-12">
+                                        <label for="inputPassword4">Nome</label>
+                                        <input type="text" class="form-control" ngModel name="name" id="" placeholder="">
+                                    </div>
+                                </div>  
+                            </fieldset>
+                        </div>
+                        <div class="card-footer text-center">
+                            <button type="submit" class="btn btn-info btn-fill"  value='Registar'>Registar</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="tab-pane" id="hospedes">
+                    <h5 class="info-text">Registe Cidades</h5>
+                    
+                    <form class="form-horizontal">
+                        <div class="card-body">
+                            <fieldset>
+                                <div class="form-row"><div class="form-group col-md-12">
+                                        <label for="inputPassword4">Nome</label>
+                                        <input type="text" class="form-control" ngModel name="name" id="" placeholder="">
+                                    </div>
+                                </div>  
+                            </fieldset>
+                        </div>
+                        <div class="card-footer text-center">
+                            <button type="submit" class="btn btn-info btn-fill"  value='Registar'>Registar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="tab-pane" id="dormidas">
+                    <h5 class="info-text">Registe Posto Administrativo </h5>
+
+                    <form class="form-horizontal">
+                        <div class="card-body">
+                            <fieldset>
+                                <div class="form-row"><div class="form-group col-md-12">
+                                        <label for="inputPassword4">Nome</label>
+                                        <input type="text" class="form-control" ngModel name="name" id="" placeholder="">
+                                    </div>
+                                </div>  
+                            </fieldset>
+                        </div>
+                        <div class="card-footer text-center">
+                            <button type="submit" class="btn btn-info btn-fill"  value='Registar'>Registar</button>
+                        </div>
+                    </form>
+                </div>
+              </div>
+            </div>
+            <!--<div class="card-footer">
+              <div class="pull-right">
+                <input type='button' class='btn btn-next btn-fill btn-rose btn-wd' name='next' value='Proximo' />
+                <input [disabled]="addForm.invalid" type="submit" class='btn btn-finish btn-fill btn-rose btn-wd' name='finish' value='Registar' />
+                <input type="button" class='btn btn-finish btn-fill btn-rose btn-wd' name='finish' value='Registar' />
+              </div>
+              <div class="pull-left">
+                <input type='button' class='btn btn-previous btn-fill btn-default btn-wd' name='previous' value='Volar' />
+              </div>
+              <div class="clearfix"></div>
+                <input type='button' class='btn btn-next btn-fill btn-rose btn-wd' name='next' value='Proximo' />
+            </div>-->
+        </div>
+      </div>
+      <!-- wizard container -->
+    </div>
+
+    <div class="col-md-10 mr-auto ml-auto">
+        
+      <!--      Wizard container        -->
+      <div class="wizard-container">
+        <div class="card card-wizard" data-color="primary" id="wizardProfile">
+            
+
+            
+            <!--        You can switch " data-color="primary" "  with one of the next bright colors: "green", "orange", "red", "blue"       -->
+            <div class="card-header text-center">
+              <h3 class="card-title">
+                Confugurações
+              </h3>
+              <!--<h5 class="description"></h5>-->
+              <div class="wizard-navigation">
+                <ul>
+                  <!--<li class="nav-item">
+                    <a class="nav-link active" href="#empreendimento" data-toggle="tab" role="tab" aria-controls="empreendimento" aria-selected="true">
+                      <i class="fa fa-building"></i> Empreendimento
+                    </a>
+                  </li>-->
+                  <li class="nav-item">
+                    <a class="nav-link" href="#tipodeempreendimento" data-toggle="tab" role="tab" aria-controls="tipodeempreendimento" aria-selected="true">
+                      <i class="fa fa-key"></i> Tipo de Empreendimento
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="#hospedes" data-toggle="tab" role="tab" aria-controls="hospedes" aria-selected="true">
+                        <i class="nc-icon nc-single-02"></i> Cidades  
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="#dormidas" data-toggle="tab" role="tab" aria-controls="dormidas" aria-selected="true">
+                        <i class="fa fa-bed"></i> Posto Administrativo 
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="tab-content">
+               
+                <div class="tab-pane" id="tipodeempreendimento">
+                    <div class="card-header ">
+                        <h5 class="info-text">Registe Tipo de Empreendimento </h5>
+                    </div>
+                    <form class="form-horizontal">
+                        <div class="card-body">
+                            <fieldset>
+                                <div class="form-row"><div class="form-group col-md-12">
+                                        <label for="inputPassword4">Nome</label>
+                                        <input type="text" class="form-control" ngModel name="name" id="" placeholder="">
+                                    </div>
+                                </div>  
+                            </fieldset>
+                        </div>
+                        <div class="card-footer text-center">
+                            <button type="submit" class="btn btn-info btn-fill"  value='Registar'>Registar</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="tab-pane" id="hospedes">
+                    <h5 class="info-text">Registe Cidades</h5>
+                    
+                    <form class="form-horizontal">
+                        <div class="card-body">
+                            <fieldset>
+                                <div class="form-row"><div class="form-group col-md-12">
+                                        <label for="inputPassword4">Nome</label>
+                                        <input type="text" class="form-control" ngModel name="name" id="" placeholder="">
+                                    </div>
+                                </div>  
+                            </fieldset>
+                        </div>
+                        <div class="card-footer text-center">
+                            <button type="submit" class="btn btn-info btn-fill"  value='Registar'>Registar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="tab-pane" id="dormidas">
+                    <h5 class="info-text">Registe Posto Administrativo </h5>
+
+                    <form class="form-horizontal">
+                        <div class="card-body">
+                            <fieldset>
+                                <div class="form-row"><div class="form-group col-md-12">
+                                        <label for="inputPassword4">Nome</label>
+                                        <input type="text" class="form-control" ngModel name="name" id="" placeholder="">
+                                    </div>
+                                </div>  
+                            </fieldset>
+                        </div>
+                        <div class="card-footer text-center">
+                            <button type="submit" class="btn btn-info btn-fill"  value='Registar'>Registar</button>
+                        </div>
+                    </form>
+                </div>
+              </div>
+            </div>
+            <!--<div class="card-footer">
+              <div class="pull-right">
+                <input type='button' class='btn btn-next btn-fill btn-rose btn-wd' name='next' value='Proximo' />
+                <input [disabled]="addForm.invalid" type="submit" class='btn btn-finish btn-fill btn-rose btn-wd' name='finish' value='Registar' />
+                <input type="button" class='btn btn-finish btn-fill btn-rose btn-wd' name='finish' value='Registar' />
+              </div>
+              <div class="pull-left">
+                <input type='button' class='btn btn-previous btn-fill btn-default btn-wd' name='previous' value='Volar' />
+              </div>
+              <div class="clearfix"></div>
+                <input type='button' class='btn btn-next btn-fill btn-rose btn-wd' name='next' value='Proximo' />
+            </div>-->
+        </div>
+      </div>
+      <!-- wizard container -->
+    </div>
+
+  </div>
+  

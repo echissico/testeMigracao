@@ -1,0 +1,64 @@
+<div class="main-content">
+    <div class="container-fluid">
+            <div class="col-md-10 mr-auto ml-auto">
+                <div class="card" id="add-form-reveneu">
+                  <form>
+                    <div class="card-header">
+                      <h3 class="card-title">
+                        Informação Estatística
+                      </h3>
+                      <h5 class="description">informação estatística mensal de empreendimento turistico</h5>
+                    </div>
+                    
+                    <div class="card-body">
+                      <fieldset class="form-control">
+                          <legend>Informação referentes aos quartos</legend>
+                          <div class="form-row">
+                                <div class="form-group col-md-6">
+                                    <label for="inputEmail4">Empreendimento Turístico</label>
+                                    <!--<select (change)="changeNuit($event)" class="form-control" ngModel name="enterpriseId" id="enterpriseId" aria-label="Default select example">
+                                        <option selected>Selecione o Empreendimento</option>
+                                        <option  *ngFor="let enterprise of enterprises" value="{{enterprise.id}}"> {{enterprise.commercialName}}</option>
+                                    </select>-->
+                                    <input type="text" class="form-control" name="" id="" placeholder="Hotel" disabled>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label for="inputPassword4">Mês</label>
+                                    <input type="text" class="form-control" name="monthRoom" id="" placeholder="2022-03" disabled>
+                                </div>  
+                             
+                              <div class="form-group col-md-6">
+                                  <label for="inputPassword4">Tipo de quarto</label>
+                                  <input type="text" class="form-control" id="" ngModel name="roomType" placeholder="">
+                              </div>
+                              <div class="form-group col-md-6">
+                                  <label for="inputEmail4">Nível de ocupação dos quartos </label>
+                                  <input type="text" class="form-control" id="inputEmail4" ngModel name="occupancy_level" placeholder="">
+                              </div>
+                              <div class="form-group col-md-6">
+                                  <label for="inputPassword4">Preço por quarto</label>
+                                  <input type="text" class="form-control" id="inputPassword4" ngModel name="pricePerRoom" placeholder="">
+                              </div>
+                              <div class="form-group col-md-6">
+                                  <label for="inputPassword4">Número de quartos ocupados</label>
+                                  <input type="text" class="form-control" id="inputPassword4"ngModel name="occupied_beds" placeholder="">
+                              </div>
+                          </div>  
+                      </fieldset>
+                  </div>
+              
+              
+                  <div class="card-footer text-center">
+                      <div class="btn-group">
+                          <button  type="submit" class="btn btn-info btn-fill">Registar</button>
+                      </div>
+                      <div class="btn-group">
+                          <button type="button" class="btn bg-danger btn-fill">Cancelar</button>
+                      </div>
+                </div>
+                  </form>
+                </div>
+            </div>
+    </div>
+</div>
+

@@ -1,0 +1,142 @@
+<div class="container-fluid">
+  <div class="card">
+    <form [formGroup]="userForm" (ngSubmit)="onSubmit()" *ngIf="userForm">
+      <div class="card-header">
+        <h4 class="card-title">Editar Utilizador</h4>
+      </div>
+      <div class="card-body">
+        <fieldset>
+          <div class="row">
+            <div class="form-group col-md-6">
+              <label for="nuit">NUIT</label>
+              <input
+                type="text"
+                id="username"
+                class="form-control"
+                formControlName="username"
+                maxlength="9"
+              />
+              <p *ngIf="onValidate('username')" class="error-message">
+                {{ getErrorMessages("username") }}
+              </p>
+            </div>
+            <div class="form-group col-md-6">
+              <label for="name">Nome</label>
+              <input
+                type="text"
+                id="name"
+                class="form-control"
+                formControlName="name"
+                maxlength="64"
+              />
+              <p *ngIf="onValidate('name')" class="error-message">
+                {{ getErrorMessages("name") }}
+              </p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="form-group col-md-6">
+              <label for="email">Email</label>
+              <input
+                type="email"
+                id="email"
+                class="form-control"
+                formControlName="email"
+                maxlength="64"
+              />
+              <p *ngIf="onValidate('email')" class="error-message">
+                {{ getErrorMessages("email") }}
+              </p>
+            </div>
+            <div class="form-group col-md-6">
+              <label for="phone">Telefone</label>
+              <input
+                type="text"
+                id="phone"
+                class="form-control"
+                formControlName="phone"
+                maxlength="64"
+              />
+              <p *ngIf="onValidate('phone')" class="error-message">
+                {{ getErrorMessages("phone") }}
+              </p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="form-group col-md-6">
+              <label for="role">Perfil</label>
+              <select
+                class="form-control"
+                id="roleCode"
+                required
+                formControlName="roleCode"
+              >
+                <option></option>
+                <option *ngFor="let role of roles | async" [value]="role.code">
+                  {{ role.description }}
+                </option>
+              </select>
+              <p *ngIf="onValidate('roleCode')" class="error-message">
+                {{ getErrorMessages("roleCode") }}
+              </p>
+            </div>
+            <div class="form-group col-md-6">
+              <label for="inputPassword4">Nível de acesso</label>
+              <select
+                class="form-control"
+                id="accessLevel"
+                required
+                formControlName="accessLevel"
+              >
+                <option></option>
+                <option
+                  *ngFor="let accessLevel of accessLevels | async"
+                  [value]="accessLevel"
+                >
+                  {{ accessLevel }}
+                </option>
+              </select>
+              <p *ngIf="onValidate('accessLevel')" class="error-message">
+                {{ getErrorMessages("accessLevel") }}
+              </p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="form-group col-md-6">
+              <label for="inputEmail4">Província</label>
+              <select
+                class="form-control"
+                aria-label="Default select example"
+                formControlName="provinceId"
+              >
+                <option></option>
+                <option
+                  *ngFor="let province of provinces | async"
+                  [value]="province.id"
+                >
+                  {{ province.name }}
+                </option>
+              </select>
+              <p *ngIf="onValidate('provinceId')" class="error-message">
+                {{ getErrorMessages("provinceId") }}
+              </p>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="card-footer mb-3">
+        <button type="submit" class="btn btn-success btn-fill mr-1">
+          Salvar
+        </button>
+        <button
+          type="button"
+          class="btn btn-default btn-fill"
+          (click)="onCancel()"
+        >
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

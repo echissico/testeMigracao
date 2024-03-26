@@ -1,0 +1,502 @@
+<div class="container-fluid">
+    <!--      Wizard container        -->
+    <div class="wizard-container">
+      <div class="card card-wizard" data-color="primary" id="wizardProfile">
+        <form [formGroup]="enterpriseForm" (ngSubmit)="onSubmit()">
+          <!--        You can switch " data-color="primary" "  with one of the next bright colors: "green", "orange", "red", "blue"       -->
+          <div class="card-header">
+            <h3 class="card-title ml-3">Informação Estatística</h3>
+            <h5 class="description card-title ml-3">Informação estatística diária de empreendimento Turístico</h5>
+            <!--<h5 class="description">informação estatística mensal de empreendimento turistico</h5>-->
+            <div class="wizard-navigation">
+              <ul>
+                <li class="nav-item">
+                  <a
+                    class="nav-link active"
+                    href="#information"
+                    data-toggle="tab"
+                    role="tab"
+                    aria-controls="Informação"
+                    aria-selected="true"
+                  >
+                    <i class="fa fa-pencil-square-o"></i>Informação Gerais
+                  </a>
+                </li>
+  
+                <li class="nav-item">
+                  <a
+                    class="nav-link"
+                    href="#location "
+                    data-toggle="tab"
+                    role="tab"
+                    aria-controls="Localização"
+                    aria-selected="true"
+                  >
+                    <i class="nc-icon nc-pin-3"></i>Receita Mensal
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+  
+          <div class="card-body">
+            <div class="tab-content">
+              <div class="tab-pane show active" id="information">
+                <fieldset class="form-control">
+                  <legend>Informação do Estabelecimento</legend>
+                  <div class="form-row">
+                    <div class="form-group col-md-6">
+                      <label for="nuit">NUIT</label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="nuit"
+                        formControlName="nuit"
+                        maxlength="9"
+                      />
+                      <p *ngIf="onValidateForm('nuit')" class="error-message">
+                        {{ getFormErrorMessages("nuit") }}
+                      </p>
+                    </div>
+                    <div class="form-group col-md-6">
+                      <label for="commercialName">Nome do titular</label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="commercialName"
+                        formControlName="commercialName"
+                        maxlength="128"
+                      />
+                      <p
+                        *ngIf="onValidateForm('commercialName')"
+                        class="error-message"
+                      >
+                        {{ getFormErrorMessages("commercialName") }}
+                      </p>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="monthRoom">Mês</label>
+                        <input 
+                          type="month" 
+                          class="form-control" 
+                          name="month" 
+                          formControlName="month" 
+                          id="dateSent"
+                          [max]="todaysdate" 
+                          (input)="changeDate()"
+                        />
+                    </div> 
+                    <div class="form-group col-md-6">
+                        <label for="day">Dia</label>
+                        <!--<input 
+                          type="date" 
+                          class="form-control" 
+                          [disabled]="!dateSent" 
+                          [min]="dateSent" 
+                          [max]="todaysdate" 
+                          [value]="dateReceived"
+                          >-->
+
+                          <input 
+                          type="date" 
+                          class="form-control" 
+                          [disabled]="!dateSent"
+                          [value]="dateReceived"
+                          >
+                    </div> 
+                  </div>
+                  <fieldset class="form-control">
+                    <legend>Informação referentes aos quartos</legend>
+                    <div class="form-row">
+                      <div class="form-group col-md-6">
+                        <label for="roomTypeId">Tipo de quarto</label>
+                        <!--<input type="text" class="form-control" name="roomType" formControlName="roomType" id="roomType" placeholder="">-->
+                       <select (change)="changeRoom($event)" class="form-control" name="roomTypeId" formControlName="roomTypeId" aria-label="Default select example">
+                          <option *ngFor="let room of rooms" value="{{ room.roomTypeId }}" > {{room.roomTypeDescription}}</option>
+                        </select>
+
+                         <!--<select class="form-control" name="roomTypeId" formControlName="roomTypeId" aria-label="Default select example">
+                          <option *ngFor="let room of enterprise.rooms | async" value="{{ roomType.id }}"> {{room.roomTypeDescription}}</option>
+                        </select>-->
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="occupancyLevel">Nível de ocupação dos quartos </label>
+                        <input type="number" class="form-control" name="occupancyLevel" formControlName="occupancyLevel" id="occupancyLevel" placeholder="">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="pricePerRoom">Preço por quarto</label>
+                        <input type="number" class="form-control" name="pricePerRoom" formControlName="pricePerRoom" id="pricePerRoom" placeholder="">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="occupiedBeds">Número de quartos ocupados</label>
+                        <input type="number" class="form-control" name="occupiedBeds" formControlName="occupiedBeds" id="occupiedBeds" placeholder="">
+                    </div>
+                </div>  
+                <div class="card-footer text-right">
+                    <button  
+                      type="button" 
+                      class="btn bg-secondary btn-fill" 
+                      (click)="showaddRoomOccupancy()"
+                      [disabled]="!enterpriseForm.get('roomTypeId').valid || 
+                                  !enterpriseForm.get('occupancyLevel').valid ||
+                                  !enterpriseForm.get('pricePerRoom').valid ||
+                                  !enterpriseForm.get('occupiedBeds').valid"
+                    >
+                    Adicionar
+                    </button>
+                </div>
+
+                <div class="col-md-12">
+                  <table class="table border" *ngIf="RegisterRoomOccupancys.length > 0">
+                      <thead>
+                        <tr>
+                          <!--<th scope="col">Mês</th>-->
+                          <th scope="col">Tipo de quartos</th>
+                          <th scope="col">Nível de ocupação dos quartos</th>
+                          <th scope="col">Preços por quarto</th>
+                          <th scope="col">Número de camas ocupados</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let RegisterRoomOccupancy of RegisterRoomOccupancys; index as i">
+                          <!--<th scope="row"></th>-->
+                          <td>{{roomName}}</td>
+                          <td>{{RegisterRoomOccupancy.occupancyLevel}}</td>
+                          <td>{{RegisterRoomOccupancy.pricePerRoom}}</td>
+                          <td>{{RegisterRoomOccupancy.occupiedBeds}}</td>
+                          <td>
+                            <a
+                              class="btn btn-danger btn-link btn-icon edit"
+                              title="Remover"
+                              (click)="onRemoveRoomOccupancy(i)"
+                              ><i class="fa fa-times"></i
+                            ></a>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>Total</td>
+                          <td>{{getSumOccupancyLevel()}}</td>
+                          <td>{{getSumPricePerRoom()}}</td>
+                          <td>{{getSumoccupiedBeds()}}</td>
+                          <td></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    </div>
+                  </fieldset>
+                  <fieldset class="form-control">
+                    <legend>Hospedes</legend>
+                    <div class="form-row">
+                      <div class="form-group col-md-12">
+                        <label for="countryOfOriginId">País de Proveniência </label>
+                        <select (change)="changeCountry($event)"class="form-control" name="countryOfOriginId" formControlName="countryOfOriginId" aria-label="Default select example">
+                          <option value="961">Moçambique</option>
+                          <option *ngFor="let country of countries | async" value="{{ country.id }}"> {{ country.name }}</option>
+                        </select>
+                      </div>
+                    </div>
+                
+                    <div class="row">
+                        <div class="col">
+                            <fieldset class="form-control">
+                                <legend>Total de Hospedes</legend>
+                                    <div class="form-group">
+                                        <label for="residentGuests">Residentes  </label>
+                                        <input type="number" class="form-control" name="residentGuests" formControlName="residentGuests" id="residentGuests" placeholder="Digite o total">
+                                        <label for="nonResidentGuests">Não residentes  </label>
+                                        <input type="number" class="form-control" name="nonResidentGuests" formControlName="nonResidentGuests" id="nonResidentGuests" placeholder="Digite o total">
+                                    </div>   
+                            </fieldset> 
+                        </div>
+                        <div class="col">
+                            <fieldset class="form-control">
+                                <legend>Total de Dormidas</legend>
+                                    <div class="form-group">
+                                        <label for="residentOvernights">Residentes  </label>
+                                        <input type="number" class="form-control" name="residentOvernights" formControlName="residentOvernights" id="residentOvernights"placeholder="Digite o total">
+                                        <label for="nonResidentOvernights">Não residentes  </label>
+                                        <input type="number" class="form-control" name="nonResidentOvernights" formControlName="nonResidentOvernights" id="nonResidentOvernights"placeholder="Digite o total">
+                                    </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <div class="card-footer text-right">
+                        <button  
+                          type="button" 
+                          class="btn bg-secondary btn-fill" 
+                          (click)="showaddGuestOvernight()"
+                          [disabled]="!enterpriseForm.get('countryOfOriginId').valid || 
+                                        !enterpriseForm.get('residentGuests').valid ||
+                                        !enterpriseForm.get('nonResidentGuests').valid ||
+                                        !enterpriseForm.get('residentOvernights').valid ||
+                                        !enterpriseForm.get('nonResidentOvernights').valid"
+                        >
+                        Adicionar
+                      </button>
+                    </div>
+                    <div class="card-body">
+                        <fieldset>
+                            <div class="col-md-12">
+                                <table class="table border" *ngIf="registerguestovernights.length > 0">
+                                    <thead>
+                                      <tr>
+                                        <!--<th scope="col">Mês</th>-->
+                                        <th scope="col">País de Origem</th>
+                                        <th scope="col">Hospedes Residentes</th>
+                                        <th scope="col">Hospedes Não Residentes</th>
+                                        <th scope="col">Dormidas Residentes</th>
+                                        <th scope="col">Dormidas Não Residentes</th>
+                                      </tr>
+                                    </thead>
+                                    <tbody>
+                                      <tr *ngFor="let registerguestovernight of registerguestovernights; index as i">
+                                        <!--<th scope="row"></th>-->
+                                        <td>{{countryName}}</td>
+                                        <td>{{registerguestovernight.residentGuests}}</td>
+                                        <td>{{registerguestovernight.nonResidentGuests}}</td>
+                                        <td>{{registerguestovernight.residentOvernights}}</td>
+                                        <td>{{registerguestovernight.nonResidentOvernights}}</td>
+                                        <td>
+                                          <a
+                                            class="btn btn-danger btn-link btn-icon edit"
+                                            title="Remover"
+                                            (click)="onRemoveGuestOvernight(i)"
+                                            ><i class="fa fa-times"></i
+                                          ></a>
+                                        </td>
+                                      </tr>
+                                      <tr>
+                                        <td>Total</td>
+                                        <td>{{getSumResidentGuests()}}</td>
+                                        <td>{{getSumNonResidentGuests()}}</td>
+                                        <td>{{getSumResidentOvernights()}}</td>
+                                        <td>{{getSumNonResidentOvernights()}}</td>
+                                        <td></td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="card-body">
+                        <fieldset class="form-control">
+                          <legend>Documentacao dos Hospedes</legend>
+                          <div class="form-row">
+                            <div class="form-group col-md-6" *ngIf="isForeign">
+                              <label for="type_identification">Tipo de documento</label>
+                              <select name="type_identification" class="form-control" formControlName="type_identification" aria-label="Default select example">
+                                <option value="DIRE">DIRE</option>
+                                <option value="PASSPORT">Passaporte</option>
+                                <option value="BI">BI</option>
+                              </select>
+                            </div>
+      
+                            <div class="form-group col-md-6">
+                              <label for="idIdentification">Numero do passaport ou DIRE</label>
+                              <input type="text" class="form-control" name="idIdentification" formControlName="idIdentification" id="idIdentification" placeholder="Digite o numero ">
+                            </div>
+                            <div class="form-group col-md-6">
+                              <label for="meansOftransport">Meio de transporte</label>
+                              <select name="meansOftransport" class="form-control" formControlName="meansOftransport" aria-label="Default select example">
+                                <option value="Voo">Voo</option>
+                                <option value="Veículo automóvel">Veículo automóvel</option>
+                                <option value="Navio/Barco">Navio/Barco</option>
+                                <option value="Comboio">Comboio</option>
+                                <option value="Outro">Outro (especificar)</option>
+                              </select>
+      
+                            </div>
+                          </div>
+                        </fieldset>
+                            <div class="card-footer text-right">
+                              <button  
+                                type="button" 
+                                class="btn bg-secondary btn-fill" 
+                                (click)="showaddGuestforeign()"
+                                [disabled]="!enterpriseForm.get('countryOfOriginId').valid ||
+                                            !enterpriseForm.get('type_identification').valid ||
+                                            !enterpriseForm.get('idIdentification').valid"
+                              >
+                              Adicionar
+                            </button>
+                          </div>
+                         </div> 
+                      
+      
+                      <fieldset>
+                        <div class="col-md-12">
+                            <table class="table border" *ngIf="Registerguestforeign.length > 0">
+                                <thead>
+                                  <tr>
+                                    <!--<th scope="col">Mês</th>-->
+                                    <th scope="col">País de Origem</th>
+                                    <th scope="col">Tipo de documento</th>
+                                    <th scope="col">Numero do documento</th>
+                                    <th scope="col">Meio de transport</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  <tr *ngFor="let guestForeignnights of Registerguestforeign; index as i">
+                                    <!--<th scope="row"></th>-->
+                                    <td>{{guestForeignnights.countryId}}</td>
+                                    <td>{{guestForeignnights.type_identification}}</td>
+                                    <td>{{guestForeignnights.idIdentification}}</td>
+                                    <td>{{guestForeignnights.meansOftransport}}</td>
+                                    <td>
+                                      <a
+                                        class="btn btn-danger btn-link btn-icon edit"
+                                        title="Remover"
+                                        (click)="onRemoveGuestforeign(i)"
+                                        ><i class="fa fa-times"></i
+                                      ></a>
+                                    </td>
+                                  </tr>
+                                  <tr>
+                                    <td>Total</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td>{{getSumGuestforeign()}}</td>
+                                    <td></td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                        </div>
+                    </fieldset>
+                  </fieldset>
+                </fieldset>
+              </div>
+  
+              <!-- general enterprise info-->
+              <div class="tab-pane" id="location">
+                <fieldset class="form-control">
+                    <legend>Informação referentes aos Receita</legend>
+                    <div class="form-row">
+                        <div class="form-group col-md-12">
+                            <label for="inputPassword4">Tipo de Receita</label>
+                            <select class="form-control" name="revenue_type" formControlName="revenue_type" id="revenue_type" aria-label="Default select example">
+                                <option></option>
+                                <option
+                                *ngFor="let type of revenueType"
+                                [value]="type.code"
+                                >
+                                {{ type.description }}
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="card-body">
+                         
+                    <fieldset class="form-control">
+                        <!--<legend>Pagamento nacional</legend>-->
+                        <legend>Pagamento</legend>
+                            <div class="form-group">
+                                <!--<label for="inputEmail4">País  </label>
+                                <input type="text" class="form-control" id="inputEmail4" placeholder="Moçambique" disabled>-->
+                                <label for="inputEmail4">Tipo de Banco</label>
+                                <select class="form-control" name="banks" formControlName="banks" id="banks" aria-label="Default select example">
+                                    <option>Nacional</option>
+                                    <option>Estrangeiro</option>
+                                </select>
+                                <label for="inputEmail4">Banco</label>
+                                <select class="form-control" name="banks" formControlName="banks" id="banks" aria-label="Default select example">
+                                    <option *ngFor="let bank of banks" value="{{ bank.id }}" > {{bank.bankName}}</option>
+                                </select>
+                                <label for="inputEmail4">Valor  </label>
+                                <input type="number" class="form-control" name="value" formControlName="value" id="value" placeholder="">
+                            </div>
+                            <div class="card-footer text-center">
+                                <button  type="button" class="btn bg-secondary btn-fill" (click)="showAddRevenueNational()">Adicionar</button>
+                            </div>
+                             
+                    </fieldset>
+                    <div class="card-body">
+                        <table class="table border" *ngIf="showNationalBanktotal">
+                            <thead>
+                              <tr>
+                                <th scope="col">Receita</th>
+                                <th scope="col">Tipo de Banco</th>
+                                <th scope="col">Banco</th>
+                                <th scope="col">Valor</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let revenuesNational of revenueNational">
+                                    <th>{{revenuesNational.revenue_type}}</th>
+                                    <td>---</td>
+                                    <td>{{revenuesNational.banks}}</td>
+                                    <td>{{revenuesNational.value}}</td>
+                                </tr>
+                                <tr>
+                                    <td>Total</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td>{{getSumRevenueNational()}}</td>
+                                </tr>
+                            </tbody>
+                        </table>   
+                    </div>
+            
+        </div>
+              </div>      
+            </div>
+          </div>
+  
+          <div class="card-footer">
+            <div class="pull-right">
+              <input
+                type="button"
+                class="btn btn-next btn-fill btn-rose btn-wd"
+                name="next"
+                value="Proximo"
+              />
+              <!-- <input
+                type="submit"
+                class="btn btn-finish btn-fill btn-rose btn-wd"
+                name="finish"
+                value="Registar"
+              /> -->
+            </div>
+            <div class="pull-left">
+              <input
+                type="button"
+                class="btn btn-previous btn-fill btn-default btn-wd"
+                name="previous"
+                value="Voltar"
+              />
+            </div>
+            <div class="clearfix"></div>
+            <div class="form-actions mb-5 mt-4">
+              <div class="pull-left">
+                <button type="submit" class="btn btn-success btn-fill mr-1">
+                  Salvar
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-default btn-fill"
+                  (click)="onCancel()"
+                >
+                  Cancelar
+                </button>
+              </div>
+              <!--<div class="pull-right">
+                <button
+                  type="button"
+                  class="btn btn-danger btn-fill mr-1"
+                  (click)="goToSubmit()"
+                >
+                  Submeter
+                </button>
+              </div>-->
+            </div>
+            <div class="clearfix mb-3"></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  
+    <!-- wizard container -->
+  </div>
+  

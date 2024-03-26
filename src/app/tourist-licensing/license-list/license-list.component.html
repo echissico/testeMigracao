@@ -1,0 +1,119 @@
+<div class="container-fluid">
+    <div class="card">
+      <form>
+        <div class="card-header">
+          <h4 class="card-title">Licenciamento Turísticos</h4>
+        </div>
+        <div class="card-body">
+          <form
+          >
+            <fieldset class="form-control mt-3">
+              <legend class="inner">Pesquisar o pedido Licenciamento Turísticos</legend>
+              <div class="form-row">
+                <div class="form-group col-md-2">
+                  <label for="nuit">NUIT</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="nuit"
+                    formControlName="nuit"
+                    maxlength="9"
+                  />
+                </div>
+                <div class="form-group col-md-2">
+                  <label for="licenseNumber">NUIT </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="licenseNumber"
+                    formControlName="licenseNumber"
+                  />
+                </div>
+  
+                <div class="form-group col-md-3">
+                  <label for="typeId">Nome do titular</label>
+                  <select
+                    class="form-control"
+                    aria-label="Default select example"
+                    id="typeId"
+                    formControlName="typeId"
+                  >
+                    <option></option>
+                    <option>
+                      
+                    </option>
+                  </select>
+                </div>
+                <div class="form-group col-md-3">
+                  <label for="provinceId">Província</label>
+                  <select
+                    class="form-control"
+                    aria-label="Default select example"
+                    id="provinceId"
+                    formControlName="provinceId"
+                  >
+                    <option
+                     
+                    >
+                      A
+                    </option>
+                  </select>
+                </div>
+                <div class="form-group col-md-2">
+                  <button type="submit" class="btn btn-success btn-fill mt-4">
+                    Pesquisar
+                  </button>
+                </div>
+              </div>
+            </fieldset>
+          </form>
+          <table
+            id="datatable"
+            class="table table-striped table-bordered mt-3"
+            cellspacing="0"
+            width="100%"
+          >
+            <thead>
+              <tr>
+                <th>{{ dataTable.headerRow[0] }}</th>
+                <th>{{ dataTable.headerRow[1] }}</th>
+                <th>{{ dataTable.headerRow[2] }}</th>
+                <th>{{ dataTable.headerRow[3] }}</th>
+                <th>{{ dataTable.headerRow[4] }}</th>
+                <th>{{ dataTable.headerRow[5] }}</th>
+                <th>{{ dataTable.headerRow[6] }}</th>
+              </tr>
+            </thead>
+  
+            <tbody>
+              <tr>
+                <td>A</td>
+                <td>B</td>
+                <td>C</td>
+                <td>E</td>
+                <td>F</td>
+                <td>G</td>
+                <td class="text-right">
+                  <a
+                    routerLink="/admin/enterprises/view-enterprise/"
+                    class="btn btn-info btn-sm"
+                    title="Ver detalhes"
+                    >Consultar</a
+                  >
+                  <a
+                    routerLink="/admin/enterprises/edit-enterprise/"
+                    class="btn btn-warning btn-sm"
+                    title="Editar"
+                    >Continuar</a
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+  
+        <div class="card-footer text-center"></div>
+      </form>
+    </div>
+  </div>
+  

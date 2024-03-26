@@ -1,0 +1,120 @@
+<div class="main-content">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="card">
+            <form >
+              <div class="card-header">
+                <h4 class="card-title">Relatório</h4>
+              </div>
+              <div class="card-body">
+                <fieldset>
+                    <div class="row">
+                        <div class="form-group col-md-4">
+                            <label>Tipo de Relatorio</label>
+                            <select class="form-control" id="sel1">
+                            <option></option>
+                            <option>Empreendimento Turístico</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-4">
+                            <label>Data Inicio</label>
+                            <input type="date" class="form-control" name="">
+                        </div>
+                        <div class="form-group col-md-4">
+                            <label>Data Fim</label>
+                            <input type="date" class="form-control" name="" >
+                        </div>
+                    </div>
+                </fieldset>
+              </div>
+
+              <div class="card-footer text-center">
+                <!--<button
+                  type="btn"
+                  class="btn btn-info btn-fill"
+                  (click)="generateReport()">
+                  Gerar em PDF
+                </button>-->
+
+                <button
+                  type="btn"
+                  class="btn btn-info btn-fill"
+                  (click)="showGenerateReporte()"
+                >
+                  Gerar Relatório
+                </button>
+              </div>
+            </form>
+
+            <br>
+            <div class="col-md-12 text-right" *ngIf="showDownload">
+              <button type="button" class="btn btn-success btn-sm" (click)="downloadReportPDF()">Baixar em PDF</button>
+            </div>
+            <div id="reports" class="row" *ngIf="showReport">
+              <div class="col-md-12 text-center border-top">
+                  <a [routerLink]="['/admin']" class="simple-text logo-mini">
+                    <img src="./assets/img/emblema-da-republica.svg" />
+                  </a>
+                  <h6 class="text-center">REPÚBLICA DE MOÇAMBIQUE</h6>
+                  <h6 class="text-center">
+                    Direcção Nacional do Turismo
+                  </h6>
+                  <h6 class="app-name">
+                    <b>MRNT</b>
+                  </h6>
+              </div>
+
+              <div class="card-body">
+                <div class="col-md-12">
+                  <h6 class="text-left"><small>Data da Geração do Relatório: {{day | date: 'dd/MM/YYYY'}}</small></h6>
+                  <h6 class="text-left"><small>Usuário: {{ principal.username }} - {{ principal.name }}</small></h6>
+                  <p></p>
+                  <h6 class="text-left"><small>Província: </small></h6>
+                  <h6 class="text-left"><small>Periodo: {{day | date: 'YYYY'}}</small></h6>
+                </div>
+              </div>
+
+              <div class="card-body">
+                <div class="col-md-12">
+                  <h4 class="text-center"><b>Relatório Demonstrativo do Estado de Registos Efectuados  na  MRNT</b></h4>
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th>Data Registo</th>
+                        <th>NUIT</th>
+                        <th>Nome</th>
+                        <th>Alvará</th>
+                        <th>Nome Comercial</th>
+                        <th>Estado de registo</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let ent of enterprises; count as c">
+                        <td>{{ ent.issueDate }}</td>
+                        <td>{{ ent.nuit }}</td>
+                        <td>{{ ent.licenseHolder }}</td>
+                        <td>{{ ent.licenseNumber }}</td>
+                        <td>{{ ent.commercialName }}</td>
+                        <td>{{ ent.recordStatus }}</td>
+                      </tr>
+                      <tr>
+                        <th>Total</th>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>{{enterprises.length-0}}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+

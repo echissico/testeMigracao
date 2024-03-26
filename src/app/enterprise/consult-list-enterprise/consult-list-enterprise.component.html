@@ -1,0 +1,122 @@
+<div class="container-fluid">
+  <div class="card">
+    <form>
+      <div class="card-header">
+        <h4 class="card-title">Empreendimentos Turísticos</h4>
+      </div>
+      <div class="card-body">
+        <form
+          [formGroup]="enterpriseForm"
+          (ngSubmit)="onSubmit()"
+          *ngIf="principal.roleCode != 203"
+        >
+          <fieldset class="form-control mt-3">
+            <legend class="inner">Pesquisar Empreendimentos</legend>
+            <div class="form-row">
+              <div class="form-group col-md-2">
+                <label for="nuit">NUIT</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="nuit"
+                  formControlName="nuit"
+                  maxlength="9"
+                />
+              </div>
+              <div class="form-group col-md-2">
+                <label for="licenseNumber">Numero do Alvará </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="licenseNumber"
+                  formControlName="licenseNumber"
+                />
+              </div>
+
+              <div class="form-group col-md-3">
+                <label for="typeId">Tipo de Empreendimento</label>
+                <select
+                  class="form-control"
+                  aria-label="Default select example"
+                  id="typeId"
+                  formControlName="typeId"
+                >
+                  <option></option>
+                  <option *ngFor="let type of types | async" [value]="type.id">
+                    {{ type.description }}
+                  </option>
+                </select>
+              </div>
+              <div class="form-group col-md-3">
+                <label for="provinceId">Província</label>
+                <select
+                  class="form-control"
+                  aria-label="Default select example"
+                  id="provinceId"
+                  formControlName="provinceId"
+                >
+                  <option
+                    *ngFor="let province of provinces | async"
+                    [value]="province.id"
+                  >
+                    {{ province.name }}
+                  </option>
+                </select>
+              </div>
+              <div class="form-group col-md-2">
+                <button type="submit" class="btn btn-success btn-fill mt-4">
+                  Pesquisar
+                </button>
+              </div>
+            </div>
+          </fieldset>
+        </form>
+        <table
+          id="datatable"
+          class="table table-striped table-bordered mt-3"
+          cellspacing="0"
+          width="100%"
+        >
+          <thead>
+            <tr>
+              <th>{{ dataTable.headerRow[0] }}</th>
+              <th>{{ dataTable.headerRow[1] }}</th>
+              <th>{{ dataTable.headerRow[2] }}</th>
+              <th>{{ dataTable.headerRow[3] }}</th>
+              <th>{{ dataTable.headerRow[4] }}</th>
+              <th>{{ dataTable.headerRow[5] }}</th>
+              <!--<th>{{ dataTable.footerRow[6] }}</th>-->
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let ent of enterprises">
+              <td>{{ ent.nuit }}</td>
+              <td>{{ ent.commercialName }}</td>
+              <td>{{ ent.licenseNumber }}</td>
+              <td>{{ ent.provinceName }}</td>
+              <td>{{ ent.recordStatus | enumToString }}</td>
+              <td>{{ ent.conformanceStatus }}</td>
+              <!--<td class="text-right">
+                <a
+                  routerLink="/admin/enterprises/view-enterprise/{{ ent.uuid }}"
+                  class="btn btn-info btn-sm"
+                  title="Ver detalhes"
+                  >Consultar</a
+                >
+                <a
+                  routerLink="/admin/enterprises/edit-enterprise/{{ ent.uuid }}"
+                  class="btn btn-warning btn-sm invisible"
+                  title="Editar"
+                  >Editar</a
+                >
+              </td>-->
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card-footer text-center"></div>
+    </form>
+  </div>
+</div>

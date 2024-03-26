@@ -1,0 +1,199 @@
+<div class="container-fluid">
+    <div class="card">
+      <form >
+        <div class="card-header">
+          <h4 class="card-title">Pré-registo de Empreendimentos</h4>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-sm-12 col-md-8 col-lg-8">
+              <form>
+                <fieldset class="form-control">
+                  <legend>Empreendimentos</legend>
+                  <div class="row">
+                    <div class="col-md-6 col-lg-6">
+                      <div class="form-group">
+                        <label for="nuit">NUIT</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          formControlName="nuit"
+                          maxlength="9"
+                        />
+                        <p>
+                        </p>
+                      </div>
+                    </div>
+                    <div class="col-md-6 col-lg-6">
+                      <div class="form-group">
+                        <label for="commercialName">Nome</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          formControlName="commercialName"
+                          maxlength="128"
+                        />
+                        <p
+                         
+                          class="error-message"
+                        >
+                          
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="licenseNumber">Alvará</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          formControlName="licenseNumber"
+                          maxlength="14"
+                        />
+                        <p
+                          
+                          class="error-message"
+                        >
+                          
+                        </p>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="provinceId">Província</label>
+                        <select
+                          class="form-control"
+                          aria-label="Default select example"
+                          formControlName="provinceId"
+                        >
+                          <option></option>
+                          <option
+                            
+                          >
+                            
+                          </option>
+                        </select>
+                        <p class="error-message">
+                        
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-12">
+                      <div class="form-group">
+                        <label for="provinceId">Documentos </label>
+                        
+                      </div>
+                      <input type="file" class="form-control" id="licence" />
+                    </div>
+                  </div>
+                  <div class="row mb-5">
+                    <div class="col-md-12 text-right">
+                      <button
+                        type="submit"
+                        class="btn bg-secundary btn-fill"
+                        
+                      >
+                        Adicionar
+                      </button>
+                    </div>
+                  </div>
+  
+                  <table class="table border">
+                    <thead>
+                      <tr>
+                        <th scope="col">NUIT</th>
+                        <th scope="col">Nome</th>
+                        <th scope="col">Alvará</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr >
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>
+                          <a
+                            class="btn btn-warning btn-link btn-icon btn-sm edit"
+                            title="Remover"
+                            
+                            ><i class="fa fa-times"></i
+                          ></a>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </fieldset>
+              </form>
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+              <fieldset class="form-control">
+                <legend>Gestor</legend>
+                <div class="form-group">
+                  <label for="nuit">NUIT</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="username"
+                    maxlength="9"
+                  />
+                  <p class="error-message">
+                    
+                  </p>
+                </div>
+  
+                <div class="form-group">
+                  <label for="name">Nome</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="name"
+                    maxlength="128"
+                  />
+                  <p class="error-message">
+                    
+                  </p>
+                </div>
+  
+                <div class="form-group">
+                  <label for="email">Email</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    formControlName="email"
+                    maxlength="64"
+                  />
+                  <p  class="error-message">
+                    
+                  </p>
+                </div>
+                <div class="form-group">
+                  <label for="phone">Telefone</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="phone"
+                    maxlength="64"
+                  />
+                </div>
+              </fieldset>
+            </div>
+          </div>
+        </div>
+  
+        <div class="card-footer">
+          <button
+            type="submit"
+            class="btn btn-info btn-fill"
+          >
+            Salvar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  

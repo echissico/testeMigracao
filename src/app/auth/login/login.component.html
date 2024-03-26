@@ -1,0 +1,38 @@
+<div class="card card-signup border-light text-center shadow">
+  <form class="form" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <div class="card-header">
+      <h5 class="text-center"><i class="fa fa-lock"></i> Acesso</h5>
+    </div>
+    <div class="card-body mb-0">
+      <div class="input-group" [ngClass]="{ 'input-group-focus': focus === true }">
+        <div class="input-group-prepend">
+          <span class="input-group-text">
+            <i class="nc-icon nc-single-02"></i>
+          </span>
+        </div>
+        <input type="text" maxlength="9" name="username" formControlName="username" class="form-control"
+          placeholder="NUIT" (focus)="focus = true" (blur)="focus = false" />
+      </div>
+      <p *ngIf="readyToValidate('username')" class="error-message">
+        {{ getErrorMessage("username") }}
+      </p>
+      <div class="input-group" [ngClass]="{ 'input-group-focus': focus1 === true }">
+        <div class="input-group-prepend">
+          <span class="input-group-text">
+            <i class="nc-icon nc-key-25"></i>
+          </span>
+        </div>
+        <input type="password" name="password" formControlName="password" placeholder="Senha" maxlength="25"
+          class="form-control" (focus)="focus1 = true" (blur)="focus1 = false" />
+      </div>
+      <p *ngIf="readyToValidate('password')" class="error-message">
+        {{ getErrorMessage("password") }}
+      </p>
+    </div>
+    <div class="card-footer">
+      <button type="submit" [disabled]="!loginForm.valid" class="btn btn-success btn-round btn-block">
+        Entrar
+      </button>
+    </div>
+  </form>
+</div>

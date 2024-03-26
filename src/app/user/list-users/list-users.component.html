@@ -1,0 +1,57 @@
+<div class="container-fluid">
+  <div class="card">
+    <div class="card-header">
+      <h4 class="card-title">Consultar utilizadores</h4>
+    </div>
+    <div class="card-body">
+      <table
+        class="table table-striped table-bordered"
+        cellspacing="0"
+        width="100%"
+      >
+        <thead>
+          <tr>
+            <th>NUIT</th>
+            <th>Nome</th>
+            <th>Email</th>
+            <th>Telefone</th>
+            <th>Perfil</th>
+            <th>Nível de Acesso</th>
+            <th>Acção</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of users">
+            <td>{{ user.username }}</td>
+            <td>{{ user.name }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.phone }}</td>
+            <td>{{ user.roleDescription }}</td>
+            <td>{{ user.accessLevel }}</td>
+            <td class="text-right">
+              <a
+                routerLink="/admin/users/edit-user/{{ user.username }}"
+                class="btn btn-sm"
+                title="Ver detalhes"
+                >Actualizar</a
+              >
+              <a *ngIf="user.enabled==true"
+                routerLink="/admin/users/inactivate-user/{{ user.username }}"
+                class="btn btn-danger btn-sm"
+                title="Editar"
+                >Inactivar</a
+              >
+
+              <a *ngIf="user.enabled==false" 
+                routerLink="/admin/users/activate-user/{{ user.username }}"
+                class="btn btn-success btn-sm"
+                title="Editar"
+                >activar</a
+              >
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

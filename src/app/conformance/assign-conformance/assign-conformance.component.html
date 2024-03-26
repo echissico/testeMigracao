@@ -1,0 +1,674 @@
+<div class="container-fluid">
+  <div class="card view-mode">
+    <form [formGroup]="enterpriseForm">
+      <div class="card-header">
+        <h4 class="card-title">Atribuir Conformidade</h4>
+      </div>
+
+      <div class="card-body">
+        <div class="mb-5">
+          <fieldset class="form-control">
+            <legend>Informação do Estabelecimento</legend>
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label for="nuit">NUIT</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="nuit"
+                  formControlName="nuit"
+                  maxlength="9"
+                />
+              </div>
+              <div class="form-group col-md-6">
+                <label for="commercialName">Nome do titular</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="commercialName"
+                  formControlName="commercialName"
+                  maxlength="128"
+                />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group col-md-4">
+                <label for="nuit">Denominação do Estabelecimento</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="nameEstablishment"
+                  formControlName="nameEstablishment"
+                  maxlength="50"
+                />
+              </div>
+              <div class="form-group col-md-4">
+                <label for="nuel">NUEL </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="nuel"
+                  formControlName="nuel"
+                  maxlength="9"
+                />
+              </div>
+              <div class="form-group col-md-4">
+                <label for="cae">CAE</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="cae"
+                  formControlName="cae"
+                  maxlength="5"
+                />
+              </div>
+            </div>
+            <fieldset class="form-control mt-2 mb-4">
+              <legend class="inner">Licença/Alvará</legend>
+              <div class="form-row">
+                <div class="form-group col-md-4">
+                  <label for="licenseNumber">Numero do Alvará </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="licenseNumber"
+                    formControlName="licenseNumber"
+                    maxlength="14"
+                  />
+                </div>
+                <!--<div class="form-group col-md-3">
+                  <label for="licenseHolder">Titular do Alvará </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="licenseHolder"
+                    formControlName="licenseHolder"
+                  />
+                </div>-->
+                <div class="form-group col-md-4">
+                  <label for="issueDate">Ano de Início do Funcionamento do Fmpreendimento</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="issueDate"
+                    formControlName="issueDate"
+                  />
+                </div>
+                <div class="form-group col-md-4">
+                  <label for="expirationDate">Validade</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="expirationDate"
+                    formControlName="expirationDate"
+                  />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group col-md-3">
+                  <label for="shareCapital">Capital Social</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="shareCapital"
+                    formControlName="shareCapital"
+                  />
+                </div>
+                <div class="form-group col-md-3">
+                  <label for="investedValue">Valor Investido</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="investedValue"
+                    formControlName="investedValue"
+                  />
+                </div>
+                <div class="form-group col-md-3">
+                  <label for="explorationActivity">Área de exploração</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="explorationActivity"
+                    formControlName="explorationActivity"
+                  />
+                </div>
+                <div class="form-group col-md-3">
+                  <label for="explorerGroup">Grupo Explorador</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="explorerGroup"
+                    formControlName="explorerGroup"
+                  />
+                </div>
+              </div>
+            </fieldset>
+            <fieldset class="form-control mt-2 mb-4">
+              <legend class="inner">Situação e Estado</legend>
+              <div class="form-row">
+                <div class="form-group col-md-6">
+                  <label for="operationalSituation"
+                    >Situação do empreendimento
+                  </label>
+                  <select
+                    class="form-control"
+                    aria-label="Default select example"
+                    name="operationalSituation"
+                    formControlName="operationalSituation"
+                  >
+                    <option></option>
+                    <option *ngFor="let sit of situations" [value]="sit.code">
+                      {{ sit.description }}
+                    </option>
+                  </select>
+                </div>
+                <div class="form-group col-md-6">
+                  <label for="operationalSituationStatus"
+                    >Estado do empreendimento
+                  </label>
+                  <select
+                    class="form-control"
+                    aria-label="Default select example"
+                    name="operationalSituationStatus"
+                    formControlName="operationalSituationStatus"
+                  >
+                    <option></option>
+                    <option *ngFor="let s of statuses" [value]="s.code">
+                      {{ s.description }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+            <fieldset class="form-control mt-2 mb-4">
+              <legend class="inner">Categoria e Classificação</legend>
+              <div class="form-row">
+                <div class="form-group col-md-4">
+                  <label for="typeId">Tipo de Empreendimento</label>
+                  <select
+                    class="form-control"
+                    aria-label="Default select example"
+                    id="typeId"
+                    formControlName="typeId"
+                  >
+                    <option></option>
+                    <option
+                      *ngFor="let type of types | async"
+                      [value]="type.id"
+                    >
+                      {{ type.description }}
+                    </option>
+                  </select>
+                </div>
+                <div class="form-group col-md-4">
+                  <label for="categoryId">Categoria</label>
+                  <select
+                    class="form-control"
+                    aria-label="Default select example"
+                    id="categoryId"
+                    formControlName="categoryId"
+                  >
+                    <option
+                      *ngFor="let category of categories | async"
+                      [value]="category.id"
+                    >
+                      {{ category.description }}
+                    </option>
+                  </select>
+                </div>
+                <div class="form-group col-md-4">
+                  <label for="classificationId">Classificação</label>
+                  <select
+                    class="form-control"
+                    aria-label="Default select example"
+                    id="classificationId"
+                    formControlName="classificationId"
+                  >
+                    <option
+                      *ngFor="let classif of classifications | async"
+                      [value]="classif.id"
+                    >
+                      {{ classif.description }}
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+          </fieldset>
+        </div>
+
+        <!-- general enterprise info-->
+        <div class="mb-5">
+          <fieldset class="form-control">
+            <legend>Localização do Estabelecimento</legend>
+            <div class="form-row">
+              <div class="form-group col-md-3">
+                <label for="provinceId">Província</label>
+                <select
+                  class="form-control"
+                  aria-label="Default select example"
+                  id="provinceId"
+                  formControlName="provinceId"
+                >
+                  <option
+                    *ngFor="let province of provinces | async"
+                    [value]="province.id"
+                  >
+                    {{ province.name }}
+                  </option>
+                </select>
+              </div>
+              <div class="form-group col-md-3">
+                <label for="districtId">Distrito/Município</label>
+                <select
+                  class="form-control"
+                  aria-label="Default select example"
+                  id="districtId"
+                  formControlName="districtId"
+                >
+                  <option
+                    *ngFor="let district of districts | async"
+                    [value]="district.id"
+                  >
+                    {{ district.name }}
+                  </option>
+                </select>
+              </div>
+              <div class="form-group col-md-3">
+                <label for="administrativePostId">Posto Administrativo</label>
+                <select
+                  class="form-control"
+                  aria-label="Default select example"
+                  id="administrativePostId"
+                  formControlName="administrativePostId"
+                >
+                  <option
+                    *ngFor="let adminPost of administrativePosts | async"
+                    [value]="adminPost.id"
+                  >
+                    {{ adminPost.name }}
+                  </option>
+                </select>
+              </div>
+              <div class="form-group col-md-3">
+                <label for="latitude">Latitude</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  class="form-control"
+                  id="latitude"
+                  formControlName="latitude"
+                />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group col-md-3">
+                <label for="longitude">longitude </label>
+                <input
+                  type="number"
+                  step="0.01"
+                  class="form-control"
+                  id="longitude"
+                  formControlName="longitude"
+                />
+              </div>
+              <div class="form-group col-md-6">
+                <label for="address">Endereço</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="address"
+                  formControlName="address"
+                />
+              </div>
+              <div class="form-group col-md-3">
+                <label for="mailbox">Caixa Postal</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="mailbox"
+                  formControlName="mailbox"
+                />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group col-md-3">
+                <label for="cep">CEP</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="cep"
+                  formControlName="cep"
+                />
+              </div>
+              <div class="form-group col-md-3">
+                <label for="phone">Telefone</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="phone"
+                  formControlName="phone"
+                />
+              </div>
+              <div class="form-group col-md-3">
+                <label for="email">Email</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="email"
+                  formControlName="email"
+                />
+              </div>
+              <div class="form-group col-md-3">
+                <label for="website">Website </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="website"
+                  formControlName="website"
+                />
+              </div>
+            </div>
+            <!--<fieldset class="form-control">
+              <legend class="inner">Contactos do Operador Turístico</legend>
+              <div class="form-row">
+                <div class="form-group col-md-4">
+                  <label for="operatorPhone">Telefone</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="operatorPhone"
+                    formControlName="operatorPhone"
+                  />
+                </div>
+                <div class="form-group col-md-4">
+                  <label for="operatorEmail">Email</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="operatorEmail"
+                    formControlName="operatorEmail"
+                  />
+                </div>
+                <div class="form-group col-md-4">
+                  <label for="operatorWebsite">Website </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="operatorWebsite"
+                    formControlName="operatorWebsite"
+                  />
+                </div>
+              </div>
+            </fieldset>-->
+          </fieldset>
+        </div>
+
+        <!-- Location -->
+        <div class="mb-5">
+          <fieldset class="form-control">
+            <legend>Capacidade do Empreendimento Turístico</legend>
+            <div class="row mb-4">
+              <div class="col-md-12">
+                <fieldset class="form-control">
+                  <legend class="inner">Trabalhadores</legend>
+                  <table class="table border">
+                    <thead>
+                      <tr>
+                        <th scope="col">Nacionalidade</th>
+                        <th scope="col">Carreira</th>
+                        <th scope="col">Genero</th>
+                        <th scope="col">Nr de Trabalhadores</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let worker of enterprise.workers; index as i">
+                        <td>{{ worker.countryName }}</td>
+                        <td>{{ worker.careerDescription }}</td>
+                        <td>{{ worker.gender }}</td>
+                        <td>{{ worker.numberOfWorkers }}</td>
+                      </tr>
+                      <tr>
+                        <td>Total</td>
+                        <td></td>
+                        <td></td>
+                        <td>{{getSumWorkers()}}</td>
+                        <td></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </fieldset>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <fieldset class="form-control mb-4">
+                  <legend class="inner">Mesas e Cadeiras</legend>
+                  <div class="form-row">
+                    <div class="form-group col-md-6">
+                      <label for="numberOfTables">Numero de mesas</label>
+                      <input
+                        type="number"
+                        min="0"
+                        class="form-control"
+                        id="numberOfTables"
+                        formControlName="numberOfTables"
+                      />
+                    </div>
+                    <div class="form-group col-md-6">
+                      <label for="numberOfChairs">Numero de cadeiras</label>
+                      <input
+                        type="number"
+                        min="0"
+                        class="form-control"
+                        id="numberOfChairs"
+                        formControlName="numberOfChairs"
+                      />
+                    </div>
+                  </div>
+                </fieldset>
+                <fieldset class="form-control">
+                  <legend class="inner">Salas de Conferência</legend>
+                  <div class="form-row">
+                    <div class="form-group col-md-6">
+                      <label for="maximumConferenceRoomCapacity"
+                        >Capacidade máxima da sala</label
+                      >
+                      <input
+                        type="number"
+                        min="0"
+                        class="form-control"
+                        id="maximumConferenceRoomCapacity"
+                        formControlName="maximumConferenceRoomCapacity"
+                      />
+                    </div>
+                    <div class="form-group col-md-6">
+                      <label for="numberOfConferenceRooms"
+                        >Número de Salas de Conferência</label
+                      >
+                      <input
+                        type="number"
+                        min="0"
+                        class="form-control"
+                        id="numberOfConferenceRooms"
+                        formControlName="numberOfConferenceRooms"
+                      />
+                    </div>
+                  </div>
+                </fieldset>
+              </div>
+              <div class="col-md-6">
+                <fieldset class="form-control">
+                  <legend class="inner">Quartos</legend>
+                  <table class="table border">
+                    <thead>
+                      <tr>
+                        <th scope="col">Tipo de Quarto</th>
+                        <th scope="col">Nr de quartos</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let room of enterprise.rooms; index as i">
+                        <td>{{ room.roomTypeDescription }}</td>
+                        <td>{{ room.numberOfRooms }}</td>
+                      </tr>
+                      <tr>
+                        <td>Total</td>
+                        <td>{{getSumRoom()}}</td>
+                        <td></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </fieldset>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <!-- Capacity -->
+        <div class="mb-5">
+          <fieldset class="form-control">
+            <legend>Informação do Gestor do Estabelecimento</legend>
+            <fieldset class="form-control mt-3">
+              <legend class="inner">Gestor e Outros Representantes</legend>
+              <table class="table border">
+                <thead>
+                  <tr>
+                    <th scope="col">Função</th>
+                    <th scope="col">NUIT</th>
+                    <th scope="col">Nome</th>
+                    <th scope="col">Telefone</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Nacionalidade</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    *ngFor="let rep of enterprise.representatives; index as i"
+                  >
+                    <td>{{ rep.representativeType | enumToString }}</td>
+                    <td>{{ rep.nuit }}</td>
+                    <td>{{ rep.name }}</td>
+                    <td>{{ rep.phone }}</td>
+                    <td>{{ rep.email }}</td>
+                    <td>{{ rep.countryName }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </fieldset>
+          </fieldset>
+        </div>
+        <!-- Bank Information-->
+
+        <div class="mb-5">
+          <fieldset class="form-control">
+            <legend>Informação Bancária</legend>
+            <table class="table border">
+              <thead>
+                <tr>
+                  <th scope="col">País</th>
+                  <th scope="col">Banco</th>
+                  <!--<th scope="col">NIB/IBAM</th>
+                  <th></th>-->
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let bank of enterprise.banks; index as i">
+                  <td>{{ bank.countryName }}</td>
+                  <td>
+                    {{ bank.bankName ? bank.bankName : bank.foreignBank }}
+                  </td>
+                  <!--<td>{{ bank.accountNumber }}</td>-->
+                </tr>
+              </tbody>
+            </table>
+          </fieldset>
+        </div>
+
+        <!-- Documents-->
+        <div class="mb-2">
+          <fieldset class="form-control">
+            <legend>Documentos</legend>
+            <table class="table border">
+              <thead>
+                <tr>
+                  <th scope="col">Tipo de Documento Carregado</th>
+                  <th scope="col">Ficheiro</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let doc of enterprise.documents">
+                  <th>{{ doc.type }}</th>
+                  <td>{{ doc.fileName }}</td>
+                  <td>
+                    <button
+                      class="btn btn-pcp btn-sm"
+                      (click)="downloadFile(doc.content, doc.fileName)"
+                    >
+                      Baixar
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </fieldset>
+          <form [formGroup]="conformanceForm" (ngSubmit)="onSubmit()">
+            <fieldset class="form-control mt-5">
+              <legend class="inner">Conformidade</legend>
+              <div class="row">
+                <div class="form-group col-md-6">
+                  <label for="conformanceStatus">Tipo</label>
+                  <select
+                    class="form-control"
+                    aria-label="Default select example"
+                    name="conformanceStatus"
+                    formControlName="conformanceStatus"
+                  >
+                    <option></option>
+                    <option value="CONFORME">CONFORME</option>
+                    <option value="INCOMFORME">INCOMFORME</option>
+                  </select>
+                </div>
+                <div class="form-group col-md-6">
+                  <label for="reason">Motivo</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    name="reason"
+                    formControlName="reason"
+                  />
+                  <p *ngIf="onValidateForm('reason')" class="error-message">
+                    {{ getFormErrorMessages("reason") }}
+                  </p>
+                </div>
+              </div>
+              <div class="card-footer text-right">
+                <button
+                  type="submit"
+                  class="btn btn-info btn-fill"
+                  [disabled]="!conformanceForm.valid"
+                >
+                  Salvar
+                </button>
+              </div>
+            </fieldset>
+          </form>
+        </div>
+      </div>
+
+      <div class="card-footer mb-2">
+        <div class="pull-left">
+          <button
+            type="button"
+            class="btn btn-default btn-fill"
+            (click)="onCancel()"
+          >
+            Cancelar
+          </button>
+        </div>
+        <div class="clearfix"></div>
+      </div>
+    </form>
+  </div>
+</div>

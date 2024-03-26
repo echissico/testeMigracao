@@ -1,0 +1,328 @@
+<div class="main-content">
+    <div class="container-fluid">
+            <div class="col-md-10 mr-auto ml-auto">
+                <div class="card" id="add-form-reveneu">
+                  <form [formGroup]="statisticalForm" (ngSubmit)="onSubmit()">
+                    <div class="card-header">
+                      <h3 class="card-title">
+                        Informação Estatística
+                      </h3>
+                      <h5 class="description">Informação estatística mensal de empreendimento Turístico</h5>
+                    </div>
+                    
+                    <div class="card-body">
+                      <fieldset class="form-control">
+                        <legend>Informação referentes ao Empreendimento Turístico</legend>
+                          <div class="form-row">
+                              <div class="form-group col-md-6">
+                                  <label for="enterpriseId">Empreendimento Turístico</label>
+                                  <select (change)="changeNuit($event)" class="form-control" name="enterpriseIds" formControlName="enterpriseIds" id="enterpriseIds" aria-label="Default select example">
+                                      <option selected>Selecione o Empreendimento</option>
+                                      <option  *ngFor="let enterprise of enterprises" value="{{enterprise.uuid}}"> {{enterprise.commercialName}}</option>
+                                   </select>
+                              </div>
+                              <div class="form-group col-md-3">
+                                  <label for="monthRoom">Mês</label>
+                                  <input 
+                                    type="month" 
+                                    class="form-control" 
+                                    name="month" 
+                                    formControlName="month" 
+                                    id="dateSent"
+                                    [max]="todaysdate" 
+                                    (input)="changeDate()"
+                                  />
+                              </div> 
+                              <div class="form-group col-md-3">
+                                <label for="day">Dia</label>
+                                <input 
+                                  type="date" 
+                                  class="form-control" 
+                                  [disabled]="!dateSent" 
+                                  [min]="dateSent" 
+                                  [max]="todaysdate" 
+                                  [value]="dateReceived"
+                                  >
+                            </div> 
+                            </div>
+                      </fieldset>
+                      <fieldset class="form-control">
+                        <legend>Informação referentes aos quartos</legend>
+                        <div class="form-row">
+                          <div class="form-group col-md-6">
+                            <label for="roomTypeId">Tipo de quarto</label>
+                            <!--<input type="text" class="form-control" name="roomType" formControlName="roomType" id="roomType" placeholder="">-->
+                           <select (change)="changeRoom($event)" class="form-control" name="roomTypeId" formControlName="roomTypeId" aria-label="Default select example">
+                              <option *ngFor="let room of rooms" value="{{ room.roomTypeId }}" > {{room.roomTypeDescription}}</option>
+                            </select>
+
+                             <!--<select class="form-control" name="roomTypeId" formControlName="roomTypeId" aria-label="Default select example">
+                              <option *ngFor="let room of enterprise.rooms | async" value="{{ roomType.id }}"> {{room.roomTypeDescription}}</option>
+                            </select>-->
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="occupancyLevel">Nível de ocupação dos quartos </label>
+                            <input type="number" class="form-control" name="occupancyLevel" formControlName="occupancyLevel" id="occupancyLevel" placeholder="">
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="pricePerRoom">Preço por quarto</label>
+                            <input type="number" class="form-control" name="pricePerRoom" formControlName="pricePerRoom" id="pricePerRoom" placeholder="">
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label for="occupiedBeds">Número de quartos ocupados</label>
+                            <input type="number" class="form-control" name="occupiedBeds" formControlName="occupiedBeds" id="occupiedBeds" placeholder="">
+                        </div>
+                    </div>  
+                    <div class="card-footer text-right">
+                        <button  
+                          type="button" 
+                          class="btn bg-secondary btn-fill" 
+                          (click)="showaddRoomOccupancy()"
+                          [disabled]="!statisticalForm.get('roomTypeId').valid || 
+                                      !statisticalForm.get('occupancyLevel').valid ||
+                                      !statisticalForm.get('pricePerRoom').valid ||
+                                      !statisticalForm.get('occupiedBeds').valid"
+                        >
+                        Adicionar
+                        </button>
+                    </div>
+  
+                    <div class="col-md-12">
+                      <table class="table border" *ngIf="RegisterRoomOccupancys.length > 0">
+                          <thead>
+                            <tr>
+                              <!--<th scope="col">Mês</th>-->
+                              <th scope="col">Tipo de quartos</th>
+                              <th scope="col">Nível de ocupação dos quartos</th>
+                              <th scope="col">Preços por quarto</th>
+                              <th scope="col">Número de camas ocupados</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr *ngFor="let RegisterRoomOccupancy of RegisterRoomOccupancys; index as i">
+                              <!--<th scope="row"></th>-->
+                              <td>{{roomName}}</td>
+                              <td>{{RegisterRoomOccupancy.occupancyLevel}}</td>
+                              <td>{{RegisterRoomOccupancy.pricePerRoom}}</td>
+                              <td>{{RegisterRoomOccupancy.occupiedBeds}}</td>
+                              <td>
+                                <a
+                                  class="btn btn-danger btn-link btn-icon edit"
+                                  title="Remover"
+                                  (click)="onRemoveRoomOccupancy(i)"
+                                  ><i class="fa fa-times"></i
+                                ></a>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>Total</td>
+                              <td>{{getSumOccupancyLevel()}}</td>
+                              <td>{{getSumPricePerRoom()}}</td>
+                              <td>{{getSumoccupiedBeds()}}</td>
+                              <td></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                        </div>
+                      </fieldset>
+
+                      <fieldset class="form-control">
+                        <legend>Nacionalidade</legend>
+                        <div class="form-row">
+                          <div class="form-group col-md-12">
+                            <label for="countryOfOriginId">País de Proveniência </label>
+                            <select (change)="changeCountry($event)"class="form-control" name="countryOfOriginId" formControlName="countryOfOriginId" aria-label="Default select example">
+                              <option value="961">Moçambique</option>
+                              <option *ngFor="let country of countries | async" value="{{ country.id }}"> {{ country.name }}</option>
+                            </select>
+                          </div>
+                        </div>
+                    </fieldset>
+
+
+                    <div class="row">
+                      <div class="col">
+                          <fieldset class="form-control">
+                              <legend>Hospedes</legend>
+                                  <div class="form-group">
+                                      <label for="residentGuests">Residentes  </label>
+                                      <input type="number" class="form-control" name="residentGuests" formControlName="residentGuests" id="residentGuests" placeholder="Digite a quantidade ">
+                                      <label for="nonResidentGuests">Não residentes  </label>
+                                      <input type="number" class="form-control" name="nonResidentGuests" formControlName="nonResidentGuests" id="nonResidentGuests" placeholder="Digite a quantidade ">
+                                  </div>   
+                          </fieldset> 
+                      </div>
+                      <div class="col">
+                          <fieldset class="form-control">
+                              <legend>Dormidas</legend>
+                                  <div class="form-group">
+                                      <label for="residentOvernights">Residentes  </label>
+                                      <input type="number" class="form-control" name="residentOvernights" formControlName="residentOvernights" id="residentOvernights"placeholder="Digite a quantidade ">
+                                      <label for="nonResidentOvernights">Não residentes  </label>
+                                      <input type="number" class="form-control" name="nonResidentOvernights" formControlName="nonResidentOvernights" id="nonResidentOvernights"placeholder="Digite a quantidade ">
+                                  </div>
+                          </fieldset>
+                      </div>
+                  </div>
+                  <div class="card-footer text-right">
+                      <button  
+                        type="button" 
+                        class="btn bg-secondary btn-fill" 
+                        (click)="showaddGuestOvernight()"
+                        [disabled]="!statisticalForm.get('countryOfOriginId').valid || 
+                                      !statisticalForm.get('residentGuests').valid ||
+                                      !statisticalForm.get('nonResidentGuests').valid ||
+                                      !statisticalForm.get('residentOvernights').valid ||
+                                      !statisticalForm.get('nonResidentOvernights').valid"
+                      >
+                      Adicionar
+                    </button>
+                  </div>
+                  <div class="card-body">
+                      <fieldset>
+                          <div class="col-md-12">
+                              <table class="table border" *ngIf="registerguestovernights.length > 0">
+                                  <thead>
+                                    <tr>
+                                      <!--<th scope="col">Mês</th>-->
+                                      <th scope="col">País de Origem</th>
+                                      <th scope="col">Hospedes Residentes</th>
+                                      <th scope="col">Hospedes Não Residentes</th>
+                                      <th scope="col">Dormidas Residentes</th>
+                                      <th scope="col">Dormidas Não Residentes</th>
+                                    </tr>
+                                  </thead>
+                                  <tbody>
+                                    <tr *ngFor="let registerguestovernight of registerguestovernights; index as i">
+                                      <!--<th scope="row"></th>-->
+                                      <td>{{countryName}}</td>
+                                      <td>{{registerguestovernight.residentGuests}}</td>
+                                      <td>{{registerguestovernight.nonResidentGuests}}</td>
+                                      <td>{{registerguestovernight.residentOvernights}}</td>
+                                      <td>{{registerguestovernight.nonResidentOvernights}}</td>
+                                      <td>
+                                        <a
+                                          class="btn btn-danger btn-link btn-icon edit"
+                                          title="Remover"
+                                          (click)="onRemoveGuestOvernight(i)"
+                                          ><i class="fa fa-times"></i
+                                        ></a>
+                                      </td>
+                                    </tr>
+                                    <tr>
+                                      <td>Total</td>
+                                      <td>{{getSumResidentGuests()}}</td>
+                                      <td>{{getSumNonResidentGuests()}}</td>
+                                      <td>{{getSumResidentOvernights()}}</td>
+                                      <td>{{getSumNonResidentOvernights()}}</td>
+                                      <td></td>
+                                    </tr>
+                                  </tbody>
+                                </table>
+                          </div>
+                      </fieldset>
+                  </div>
+                  </div>
+
+                <div class="card-body">
+                  <fieldset class="form-control">
+                    <legend>Documentacao dos Hospedes</legend>
+                    <div class="form-row">
+                      <div class="form-group col-md-4" *ngIf="isForeign">
+                        <label for="type_identification">Tipo de documento</label>
+                        <select name="type_identification" class="form-control" formControlName="type_identification" aria-label="Default select example">
+                          <option value="DIRE">DIRE</option>
+                          <option value="PASSPORT">Passaporte</option>
+                          <option value="BI">BI</option>
+                        </select>
+                      </div>
+
+                      <div class="form-group col-md-4">
+                        <label for="idIdentification">Numero do passaport ou DIRE</label>
+                        <input type="text" class="form-control" name="idIdentification" formControlName="idIdentification" id="idIdentification" placeholder="Digite o numero ">
+                      </div>
+                      <div class="form-group col-md-4">
+                        <label for="meansOftransport">Meio de transporte</label>
+                        <select name="meansOftransport" class="form-control" formControlName="meansOftransport" aria-label="Default select example">
+                          <option value="Voo">Voo</option>
+                          <option value="Veículo automóvel">Veículo automóvel</option>
+                          <option value="Navio/Barco">Navio/Barco</option>
+                          <option value="Comboio">Comboio</option>
+                          <option value="Outro">Outro (especificar)</option>
+                        </select>
+
+                      </div>
+                    </div>
+                  </fieldset>
+                      <div class="card-footer text-right">
+                        <button  
+                          type="button" 
+                          class="btn bg-secondary btn-fill" 
+                          (click)="showaddGuestforeign()"
+                          [disabled]="!statisticalForm.get('countryOfOriginId').valid ||
+                                      !statisticalForm.get('type_identification').valid ||
+                                      !statisticalForm.get('idIdentification').valid"
+                        >
+                        Adicionar
+                      </button>
+                    </div>
+                   </div> 
+                
+
+                <fieldset>
+                  <div class="col-md-12">
+                      <table class="table border" *ngIf="Registerguestforeign.length > 0">
+                          <thead>
+                            <tr>
+                              <!--<th scope="col">Mês</th>-->
+                              <th scope="col">País de Origem</th>
+                              <th scope="col">Tipo de documento</th>
+                              <th scope="col">Numero do documento</th>
+                              <th scope="col">Meio de transport</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr *ngFor="let guestForeignnights of Registerguestforeign; index as i">
+                              <!--<th scope="row"></th>-->
+                              <td>{{guestForeignnights.countryId}}</td>
+                              <td>{{guestForeignnights.type_identification}}</td>
+                              <td>{{guestForeignnights.idIdentification}}</td>
+                              <td>{{guestForeignnights.meansOftransport}}</td>
+                              <td>
+                                <a
+                                  class="btn btn-danger btn-link btn-icon edit"
+                                  title="Remover"
+                                  (click)="onRemoveGuestforeign(i)"
+                                  ><i class="fa fa-times"></i
+                                ></a>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>Total</td>
+                              <td></td>
+                              <td></td>
+                              <td></td>
+                              <td>{{getSumGuestforeign()}}</td>
+                              <td></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                  </div>
+              </fieldset>
+              
+              
+                  <div class="card-footer mb-3">
+                      <div class="btn-group">
+                          <button type="submit" class="btn btn-success btn-fill mr-1" [disabled]="statisticalForm.valid" >Salvar</button>
+                      </div>
+                      <div class="btn-group">
+                        <button type="button" class="btn btn-default btn-fill" onClick="window.location.reload()">Cancelar</button>
+                          <!--<button type="button" class="btn bg-danger btn-fill" (click)="onCancel()">Cancelar</button>-->
+                      </div>
+                </div>
+                  </form>
+                </div>
+            </div>
+    </div>
+</div>
+
