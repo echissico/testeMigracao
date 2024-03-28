@@ -10,6 +10,8 @@ export interface Principal {
   passwordAge?: Date;
   accessToken?: string;
   refreshToken?: string;
+  profile?: ProfileModel;
+  organicUnit?: OrganicUnitModel;
 }
 
 export interface UserModel extends Principal {
@@ -37,4 +39,16 @@ export interface PasswordDTO {
   oldPassword: string;
   password: string;
   username: string;
+}
+
+export interface ProfileModel {
+  id: number
+  code: string
+  description: string
+  type: string
+}
+
+export interface OrganicUnitModel {
+  code: string
+  description: string
 }

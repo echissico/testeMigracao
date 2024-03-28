@@ -74,6 +74,16 @@ const routes: Routes = [
         loadChildren: () =>
           import('./user/user.module').then((m) => m.UserModule),
       },
+      {
+        path: 'service',
+        loadChildren: () =>
+          import('./organic-unit-service/organic-unit-service.module').then((m) => m.OrganicUnitServiceModule),
+      },
+      {
+        path: 'payment',
+        loadChildren: () =>
+          import('./payment/payment.module').then((m) => m.PaymentModule),
+      },
 
       {
         path: 'logout',

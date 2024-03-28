@@ -1,1 +1,51 @@
-<p>add-payment works!</p>
+<div class="main-content">
+    <div class="card">
+      <div class="card-body">
+
+  
+        <fieldset class="form-control">
+          <legend style="color: rgb(92, 95, 92);">Processar Pagamento</legend>
+  
+            <div class="row">
+                <div class="col-md-12">
+                    <label class="form-label">Serviço </label>
+                    <select name="docType" class="form-control" name="idOrganicUnitService" placeHolder="Selecione" [(ngModel)]="idOrganicUnitService" (change)="getService($event)">
+                        <option [ngValue]="null">Selecione</option>
+                        <option *ngFor="let p of parameterizes" [value]="p.id" >
+                        {{p.organicUnitService.description}}
+                        </option>
+                    </select>
+                </div>
+
+                <div class="col-md-6" *ngIf="amountString" >
+                    <label>Taxa: </label>
+                    <small class="h6 border border-0 d-inline-flex mb-3 px-2 py-1 fw-semibold text-success-emphasis bg-success-subtle border border-success-subtle rounded-2 mt-2">
+                        {{amountString}} MZN
+                    </small>
+
+                </div>
+
+            </div>
+                
+                
+            <div class="row" *ngIf="amountString">
+                <div class="col-md-2">
+                    <button  type="button" class="btn btn-success" >Pagar</button>
+                </div>
+            </div>
+  
+        </fieldset>
+        <br>
+      </div>
+    </div>
+  </div>
+  
+
+    <!-- <div class="alert alert-light alert-dismissible fade show shadow text-secondary"  role="alert">
+        <div class="text-success" style="font-size: x-large;">
+          <button type="button" class="close text-dark" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+          <strong >Pagamento Efectuado com Sucesso! <i class="fa fa-check"></i></strong>
+        </div>
+    </div> -->

@@ -34,7 +34,7 @@ export const ROUTES: RouteInfo[] = [
     title: 'Início',
     type: 'link',
     icontype: 'nc-icon nc-bank',
-    roles: [200, 201, 202, 203, 204, 205],
+    roles: [200, 201, 202, 203, 204, 205, 1, 2, 3, 4, 5],
   },
   {
     path: 'enterprises',
@@ -261,12 +261,59 @@ export const ROUTES: RouteInfo[] = [
     ],
   },
 
+// --------------------------
+{
+  path: 'service',
+  title: 'Serviços',
+  type: 'sub',
+  collapse: 'services',
+  icontype: 'nc-icon nc-single-copy-04',
+  roles: [2],
+  children: [
+    {
+      path: 'parametrizar',
+      title: 'Parametrizar',
+      ab: 'A',
+    },
+    {
+      path: 'listar-parametrizar',
+      title: 'Listar',
+      ab: 'L',
+    },
+   
+  ],
+},
+
+{
+  path: 'payment',
+  title: 'Pagamentos',
+  type: 'sub',
+  collapse: 'payment',
+  icontype: 'nc-icon nc-money-coins text-success',
+  roles: [2],
+  children: [
+    {
+      path: 'add-payment',
+      title: 'Efectuar',
+      ab: 'A',
+    },
+    {
+      path: 'list-payment',
+      title: 'Listar',
+      ab: 'L',
+    },
+  ],
+},
+
+//-------------------------
+  
+
   {
     path: 'logout',
     title: 'Sair',
     type: 'link',
     icontype: 'nc-icon nc-button-power',
-    roles: [200, 201, 202, 203, 204],
+    roles: [200, 201, 202, 203, 204, 1, 2, 3, 4, 5],
   },
 ];
 
@@ -289,10 +336,11 @@ export class SidebarComponent {
 
   ngOnInit() {
     this.principal = this.authService.getPrincipal();
-
     this.menuItems = ROUTES.filter((menuItem) =>
-      menuItem.roles.includes(this.principal.roleCode)
+      menuItem.roles.includes(this.principal.profile.id)
     );
   }
-  ngAfterViewInit() {}
+  ngAfterViewInit() {
+
+  }
 }

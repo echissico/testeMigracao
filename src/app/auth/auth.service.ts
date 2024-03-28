@@ -45,6 +45,8 @@ export class AuthService {
       accessLevel: user.accessLevel,
       provinceId: user.provinceId,
       accessToken: user.accessToken,
+      profile: user.profile,
+      organicUnit: user.organicUnit,
     } as Principal;
     localStorage.setItem('principal', JSON.stringify(principal));
   }

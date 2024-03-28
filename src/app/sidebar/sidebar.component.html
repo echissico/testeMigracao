@@ -4,10 +4,10 @@
   </a>
   <h6 class="text-white text-center"><small>REPÚBLICA DE MOÇAMBIQUE</small></h6>
   <h6 class="text-white text-center">
-    <small>Ministério da Cultura e Turismo</small>
+    <small>Centro de Desenvolvimento de Sistemas de Informação de Finanças</small>
   </h6>
   <h6 class="app-name">
-    <small><b>Sistema de Gestão de Turismo</b></small>
+    <small><b>Serviço de Pagamento ao Estado</b></small>
   </h6>
 </div>
 
@@ -35,18 +35,19 @@
   <div class="user">
     <div class="info text-center">
       <!--<a data-toggle="collapse" href="#collapseExample" class="collapsed">-->
-      <a class="">
+      <a class="collapsed m-0 ">
         <!--<span>-->
-        <p class="text-white text-left"><small><b>Nome:</b> {{ principal.name }}</small></p>
-        <p class="text-white text-left">
+        <p class="text-white text-left m-0 p-0"><small><b>Nome:</b> {{ principal.name }}</small></p>
+        <p class="text-white text-left m-0 p-0">
           <small><b>NUIT:</b> {{ principal.username }}</small>
         </p>
-        <p class="text-white text-left">
-          <small><b>Perfil:</b> {{ principal.roleDescription }}</small>
+        <p class="text-white text-left m-0 p-0">
+          <small><b>Perfil:</b> {{ principal?.profile?.description }}</small>
+        </p>
+        <p class="text-white text-left m-0 p-0">
+          <small style="text-wrap: wrap;"><b>Orgánica:</b> {{ principal?.organicUnit?.description }}</small>
         </p>
 
-        <!--<b class="caret"></b>-->
-        <!--</span>-->
       </a>
       <div class="clearfix"></div>
       <div class="collapse" id="collapseExample">

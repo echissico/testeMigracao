@@ -15,15 +15,15 @@ export class LoginComponent implements OnInit {
   loginForm: FormGroup;
 
   constructor(
-    private authService: AuthService, 
-    private router: Router, 
+    private authService: AuthService,
+    private router: Router,
     private spinner: NgxSpinnerService
-    ) {}
+  ) { }
 
   ngOnInit(): void {
 
     this.loginForm = new FormGroup({
-      username: new FormControl(null, [ Validators.required,this.invalidNuit.bind(this),]),
+      username: new FormControl(null, [Validators.required, this.invalidNuit.bind(this),]),
       password: new FormControl(null, Validators.required),
     });
     this.spinner.show();
@@ -41,26 +41,16 @@ export class LoginComponent implements OnInit {
           this.loginForm.reset();
           this.authService.updateLocalStorage(data);
 
-          // this.router.navigate(['admin/dashboard']); 
-
-          // if (data.roleCode == 203) {
-          //   this.router.navigate([`admin/enterprises/list-enterprises`]);
-          // } else {
-          //   this.router.navigate(['admin/dashboard']);
-          // }
           console.log(data);
           if (data.passwordAge != null) {
             if (data.roleCode == 203) {
-                this.router.navigate([`admin/enterprises/list-enterprises`]);
-              } else {
-                this.router.navigate(['admin/dashboard']);
-              }
+              this.router.navigate([`admin/enterprises/list-enterprises`]);
+            } else {
+              this.router.navigate(['admin/dashboard']);
+            }
           } else {
             // this.router.navigate([`admin/users/user-profile/${data.username}`]);
             this.router.navigate([`admin/users/change-password/${data.username}`]);
-            
-            
-            // this.router.navigate(['admin/dashboard']);
           }
         },
         error: (error) => {

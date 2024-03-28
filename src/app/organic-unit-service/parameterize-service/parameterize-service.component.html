@@ -1,0 +1,72 @@
+<div class="main-content">
+    <div class="card">
+      <div class="card-body">
+  <!-- 
+        <fieldset class="form-control">
+          <legend style="color: rgb(92, 95, 92);">PESQUISAR PROCESSOS</legend>
+        </fieldset>
+  
+        <br> -->
+  
+        <fieldset class="form-control">
+          <legend style="color: rgb(92, 95, 92);">Parametrizar Serviço</legend>
+  
+  
+  
+          <!-- Pesquisar processos-->
+          <div class="row">
+            <div class="col-md-9">
+              <label class="form-label">Serviço </label>
+              <select name="docType" class="form-control" name="idOrganicUnitService" placeHolder="Selecione" [(ngModel)]="idOrganicUnitService">
+                <option [ngValue]="null">Selecione</option>
+                <option *ngFor="let o of organicUnitServices" [value]="o.id" [disabled]="o.status==true">
+                  {{o.description}}
+                </option>
+              </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Duração </label>
+                <select name="docType" class="form-control" name="time" placeHolder="Selecione" [(ngModel)]="time" (change)="setTime()">
+                    <option [ngValue]="null">Selecione</option>
+                    <option [ngValue]="'Indeterminado'">Indeterminado</option>
+                    <option [ngValue]="'Determinado'">Determinado</option>
+                 
+                </select>
+            </div>
+            
+            <div class="col-md-8" *ngIf="time=='Determinado' && idOrganicUnitService">
+              <label class="form-label mt-2">Validade do Serviço</label>
+              <div class="row">
+                <div class="col-md-6">
+                  <small class="text-muted form-label">Data Início</small>
+                  <input type="date" class="form-control" name="startdate"  [(ngModel)]="parameterize.startDate">
+                </div>
+                <div class="col-md-6">
+                  <small class="text-muted form-label">Data Fim</small>
+                  <input type="date" class="form-control" name="endDate" [(ngModel)]="parameterize.endDate">
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4 pt-3" *ngIf="idOrganicUnitService">
+              <label class="form-label mt-2">Taxa </label>
+              <input class="form-control" name="processNumber" placeHolder="MT" [(ngModel)]="parameterize.amount">
+            </div>
+          </div>
+  
+          <div class="row">
+            <div class="col-md-2">
+              <button  type="button" class="btn btn" (click)="addService()">Adicionar</button>
+            </div>
+          </div>
+  
+          <br>
+  
+       
+
+  
+        </fieldset>
+        <br>
+      </div>
+    </div>
+  </div>
+  
