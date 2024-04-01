@@ -6,7 +6,7 @@
 
 	<groupId>cedsif-mrnt-api</groupId>
 	<artifactId>MRNT-WEB-CONTAINER</artifactId>
-	<version>01.05.00</version>
+	<version>01.06.00</version>
 	<packaging>jar</packaging>
 
 	<name>MRNT-WEB</name>

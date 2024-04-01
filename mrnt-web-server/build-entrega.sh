@@ -8,6 +8,17 @@ mvn clean && mvn compile && mvn package -DskipTests=true
 #scp target/*.gz jbossadm@172.31.4.127:/opt/repositorios/MRNT
 
 
+#TST
+scp target/*.jar jbossadm@172.31.4.173:/home/jbossadm/opt/repositorios/sispe/sispe-front
+
+
+
+
+
+
+
+
+
 
 
 

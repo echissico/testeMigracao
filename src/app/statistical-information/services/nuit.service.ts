@@ -2,7 +2,7 @@ import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { environment } from "src/environments/environment";
-import { NuitModel } from "../models/nuit.model";
+import { ApplicantETMModel, NuitModel } from "../models/nuit.model";
 import { ConfigService } from "src/app/core/config.service";
 
 
@@ -27,6 +27,11 @@ export class NuitService{
     public getNuit(nuit): Observable<NuitModel[]>{
         return this.http.get<NuitModel[]>(`${this.url}/${nuit}`);
     }
+
+    public getNuitELement(nuit): Observable<ApplicantETMModel>{
+        return this.http.get<ApplicantETMModel>(`${this.url}/${nuit}`);
+    }
+
 
 
 

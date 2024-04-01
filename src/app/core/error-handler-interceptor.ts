@@ -15,7 +15,7 @@ export class ErrorHandlerInterceptor implements HttpInterceptor {
     intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     return next.handle(request).pipe(
       catchError((error: HttpErrorResponse) => {
-            let message = 'Ocorreu um erro inesperado. Contacte o administrador do portal';
+            let message = 'Ocorreu um erro inesperado. Contacte o administrador';
             if(error.error){
               message = error.error['message'];
             }

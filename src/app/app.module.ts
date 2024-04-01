@@ -18,6 +18,7 @@ import { HashLocationStrategy, LocationStrategy } from '@angular/common';
 import { LicenseRequestComponent } from './tourist-licensing/license-request/license-request.component';
 import { LicenseListComponent } from './tourist-licensing/license-list/license-list.component';
 import { NgxSpinnerModule } from 'ngx-spinner';
+import { SpinnerInterceptor } from './core/spinner.interceptor';
 
 
 @NgModule({
@@ -46,6 +47,8 @@ import { NgxSpinnerModule } from 'ngx-spinner';
       useClass: ErrorHandlerInterceptor,
       multi: true,
     },
+    { provide: HTTP_INTERCEPTORS, useClass: SpinnerInterceptor, multi: true },
+
   ],
   bootstrap: [AppComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
