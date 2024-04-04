@@ -1,10 +1,19 @@
-export interface OrganicUnitServiceModel {
+  export interface OrganicUnitModel {
     id: number
     code: string
-	description: string
-	organicUnit: string
+	  description: string
+	  sector: string
     status: boolean
-	
+
+  }
+
+  export interface OrganicUnitServiceModel {
+    id: number
+    code: string
+	  description: string
+	  organicUnit: string
+    status: boolean
+
   }
 
   export interface ParameterizeModel {
@@ -17,13 +26,12 @@ export interface OrganicUnitServiceModel {
     organicUnitService: OrganicUnitServiceModel
     conformance: string
     // conformance: ConformenceModel
-	
+
   }
 
   export interface ConformenceModel {
     id: number
-    
-	
+
+
   }
-  
-  
+

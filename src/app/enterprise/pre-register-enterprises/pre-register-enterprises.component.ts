@@ -82,159 +82,8 @@ export class PreRegisterEnterprisesComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.showReport = false;
-    this.provinces = this.territoryService.getProvinces();
-    this.countries = this.territoryService.getCountries();
-    this.documentTypes = this.lookupService.getDocumentTypes();
-    this.randomDocType = this.getRandomElement(this.documentTypes).code;
 
-    this.nuits.entityName;
-    this.nuitsenterprise.entityName;
 
-    // this.identifier = 920220000 + Math.floor((Math.random() * 1000) + 1); 
-
-    this.enterpriseForm = new FormGroup({
-      nuit: new FormControl(null, [
-        Validators.required,
-        this.validationService.invalidNuit
-      ]),
-      commercialName: new FormControl(null, Validators.required),
-      nameEstablishment: new FormControl(null),
-      licenseNumber: new FormControl(null, [
-        Validators.required,
-        Validators.minLength(14),
-      ]),
-      provinceId: new FormControl(null, Validators.required),
-      // documentType: new FormControl({
-      //   value: this.randomDocType,
-      //   disabled: true,
-      // }),
-      // file: new FormControl(null, Validators.required),
-    });
-
-    this.repForm = new FormGroup({
-      repNuit: new FormControl(null, [
-        Validators.required,
-        this.validationService.invalidNuit,
-      ]),
-      repName: new FormControl(this.nuits.entityName, Validators.required),
-      repEmail: new FormControl(null, [Validators.required, Validators.email]),
-      repPhone: new FormControl(null, Validators.required),
-      repCountryId: new FormControl(null, Validators.required),
-    });
-
-    
-  }
-
-  setFile(e) {
-    this.file = (e.target as HTMLInputElement).files[0];
-    this.convertFile(this.file).subscribe((base64) => {
-      this.base64Output = base64;
-    });
-  }
-
-  convertFile(file: File): Observable<string> {
-    const result = new ReplaySubject<string>(1);
-    const reader = new FileReader();
-    reader.readAsBinaryString(file);
-    reader.onload = (event) =>
-      result.next(btoa(event.target.result.toString()));
-    return result;
-  }
-
-  onNational(){
-    this.showManager = true;
-    this.showNational = true;
-    this.showForeigner = false;
-  }
-
-  onForeigner(){
-    this.showManager = true;
-    this.showNational = false;
-    this.showForeigner = true;
-  }
-
-  onAddEnterprise() {
-    const isInTheList = this.enterprises.find((e) => {
-      if (e.licenseNumber === this.enterpriseForm.get('licenseNumber').value) {
-        return true;
-      }
-      return false;
-    });
-
-    if (isInTheList) {
-      this.toastsService.warning(
-        'Empreendimento com o número de Alvará inserido já foi adicionado'
-      );
-    } else {
-      // let documents: EnterpriseDocumentModel[] = [];
-      // documents.push({
-      //   fileName: this.file.name,
-      //   type: this.enterpriseForm.get('documentType').value,
-      //   content: this.base64Output, })
-      
-      ;
-      this.enterprises.push({
-        nuit: this.enterpriseForm.get('nuit').value,
-        commercialName: this.enterpriseForm.get('commercialName').value,
-        licenseNumber: this.enterpriseForm.get('licenseNumber').value,
-        nameEstablishment: this.enterpriseForm.get('nameEstablishment').value,
-        provinceId: this.enterpriseForm.get('provinceId').value,
-        provinceName: this.provinceName,
-      // documentType: this.randomDocType,
-     //   documents: documents,
-      });
-
-      this.enterprisenuit = this.enterpriseForm.get('nuit').value;
-      this.enterpriselicenseNumber = this.enterpriseForm.get('licenseNumber').value
-      this.enterpriseNameEstablishment = this.enterpriseForm.get('nameEstablishment').value
-      this.enterpriseCommercialName =  this.enterpriseForm.get('commercialName').value;
-      this.enterpriseForm.reset();
-    //  this.enterpriseForm.get('documentType').setValue(this.getRandomElement(this.documentTypes).code);
-
-       
-      this.base64Output = '';
-
-    
-    }
-
-    
-  }
-  setProvinceName(e) {
-    this.provinceName = e.target.selectedOptions[0].text;
-  }
-
-  setCountryName(e) {
-    this.countryName = e.target.selectedOptions[0].text;
-  }
-  onRemoveEnterprise(index: any) {
-    this.enterprises.splice(index, 1);
-  }
-
-  onCancel() {
-    // this.router.navigate(['/pre-registo'])
-    // .then(() => {
-    //   this.router.navigate(['path/to'])
-    // });
-    window.location.reload();
-  }
-
-  onValidateRepForm(field: string) {
-    return this.validationService.showValidationMessage(this.repForm, field);
-  }
-
-  getRepFormErrorMessages(field: string) {
-    return this.validationService.getErrorMessage(this.repForm, field);
-  }
-
-  onValidateEnterpriseForm(field: string) {
-    return this.validationService.showValidationMessage(
-      this.enterpriseForm,
-      field
-    );
-  }
-  getEnterpriseFormErrorMessages(field: string) {
-    return this.validationService.getErrorMessage(this.enterpriseForm, field);
   }
 
   getRandomElement = (arr: any[]) =>
@@ -251,10 +100,10 @@ export class PreRegisterEnterprisesComponent implements OnInit {
         let pdfData = new jsPDF('p', 'mm', 'a4',true);
         pdfData.internal.scaleFactor = 30;
         var position = 0;
-  
+
         while (heightLeft >= 0) {
           position = heightLeft - imgHeight;
-           
+
           pdfData.addImage(contentDataURL, 'PDF', 0, position, imgWidth, imgHeight)
           pdfData.addPage();
           heightLeft -= pageHeight;
@@ -262,19 +111,19 @@ export class PreRegisterEnterprisesComponent implements OnInit {
         pdfData.save(`MRNT_PRE_REGISTO.pdf`);
       });
 
-      
-     
 
 
-    }  
+
+
+    }
 
   onSubmit() {
     // if(this.showNational == true){
     //   this.getManager = 961;
-    //   this.identifier = this.repForm.get('repNuit').value; 
+    //   this.identifier = this.repForm.get('repNuit').value;
     // }else{
     //   this.getManager = this.repForm.get('repCountryId').value;
-    //   this.identifier = 920220000 + Math.floor((Math.random() * 1000) + 1); 
+    //   this.identifier = 920220000 + Math.floor((Math.random() * 1000) + 1);
     // }
 
     this.enterpriseService
@@ -300,11 +149,11 @@ export class PreRegisterEnterprisesComponent implements OnInit {
           //this.router.navigate(['/']);
         },
 
-        
+
         error: (error) => { },
       }
       );
-        
+
       this.repnuit = this.repForm.get('repNuit').value;
       this.repemail = this.repForm.get('repEmail').value;
       this.rephone = this.repForm.get('repPhone').value;
@@ -313,13 +162,13 @@ export class PreRegisterEnterprisesComponent implements OnInit {
       this.enterpriseForm.reset();
       this.repForm.reset();
       this.enterprises.splice;
-        
+
 
       //  this.showNuit = "";
       // this.showNuitsenterprise = "";
-    
 
- 
+
+
   }
 
 
@@ -344,7 +193,7 @@ export class PreRegisterEnterprisesComponent implements OnInit {
       this.nuitService.getNuit(nuit).subscribe(
         (res) => {
           this.nuits = res;
-          
+
           if(this.nuits.normalizedName == null){
             // this.showNuit = this.nuits.names;
             this.showNuit = this.nuits.names + " " + this.nuits.surname;
@@ -356,7 +205,7 @@ export class PreRegisterEnterprisesComponent implements OnInit {
             this.repForm.get('repName').setValue(this.showNuit);
           }
 
-          
+
           console.log(res)
         },
         (error) => console.log(error)
@@ -372,7 +221,7 @@ export class PreRegisterEnterprisesComponent implements OnInit {
       this.nuitService.getNuit(nuit).subscribe(
         (res) => {
           this.nuitsenterprise = res;
-          
+
           if(this.nuitsenterprise.normalizedName == null){
             this.showNuitsenterprise = this.nuitsenterprise.names;
             this.showNuitsenterprise = this.nuitsenterprise.names + " " + this.nuitsenterprise.surname;

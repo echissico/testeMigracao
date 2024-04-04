@@ -7,7 +7,7 @@ export const environment = {
 
   MRNT_API_URL: 'http://localhost:8070',
 
-  // MRNT_API_URL: 'http://192.168.5.113:8070',
+  // MRNT_API_URL: 'http://192.168.5.68:8070',
 
 
 

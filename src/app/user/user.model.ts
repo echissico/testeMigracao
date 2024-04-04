@@ -1,3 +1,5 @@
+import { OrganicUnitModel } from "../organic-unit-service/organic-unit-servece.model";
+
 export interface Principal {
   name?: string;
   username?: string;
@@ -27,7 +29,7 @@ export interface UserRecovery extends Principal {
   email: string;
   phone: string;
 }
- 
+
 
 
 export interface LoginRequestDTO {
@@ -48,7 +50,8 @@ export interface ProfileModel {
   type: string
 }
 
-export interface OrganicUnitModel {
-  code: string
-  description: string
-}
+// export interface OrganicUnitModel {
+//   id: number
+//   code: string
+//   description: string
+// }

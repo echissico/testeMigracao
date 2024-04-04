@@ -167,27 +167,27 @@ export const ROUTES: RouteInfo[] = [
     icontype: 'nc-icon nc-book-bookmark',
     roles: [201, 202, 204],
     children: [
-      { 
-        path: 'generate-report', 
-        title: 'Gerar Relatório', 
-        ab: 'RT' 
+      {
+        path: 'generate-report',
+        title: 'Gerar Relatório',
+        ab: 'RT'
       },
 
-      { 
-        path: 'enterprise-occupancy-level-report', 
-        title: 'Ocupação do empreendimento', 
-        ab: 'RT' 
+      {
+        path: 'enterprise-occupancy-level-report',
+        title: 'Ocupação do empreendimento',
+        ab: 'RT'
       },
 
-      { 
-        path: 'guest-report', 
-        title: 'Movimentos de hospedes', 
-        ab: 'RT' 
+      {
+        path: 'guest-report',
+        title: 'Movimentos de hospedes',
+        ab: 'RT'
       },
-      { 
-        path: 'reveneu-report', 
-        title: 'Receitas geradas', 
-        ab: 'RT' 
+      {
+        path: 'reveneu-report',
+        title: 'Receitas geradas',
+        ab: 'RT'
       }
 
     ],
@@ -280,7 +280,7 @@ export const ROUTES: RouteInfo[] = [
       title: 'Listar',
       ab: 'L',
     },
-   
+
   ],
 },
 
@@ -305,8 +305,25 @@ export const ROUTES: RouteInfo[] = [
   ],
 },
 
+{
+  path: 'conformance',
+  title: 'Conformidade',
+  type: 'sub',
+  collapse: 'conformance',
+  icontype: 'nc-icon nc-check-2',
+  roles: [1],
+  children: [
+    {
+      path: 'list-conformance-eligible',
+      title: 'atribuir',
+      ab: 'RT',
+    },
+
+  ],
+},
+
 //-------------------------
-  
+
 
   {
     path: 'logout',

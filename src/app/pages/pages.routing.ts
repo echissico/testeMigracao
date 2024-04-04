@@ -8,6 +8,8 @@ import { PreRegisterEnterprisesComponent } from '../enterprise/pre-register-ente
 import { RecoverPasswordComponent } from './recover-password/recover-password.component';
 import { PreRegisterTouristLicensingComponent } from '../tourist-licensing/pre-register-tourist-licensing/pre-register-tourist-licensing.component';
 import { PreRegisterMenuComponent } from './pre-register-menu/pre-register-menu.component';
+import { AuthGuard } from '../auth/auth.guard';
+import { CitizenPaymentComponent } from '../payment/citizen-payment/citizen-payment.component';
 
 export const PagesRoutes: Routes = [
   {
@@ -28,6 +30,7 @@ export const PagesRoutes: Routes = [
       {
         path: 'pre-registo',
         component: PreRegisterEnterprisesComponent,
+        // canActivate: [AuthGuard, FirstLoginGuardService],
       },
       {
         path: 'recuperar-senha',
@@ -40,6 +43,10 @@ export const PagesRoutes: Routes = [
       {
         path: 'pre-registo-menu',
         component: PreRegisterMenuComponent,
+      },
+      {
+        path: 'cidadao',
+        component: CitizenPaymentComponent,
       },
     ],
   },

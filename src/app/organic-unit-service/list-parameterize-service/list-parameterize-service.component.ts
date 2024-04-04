@@ -5,6 +5,7 @@ import { OrganicUnitService } from '../organic-unit-service.service';
 import { AuthService } from 'src/app/auth/auth.service';
 import { ParameterizeModel } from '../organic-unit-servece.model';
 import { Principal } from 'src/app/user/user.model';
+import { NgxSpinner, NgxSpinnerService } from 'ngx-spinner';
 
 @Component({
   selector: 'app-list-parameterize-service',
@@ -20,12 +21,14 @@ export class ListParameterizeServiceComponent {
   constructor(
     private router: Router,
     private toastrService: ToastrService,
+    private spinner: NgxSpinnerService,
     private organicUnitService: OrganicUnitService,
     private authService: AuthService
-    
+
   ) { }
 
   ngOnInit() {
+    this.spinner.show();
     this.principal = this.authService.getPrincipal();
     this.organicUnitService.getAllParameterization().subscribe((response) => {
       this.parameterizes = response

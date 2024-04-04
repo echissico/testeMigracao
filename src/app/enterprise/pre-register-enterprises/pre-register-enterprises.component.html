@@ -1,349 +1,25 @@
-<div class="brand text-center"> 
-  <h4 class="text-black-50"> Módulo de Registo Nacional de Turismo (MRNT)</h4>
+<div class="brand text-center">
+  <!-- <h4 class="text-black-50"> Módulo de Registo Nacional de Turismo (MRNT)</h4> -->
 </div>
 <div class="container-fluid">
   <div class="card">
-    <form [formGroup]="repForm" (ngSubmit)="onSubmit()">
       <div class="card-header">
-        <h4 class="card-title">Pré-registo de Empreendimentos</h4>
+        <h4 class="card-title">Processar Pagamento</h4>
       </div>
       <div class="card-body">
         <div class="row">
           <div class="col-sm-12 col-md-12 col-lg-12">
             <fieldset class="form-control mt-1 mb-4">
-              <legend class="inner">Detalhe do Gestor</legend>
-              <!--<div class="form-row">
-                <div class="form-group col-md-12">
-                  <label for="repNuit">Selecione a nacionalidade do gestor: </label>
-                </div>
-                <div class="form-group col-md-2">
-                  <input type="radio" id="national" name="managerorigen" formControlName="national" value="national" (click)="onNational()">
-                  <label for="national">Nacional</label>
-                </div>
-                <div class="form-group col-md-2">
-                  <input type="radio" id="foreigner" name="managerorigen" formControlName="foreigner" value="foreigner" (click)="onForeigner()">
-                  <label for="foreigner">Estrangeiro</label><br>
-                </div>
+              <legend class="inner">Serviços</legend>
 
-              </div>-->
-              <div class="form-row">
-                <div class="form-group col-md-2">
-                  <label for="repNuit">NUIT</label>
-                  <input
-                    type="text"
-                    class="form-control"
-                    formControlName="repNuit"
-                    maxlength="9"
-                    (keyup)="onNuitChange($event)"
-                  />
-                  <p *ngIf="onValidateRepForm('repNuit')" class="error-message">
-                    {{ getRepFormErrorMessages("repNuit") }}
-                  </p>
-                </div>
-                <div class="form-group col-md-3" >
-                  <label for="repName">Nome</label>
-                  <!--<input
-                    type="text"
-                    class="form-control"
-                    formControlName="repName"
-                    maxlength="128"
-                    *ngIf="showForeigner"
-                    
-                  />-->
-                  <input
-                    type="text"
-                    class="form-control"
-                    maxlength="128"
-                    placeholder="{{this.showNuit}}"
-                    disabled
-                  />
-                  <p *ngIf="onValidateRepForm('repName')" class="error-message">
-                    {{ getRepFormErrorMessages("repName") }}
-                  </p>
-                </div>
-                <div class="form-group col-md-2">
-                  <label for="repPhone">Telefone</label>
-                  <input
-                    type="text"
-                    class="form-control"
-                    formControlName="repPhone"
-                    maxlength="64"
-                  />
-                  <p
-                    *ngIf="onValidateRepForm('repPhone')"
-                    class="error-message"
-                  >
-                    {{ getRepFormErrorMessages("repPhone") }}
-                  </p>
-                </div>
-                <div class="form-group col-md-3">
-                  <label for="repEmail">Email</label>
-                  <input
-                    type="repEmail"
-                    class="form-control"
-                    formControlName="repEmail"
-                    maxlength="100"
-                  />
-                  <p
-                    *ngIf="onValidateRepForm('repEmail')"
-                    class="error-message"
-                  >
-                    {{ getRepFormErrorMessages("repEmail") }}
-                  </p>
-                </div>
-                <div class="form-group col-md-2">
-                  <label for="repCountryId">Nacionalidade </label>
-                  <select
-                    class="form-control"
-                    name="repCountryId"
-                    formControlName="repCountryId"
-                    aria-label="Default select example"
-                    (change)="setCountryName($event)" >
-                    <!--<option
-                        value="961"
-                      >
-                      Moçambique
-                       </option>-->
-                    <option
-                      *ngFor="let country of countries | async;"
-                      value="{{ country.id }}"
-                    >
-                      {{ country.name }}
-                    </option>
-                  </select>
-                  <p
-                    *ngIf="onValidateRepForm('repCountryId')"
-                    class="error-message"
-                  >
-                    {{ getRepFormErrorMessages("repCountryId") }}
-                  </p>
-                </div>
-              </div>
-            </fieldset>
-            <form [formGroup]="enterpriseForm" (ngSubmit)="onAddEnterprise()">
-              <fieldset class="form-control">
-                <legend>Detalhe Empreendimentos Turístico</legend>
-                <div class="row">
-                  <div class="col-md-6 col-lg-3">
-                    <div class="form-group">
-                      <label for="nuit">NUIT</label>
-                      <input
-                        type="text"
-                        class="form-control"
-                        formControlName="nuit"
-                        maxlength="9"
-                        (keyup)="onNuitEnterpriseChange($event)"
-                      />
-                      <p
-                        *ngIf="onValidateEnterpriseForm('nuit')"
-                        class="error-message"
-                      >
-                        {{ getEnterpriseFormErrorMessages("nuit") }}
-                      </p>
-                    </div>
-                  </div>
-                  <div class="col-md-6 col-lg-5">
-                    <div class="form-group">
-                      <label for="commercialName">Nome do titular</label>
-                      <!--<input
-                        type="text"
-                        class="form-control"
-                        formControlName="commercialName"
-                        maxlength="128"
-                        {{nuitsenterprise.surname}}
-                      />-->
-                      <input
-                        type="text"
-                        class="form-control"
-                        maxlength="128"
-                        placeholder="{{this.showNuitsenterprise}} "
-                        disabled
-                      />
-                      <p
-                        *ngIf="onValidateEnterpriseForm('commercialName')"
-                        class="error-message"
-                      >
-                        {{ getEnterpriseFormErrorMessages("commercialName") }}
-                      </p>
-                    </div>
-                  </div>
-                  <div class="col-md-6 col-lg-4">
-                    <div class="form-group">
-                      <label for="nameEstablishment">Denominação do Estabelecimento</label>
-                      <input
-                        type="text"
-                        class="form-control"
-                        formControlName="nameEstablishment"
-                        maxlength="50"
-                      />
-                      
-                    </div>
-                  </div>
-                </div>
-                <div class="row">
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label for="licenseNumber">Alvará</label>
-                      <input
-                        type="text"
-                        class="form-control"
-                        formControlName="licenseNumber"
-                        maxlength="20"
-                      />
-                      <p
-                        *ngIf="onValidateEnterpriseForm('licenseNumber')"
-                        class="error-message"
-                      >
-                        {{ getEnterpriseFormErrorMessages("licenseNumber") }}
-                      </p>
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label for="provinceId">Província</label>
-                      <select
-                        class="form-control"
-                        aria-label="Default select example"
-                        formControlName="provinceId"
-                        (change)="setProvinceName($event)"
-                      >
-                        <option></option>
-                        <option
-                          *ngFor="let province of provinces | async"
-                          [value]="province.id"
-                        >
-                          {{ province.name }}
-                        </option>
-                      </select>
-                      <p
-                        *ngIf="onValidateEnterpriseForm('provinceId')"
-                        class="error-message"
-                      >
-                        {{ getEnterpriseFormErrorMessages("provinceId") }}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <!-- <div class="row">
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label for="documentType">Tipo de Documento</label>
-                      <input
-                        type="text"
-                        class="form-control"
-                        formControlName="documentType"
-                        maxlength="14"
-                        [disabled]="true"
-                      />
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label for="file">Documento</label>
-                      <input
-                        type="file"
-                        formControlName="file"
-                        class="form-control"
-                        id="file"
-                        accept=".pdf"
-                        (change)="setFile($event)"
-                      />
-                    </div>
-                  </div>
-                </div> -->
-                <div class="row mb-5">
-                  <div class="col-md-12 text-right">
-                    <button
-                      type="submit"
-                      class="btn bg-secundary btn-fill"
-                      [disabled]="!enterpriseForm.valid"
-                    >
-                      Adicionar
-                    </button>
-                  </div>
-                </div>
-
-                <table class="table border" *ngIf="enterprises.length > 0">
-                  <thead>
-                    <tr>
-                      <th scope="col">NUIT</th>
-                      <th scope="col">Nome do titular</th>
-                      <th scope="col">Denominação do Estabelecimento</th>
-                      <th scope="col">Nr do Alvará</th>
-                      <th scope="col">Província</th>
-                 <!-- <th scope="col">Tipo de Documento</th> -->
-                      <th></th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr *ngFor="let enterprise of enterprises; index as i">
-                      <td>{{ enterprise.nuit }}</td>
-                      <td>{{ enterprise.commercialName }}</td>
-                      <td>{{ enterprise.nameEstablishment }}</td>
-                      <td>{{ enterprise.licenseNumber }}</td>
-                      <td>{{ enterprise.provinceName }}</td>
-                      <!-- <td>{{ enterprise.documentType }}</td> -->
-                      <td>
-                        <a
-                          class="btn btn-danger btn-link btn-icon edit"
-                          title="Remover"
-                          (click)="onRemoveEnterprise(i)"
-                          ><i class="fa fa-times"></i
-                        ></a>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
               </fieldset>
-            </form>
           </div>
         </div>
       </div>
 
       <div class="card-footer">
-        <!--<button
-          type="submit"
-          class="btn btn-info btn-fill mr-1"
-          [disabled]="!repForm.valid || enterprises.length == 0"
-        >-->
-
-        <button
-          type="submit"
-          class="btn btn-info btn-fill mr-1"
-          [disabled]="enterprises.length == 0"
-        >
-          Salvar
-        </button>
-        <button
-          type="button"
-          class="btn btn-default btn-fill"
-          (click)="onCancel()"
-        >
-          Cancelar
-        </button>
-
-        <button 
-          type="button" 
-          class="btn btn-success btn-fill mr-1" 
-          data-toggle="modal" 
-          data-target="#exampleModal"
-          *ngIf="showReport">
-           Descarregar Aviso do Pré-registo
-        </button>
-
-        <!--<button 
-          type="button" 
-          class="btn btn-success btn-fill mr-1" 
-          data-toggle="modal" 
-          data-target="#exampleModal"
-          >
-           Descarregar Aviso do Pré-registo
-        </button>-->
-        
-
 
       </div>
-    </form>
   </div>
 </div>
 
@@ -352,8 +28,8 @@
   <div class="modal-dialog modal-xl" role="document">
     <div class="modal-content" >
       <div class="modal-body">
-       
-       
+
+
         <div class="container-fluid" id="reports">
           <header class="py-3">
             <div class="brand text-center">
@@ -372,7 +48,7 @@
               </h6>
             </div>
           </header>
-        
+
           <div class="card-body">
             <div class="col-md-12">
               <h6 class="text-left"><small><b>Transacção:</b> Pré-registo de Empreendimento turístico</small></h6>
@@ -380,7 +56,7 @@
               <h6 class="text-left"><small><b>Data do Pré-registo:</b> {{day | date: 'dd/MM/YYYY'}}</small></h6>
             </div>
           </div>
-        
+
           <div class="card-body">
             <div class="col-md-12">
               <h6 class="text-center"><b>Comprovativo de Pré-registo de Empreendimento Turístico</b></h6>
@@ -399,11 +75,11 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td>{{enterprisenuit}}</td>
-                    <td>{{enterpriseCommercialName}}</td>
-                    <td>{{enterpriseNameEstablishment}}</td>
-                    <td>{{enterpriselicenseNumber}}</td>
-                    <td>{{provinceName}}</td>
+                    <td>enterprisenuit</td>
+                    <td>enterpriseCommercialName</td>
+                    <td>enterpriseNameEstablishment</td>
+                    <td>enterpriselicenseNumber</td>
+                    <td>provinceName</td>
                     <!-- <td>{{this.randomDocType}}</td> -->
                   </tr>
                 </tbody>
@@ -423,11 +99,11 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td>{{repnuit}}</td>
-                    <td>{{representativeNone}}</td>
-                    <td>{{repemail}}</td>
-                    <td>{{rephone}}</td>
-                    <td>{{countryName}}</td>
+                    <td>repnuit</td>
+                    <td>representativeNone</td>
+                    <td>repemail</td>
+                    <td>rephone</td>
+                    <td>countryName</td>
                   </tr>
                 </tbody>
               </table>

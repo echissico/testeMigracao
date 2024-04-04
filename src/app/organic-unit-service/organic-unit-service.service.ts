@@ -4,12 +4,14 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Injectable } from '@angular/core';
 import { CodeDescriptionModel } from '../shared/models/shared.model';
-import { OrganicUnitServiceModel, ParameterizeModel } from './organic-unit-servece.model';
+import { OrganicUnitModel, OrganicUnitServiceModel, ParameterizeModel } from './organic-unit-servece.model';
 
 @Injectable({
   providedIn: 'root',
 })
 export class OrganicUnitService {
+
+    private readonly organicUnitResourceUrl = '/organicUnit';
     private readonly organicUnitServiceResourceUrl = '/organicUnitservice';
     private readonly parameterizationResourceUrl = '/parametrizacao';
     private  url: string;
@@ -22,7 +24,7 @@ export class OrganicUnitService {
     // this.url = this.config.getUrl(this.authResourceUrl);
   }
 
-  
+
 
   getByOrganicUnitService(organicUnitService: string): Observable<OrganicUnitServiceModel[]> {
     this.url = this.config.getUrl(this.organicUnitServiceResourceUrl);
@@ -31,7 +33,34 @@ export class OrganicUnitService {
 
 
 
-  // parametizacao
+  // organic Unit ////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+  getOnlySector(): Observable<String[]> {
+    this.url = this.config.getUrl(this.organicUnitResourceUrl);
+    return this.http.get<String[]>(`${this.url}/sector`);
+  }
+
+  getBySector(sector: string): Observable<OrganicUnitModel[]> {
+    this.url = this.config.getUrl(this.organicUnitResourceUrl);
+    return this.http.get<OrganicUnitModel[]>(`${this.url}/sector/${sector}`);
+  }
+
+  getProvince(sector: string): Observable<String[]> {
+    this.url = this.config.getUrl(this.organicUnitResourceUrl);
+    return this.http.get<String[]>(`${this.url}/location/${sector}`);
+  }
+
+  getOrganic(sector: string, locationDescription: string): Observable<OrganicUnitModel[]> {
+    this.url = this.config.getUrl(this.organicUnitResourceUrl);
+    return this.http.get<OrganicUnitModel[]>(`${this.url}/organic/${sector}/${locationDescription}`);
+  }
+
+
+
+
+
+  // parametizacao////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
   getAllParameterization(): Observable<ParameterizeModel[]> {
@@ -45,11 +74,15 @@ export class OrganicUnitService {
     return this.http.get<ParameterizeModel[]>(`${this.url}/disponivel/${conformance}`);
   }
 
+  getByOrganicUnitAndConformance(organicUnit: string, conformance: string): Observable<ParameterizeModel[]> {
+    this.url = this.config.getUrl(this.parameterizationResourceUrl);
+    return this.http.get<ParameterizeModel[]>(`${this.url}/disponivel/${organicUnit}/${conformance}`);
+  }
 
   create( parameterize: ParameterizeModel): Observable<ParameterizeModel> {
     this.url = this.config.getUrl(this.parameterizationResourceUrl);
     return this.http.post<ParameterizeModel>(`${this.url}`, parameterize);
   }
 
- 
+
 }

@@ -32,7 +32,7 @@ export class AddPaymentComponent {
   inputCard: boolean = false;
   showPayed: boolean = false;
   showPayedErro: boolean = false;
- 
+
 
   constructor(
     private router: Router,
@@ -46,7 +46,7 @@ export class AddPaymentComponent {
   ngOnInit() {
     this.principal = this.authService.getPrincipal();
 
-    this.organicUnitService.getByConforme("APPROVED").subscribe((response) => {
+    this.organicUnitService.getByOrganicUnitAndConformance(this.principal.organicUnit.code,"APPROVED").subscribe((response) => {
       this.parameterizes = response;
       console.log(response);
     });
@@ -57,14 +57,14 @@ export class AddPaymentComponent {
     console.log(service.target.value);
 
     if(Number(service?.target?.value)){
-      let  p = this.parameterizes.filter(p=>p.id=service.target.value) 
+      let  p = this.parameterizes.filter(p=>p.id==service.target.value)
       this.parameterize = p[0]
       console.log(p);
     }else{
       this.parameterize = {} as ParameterizeModel
     }
-    
-    
+
+
   }
 
   paymentByMpesa(){
@@ -138,6 +138,6 @@ export class AddPaymentComponent {
       )
     }
     }
-    
+
 
 }

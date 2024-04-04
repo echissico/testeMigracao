@@ -4,7 +4,7 @@ import { ToastrService } from 'ngx-toastr';
 import { OrganicUnitServiceModel, ParameterizeModel } from '../organic-unit-servece.model';
 import { OrganicUnitService } from '../organic-unit-service.service';
 import { AuthService } from 'src/app/auth/auth.service';
-import { OrganicUnitModel, Principal } from 'src/app/user/user.model';
+import { Principal } from 'src/app/user/user.model';
 
 @Component({
   selector: 'app-parameterize-service',
@@ -28,33 +28,33 @@ export class ParameterizeServiceComponent {
     private toastrService: ToastrService,
     private organicUnitService: OrganicUnitService,
     private authService: AuthService
-    
+
   ) { }
 
 
-  
+
   ngOnInit() {
 
-    
+
     this.principal = this.authService.getPrincipal();
 
     this.organicUnitService.getByOrganicUnitService(this.principal?.organicUnit?.code).subscribe((response) => {
       this.organicUnitServices = response;
       console.log(response);
-      
+
     });
 
   }
 
   onSubmit() {
-   
+
   }
 
   addService(){
     this.organicUnitServiceElement.id = this.idOrganicUnitService
     this.parameterize.organicUnitService = this.organicUnitServiceElement
     console.log(this.parameterize);
-  
+
     this.organicUnitService.create(this.parameterize).subscribe(
       (response) => {
       console.log(response);
@@ -83,6 +83,6 @@ export class ParameterizeServiceComponent {
     this.amountString = uy;
   }
 
-  
+
 
 }

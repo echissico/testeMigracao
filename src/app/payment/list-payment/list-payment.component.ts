@@ -20,6 +20,7 @@ export class ListPaymentComponent {
 
   principal = {} as Principal;
   payment = {} as PaymentModel
+  payments: PaymentModel [] = []
   nuit: number = null
   searchFilter: string = ""
 
@@ -35,7 +36,7 @@ export class ListPaymentComponent {
   startDate: Date
   endDate: Date
 
- 
+
 
   constructor(
     private router: Router,
@@ -51,13 +52,25 @@ export class ListPaymentComponent {
 
     this.pagerService.pagedItems = []
 
+    this.paymentService.getAllPayment().subscribe(
+      (response)=>{
+        this.payments = response
+        this.pagerService.setItems(this.payments)
+        console.log(this.pagerService.allItems);
+      },
+      (error)=>{
+        console.log(error);
+
+      }
+    )
+
   }
 
-  
+
   readyToSearch(s: any){
     console.log(s?.target.value);
     if(this.endDate || this.startDate  || this.nuit){
-      
+
             if(this.startDate>this.endDate && (this.endDate!=null || this.endDate!=undefined)){
                 this.toastrService.error("A data fim não pode ser inferior a data ínicio");
                  this.showSearchButton=false
@@ -70,5 +83,5 @@ export class ListPaymentComponent {
     }
   }
 
-  
+
 }

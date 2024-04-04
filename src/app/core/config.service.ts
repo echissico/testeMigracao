@@ -11,7 +11,7 @@ export class ConfigService {
   constructor(
     private cookieService: CookieService
   ) {}
-  
+
 
   public url(context: string): string {
     if (isDevMode()) {
@@ -35,7 +35,7 @@ export class ConfigService {
       return `${this.cookieService.getCookie('nuitUrl')}${context}`;
     }
   }
- 
+
   public getUrl(resource: string): string {
     return this.url(`${resource}`);
   }
