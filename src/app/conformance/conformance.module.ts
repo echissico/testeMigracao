@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { AssignConformanceComponent } from './assign-conformance/assign-conformance.component';
 import { ListConformanceEligibleComponent } from './list-conformance-eligible/list-conformance-eligible.component';
 import { ListConformancesComponent } from './list-conformances/list-conformances.component';
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ConformanceRoutingModule } from './conformance-routing.module';
 import { SharedModule } from '../shared/shared.module';
 
@@ -15,7 +15,7 @@ import { SharedModule } from '../shared/shared.module';
   ],
   imports: [
     CommonModule,
-    ReactiveFormsModule,
+    FormsModule,
     ConformanceRoutingModule,
     SharedModule,
   ],

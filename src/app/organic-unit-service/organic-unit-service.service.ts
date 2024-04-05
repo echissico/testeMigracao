@@ -79,6 +79,12 @@ export class OrganicUnitService {
     return this.http.get<ParameterizeModel[]>(`${this.url}/disponivel/${organicUnit}/${conformance}`);
   }
 
+  getConformancePending(): Observable<ParameterizeModel[]> {
+    this.url = this.config.getUrl(this.parameterizationResourceUrl);
+    return this.http.get<ParameterizeModel[]>(`${this.url}/conformidadePendente`);
+  }
+
+
   create( parameterize: ParameterizeModel): Observable<ParameterizeModel> {
     this.url = this.config.getUrl(this.parameterizationResourceUrl);
     return this.http.post<ParameterizeModel>(`${this.url}`, parameterize);

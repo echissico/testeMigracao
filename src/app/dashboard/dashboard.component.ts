@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import Chart from 'chart.js';
+import { AuthService } from '../auth/auth.service';
+import { Principal } from '../user/user.model';
 
 declare const $: any;
 
@@ -22,6 +24,16 @@ export class DashboardComponent implements OnInit {
   public activeUsersChartOptions:any;
   public activeUsersChartLabels:Array<any>;
   public activeUsersChartColors:Array<any>
+  principal = {} as Principal;
+
+
+  constructor(
+    private authService: AuthService
+
+  ) { }
+
+
+
 
   public chartClicked(e:any):void {
     console.log(e);
@@ -42,6 +54,9 @@ export class DashboardComponent implements OnInit {
     }
   }
   public ngOnInit() {
+
+    this.principal = this.authService.getPrincipal()
+
     this.chartColor = "#FFFFFF";
 
     var cardStatsMiniLineColor = "#fff",
