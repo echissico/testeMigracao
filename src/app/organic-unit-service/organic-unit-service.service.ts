@@ -62,6 +62,10 @@ export class OrganicUnitService {
 
   // parametizacao////////////////////////////////////////////////////////////////////////////////////////////////////////
 
+  getById(id: number): Observable<ParameterizeModel> {
+    this.url = this.config.getUrl(this.parameterizationResourceUrl);
+    return this.http.get<ParameterizeModel>(`${this.url}/id/${id}`);
+  }
 
   getAllParameterization(): Observable<ParameterizeModel[]> {
     this.url = this.config.getUrl(this.parameterizationResourceUrl);
@@ -79,9 +83,9 @@ export class OrganicUnitService {
     return this.http.get<ParameterizeModel[]>(`${this.url}/disponivel/${organicUnit}/${conformance}`);
   }
 
-  getConformancePending(): Observable<ParameterizeModel[]> {
+  getConformancePending(organicCode: string ): Observable<ParameterizeModel[]> {
     this.url = this.config.getUrl(this.parameterizationResourceUrl);
-    return this.http.get<ParameterizeModel[]>(`${this.url}/conformidadePendente`);
+    return this.http.get<ParameterizeModel[]>(`${this.url}/conformidadePendente/${organicCode}`);
   }
 
 

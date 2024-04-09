@@ -75,9 +75,9 @@
 
                       </thead>
                       <tbody>
-                        <tr *ngFor="let p of pagerService.allItems  | filter: searchFilter: ['conformance']" >
+                        <tr *ngFor="let p of pagerService?.allItems  | filter: searchFilter: ['amount','startDate','endDate','organicUnitService.description','conformance']" >
 
-                          <td class="pl-2">{{p?.organicUnitService.description}}</td>
+                          <td class="pl-2">{{p?.organicUnitService?.description}}</td>
                           <td class="pl-2">{{p?.startDate | date: 'dd/MM/yyyy'}}</td>
                           <td class="pl-2">{{p?.endDate | date: 'dd/MM/yyyy'}}</td>
                           <td class="pl-2">{{p?.amount}}.00 MZN</td>
@@ -85,7 +85,9 @@
                           <td *ngIf="p?.conformance=='PENDING'" class="pl-2 text-danger">{{p?.conformance}}</td>
 
                           <td>
-                            <i class="nc-icon nc-single-copy-04 btn btn-primary btn-sm" ></i>
+                            <a  routerLink="/admin/conformance/assign-conformance/{{p?.id}}" routerLinkActive="active">
+                              <i class="nc-icon nc-single-copy-04 btn btn-primary btn-sm" ></i>
+                            </a>
                           </td>
 
 
@@ -95,7 +97,7 @@
                   </div>
 
                   <div>
-                    <app-pager-controls [pager]="pagerService.pager" (pageSetter)="pagerService.setPage($event)">
+                    <app-pager-controls [pager]="pagerService?.pager" (pageSetter)="pagerService.setPage($event)">
                     </app-pager-controls>
                   </div>
 

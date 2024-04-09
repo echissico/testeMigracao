@@ -1,16 +1,15 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AssignConformanceComponent } from './assign-conformance/assign-conformance.component';
-import { ListConformanceEligibleComponent } from './list-conformance-eligible/list-conformance-eligible.component';
-import { ListConformancesComponent } from './list-conformances/list-conformances.component';
+import { ListConformanceComponent } from './list-conformance/list-conformance.component';
 
 const routes: Routes = [
   {
     path: '',
     children: [
       {
-        path: 'list-conformance-eligible',
-        component: ListConformanceEligibleComponent,
+        path: 'list-conformance',
+        component: ListConformanceComponent,
       },
     ],
   },
@@ -23,15 +22,7 @@ const routes: Routes = [
       },
     ],
   },
-  {
-    path: '',
-    children: [
-      {
-        path: 'list-conformances',
-        component: ListConformancesComponent,
-      },
-    ],
-  },
+
 ];
 
 @NgModule({

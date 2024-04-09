@@ -24,14 +24,16 @@
     startDate: Date
     endDate: Date
     organicUnitService: OrganicUnitServiceModel
-    conformance: string
+    observation: string
+    conformanceType: string
     // conformance: ConformenceModel
 
   }
 
   export interface ConformenceModel {
     id: number
-
+    observation: string
+    conformanceType: string
 
   }
 

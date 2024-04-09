@@ -1,33 +1,18 @@
-import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-import { Observable } from 'rxjs';
 import { AuthService } from 'src/app/auth/auth.service';
-import { EnterpriseModel } from 'src/app/enterprise/enterprise.model';
-import { EnterpriseService } from 'src/app/enterprise/enterprise.service';
 import { ParameterizeModel } from 'src/app/organic-unit-service/organic-unit-servece.model';
 import { OrganicUnitService } from 'src/app/organic-unit-service/organic-unit-service.service';
-import {
-  CodeDescriptionModel,
-  TerritoryModel,
-} from 'src/app/shared/models/shared.model';
 import { PagerService } from 'src/app/shared/pager/pager.service';
-import { LookupService } from 'src/app/shared/services/lookup.service';
-import { TerritoryService } from 'src/app/shared/services/territory.service';
 import { Principal } from 'src/app/user/user.model';
 
-declare interface DataTable {
-  headerRow: string[];
-  footerRow: string[];
-  dataRows: string[][];
-}
-
 @Component({
-  selector: 'app-list-conformance-eligible',
-  templateUrl: './list-conformance-eligible.component.html',
+  selector: 'app-list-conformance',
+  templateUrl: './list-conformance.component.html',
+  styleUrls: ['./list-conformance.component.css']
 })
-export class ListConformanceEligibleComponent implements OnInit {
+export class ListConformanceComponent {
 
   principal = {} as Principal;
   nuit: number = null
@@ -50,12 +35,11 @@ export class ListConformanceEligibleComponent implements OnInit {
   ngOnInit(): void {
     this.principal = this.authService.getPrincipal()
     this.pagerService.pagedItems = []
-    this.organicUnitService.getConformancePending().subscribe(
+    this.organicUnitService.getConformancePending(this.principal?.organicUnit?.code).subscribe(
       (response)=>{
         this.parameterizeServices = response
         this.pagerService.setItems(response)
-        console.log(this.pagerService.allItems);
-
+        console.log(this.pagerService?.allItems);
       }
     )
   }

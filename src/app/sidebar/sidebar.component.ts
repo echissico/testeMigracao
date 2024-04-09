@@ -139,26 +139,7 @@ export const ROUTES: RouteInfo[] = [
     icontype: 'nc-icon nc-single-copy-04',
     roles: [201],
   },
-  {
-    path: 'conformance',
-    title: 'Conformidade',
-    type: 'sub',
-    collapse: 'conformance',
-    icontype: 'nc-icon nc-check-2',
-    roles: [202],
-    children: [
-      {
-        path: 'list-conformance-eligible',
-        title: 'atribuir',
-        ab: 'RT',
-      },
-      // {
-      //   path: 'list-conformances',
-      //   title: 'consultar',
-      //   ab: 'RT',
-      // },
-    ],
-  },
+
   {
     path: 'report',
     title: 'Gestão de informação ',
@@ -314,13 +295,14 @@ export const ROUTES: RouteInfo[] = [
   roles: [1],
   children: [
     {
-      path: 'list-conformance-eligible',
+      path: 'list-conformance',
       title: 'atribuir',
       ab: 'RT',
     },
 
   ],
 },
+
 
 //-------------------------
 

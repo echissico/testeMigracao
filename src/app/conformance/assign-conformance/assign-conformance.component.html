@@ -1,0 +1,63 @@
+<div class="main-content">
+  <div class="card">
+    <div class="card-body">
+
+
+      <fieldset class="form-control">
+        <legend style="color: rgb(92, 95, 92);">Parametrizar Serviço</legend>
+
+        <div class="row">
+          <div class="col-md-12">
+            <label class="form-label">Serviço </label>
+            <div class="form-control" disabled>{{parameterize?.organicUnitService?.description}}</div>
+          </div>
+
+          <div class="col-md-8">
+            <label class="form-label mt-2">Validade do Serviço</label>
+            <div class="row">
+              <div class="col-md-6">
+                <small class="text-muted form-label">Data Início</small>
+                <div class="form-control" disabled>{{parameterize?.startDate}}</div>
+              </div>
+              <div class="col-md-6">
+                <small class="text-muted form-label">Data Fim</small>
+                <div class="form-control" disabled>{{parameterize?.endDate}}</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 pt-3">
+            <label class="form-label mt-2">Taxa </label>
+            <div class="form-control" disabled>{{parameterize?.amount}}</div>
+          </div>
+
+          <div class="col-md-12">
+            <label class="form-label">Parecer </label>
+            <select name="docType" class="form-control" name="parecer" placeHolder="Selecione" [(ngModel)]="parameterize.conformanceType" >
+              <option [ngValue]="'PENDING'">Selecione</option>
+              <option class="text-success" [ngValue]="'APPROVED'">Favorável</option>
+              <option class="text-danger" [ngValue]="'REJECTED'">Não Favorável</option>
+            </select>
+          </div>
+
+          <div class="col-md-12 form-group" *ngIf="parameterize.conformanceType!='PENDING'">
+            <label class="form-label mt-2">Motivo do parecer</label>
+            <textarea class="form-control" name="commet" placeholder="Motivos do parecer..." rows="3"></textarea>
+          </div>
+        </div>
+
+        <div class="row" *ngIf="parameterize.conformanceType!='PENDING'">
+          <div class="col-md-2">
+            <button  type="button" class="btn btn" (click)="onSubmit()">Adicionar</button>
+          </div>
+        </div>
+
+        <br>
+
+
+
+
+      </fieldset>
+      <br>
+    </div>
+  </div>
+</div>
