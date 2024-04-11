@@ -28,9 +28,8 @@ export class ListParameterizeServiceComponent {
   ) { }
 
   ngOnInit() {
-    this.spinner.show();
     this.principal = this.authService.getPrincipal();
-    this.organicUnitService.getAllParameterization().subscribe((response) => {
+    this.organicUnitService.getAllByOrganic(this.principal?.organicUnit?.code).subscribe((response) => {
       this.parameterizes = response
     });
 

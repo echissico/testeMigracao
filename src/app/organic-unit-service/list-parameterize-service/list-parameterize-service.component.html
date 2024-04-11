@@ -27,7 +27,7 @@
                 <td *ngIf="p.conformanceType=='REJECTED'" class="text-danger "> Rejeitado</td>
                 <td class="m-0">
                   <a class="btn btn-info btn-sm mr-1" title="Ver detalhes">Consultar</a>
-                  <a class="btn btn-dark btn-sm" title="Ver detalhes">Editar</a>
+                  <a *ngIf="p.conformanceType=='PENDING'" class="btn btn-dark btn-sm" title="Ver detalhes">Editar</a>
                 </td>
               </tr>
             </tbody>

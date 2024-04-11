@@ -52,6 +52,19 @@ export class AssignConformanceComponent implements OnInit {
   }
 
   onSubmit() {
+    this.organicUnitService.create( this.parameterize).subscribe(
+      (response)=>{
+        if(response){
+          this.toastrService.success("Operação realizada com sucesso")
+          this.router.navigate(['admin/conformance/list-conformance'])
+        }
+      },
+      (error)=>{
+        this.toastrService.error("erro")
+        console.log(error);
+
+      }
+    )
 
   }
 

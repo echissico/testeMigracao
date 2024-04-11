@@ -1,6 +1,0 @@
-
-server:
-  port: ${PORT:4200}
-  
-mrnt:
-  api-url: http://localhost:8071

@@ -41,7 +41,7 @@
 
           <div class="col-md-12 form-group" *ngIf="parameterize.conformanceType!='PENDING'">
             <label class="form-label mt-2">Motivo do parecer</label>
-            <textarea class="form-control" name="commet" placeholder="Motivos do parecer..." rows="3"></textarea>
+            <textarea type="text" class="form-control" name="observation" placeholder="Motivos do parecer..." rows="3" [(ngModel)]="parameterize.observation" ></textarea>
           </div>
         </div>
 
@@ -50,12 +50,7 @@
             <button  type="button" class="btn btn" (click)="onSubmit()">Adicionar</button>
           </div>
         </div>
-
         <br>
-
-
-
-
       </fieldset>
       <br>
     </div>

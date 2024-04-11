@@ -72,6 +72,10 @@ export class OrganicUnitService {
     return this.http.get<ParameterizeModel[]>(`${this.url}/disponivel`);
   }
 
+  getAllByOrganic(organic: string): Observable<ParameterizeModel[]> {
+    this.url = this.config.getUrl(this.parameterizationResourceUrl);
+    return this.http.get<ParameterizeModel[]>(`${this.url}/all/${organic}`);
+  }
 
   getByConforme(conformance: string): Observable<ParameterizeModel[]> {
     this.url = this.config.getUrl(this.parameterizationResourceUrl);
