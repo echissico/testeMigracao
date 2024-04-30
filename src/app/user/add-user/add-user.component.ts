@@ -26,6 +26,7 @@ export class AddUserComponent implements OnInit {
 
   public nuits = {} as any;
   showNuit: any;
+  showNuitSurnane: any;
 
   constructor(
     private userService: UserService,
@@ -42,22 +43,18 @@ export class AddUserComponent implements OnInit {
     this.accessLevels = this.userService.getAccessLevels();
 
     this.userForm = new FormGroup({
-      username: new FormControl(null, [
-        Validators.required,
-        this.validationService.invalidNuit,
-      ]),
+      username: new FormControl(null, [Validators.required, this.validationService.invalidNuit, ]),
+      surname: new FormControl(null, [Validators.required ]),
       name: new FormControl(this.nuits.entityName, Validators.required),
       email: new FormControl(null, [Validators.required, Validators.email]),
       phone: new FormControl(null),
+      userType: new FormControl('null', Validators.required),
       roleCode: new FormControl(null, Validators.required),
       accessLevel: new FormControl(null, Validators.required),
       provinceId: new FormControl({ value: null, disabled: true }),
     });
 
-    this.subscription = this.userForm
-      .get('accessLevel')
-      .valueChanges.pipe(
-        tap((accessLevel: string) => {
+    this.subscription = this.userForm.get('accessLevel').valueChanges.pipe(tap((accessLevel: string) => {
           if (accessLevel === 'PROVINCIAL') {
             this.userForm.get('provinceId').enable();
             this.userForm.get('provinceId').setValidators(Validators.required);
@@ -120,20 +117,30 @@ export class AddUserComponent implements OnInit {
 
         if(this.nuits.normalizedName == null){
           // this.showNuit = this.nuits.names;
-          this.showNuit = this.nuits.names + " " + this.nuits.surname;
+          this.showNuit = this.nuits.names
+          this.showNuitSurnane = this.nuits.surname;
           this.userForm.get('name').setValue(this.showNuit);
+          this.userForm.get('surname').setValue(this.showNuitSurnane);
         }
 
         if(this.nuits.names == null){
           this.showNuit = this.nuits.normalizedName;
+          this.showNuitSurnane = this.nuits.surname;
           this.userForm.get('name').setValue(this.showNuit);
+          this.userForm.get('surname').setValue(this.showNuitSurnane);
         }
 
           console.log(res)
         },
         (error) => console.log(error)
       );
-    } 
+    }
+  }
+
+
+  teste(){
+    console.log( this.userForm.value.userType);
+
   }
 
 }

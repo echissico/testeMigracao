@@ -227,7 +227,7 @@ export const ROUTES: RouteInfo[] = [
     collapse: 'users',
     type: 'sub',
     icontype: 'nc-icon nc-badge',
-    roles: [200],
+    roles: [200, 3],
     children: [
       {
         path: 'add-user',
