@@ -44,7 +44,7 @@
               </p>
             </div>
           </div>
-          <div class="row" *ngIf="userForm.value.userType != 'null'">
+          <div class="row" *ngIf="userForm.value.userType != 'null' && userForm.value.userType != 'PRIVATE'">
             <div class="form-group col-md-6">
               <label for="nuit">Codigo de Orgânica</label>
               <input type="text" id="organiccode" class="form-control" maxlength="9" disabled/>
