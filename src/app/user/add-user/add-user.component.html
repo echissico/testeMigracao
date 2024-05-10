@@ -8,7 +8,7 @@
         <fieldset>
 
           <div class="row">
-            <div class="form-group col-md-6">
+            <!-- <div class="form-group col-md-6">
               <label for="roleCode">Tipo de Utilizador</label>
               <select class="form-control" id="userType" required  formControlName="userType" (click)="teste()">
                 <option [defaultSelected]=true value="null">Selecione</option>
@@ -18,63 +18,62 @@
               <p *ngIf="onValidate('userType')" class="error-message">
                 {{ getErrorMessages("userType") }}
               </p>
-            </div>
-            <div class="form-group col-md-6" *ngIf="userForm.value.userType != 'null'">
+            </div> -->
+
+          </div>
+
+          <div class="row" >
+            <div class="form-group col-md-4" >
               <label for="nuit">NUIT</label>
-              <input type="text" id="username" class="form-control" formControlName="username" maxlength="9" (keyup)="onNuitChange($event)" />
+              <input type="text" id="username" class="form-control" name="username" maxlength="9" (keyup)="onNuitChange($event)" />
               <p *ngIf="onValidate('username')" class="error-message">
                 {{ getErrorMessages("username") }}
               </p>
             </div>
-          </div>
-
-          <div class="row" *ngIf="userForm.value.userType != 'null'">
-            <div class="form-group col-md-6">
+            <div class="form-group col-md-4"*ngIf="showEmployee">
               <label for="name">Nome</label>
-              <input type="text" id="name" class="form-control" maxlength="64" placeholder="{{this.showNuit}}" disabled/>
+              <input type="text" id="name" class="form-control" name="name" formControlName="name"  maxlength="64" />
               <p *ngIf="onValidate('name')" class="error-message">
                 {{ getErrorMessages("name") }}
               </p>
             </div>
-            <div class="form-group col-md-6">
+            <div class="form-group col-md-4"*ngIf="showEmployee">
               <label for="name">Apelido</label>
-              <input type="text" id="surname" class="form-control" maxlength="64" placeholder="{{this.showNuitSurnane}}" disabled/>
+              <input type="text" id="surname" class="form-control" formControlName="surname" maxlength="64" name="name"/>
               <p *ngIf="onValidate('surname')" class="error-message">
                 {{ getErrorMessages("surname") }}
               </p>
             </div>
           </div>
-          <div class="row" *ngIf="userForm.value.userType != 'null' && userForm.value.userType != 'PRIVATE'">
-            <div class="form-group col-md-6">
+          <div class="row">
+            <div class="form-group col-md-4"*ngIf="showEmployee">
               <label for="nuit">Codigo de Orgânica</label>
-              <input type="text" id="organiccode" class="form-control" maxlength="9" disabled/>
+              <input type="text" id="organicCode" class="form-control" formControlName="organicCode" maxlength="9" />
             </div>
-            <div class="form-group col-md-6">
+            <div class="form-group col-md-8"*ngIf="showEmployee">
               <label for="name">Descrição de Orgânica</label>
-              <input type="text" id="organicdescription" class="form-control" maxlength="64" disabled/>
+              <input type="text" id="organicDescription" class="form-control" formControlName="organicDescription" maxlength="64" />
             </div>
           </div>
-          <div class="row" *ngIf="userForm.value.userType != 'null'">
-            <div class="form-group col-md-6">
+          <div class="row" >
+            <div class="form-group col-md-4"*ngIf="showEmployee">
               <label for="email">Email</label>
               <input type="email" id="email" class="form-control" formControlName="email" maxlength="64" />
               <p *ngIf="onValidate('email')" class="error-message">
                 {{ getErrorMessages("email") }}
               </p>
             </div>
-            <div class="form-group col-md-6">
+            <div class="form-group col-md-4"*ngIf="showEmployee">
               <label for="phone">Telefone</label>
-              <input type="text" id="phone" class="form-control" formControlName="phone" maxlength="64" />
+              <input type="text" id="phone" class="form-control" formControlName="phone" maxlength="64"/>
               <p *ngIf="onValidate('phone')" class="error-message">
                 {{ getErrorMessages("phone") }}
               </p>
             </div>
-          </div>
-          <div class="row" *ngIf="userForm.value.userType != 'null'">
-            <div class="form-group col-md-6">
+            <div class="form-group col-md-4"*ngIf="showEmployee">
               <label for="roleCode">Perfil</label>
               <select class="form-control" id="roleCode" required  formControlName="roleCode">
-                <option></option>
+                <option [defaultSelected]=true value="null">Selecione</option>
                 <option *ngFor="let role of roles | async" [value]="role.code">
                   {{ role.description }}
                 </option>
@@ -83,6 +82,9 @@
                 {{ getErrorMessages("roleCode") }}
               </p>
             </div>
+          </div>
+          <div class="row" >
+
             <!-- <div class="form-group col-md-6">
               <label for="inputPassword4">Nível de acesso</label>
               <select class="form-control" id="accessLevel" required formControlName="accessLevel">
@@ -100,7 +102,7 @@
         </fieldset>
       </div>
 
-      <div class="card-footer mb-3" *ngIf="userForm.value.userType != 'null'">
+      <div class="card-footer mb-3" *ngIf="showEmployee">
         <button type="submit" class="btn btn-success btn-fill mr-1">
           Salvar
         </button>

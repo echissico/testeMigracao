@@ -50,6 +50,13 @@ export interface ProfileModel {
   type: string
 }
 
+export interface EmployeeModel {
+  fullName: string
+  organicCode: string
+  organicDescription: string
+  nuit: number
+}
+
 // export interface OrganicUnitModel {
 //   id: number
 //   code: string

@@ -25,6 +25,7 @@ export class AddUserComponent implements OnInit {
   subscription: Subscription;
 
   public nuits = {} as any;
+  showEmployee: boolean = false
   showNuit: any;
   showNuitSurnane: any;
 
@@ -33,7 +34,6 @@ export class AddUserComponent implements OnInit {
     private router: Router,
     private toastsService: ToastrService,
     private territoryService: TerritoryService,
-    private nuitService: NuitService,
     private validationService: ValidationService
   ) {}
 
@@ -45,27 +45,21 @@ export class AddUserComponent implements OnInit {
     this.userForm = new FormGroup({
       username: new FormControl(null, [Validators.required, this.validationService.invalidNuit, ]),
       surname: new FormControl(null, [Validators.required ]),
-      name: new FormControl(this.nuits.entityName, Validators.required),
+      name: new FormControl(null, Validators.required),
+      organicCode: new FormControl(null, [Validators.required]),
+      organicDescription: new FormControl(null, [Validators.required ]),
       email: new FormControl(null, [Validators.required, Validators.email]),
-      phone: new FormControl(null),
+      phone: new FormControl(null,Validators.required),
       userType: new FormControl('null', Validators.required),
       roleCode: new FormControl(null, Validators.required),
       accessLevel: new FormControl(null, Validators.required),
       provinceId: new FormControl({ value: null, disabled: true }),
     });
+    this.userForm.controls['name'].disable();
+    this.userForm.controls['surname'].disable();
+    this.userForm.controls['organicCode'].disable();
+    this.userForm.controls['organicDescription'].disable();
 
-    this.subscription = this.userForm.get('accessLevel').valueChanges.pipe(tap((accessLevel: string) => {
-          if (accessLevel === 'PROVINCIAL') {
-            this.userForm.get('provinceId').enable();
-            this.userForm.get('provinceId').setValidators(Validators.required);
-          } else {
-            this.userForm.get('provinceId').clearValidators();
-            this.userForm.get('provinceId').disable();
-          }
-          this.userForm.get('provinceId').updateValueAndValidity();
-        })
-      )
-      .subscribe();
   }
 
   onValidate(field: string) {
@@ -110,29 +104,27 @@ export class AddUserComponent implements OnInit {
     const regex = new RegExp('^[0-9]{9}$');
     const nuit = event.target.value.trim();
     if (regex.test(nuit)) {
-      this.nuitService.getNuit(nuit).subscribe(
+      this.userService.getEmployee(nuit).subscribe(
          (res) => {
-         this.nuits = res;
-        //   this.userForm.get('name').setValue(this.nuits.entityName);
+          if(res){
+            const parts = res?.fullName.split(" ");
+            const lastName = parts.pop()
+            const firstName = parts.join(" ")
 
-        if(this.nuits.normalizedName == null){
-          // this.showNuit = this.nuits.names;
-          this.showNuit = this.nuits.names
-          this.showNuitSurnane = this.nuits.surname;
-          this.userForm.get('name').setValue(this.showNuit);
-          this.userForm.get('surname').setValue(this.showNuitSurnane);
-        }
+            this.userForm.get('name').setValue(firstName);
+            this.userForm.get('surname').setValue(lastName);
+            this.userForm.get('organicCode').setValue(res.organicCode);
+            this.userForm.get('organicDescription').setValue(res.organicDescription);
+            this.showEmployee = true
+          }else{
+            this.showEmployee = false
+          }
 
-        if(this.nuits.names == null){
-          this.showNuit = this.nuits.normalizedName;
-          this.showNuitSurnane = this.nuits.surname;
-          this.userForm.get('name').setValue(this.showNuit);
-          this.userForm.get('surname').setValue(this.showNuitSurnane);
-        }
-
-          console.log(res)
         },
-        (error) => console.log(error)
+        (error) => {
+          console.log(error)
+          this.showEmployee = false
+        }
       );
     }
   }

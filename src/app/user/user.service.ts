@@ -3,7 +3,7 @@ import { ConfigService } from './../core/config.service';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Injectable } from '@angular/core';
-import { PasswordDTO, UserModel, UserRecovery } from './user.model';
+import { EmployeeModel, PasswordDTO, UserModel, UserRecovery } from './user.model';
 import { CodeDescriptionModel } from '../shared/models/shared.model';
 
 @Injectable({
@@ -64,4 +64,10 @@ export class UserService {
   getAccessLevels(): Observable<string[]> {
     return this.http.get<string[]>(`${this.url}/access-levels`);
   }
+
+  getEmployee(nuit: number): Observable<EmployeeModel> {
+    return this.http.get<EmployeeModel>
+    (`${this.config.getUrl("/ecaf")}/validate/${nuit}`);
+  }
+
 }
