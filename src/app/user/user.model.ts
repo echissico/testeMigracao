@@ -17,12 +17,11 @@ export interface Principal {
 }
 
 export interface UserModel extends Principal {
-  id?: any;
+  id?: number;
   roleDescription?: string;
   provinceName?: string;
   enabled?: boolean;
   inactivationReason?: string;
-  phone: any;
 }
 
 export interface UserRecovery extends Principal {

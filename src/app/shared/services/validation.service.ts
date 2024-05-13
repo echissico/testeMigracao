@@ -9,7 +9,7 @@ import { NuitService } from 'src/app/statistical-information/services/nuit.servi
 export class ValidationService {
   constructor(
     private nuitService: NuitService,
-    
+
   ) {}
   invalidNuit(control: FormControl): { [s: string]: boolean } {
 
@@ -27,7 +27,7 @@ export class ValidationService {
 
   invalidMail(){
 
-    
+
   }
 
   relatedDate(control: FormControl): { [s: string]: boolean } {
@@ -79,5 +79,9 @@ export class ValidationService {
       return message;
     }
     return null;
+  }
+
+  checkSplittable(str: string, token: any){
+        return (str || '').split(token).length > 1;
   }
 }

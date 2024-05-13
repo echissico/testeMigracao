@@ -232,12 +232,12 @@ export const ROUTES: RouteInfo[] = [
       {
         path: 'add-user',
         title: 'Adicionar',
-        ab: 'RI',
+        ab: 'AU',
       },
       {
         path: 'list-users',
-        title: 'Consultar',
-        ab: 'RI',
+        title: 'Manter',
+        ab: 'MU',
       },
     ],
   },
