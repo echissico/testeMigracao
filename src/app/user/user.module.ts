@@ -9,17 +9,18 @@ import { UserRoutingModule } from './user-routing.module';
 import { InactivateUserComponent } from './inactivate-user/inactivate-user.component';
 import { ChangePasswordComponent } from './change-password/change-password.component';
 import { ActivateUserComponent } from './activate-user/activate-user.component';
+import { SharedModule } from "../shared/shared.module";
 
 @NgModule({
-  declarations: [
-    AddUserComponent,
-    EditUserComponent,
-    ListUsersComponent,
-    UserProfileComponent,
-    InactivateUserComponent,
-    ChangePasswordComponent,
-    ActivateUserComponent,
-  ],
-  imports: [CommonModule, ReactiveFormsModule, UserRoutingModule],
+    declarations: [
+        AddUserComponent,
+        EditUserComponent,
+        ListUsersComponent,
+        UserProfileComponent,
+        InactivateUserComponent,
+        ChangePasswordComponent,
+        ActivateUserComponent,
+    ],
+    imports: [CommonModule, ReactiveFormsModule, UserRoutingModule]
 })
 export class UserModule {}

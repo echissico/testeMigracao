@@ -10,22 +10,12 @@ import { ActivateUserComponent } from './activate-user/activate-user.component';
 
 const routes: Routes = [
   {
-    path: '',
-    children: [
-      {
-        path: 'add-user',
-        component: AddUserComponent,
-      },
-    ],
+    path: 'add-user',
+    component: AddUserComponent,
   },
   {
-    path: '',
-    children: [
-      {
-        path: 'list-users',
-        component: ListUsersComponent,
-      },
-    ],
+    path: 'list-users',
+    component: ListUsersComponent,
   },
   {
     path: '',

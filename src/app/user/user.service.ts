@@ -57,6 +57,10 @@ export class UserService {
     return this.http.get<UserModel>(`${this.url}/email/${email}`);
   }
 
+  getAllByOrganic(organicCode: string): Observable<UserModel[]> {
+    return this.http.get<UserModel[]>(`${this.url}/organic/${organicCode}`);
+  }
+
   getRoles(): Observable<CodeDescriptionModel[]> {
     return this.http.get<CodeDescriptionModel[]>(`${this.url}/roles`);
   }
@@ -68,6 +72,10 @@ export class UserService {
   getEmployee(nuit: number): Observable<EmployeeModel> {
     return this.http.get<EmployeeModel>
     (`${this.config.getUrl("/ecaf")}/validate/${nuit}`);
+  }
+
+  getAllByNameAndUsernameAndOrganicUnit(name: string, username: string, organicCode: string, organicDescription: string): Observable<UserModel[]> {
+    return this.http.get<UserModel[]>(`${this.url}/${name}/${username}/${organicCode}/${organicDescription}`);
   }
 
 }

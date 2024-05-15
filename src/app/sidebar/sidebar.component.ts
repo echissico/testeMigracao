@@ -185,17 +185,12 @@ export const ROUTES: RouteInfo[] = [
         path: 'list-enterprise-statistical-information',
         title: 'Registar Info Estatistica',
         ab: 'RI',
-      },/*{
-        path: 'register-general-information',
-        title: 'Registar informações gerais',
-        ab: 'RI',
-      },*/
+      },
       {
         path: 'list-genaral-information',
         title: 'Consultar informações gerais',
         ab: 'CI',
       },
-      // { path: 'register-Revenue', title: 'Registar Receita', ab: 'RC' },
       { path: 'list-Revenue', title: 'Consultar Receitas', ab: 'CR' },
     ],
   },
@@ -216,7 +211,6 @@ export const ROUTES: RouteInfo[] = [
         ab: 'CI',
       },
       { path: 'room-type', title: 'Tipo de Quartos', ab: 'CI' },
-     // { path: 'service-type', title: 'Tipo de Serviços', ab: 'CI' },
       { path: 'carrer', title: 'Tipo de Carreira', ab: 'CI' },
     ],
   },
@@ -229,17 +223,9 @@ export const ROUTES: RouteInfo[] = [
     icontype: 'nc-icon nc-badge',
     roles: [200, 3],
     children: [
-      {
-        path: 'add-user',
-        title: 'Adicionar',
-        ab: 'AU',
-      },
-      {
-        path: 'list-users',
-        title: 'Manter',
-        ab: 'MU',
-      },
-    ],
+      { path: 'add-user', title: 'Adicionar', ab: 'AU'},
+      { path: 'list-users', title: 'Manter', ab: 'MU'}
+    ]
   },
 
 // --------------------------

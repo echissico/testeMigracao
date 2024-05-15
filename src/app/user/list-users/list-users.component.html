@@ -4,54 +4,72 @@
       <h4 class="card-title">Consultar utilizadores</h4>
     </div>
     <div class="card-body">
-      <table
-        class="table table-striped table-bordered"
-        cellspacing="0"
-        width="100%"
-      >
-        <thead>
-          <tr>
-            <th>NUIT</th>
-            <th>Nome</th>
-            <th>Email</th>
-            <th>Telefone</th>
-            <th>Perfil</th>
-            <th>Nível de Acesso</th>
-            <th>Acção</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let user of users">
-            <td>{{ user.username }}</td>
-            <td>{{ user.name }}</td>
-            <td>{{ user.email }}</td>
-            <td>{{ user.phone }}</td>
-            <td>{{ user.roleDescription }}</td>
-            <td>{{ user.accessLevel }}</td>
-            <td class="text-right">
-              <a
-                routerLink="/admin/users/edit-user/{{ user.username }}"
-                class="btn btn-sm"
-                title="Ver detalhes"
-                >Actualizar</a
-              >
-              <a *ngIf="user.enabled==true"
-                routerLink="/admin/users/inactivate-user/{{ user.username }}"
-                class="btn btn-danger btn-sm"
-                title="Editar"
-                >Inactivar</a
-              >
 
-              <a *ngIf="user.enabled==false" 
-                routerLink="/admin/users/activate-user/{{ user.username }}"
-                class="btn btn-success btn-sm"
-                title="Editar"
-                >activar</a
-              >
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <fieldset class="form-control mt-3">
+        <legend class="inner">Pesquisar Utilizador</legend>
+        <form  [formGroup]="userForm" (ngSubmit)="searchUser()">
+          <div class="form-row">
+            <div class="form-group col-md-3">
+              <label for="name">Nome Completo</label>
+              <input type="text" class="form-control" id="name" formControlName="name"/>
+            </div>
+            <div class="form-group col-md-2">
+              <label for="username">NUIT</label>
+              <input type="text" class="form-control" id="username" formControlName="username" maxlength="9"/>
+            </div>
+            <div class="form-group col-md-2">
+              <label for="organicCode">Código da Orgânica</label>
+              <input type="text" class="form-control" id="organicCode" formControlName="organicCode"/>
+            </div>
+            <div class="form-group col-md-3">
+              <label for="organicDescription">Descrição da Orgânica</label>
+              <input class="form-control" id="organicDescription" formControlName="organicDescription" />
+            </div>
+            <div class="form-group col-md-2 ">
+              <button type="submit" class="btn btn-secondary mt-4">
+                Pesquisar
+              </button>
+            </div>
+          </div>
+        </form>
+      </fieldset>
+
+    <table id="datatable" class="table table-striped table-bordered mt-3" cellspacing="0" width="100%">
+      <thead>
+        <tr>
+          <th>NOME COMPLETO</th>
+          <th>NUIT</th>
+          <th>CÓDIGO DA ORGÂNICA</th>
+          <th>DESCRIÇÃO DA ORGÂNICA</th>
+          <th>PERFIL</th>
+          <th></th>
+          <th></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let u of users">
+          <td>{{ u.name }}</td>
+          <td>{{ u.username }}</td>
+          <td>{{ u.organicUnit?.code }}</td>
+          <td>{{ u.organicUnit?.description }}</td>
+          <td>{{ u.profile?.description }}</td>
+          <td class="text-right">
+            <button type="button"  title="Click para detalhes"
+              class="btn btn-primary btn-sm mr-1">
+              <i class="fa fa-bars"></i>
+            </button>
+            <button type="button" title="Click para editar"
+              class="btn btn-warning btn-sm">
+              <i class="fa fa-edit"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+
+
     </div>
   </div>
 </div>

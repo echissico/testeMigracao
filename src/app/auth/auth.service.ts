@@ -1,6 +1,6 @@
 import { Router } from '@angular/router';
 import { ConfigService } from './../core/config.service';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Injectable } from '@angular/core';
 import { JwtHelperService } from '@auth0/angular-jwt';
@@ -24,7 +24,11 @@ export class AuthService {
   }
 
   login(dto: LoginRequestDTO): Observable<any> {
-    return this.http.post(`${this.url}/login`, dto);
+    const headers =  {
+        headers : new HttpHeaders({"Content-Type": "application/x-www-form-urlencoded"}),
+        observe: 'response'
+    }
+    return this.http.post(`${this.url}/login`, dto,);
   }
 
   isAuthenticated() {

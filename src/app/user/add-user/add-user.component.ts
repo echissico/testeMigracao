@@ -19,6 +19,7 @@ import { ProfileService } from 'src/app/shared/services/profile.service';
 @Component({
   selector: 'app-add-user',
   templateUrl: './add-user.component.html',
+  styleUrls: ['./add-user.component.css']
 })
 export class AddUserComponent implements OnInit {
   userForm: FormGroup;
@@ -44,9 +45,9 @@ export class AddUserComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.provinces = this.territoryService.getProvinces();
-    this.roles = this.userService.getRoles();
-    this.accessLevels = this.userService.getAccessLevels();
+    // this.provinces = this.territoryService.getProvinces();
+    // this.roles = this.userService.getRoles();
+    // this.accessLevels = this.userService.getAccessLevels();
 
     this.profileService.getAll().subscribe(
       (response)=>{
@@ -55,6 +56,11 @@ export class AddUserComponent implements OnInit {
       (error)=>{this.toastsService.error(error)}
     )
 
+   this.onInitForm()
+
+  }
+
+  onInitForm(){
     this.userForm = new FormGroup({
       username: new FormControl(null, [Validators.required, this.validationService.invalidNuit, ]),
       surname: new FormControl(null, [Validators.required ]),
@@ -63,8 +69,7 @@ export class AddUserComponent implements OnInit {
       organicDescription: new FormControl(null, [Validators.required ]),
       email: new FormControl(null, [Validators.required, Validators.email]),
       phone: new FormControl(null,Validators.required),
-      // userType: new FormControl('null', Validators.required),
-      profileId: new FormControl('null', [Validators.required]),
+      profileId: new FormControl(null, [Validators.required]),
       // accessLevel: new FormControl(null, Validators.required),
       // provinceId: new FormControl({ value: null, disabled: true }),
     });
@@ -72,7 +77,6 @@ export class AddUserComponent implements OnInit {
     this.userForm.controls['surname'].disable();
     this.userForm.controls['organicCode'].disable();
     this.userForm.controls['organicDescription'].disable();
-
   }
 
   onValidate(field: string) {
@@ -120,7 +124,7 @@ export class AddUserComponent implements OnInit {
           this.userForm.reset()
           this.toastsService.success('Conta criada com sucesso');
         },
-        error: (error) => {},
+        error: (error) => {this.toastsService.error(error)},
       });
   }
 
