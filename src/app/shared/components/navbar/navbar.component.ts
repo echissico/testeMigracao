@@ -177,6 +177,12 @@ export class NavbarComponent implements OnInit {
     ]);
   }
 
+  onChangePassword() {
+    this.router.navigate([
+      `admin/users/change-password/${this.principal.username}`,
+    ]);
+  }
+
   onLogout() {
     this.authService.logout();
   }

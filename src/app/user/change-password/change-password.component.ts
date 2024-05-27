@@ -1,5 +1,6 @@
+import { invalid } from '@angular/compiler/src/render3/view/util';
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { Observable, Subscription } from 'rxjs';
@@ -11,7 +12,7 @@ import {
 } from 'src/app/shared/models/shared.model';
 import { TerritoryService } from 'src/app/shared/services/territory.service';
 import { ValidationService } from 'src/app/shared/services/validation.service';
-import { PasswordDTO, Principal, UserModel } from '../user.model';
+import { PasswordCheckStrength, PasswordDTO, Principal, UserModel } from '../user.model';
 import { UserService } from '../user.service';
 
 
@@ -31,6 +32,8 @@ export class ChangePasswordComponent implements OnInit {
   principal: Principal;
   passwordChange: PasswordDTO;
 
+
+
   constructor(
     private authService: AuthService,
     private userService: UserService,
@@ -38,43 +41,66 @@ export class ChangePasswordComponent implements OnInit {
     private toastsService: ToastrService
   ) {}
 
-  // ngOnInit(): void {
-  //   this.userForm = new FormGroup({
-  //     oldPassword: new FormControl(null, Validators.required),
-  //     password: new FormControl(null, Validators.required),
-  //     passwordConfirm: new FormControl(null, [Validators.required]),
-  //   });
-  // }
 
   ngOnInit(): void {
-    // this.user.username = this.route.snapshot.params['username'];
     this.principal = this.authService.getPrincipal();
-
     this.userForm = new FormGroup({
       oldPassword: new FormControl(null, Validators.required),
-      password: new FormControl(null, Validators.required),
+      password: new FormControl(null, [Validators.required, Validators.pattern(/^(?=[^A-Z]*[A-Z])(?=[^a-z]*[a-z])(?=\D*\d).{8,}$/)]),
       passwordConfirm: new FormControl(null, [Validators.required]),
-    });
-
-    // console.log(this.principal.username, "AAA");
+    },
+    {
+      validators: this.matchValidator('password', 'passwordConfirm')
+    }
+  );
   }
 
   onSubmit() {
-    // console.log(this.userForm);
-    // this.toastsService.success('Entrou');
-    // this.passwordChange.username = this.principal.username;
-    // this.passwordChange.password = this.userForm.get('passwordConfirm').value;
     console.log(this.user);
     this.userService.changePassword({
-        oldPassword: null,
-        password: this.userForm.get('passwordConfirm').value,
+        newPassword: this.userForm.get('passwordConfirm').value,
+        password: this.userForm.get('oldPassword').value,
         username: this.principal.username,
     }).subscribe({
       next: (data) => {
         this.userForm.reset();
         this.toastsService.success('Senha alterada com sucesso');
       },
-      error: (error) => {},
+      error: (error) => {
+        this.toastsService.error(error)
+      },
     });
   }
+
+
+
+  onValidate(field: string) {
+    return this.validationService.showValidationMessage(this.userForm, field);
+  }
+
+  getErrorMessages(field: string) {
+    return this.validationService.getErrorMessage(this.userForm, field);
+  }
+
+  matchValidator(controlName: string, matchingControlName: string): ValidatorFn {
+    return (abstractControl: AbstractControl) => {
+        const control = abstractControl.get(controlName);
+        const matchingControl = abstractControl.get(matchingControlName);
+
+        if (matchingControl!.errors && !matchingControl!.errors?.['confirmedValidator']) {
+            return null;
+        }
+
+        if (control!.value !== matchingControl!.value) {
+          const error = { confirmedValidator: 'Senha diferente da nova senha' };
+          matchingControl!.setErrors(error);
+          return error;
+        } else {
+          matchingControl!.setErrors(null);
+          return null;
+        }
+    }
+  }
+
+
 }

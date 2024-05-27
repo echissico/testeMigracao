@@ -23,7 +23,7 @@
                 <td>{{ p.amount }}</td>
                 <td>{{ p.endDate }}</td>
                 <td *ngIf="p.conformanceType=='APPROVED'" class="text-success "> Aprovado</td>
-                <td *ngIf="p.conformanceType=='PENDING'" class="text-warning "> Pendente</td>
+                <td *ngIf="p.conformanceType=='PENDING'" class="text-warning "> Conformidade Não Definida</td>
                 <td *ngIf="p.conformanceType=='REJECTED'" class="text-danger "> Rejeitado</td>
                 <td class="m-0">
                   <a class="btn btn-info btn-sm mr-1" title="Ver detalhes">Consultar</a>

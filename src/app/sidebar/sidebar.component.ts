@@ -231,7 +231,7 @@ export const ROUTES: RouteInfo[] = [
 // --------------------------
 {
   path: 'service',
-  title: 'Serviços',
+  title: 'Parametrização',
   type: 'sub',
   collapse: 'services',
   icontype: 'nc-icon nc-single-copy-04',
@@ -239,13 +239,23 @@ export const ROUTES: RouteInfo[] = [
   children: [
     {
       path: 'parametrizar',
-      title: 'Parametrizar',
+      title: 'Adicionar',
       ab: 'A',
     },
     {
       path: 'listar-parametrizar',
-      title: 'Listar',
+      title: 'Editar',
       ab: 'L',
+    },
+    {
+      path: 'activar-taxa',
+      title: 'Activar',
+      ab: 'AT',
+    },
+    {
+      path: 'inactivar-taxa',
+      title: 'Inactivar',
+      ab: 'IT',
     },
 
   ],

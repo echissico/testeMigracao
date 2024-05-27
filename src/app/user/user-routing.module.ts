@@ -5,62 +5,37 @@ import { ChangePasswordComponent } from './change-password/change-password.compo
 import { EditUserComponent } from './edit-user/edit-user.component';
 import { InactivateUserComponent } from './inactivate-user/inactivate-user.component';
 import { ListUsersComponent } from './list-users/list-users.component';
-import { UserProfileComponent } from './user-profile/user-profile.component';
 import { ActivateUserComponent } from './activate-user/activate-user.component';
+import { DetailUserComponent } from './detail-user/detail-user.component';
 
 const routes: Routes = [
   {
     path: 'add-user',
-    component: AddUserComponent,
+    component: AddUserComponent
   },
   {
     path: 'list-users',
-    component: ListUsersComponent,
+    component: ListUsersComponent
   },
   {
-    path: '',
-    children: [
-      {
-        path: 'edit-user/:username',
-        component: EditUserComponent,
-      },
-    ],
+    path: 'edit-user/:username',
+    component: EditUserComponent
   },
   {
-    path: '',
-    children: [
-      {
-        path: 'inactivate-user/:username',
-        component: InactivateUserComponent,
-      },
-    ],
+    path: 'inactivate-user/:username',
+    component: InactivateUserComponent
   },
   {
-    path: '',
-    children: [
-      {
-        path: 'activate-user/:username',
-        component: ActivateUserComponent,
-      },
-    ],
+    path: 'activate-user/:username',
+    component: ActivateUserComponent
   },
   {
-    path: '',
-    children: [
-      {
-        path: 'change-password/:username',
-        component: ChangePasswordComponent,
-      },
-    ],
+    path: 'change-password/:username',
+    component: ChangePasswordComponent
   },
   {
-    path: '',
-    children: [
-      {
-        path: 'user-profile/:username',
-        component: UserProfileComponent,
-      },
-    ],
+    path: 'detail-user/:username',
+    component: DetailUserComponent
   },
 ];
 

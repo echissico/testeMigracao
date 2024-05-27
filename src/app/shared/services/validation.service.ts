@@ -1,16 +1,20 @@
 import { invalid } from '@angular/compiler/src/render3/view/util';
 import { Injectable } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { AbstractControl, FormControl, FormGroup, ValidationErrors, ValidatorFn } from '@angular/forms';
 import { NuitService } from 'src/app/statistical-information/services/nuit.service';
+import { PasswordCheckStrength } from 'src/app/user/user.model';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ValidationService {
+
   constructor(
     private nuitService: NuitService,
 
   ) {}
+
+
   invalidNuit(control: FormControl): { [s: string]: boolean } {
 
     // this.nuitService.getNuit(128654798);
@@ -26,8 +30,6 @@ export class ValidationService {
   }
 
   invalidMail(){
-
-
   }
 
   relatedDate(control: FormControl): { [s: string]: boolean } {
@@ -58,6 +60,7 @@ export class ValidationService {
 
   getErrorMessage(form: FormGroup, field: string) {
     if (form.get(field).errors) {
+
       let message = 'Valor inválido';
 
       if (form.get(field).errors['required']) {
@@ -76,6 +79,14 @@ export class ValidationService {
         return 'A data de validade não pode ser igual ou inferior a data de emissão';
       }
 
+      if (form.get(field).errors['pattern']) {
+        return 'Senha Fraca';
+      }
+
+      if(form.get(field).errors['confirmedValidator']){
+        return 'Senha diferente da nova senha';
+      }
+
       return message;
     }
     return null;
@@ -84,4 +95,12 @@ export class ValidationService {
   checkSplittable(str: string, token: any){
         return (str || '').split(token).length > 1;
   }
+
+  confirmPasswordValidator(password1, password2: string): { [s: string]: boolean } {
+    return password1 === password2
+      ? null
+      : { PasswordNoMatch: true };
+  }
+
+
 }

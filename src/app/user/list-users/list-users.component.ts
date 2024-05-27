@@ -16,7 +16,7 @@ export class ListUsersComponent implements OnInit {
 
   users: UserModel[] = [];
   userForm: FormGroup;
-  principal: any;
+  principal: UserModel;
 
   constructor(
     private userService: UserService,
@@ -26,7 +26,8 @@ export class ListUsersComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.userService.getAllByOrganic(this.authService.getPrincipal().organicUnit?.code).subscribe((response) => {
+    this.principal = this.authService.getPrincipal();
+    this.userService.getAllByOrganic(this.principal?.organicUnit?.code).subscribe((response) => {
       this.users = response;
     });
     this.onInitForm()

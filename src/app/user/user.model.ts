@@ -17,6 +17,7 @@ export interface Principal {
 }
 
 export interface UserModel extends Principal {
+  newPassword?: string;
   id?: number;
   roleDescription?: string;
   provinceName?: string;
@@ -37,7 +38,7 @@ export interface LoginRequestDTO {
 }
 
 export interface PasswordDTO {
-  oldPassword: string;
+  newPassword: string;
   password: string;
   username: string;
 }
@@ -55,6 +56,14 @@ export interface EmployeeModel {
   organicDescription: string
   nuit: number
 }
+
+export const enum PasswordCheckStrength {
+  Short,
+  Common,
+  Weak,
+  Ok,
+  Strong,
+};
 
 // export interface OrganicUnitModel {
 //   id: number

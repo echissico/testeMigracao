@@ -19,6 +19,7 @@
   export interface ParameterizeModel {
     id: number
     code: string
+    description: string
 	  amount: number
     currency: string
     startDate: Date

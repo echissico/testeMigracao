@@ -55,11 +55,11 @@
           <td>{{ u.organicUnit?.description }}</td>
           <td>{{ u.profile?.description }}</td>
           <td class="text-right">
-            <button type="button"  title="Click para detalhes"
+            <button type="button"  title="Click para detalhes" routerLink="/admin/users/detail-user/{{ u.username}}"
               class="btn btn-primary btn-sm mr-1">
               <i class="fa fa-bars"></i>
             </button>
-            <button type="button" title="Click para editar"
+            <button type="button" title="Click para editar" routerLink="/admin/users/edit-user/{{ u.username }}"
               class="btn btn-warning btn-sm">
               <i class="fa fa-edit"></i>
             </button>

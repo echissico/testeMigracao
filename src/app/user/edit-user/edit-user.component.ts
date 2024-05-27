@@ -1,3 +1,4 @@
+import { AuthService } from 'src/app/auth/auth.service';
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -10,77 +11,83 @@ import {
 } from 'src/app/shared/models/shared.model';
 import { TerritoryService } from 'src/app/shared/services/territory.service';
 import { ValidationService } from 'src/app/shared/services/validation.service';
-import { UserModel } from '../user.model';
+import { ProfileModel, UserModel } from '../user.model';
 import { UserService } from '../user.service';
+import { ProfileService } from 'src/app/shared/services/profile.service';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'app-edit-user',
   templateUrl: './edit-user.component.html',
 })
 export class EditUserComponent implements OnInit {
-  user: UserModel;
+  user = {} as UserModel;
   userForm: FormGroup;
   provinces: Observable<TerritoryModel[]>;
   roles: Observable<CodeDescriptionModel[]>;
   accessLevels: Observable<string[]>;
-  subscription: Subscription;
+  profiles: ProfileModel[] = []
 
   constructor(
-    private userService: UserService,
     private route: ActivatedRoute,
     private router: Router,
+    private location: Location,
     private toastsService: ToastrService,
     private territoryService: TerritoryService,
-    private validationService: ValidationService
+    private validationService: ValidationService,
+    private profileService: ProfileService,
+    private userService: UserService,
+    private authService: AuthService,
   ) {
-    this.user = {} as UserModel;
-    this.userForm = new FormGroup({
-      username: new FormControl({ value: null, disabled: true }, [
-        Validators.required,
-        this.validationService.invalidNuit,
-      ]),
-      name: new FormControl(null, Validators.required),
-      email: new FormControl(null, [Validators.required, Validators.email]),
-      phone: new FormControl(null),
-      roleCode: new FormControl(null, Validators.required),
-      accessLevel: new FormControl(null, Validators.required),
-      provinceId: new FormControl(null),
-    });
+
   }
 
   async ngOnInit() {
-    this.provinces = this.territoryService.getProvinces();
-    this.roles = this.userService.getRoles();
+    this.onInitForm()
+
     this.accessLevels = this.userService.getAccessLevels();
+
+    this.profileService.getAll().subscribe(
+      (response)=>{
+        this.profiles = response
+        if(this.authService.getPrincipal().profile.code!="AS"){
+          this.profiles =  this.profiles.filter(c=>c.code!="AS")
+        }
+      },
+      (error)=>{this.toastsService.error(error)}
+    )
+
 
     this.user.username = this.route.snapshot.params['username'];
 
-    if (this.user.username) {
-      this.user = await this.userService
-        .getUserByUsername(this.user.username)
-        .toPromise();
-    }
+    if (this.user?.username) {
+      this.userService
+        .getUserByUsername(this.user.username).subscribe(
+          (response)=>{
+            this.user = response
+            console.log(response);
 
-    this.userForm.patchValue(this.user);
-    if (this.user.accessLevel === 'CENTRAL') {
-      this.userForm.get('provinceId').disable();
-    }
-
-    this.subscription = this.userForm
-      .get('accessLevel')
-      .valueChanges.pipe(
-        tap((accessLevel: string) => {
-          if (accessLevel === 'PROVINCIAL') {
-            this.userForm.get('provinceId').enable();
-            this.userForm.get('provinceId').setValidators(Validators.required);
-          } else {
-            this.userForm.get('provinceId').clearValidators();
-            this.userForm.get('provinceId').disable();
+            this.onInitForm()
+          },
+          (error)=>{
+            this.toastsService.error(error)
           }
-          this.userForm.get('provinceId').updateValueAndValidity();
-        })
-      )
-      .subscribe();
+        )
+    }
+
+
+
+
+  }
+
+  onInitForm(){
+    this.userForm = new FormGroup({
+      email: new FormControl(this.user?.email, [Validators.required, Validators.email]),
+      phone: new FormControl(this.user?.phone,Validators.required),
+      profileId: new FormControl(this.user?.profile?.id, [Validators.required]),
+      // accessLevel: new FormControl(null, Validators.required),
+      // provinceId: new FormControl({ value: null, disabled: true }),
+    });
   }
 
   onValidate(field: string) {
@@ -96,20 +103,16 @@ export class EditUserComponent implements OnInit {
   }
 
   onSubmit() {
-    console.log(this.userForm);
+    this.user.email = this.userForm.get('email').value,
+    this.user.phone = this.userForm.get('phone').value,
+    this.user.profile.id = this.userForm.get('profileId').value,
+    console.log(this.user);
     this.userService
-      .updateUser({
-        name: this.userForm.get('name').value,
-        username: this.userForm.get('username').value,
-        email: this.userForm.get('email').value,
-        phone: this.userForm.get('phone').value,
-        roleCode: this.userForm.get('roleCode').value,
-        accessLevel: this.userForm.get('accessLevel').value,
-        provinceId: this.userForm.get('provinceId').value,
-      })
+      .updateUser(this.user)
       .subscribe({
         next: (data) => {
-          this.userForm.reset();
+          console.log("--->",data);
+
           this.toastsService.success('Conta actualizada com sucesso');
           this.router.navigate(['admin/users/list-users']);
         },
@@ -117,7 +120,9 @@ export class EditUserComponent implements OnInit {
       });
   }
 
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
+
+  onBack() {
+    this.location.back();
   }
+
 }

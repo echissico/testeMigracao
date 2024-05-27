@@ -1,0 +1,93 @@
+<div class="main-content">
+    <div class="card">
+      <div class="card-body">
+
+        <fieldset class="form-control">
+          <legend style="color: rgb(92, 95, 92);">Parametrizar Serviço<small class="text-muted" *ngIf="showConfirm"> | Confirmar</small></legend>
+
+
+          <form [formGroup]="parameterizeForm" >
+
+            <div class="row">
+
+              <div class="form-group col-md-12">
+                <label for="profileId">Serviço</label>
+                <select class="form-control" id="organicUnitServiceId" required  formControlName="organicUnitServiceId">
+                  <option [defaultSelected]=true [value]="null">Selecione</option>
+                  <option *ngFor="let o of organicUnitServices"  [value]="o.id" [disabled]="o.status==true">
+                    {{ o.code }}   -  {{ o.description }}
+                  </option>
+                </select>
+                <p *ngIf="onValidate('organicUnitServiceId')" class="error-message">
+                  {{ getErrorMessages("organicUnitServiceId") }}
+                </p>
+              </div>
+
+              <div class="form-group col-md-4">
+                <label for="name">Descrição da Taxa </label>
+                <input type="text" id="descriptionRate" class="form-control" formControlName="descriptionRate" required placeholder="Nome da taxa"/>
+                <p *ngIf="onValidate('descriptionRate')" class="error-message">
+                  {{ getErrorMessages("descriptionRate") }}
+                </p>
+              </div>
+              <div class="form-group col-md-4">
+                <label for="name">Valor da Taxa </label>
+                <input type="number" id="amountRate" class="form-control" formControlName="amountRate" required placeholder="MT" (click)="formatCurrency_TaxableValue($event)"/>
+                <p *ngIf="onValidate('amountRate')" class="error-message">
+                  {{ getErrorMessages("amountRate") }}
+                </p>
+              </div>
+              <div class="form-group col-md-4">
+                <label for="profileId">Duração</label>
+                <select class="form-control" id="duration" required  formControlName="duration" required>
+                  <option [defaultSelected]=true [value]="null">Selecione</option>
+                  <option [value]="'Indeterminado'">Indeterminado</option>
+                  <option [value]="'Determinado'">Determinado</option>
+                </select>
+                <p *ngIf="onValidate('duration')" class="error-message">
+                  {{ getErrorMessages("duration") }}
+                </p>
+              </div>
+
+              <div class="col-md-8 pt-2" *ngIf="parameterizeForm.get('duration').value == 'Determinado'" >
+                <label class="form-label mt-2">Validade do Serviço</label>
+                <div class="row">
+                  <div class="col-md-6">
+                    <small class="text-muted form-label">Data Início</small>
+                    <input type="date" id="startDate" class="form-control" formControlName="startDate"/>
+                    <p *ngIf="onValidate('startDate')" class="error-message">
+                      {{ getErrorMessages("startDate") }}
+                    </p>
+                  </div>
+                  <div class="col-md-6">
+                    <small class="text-muted form-label">Data Fim</small>
+                    <input type="date" id="endDate" class="form-control" formControlName="endDate"/>
+                    <p *ngIf="onValidate('endDate')" class="error-message">
+                      {{ getErrorMessages("endDate") }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row pt-2">
+              <div class="col mr-2">
+                <button  type="button" class="btn btn" (click)="onBack()" >Voltar</button>
+                <button *ngIf="!showConfirm" class="btn btn-info"  [disabled]="parameterizeForm.invalid" (click)="onValidator()">Adicionar</button>
+                <button *ngIf="showConfirm" type="submit" class="btn btn-info"  (click)="onSubmit()">Confirmar</button>
+                <button  type="button" class="btn btn-warning" (click)="onCancel()" >Cancelar</button>
+              </div>
+            </div>
+
+
+          </form>
+
+
+
+
+
+        </fieldset>
+        <br>
+      </div>
+    </div>
+  </div>
