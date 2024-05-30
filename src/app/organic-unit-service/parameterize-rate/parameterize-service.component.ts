@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { OrganicUnitServiceModel, ParameterizeModel } from '../organic-unit-servece.model';
 import { OrganicUnitService } from '../organic-unit-service.service';
@@ -7,6 +7,7 @@ import { AuthService } from 'src/app/auth/auth.service';
 import { Principal } from 'src/app/user/user.model';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ValidationService } from 'src/app/shared/services/validation.service';
+import { param } from 'jquery';
 
 @Component({
   selector: 'app-parameterize-service',
@@ -27,6 +28,7 @@ export class ParameterizeServiceComponent {
 
   checkData = false
   showConfirm: boolean = false
+  editing: boolean = false
 
 
   constructor(
@@ -35,6 +37,7 @@ export class ParameterizeServiceComponent {
     private organicUnitService: OrganicUnitService,
     private authService: AuthService,
     private validationService: ValidationService,
+    private activatedRoute: ActivatedRoute
 
   ) { }
 
@@ -43,10 +46,17 @@ export class ParameterizeServiceComponent {
   ngOnInit() {
 
     this.principal = this.authService.getPrincipal();
+
     this.organicUnitService.getByOrganicUnitService(this.principal?.organicUnit?.code).subscribe(
       (response) => {
-      this.organicUnitServices = response;
-      console.log(response);
+        this.organicUnitServices = response;
+        console.log(response);
+        if(Number(this.activatedRoute.snapshot.paramMap.get('id'))){
+          this.editing = true
+          this.onInitFormToEdit(Number(this.activatedRoute.snapshot.paramMap.get('id')))
+        }else{
+          this.editing = false
+        }
       },
       (error)=>{
         this.toastrService.error(error)
@@ -54,6 +64,7 @@ export class ParameterizeServiceComponent {
     );
 
     this.onInitForm()
+
 
   }
 
@@ -63,16 +74,47 @@ export class ParameterizeServiceComponent {
       descriptionRate: new FormControl(null,Validators.required),
       amountRate: new FormControl(null, [Validators.required]),
       duration: new FormControl(null, [Validators.required]),
-      startDate: new FormControl(null,  [Validators.required]),
-      endDate: new FormControl(null,  [Validators.required]),
+      startDate: new FormControl(null,  ),
+      endDate: new FormControl(null,  ),
     });
   }
+
+  onInitFormToEdit(id: number){
+      this.organicUnitService.getById(id).subscribe(
+        (response) => {
+
+          let duration = ''
+          if(response.startDate!=null){
+            duration = "Determinado"
+          }
+          this.parameterizeForm = new FormGroup({
+            organicUnitServiceId: new FormControl(response.organicUnitService.id, [Validators.required]),
+            descriptionRate: new FormControl(response.description,Validators.required),
+            amountRate: new FormControl(response.amount, [Validators.required]),
+            duration: new FormControl(duration, [Validators.required]),
+            startDate: new FormControl(response.startDate,  [Validators.required]),
+            endDate: new FormControl(response.endDate,  [Validators.required]),
+          });
+
+        },
+        (error)=>{
+          this.toastrService.error(error)
+        }
+      );
+  }
+
 
   onValidator() {
     console.log(this.parameterizeForm.get('startDate').value, this.parameterizeForm.get('endDate').value)
 
     if(this.parameterizeForm.get('startDate').value>this.parameterizeForm.get('endDate').value){
       this.toastrService.error("'Data Início'não pode ser supeior a 'Data Fim'")
+      return
+    }
+    if(this.parameterizeForm.get('duration').value=="Determinado" &&
+        (this.parameterizeForm.get('startDate').value==null || this.parameterizeForm.get('startDate').value=='')
+          &&  (this.parameterizeForm.get('endDate').value==null || this.parameterizeForm.get('endDate').value=='')){
+      this.toastrService.error("o campo 'Data Início' e 'Data Fim'deve ser prenchido")
       return
     }
 
@@ -96,11 +138,13 @@ export class ParameterizeServiceComponent {
     this.parameterize.startDate = this.parameterizeForm.get('startDate').value
     console.log(this.parameterize);
 
+    if(this.editing==true){this.parameterize.id = Number(this.activatedRoute.snapshot.paramMap.get('id'))}
+
     this.organicUnitService.create(this.parameterize).subscribe(
       (response) => {
       console.log(response);
       this.toastrService.success("Serviço adicionado com sucesso")
-      this.router.navigate(['admin/service/listar-parametrizar'])
+      this.router.navigate(['admin/service/listar-taxa'])
     },
     (error)=>{
       console.log(error);

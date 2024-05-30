@@ -12,3 +12,14 @@ export interface CodeDescriptionModel extends BaseModel {
   code: any;
   description: string;
 }
+
+
+export enum StatusEnum {
+
+  INACTIVE,
+
+	ACTIVE
+
+
+
+}

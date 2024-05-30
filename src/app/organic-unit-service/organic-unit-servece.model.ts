@@ -18,6 +18,7 @@
 
   export interface ParameterizeModel {
     id: number
+    status: string
     code: string
     description: string
 	  amount: number
@@ -26,8 +27,8 @@
     endDate: Date
     organicUnitService: OrganicUnitServiceModel
     observation: string
-    conformanceType: string
-    // conformance: ConformenceModel
+    // conformanceType: string
+    conformance: ConformenceModel[]
 
   }
 
@@ -35,6 +36,9 @@
     id: number
     observation: string
     conformanceType: string
+    conformanceDate: Date
+    status: boolean
+
 
   }
 

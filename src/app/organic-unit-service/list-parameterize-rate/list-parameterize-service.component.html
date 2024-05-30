@@ -10,7 +10,8 @@
             <thead>
               <tr>
                 <th>Serviço</th>
-                <th>Taxa</th>
+                <th>Descrição da Taxa</th>
+                <th>Valor da Taxa</th>
                 <th>Data Fim</th>
                 <th>Estado</th>
                 <th></th>
@@ -20,14 +21,16 @@
             <tbody>
               <tr *ngFor="let p of parameterizes">
                 <td>{{ p?.organicUnitService?.description }}</td>
-                <td>{{ p.amount }}</td>
+                <td>{{ p.description }}</td>
+                <td>{{ p.amount }}.00 MZN</td>
                 <td>{{ p.endDate }}</td>
-                <td *ngIf="p.conformanceType=='APPROVED'" class="text-success "> Aprovado</td>
-                <td *ngIf="p.conformanceType=='PENDING'" class="text-warning "> Conformidade Não Definida</td>
-                <td *ngIf="p.conformanceType=='REJECTED'" class="text-danger "> Rejeitado</td>
+                <td *ngIf="p.conformance[0]?.conformanceType=='APPROVED'" class="text-success "> Aprovado</td>
+                <td *ngIf="p.conformance.length==0" class="text-warning "> Conformidade Não Definida</td>
+                <td *ngIf="p.conformance[0]?.conformanceType=='REJECTED'" class="text-danger "> Rejeitado</td>
                 <td class="m-0">
-                  <a class="btn btn-info btn-sm mr-1" title="Ver detalhes">Consultar</a>
-                  <a *ngIf="p.conformanceType=='PENDING'" class="btn btn-dark btn-sm" title="Ver detalhes">Editar</a>
+                  <!-- <a class="btn btn-info btn-sm mr-1" title="Ver detalhes">Consultar</a> -->
+                  <a *ngIf="p.conformance.length==0" class="btn btn-dark btn-sm" title="Ver detalhes"
+                  routerLink="/admin/service/parametrizar-taxa/{{p.id}}">Editar</a>
                 </td>
               </tr>
             </tbody>

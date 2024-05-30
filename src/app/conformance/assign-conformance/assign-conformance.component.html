@@ -32,20 +32,20 @@
 
           <div class="col-md-12">
             <label class="form-label">Parecer </label>
-            <select name="docType" class="form-control" name="parecer" placeHolder="Selecione" [(ngModel)]="parameterize.conformanceType" >
+            <select name="docType" class="form-control" name="parecer" placeHolder="Selecione" [(ngModel)]="conformanceType" >
               <option [ngValue]="'PENDING'">Selecione</option>
               <option class="text-success" [ngValue]="'APPROVED'">Favorável</option>
               <option class="text-danger" [ngValue]="'REJECTED'">Não Favorável</option>
             </select>
           </div>
 
-          <div class="col-md-12 form-group" *ngIf="parameterize.conformanceType!='PENDING'">
+          <div class="col-md-12 form-group" *ngIf="conformanceType!='PENDING'">
             <label class="form-label mt-2">Motivo do parecer</label>
             <textarea type="text" class="form-control" name="observation" placeholder="Motivos do parecer..." rows="3" [(ngModel)]="parameterize.observation" ></textarea>
           </div>
         </div>
 
-        <div class="row" *ngIf="parameterize.conformanceType!='PENDING'">
+        <div class="row" *ngIf="conformanceType!='PENDING'">
           <div class="col-md-2">
             <button  type="button" class="btn btn" (click)="onSubmit()">Adicionar</button>
           </div>

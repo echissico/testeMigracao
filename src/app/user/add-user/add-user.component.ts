@@ -128,9 +128,9 @@ export class AddUserComponent implements OnInit {
       });
   }
 
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
-  }
+  // ngOnDestroy() {
+  //   this.subscription.unsubscribe();
+  // }
 
   onNuitChange(event) {
 

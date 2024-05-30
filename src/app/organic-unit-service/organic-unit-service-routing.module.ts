@@ -6,16 +6,19 @@ import { ActivateRateComponent } from './activate-rate/activate-rate.component';
 
 const routes: Routes = [
    {
-    path: 'parametrizar',
+    path: 'parametrizar-taxa',
     component: ParameterizeServiceComponent,
   },
   {
-    path: 'listar-parametrizar',
+    path: 'parametrizar-taxa/:id',
+    component: ParameterizeServiceComponent,
+  },
+  {
+    path: 'listar-taxa',
     component: ListParameterizeServiceComponent,
   },
-
   {
-    path: 'activar-taxa',
+    path: 'activar-taxa/:teste',
     component: ActivateRateComponent,
   },
   {

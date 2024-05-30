@@ -27,6 +27,7 @@ export class AssignConformanceComponent implements OnInit {
   id: string;
   principal = {} as Principal;
   parameterize = {} as ParameterizeModel;
+  conformanceType = ''
 
 
 

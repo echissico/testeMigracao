@@ -238,23 +238,18 @@ export const ROUTES: RouteInfo[] = [
   roles: [2],
   children: [
     {
-      path: 'parametrizar',
+      path: 'parametrizar-taxa',
       title: 'Adicionar',
       ab: 'A',
     },
     {
-      path: 'listar-parametrizar',
+      path: 'listar-taxa',
       title: 'Editar',
       ab: 'L',
     },
     {
-      path: 'activar-taxa',
-      title: 'Activar',
-      ab: 'AT',
-    },
-    {
       path: 'inactivar-taxa',
-      title: 'Inactivar',
+      title: 'Activar | Inactivar',
       ab: 'IT',
     },
 
