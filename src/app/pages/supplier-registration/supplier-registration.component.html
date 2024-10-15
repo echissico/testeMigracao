@@ -1,0 +1,27 @@
+<pcp-page-header title="Solicitar Inscrição no Cadastro"></pcp-page-header>
+<pcp-page-content>
+  <p>
+    O certificado de inscrição no cadastro único, e dos principais requisitos
+    exigidos para efeitos de participação em processos de contratação pública.
+    Para flexibilizar o processo de obtenção do certificado, o Portal de
+    Contratação Pública dispõe de um mecanismo que possibilita a manifestação de
+    interesse para uma nova inscrição, estando criadas todas as condições para o
+    carregamento da documentação solicitada para verificação preliminar, havendo
+    necessidade de a posterior proceder com a entrega física dos documentos
+    originais a entidade competente para efeitos de validação.
+  </p>
+  <h3>Requisitos para o cadastro:</h3>
+  <ul>
+    <li *ngFor="let doc of docs">
+      <button
+        type="button"
+        class="btn pcp-green"
+        *ngIf="doc.content"
+        (click)="downloadPdf(doc.content, doc.name)"
+      >
+        {{ doc.name }}
+      </button>
+    </li>
+  </ul>
+  <a class="btn btn-pcp inline-btn" routerLink="/login">Consultar Inscrição</a>
+</pcp-page-content>

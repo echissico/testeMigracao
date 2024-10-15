@@ -1,0 +1,117 @@
+<nav class="navbar navbar-expand-lg navbar-light">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/">
+      <img style="height: 80px; width: 150px;"
+        src="./../assets/images/inatro-logo.png"
+        alt="INATRO"
+        class="float-left mr-1"
+      />
+    </a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-toggle="collapse"
+      data-target="#navbarTogglerMainNav"
+      aria-controls="navbarTogglerMainNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarTogglerMainNav">
+      <ul class="navbar-nav ml-auto mt-lg-0">
+        <li
+          class="nav-item"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          <a class="nav-link" routerLink="/">Início</a>
+        </li>
+        <li class="nav-item dropdown" routerLinkActive="active">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="tendersDropdown"
+            role="button"
+            data-toggle="dropdown"
+            aria-haspopup="true"
+            aria-expanded="false"
+          >
+            Contratação
+          </a>
+          <div class="dropdown-menu" aria-labelledby="tendersDropdown">
+            <a
+              class="dropdown-item"
+              routerLink="/plano-de-contratacao"
+              routerLinkActive="active"
+              >Plano de Contratação</a
+            >
+            <a
+              class="dropdown-item"
+              routerLink="/concursos"
+              routerLinkActive="active"
+              >Concursos</a
+            >
+            <a
+              class="dropdown-item"
+              routerLink="/ajustes-directos"
+              routerLinkActive="active"
+              >Ajustes Directos</a
+            >
+            <a
+              class="dropdown-item"
+              routerLink="/contratos"
+              routerLinkActive="active"
+              >Contratos</a
+            >
+          </div>
+        </li>
+        <li class="nav-item dropdown" routerLinkActive="active">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="itemsDropdown"
+            role="button"
+            data-toggle="dropdown"
+            aria-haspopup="true"
+            aria-expanded="false"
+          >
+            Catálogo
+          </a>
+          <div class="dropdown-menu" aria-labelledby="itemsDropdown">
+            <a
+              class="dropdown-item"
+              routerLink="/consultar-bens-e-servicos"
+              routerLinkActive="active"
+              >Consultar bens e serviços</a
+            >
+          </div>
+        </li>
+        <li class="nav-item dropdown" routerLinkActive="active">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="itemsDropdown"
+            role="button"
+            data-toggle="dropdown"
+            aria-haspopup="true"
+            aria-expanded="false"
+          >
+            Preços de Mercado
+          </a>
+          <div class="dropdown-menu" aria-labelledby="itemsDropdown">
+            <a
+              class="dropdown-item"
+              routerLink="/precos-de-referencia"
+              routerLinkActive="active"
+              >Consultar</a
+            >
+          </div>
+        </li>
+        <li class="nav-item ml-2">
+            <a class="nav-link btn btn-success btn-sm text-white" routerLink="login" >Login</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

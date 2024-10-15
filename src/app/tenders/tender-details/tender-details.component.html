@@ -1,0 +1,20 @@
+<div class="card mb-5">
+    <span class="modality badge badge-secondary p-2 mb-1 pcp-bg-green">{{tender.modalityName}}</span>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-3 entity-name align-middle text-center">
+                <h6>{{tender.ugbDescription}}</h6>
+                <p><strong>{{tender.provinceName}}</strong></p>
+            </div>
+            <div class="col-md-7">
+                <h6><strong class="mr-1" *ngIf="tender.modalityCode !== 'AD'; else directAwardType">Concurso nr:</strong><ng-template #directAwardType><strong>Ajuste directo nr: </strong></ng-template> <a routerLink="/concursos/{{tender.tenderNumber}}">{{tender.tenderNumber}}</a> </h6>
+                <p class="tender-desc"><strong>Objecto de contratação:</strong>{{tender.contractObject}}
+            </div>
+            <div class="col-md-2 text-center">
+                <span class="icon-label"><i class="fa fa-calendar"></i> <strong *ngIf="tender.modalityCode !== 'AD'; else awarding"> Abertura</strong><ng-template #awarding><strong> Adjudicação</strong></ng-template></span>
+                <h6 class="mb-3 mt-2">{{tender.proposalOpeningDate | date:"dd/MM/yyyy - HH:mm"}}</h6>
+                <a routerLink="/concursos/{{tender.tenderNumber}}">Consultar <i class="fa fa-angle-double-right"></i></a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,113 @@
+<pcp-page-header title="Legislação"></pcp-page-header>
+<pcp-page-content>
+  <accordion [isAnimated]="true" [closeOthers]="true">
+    <accordion-group panelClass="legislation" heading="Leis">
+      <table class="table table-sm table-striped">
+        <tbody>
+          <tr *ngFor="let lei of leis">
+            <td>
+              <button
+                type="button"
+                class="btn pcp-green"
+                *ngIf="lei.content"
+                (click)="downloadPdf(lei.content, lei.name)"
+              >
+                {{ lei.name }}
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </accordion-group>
+    <accordion-group panelClass="legislation" heading="Decretos">
+      <table class="table table-sm table-striped">
+        <tbody>
+          <tr *ngFor="let decreto of decretos">
+            <td>
+              <button
+                type="button"
+                class="btn pcp-green"
+                *ngIf="decreto.content"
+                (click)="downloadPdf(decreto.content, decreto.name)"
+              >
+                {{ decreto.name }}
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </accordion-group>
+    <accordion-group panelClass="legislation" heading="Regulamentos">
+      <table class="table table-sm table-striped">
+        <tbody>
+          <tr *ngFor="let regulamento of regulamentos">
+            <td>
+              <button
+                type="button"
+                class="btn pcp-green"
+                *ngIf="regulamento.content"
+                (click)="downloadPdf(regulamento.content, regulamento.name)"
+              >
+                {{ regulamento.name }}
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </accordion-group>
+    <accordion-group panelClass="legislation" heading="Diplomas Ministeriais">
+      <table class="table table-sm table-striped">
+        <tbody>
+          <tr *ngFor="let diploma of diplomas">
+            <td>
+              <button
+                type="button"
+                class="btn pcp-green"
+                *ngIf="diploma.content"
+                (click)="downloadPdf(diploma.content, diploma.name)"
+              >
+                {{ diploma.name }}
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </accordion-group>
+    <accordion-group panelClass="legislation" heading="Circulares">
+      <table class="table table-sm table-striped">
+        <tbody>
+          <tr *ngFor="let circular of circulares">
+            <td>
+              <button
+                type="button"
+                class="btn pcp-green"
+                *ngIf="circular.content"
+                (click)="downloadPdf(circular.content, circular.name)"
+              >
+                {{ circular.name }}
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </accordion-group>
+    <accordion-group panelClass="legislation" heading="Acordos de Cooperação">
+      <table class="table table-sm table-striped">
+        <tbody>
+          <tr *ngFor="let acordo of acordos">
+            <td>
+              <button
+                type="button"
+                class="btn pcp-green"
+                *ngIf="acordo.content"
+                (click)="downloadPdf(acordo.content, acordo.name)"
+              >
+                {{ acordo.name }}
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </accordion-group>
+  </accordion>
+</pcp-page-content>

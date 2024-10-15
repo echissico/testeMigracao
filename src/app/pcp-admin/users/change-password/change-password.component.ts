@@ -1,0 +1,75 @@
+import { Component, OnInit } from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import Stepper from 'bs-stepper';
+import { AuthService } from 'src/app/security/auth.service';
+import {
+  AuthenticationResponse,
+  SigninRequestPayload,
+  SignupRequestPayload,
+} from 'src/app/security/security.model';
+import { UtilsService } from 'src/app/shared/services/utils.service';
+import { UserService } from '../user.service';
+
+@Component({
+  selector: 'app-change-password',
+  templateUrl: './change-password.component.html',
+})
+export class ChangePasswordComponent implements OnInit {
+  signinRequestPayload: SigninRequestPayload;
+  signupForm: FormGroup;
+  principal: AuthenticationResponse;
+  stepper: Stepper;
+  userData: SignupRequestPayload;
+
+  constructor(
+    private authService: AuthService,
+    private utils: UtilsService,
+    private userService: UserService
+  ) {
+    this.signinRequestPayload = {} as SigninRequestPayload;
+  }
+
+  ngOnInit(): void {
+    this.principal = this.authService.getPrincipal();
+    this.signupForm = new FormGroup({
+      password: new FormControl(null, Validators.required),
+      passwordConfirm: new FormControl(null, Validators.required),
+    });
+  }
+
+  changePassword() {
+    this.validatePasswords();
+
+    this.signinRequestPayload.username = this.principal.username;
+    this.signinRequestPayload.password = this.signupForm.get('password').value;
+
+    console.log(this.signinRequestPayload);
+
+    this.authService.changePassword(this.signinRequestPayload).subscribe({
+      next: (data) => {
+        this.utils.giveFeedack('Senha actualizada com sucesso');
+        this.signupForm.reset();
+      },
+      error: (error) => {
+        //console.log(error.error['prettyMessage']);
+        //this.utils.showError(error.error['prettyMessage']);
+      },
+    });
+  }
+
+  validatePasswords(): void {
+    if (
+      this.signupForm.get('password').value !=
+      this.signupForm.get('passwordConfirm').value
+    ) {
+      throw new Error('As senhas devem ser iguais');
+    }
+  }
+
+  validateFiels(): boolean {
+    let basic =
+      this.signupForm.get('password').valid &&
+      this.signupForm.get('passwordConfirm').valid;
+    return basic;
+  }
+}

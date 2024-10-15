@@ -1,0 +1,23 @@
+<div class="card mb-4">
+  <div class="card-header pcp-green">
+    <div class="row">
+      <div class="col-md-5">Código do Item: {{ item.code }}</div>
+      <div class="col-md-7">Nome do Item: {{ item.name}}</div>
+    </div>
+      
+  </div>
+<div class="card-body">
+  <p class="small">{{ item.description }}</p>
+  <div class="row small">
+    <div class="col-md-2">
+      <strong>Familia: </strong>{{ item.metaItem?.subgroup?.group?.family?.name }}
+    </div>
+    <div class="col-md-5">
+      <strong>Grupo: </strong>{{ item.metaItem?.subgroup?.group?.name }}
+    </div>
+    <div class="col-md-5">
+      <strong>Subgrupo: </strong>{{ item.metaItem?.subgroup?.name }}
+    </div>
+  </div>
+</div>
+</div>

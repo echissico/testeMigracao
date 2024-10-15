@@ -1,0 +1,218 @@
+<alert></alert>
+<div class="row">
+  <div class="col-md-10">
+    <div class="card">
+      <div class="card-header pcp-green">
+        <h1 class="h5 text-gray-800">Solicitar Registo de Proposta de Item</h1>
+      </div>
+      <div class="card-body">
+        <div id="itemProposalStepper" class="bs-stepper">
+          <div class="bs-stepper-header">
+            <div class="step" data-target="#test-l-1">
+              <button class="step-trigger">
+                <span class="bs-stepper-circle">1</span>
+                <span class="bs-stepper-label">Proposta de Item</span>
+              </button>
+            </div>
+            <div class="line"></div>
+            <div class="step" data-target="#test-l-2">
+              <button class="step-trigger">
+                <span class="bs-stepper-circle">2</span>
+                <span class="bs-stepper-label">Confirmar</span>
+              </button>
+            </div>
+          </div>
+          <div class="bs-stepper-content">
+            <form [formGroup]="proposalForm" (ngSubmit)="onSubmit()">
+              <div id="test-l-1" class="content">
+                <div class="row">
+                  <div class="col-md-4">
+                    <div class="form-group">
+                      <label for="groupId">Grupo</label>
+                      <ng-select
+                        [items]="groups"
+                        bindLabel="name"
+                        bindValue="id"
+                        name="groupId"
+                        (change)="changeGroup($event)"
+                      >
+                      </ng-select>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="form-group">
+                      <label for="subgroupId">Subgrupo</label>
+                      <ng-select
+                        [items]="subgroups"
+                        bindLabel="name"
+                        bindValue="id"
+                        name="subgroupId"
+                        (change)="changeSubgroup($event)"
+                      >
+                      </ng-select>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="form-group">
+                      <label for="referenceMetaItemCode"
+                        >Padrão Descritivo</label
+                      >
+                      <ng-select
+                        [items]="metaitems"
+                        bindLabel="name"
+                        bindValue="code"
+                        formControlName="referenceMetaItemCode"
+                        (change)="changeMeta($event)"
+                      >
+                      </ng-select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="referenceItemCode">Item de Referência</label>
+                  <ng-select
+                    [items]="items"
+                    bindLabel="description"
+                    bindValue="code"
+                    formControlName="referenceItemCode"
+                    (change)="onSelectItem($event)"
+                  >
+                  </ng-select>
+                </div>
+                <div class="form-group">
+                  <label for="proposedItem">Novo Item</label>
+                  <input
+                    type="text"
+                    required
+                    class="form-control"
+                    id="proposedItem"
+                    name="proposedItem"
+                    formControlName="proposedItem"
+                    maxlength="255"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="acquisitionUnit">Unidade de aquisição</label>
+                  <input
+                    type="text"
+                    required
+                    class="form-control"
+                    id="acquisitionUnit"
+                    name="acquisitionUnit"
+                    formControlName="acquisitionUnit"
+                    maxlength="255"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="technicalSpecification"
+                    >Especificação técnica do item</label
+                  >
+                  <textarea
+                    type="text"
+                    required
+                    rows="3"
+                    class="form-control"
+                    id="technicalSpecification"
+                    name="technicalSpecification"
+                    formControlName="technicalSpecification"
+                    maxlength="255"
+                  ></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="contact">Contacto</label>
+                  <input
+                    type="text"
+                    required
+                    class="form-control"
+                    id="contact"
+                    name="contact"
+                    formControlName="contact"
+                    maxlength="255"
+                  />
+                </div>
+                <div class="form-group mt-3">
+                  <button
+                    type="button"
+                    (click)="next()"
+                    class="btn btn-primary btn-pcp"
+                  >
+                    Próximo
+                  </button>
+                </div>
+              </div>
+              <div id="test-l-2" class="content">
+                <div class="form-group">
+                  <label for="referenceItemCode">Item de Referência</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    value="{{ selectedItem.code }} - {{
+                      selectedItem.description
+                    }}"
+                    disabled
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="proposedItem">Novo Item</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    value="{{ proposal.proposedItem }}"
+                    disabled
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="acquisitionUnit">Unidade de aquisição</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    value="{{ proposal.acquisitionUnit }}"
+                    disabled
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="technicalSpecification"
+                    >Especificação técnica do item</label
+                  >
+                  <textarea
+                    type="text"
+                    rows="3"
+                    class="form-control"
+                    value="{{ proposal.technicalSpecification }}"
+                    disabled
+                  ></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="contact">Contacto</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    value="{{ proposal.contact }}"
+                    disabled
+                  />
+                </div>
+                <div class="form-group">
+                  <button
+                    type="button"
+                    class="btn btn-primary btn-pcp mr-1"
+                    (click)="previous()"
+                  >
+                    Anterior
+                  </button>
+                  <button
+                    type="submit"
+                    [disabled]="!proposalForm.valid"
+                    class="btn btn-primary btn-pcp"
+                  >
+                    Submeter
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
