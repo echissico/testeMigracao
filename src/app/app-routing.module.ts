@@ -44,6 +44,8 @@ import { ListDocumentsComponent } from './pcp-admin/document/list-documents/list
 import { AddDocumentComponent } from './pcp-admin/document/add-document/add-document.component';
 import { EditDocumentComponent } from './pcp-admin/document/edit-document/edit-document.component';
 import { BeneficiaryReportComponent } from './effective/beneficiary-report/beneficiary-report.component';
+import { CitizenLayoutComponent } from './layouts/citizen-layout/citizen-layout.component';
+import { CitizenServicesPageComponent } from './citizen-pages/citizen-services-page/citizen-services-page.component';
 
 const routes: Routes = [
   // {
@@ -67,7 +69,7 @@ const routes: Routes = [
         path: 'solicitar-inclusao-de-novo-item',
         component: RequestItemInclusionComponent,
       },
-      { path: 'precos-de-referencia', component: ReferencePricesComponent }, 
+      { path: 'precos-de-referencia', component: ReferencePricesComponent },
       { path: 'cadastro-unico', component: SupplierRegistrationComponent },
       { path: 'consultar-inscricao', component: SuppliersComponent },
       {
@@ -119,6 +121,17 @@ const routes: Routes = [
       { path: 'gerir-documentos', component: ListDocumentsComponent },
       { path: 'adicionar-documento', component: AddDocumentComponent },
       { path: 'editar-documento/:id', component: EditDocumentComponent },
+
+      { path: 'logout', component: LogoutComponent },
+    ],
+  },
+  {
+    path: 'cidadao',
+    component: CitizenLayoutComponent,
+    //canActivate: [AuthGuard],
+    children: [
+      { path: '', component: CitizenServicesPageComponent },
+
 
       { path: 'logout', component: LogoutComponent },
     ],

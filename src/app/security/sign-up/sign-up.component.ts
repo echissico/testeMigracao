@@ -45,21 +45,10 @@ export class SignUpComponent implements OnInit {
       this.provinces = response;
     });
     this.signupForm = new FormGroup({
+      nuit: new FormControl(null, Validators.required),
       name: new FormControl(null, Validators.required),
-      username: new FormControl(null, Validators.required),
-      dgiPhone: new FormControl(null),
-      dgiEmail: new FormControl(null),
       phone: new FormControl(null, Validators.required),
       email: new FormControl(null, [Validators.required, Validators.email]),
-      identificationDocument: new FormControl(null, Validators.required),
-      companyCredentials: new FormControl(null),
-      repName: new FormControl(null, Validators.required),
-      repNuit: new FormControl(null, Validators.required),
-      repUsername: new FormControl(null, Validators.required),
-      repDgiPhone: new FormControl(null),
-      repDgiEmail: new FormControl(null),
-      repPhone: new FormControl(null, Validators.required),
-      repEmail: new FormControl(null, [Validators.required, Validators.email]),
     });
   }
 
@@ -158,7 +147,7 @@ export class SignUpComponent implements OnInit {
           this.signupForm.get('name').setValue(this.dgiPerson.name);
           this.signupForm.get('dgiEmail').setValue(this.dgiPerson.email);
           this.signupForm.get('dgiPhone').setValue(this.dgiPerson.phone);
-          
+
           if (e.startsWith('1') || e.startsWith('3')) {
             this.isCollectivePerson = false;
             this.isSingularPerson = true;
