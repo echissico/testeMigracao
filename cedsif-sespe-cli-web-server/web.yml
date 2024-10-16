@@ -1,0 +1,6 @@
+
+server:
+  port: ${PORT:4200}
+
+sespe:
+  api-url: http://localhost:8090

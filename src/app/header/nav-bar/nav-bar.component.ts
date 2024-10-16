@@ -10,6 +10,7 @@ import { AuthService } from 'src/app/security/auth.service';
 @Component({
   selector: 'pcp-nav-bar',
   templateUrl: './nav-bar.component.html',
+  styleUrls: ['./nav-bar.component.css'],
 })
 export class NavBarComponent implements OnInit {
   isLoggedIn: boolean;

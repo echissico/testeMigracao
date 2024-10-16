@@ -29,9 +29,11 @@ import { PublicLayoutComponent } from './layouts/public-layout/public-layout.com
 import { AdminLayoutComponent } from './layouts/admin-layout/admin-layout.component';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { EffectiveModule } from './effective/effective.module';
+import { CitizenLayoutComponent } from './layouts/citizen-layout/citizen-layout.component';
+import { CitizenServicesPageComponent } from './citizen-pages/citizen-services-page/citizen-services-page.component';
 
 @NgModule({
-  declarations: [AppComponent, PublicLayoutComponent, AdminLayoutComponent],
+  declarations: [AppComponent, PublicLayoutComponent, AdminLayoutComponent, CitizenLayoutComponent, CitizenServicesPageComponent],
   imports: [
     BrowserModule,
     BrowserAnimationsModule,

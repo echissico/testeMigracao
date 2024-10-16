@@ -37,10 +37,12 @@ export class LoginComponent implements OnInit {
     this.signinRequestPayload.password = this.signinForm.get('password').value;
     this.authService.login(this.signinRequestPayload).subscribe({
       next: (data) => {
-        this.utils.giveFeedack('Utilizador logado com sucesso');
-        this.signinForm.reset();
-        this.authService.setPrincipal(data);
-        this.router.navigate(['/admin']);
+        if(data){
+          this.utils.giveFeedack('Utilizador logado com sucesso');
+          this.signinForm.reset();
+          this.authService.setPrincipal(data);
+          this.router.navigate(['/cidadao']);
+        }
       },
       error: (error) => {
         this.signinForm.get('password').reset();

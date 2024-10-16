@@ -27,7 +27,7 @@ export class AuthService {
   private loggedIn = new BehaviorSubject<boolean>(false);
 
   // private principal = new BehaviorSubject<AuthenticationResponse>(null);
-  private principal: AuthenticationResponse;
+  private principal: any;
 
   constructor(
     private config: ClientService,
@@ -71,14 +71,13 @@ export class AuthService {
   setPrincipal(loginDTO: any) {
     sessionStorage.setItem('pcpp', JSON.stringify(loginDTO));
     this.loggedIn.next(true);
-    this.setPrincipal(loginDTO);
   }
 
   get isAuthenticated() {
 
     if (
       this.principal != null &&
-      !this.jwtService.isTokenExpired(this.principal.token)
+      !this.jwtService.isTokenExpired(this.principal.access_token)
     ) {
       this.loggedIn.next(true);
     } else {
