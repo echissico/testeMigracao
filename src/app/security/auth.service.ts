@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { JwtHelperService } from '@auth0/angular-jwt';
@@ -15,9 +15,13 @@ import {
   providedIn: 'root',
 })
 export class AuthService {
+
+  private readonly oAuthClientId = 'cHBzLXdlYjpwcHMtd2ViMjAyMQ==';
+
   jwtService: JwtHelperService = new JwtHelperService();
 
   private readonly authResourceUrl = '/users';
+  private readonly ebauAuthResourceUrl = '/authws';
   private readonly url: string;
 
   private loggedIn = new BehaviorSubject<boolean>(false);
@@ -30,7 +34,7 @@ export class AuthService {
     private http: HttpClient,
     private router: Router
   ) {
-    this.url = this.config.url(this.authResourceUrl);
+    this.url = this.config.url(this.ebauAuthResourceUrl);
     this.principal = null;
   }
 
@@ -48,40 +52,29 @@ export class AuthService {
   }
 
   login(signinRequestPayload: SigninRequestPayload): Observable<any> {
-    return this.http.post(`${this.url}/login`, signinRequestPayload);
+    const payload = new HttpParams()
+    .set('username', signinRequestPayload.username)
+    .set('password', signinRequestPayload.password)
+    .set('grant_type', 'password').toString();
+    return this.http.post(`${this.url}/oauth/token`, payload);
   }
 
   changePassword(signinRequestPayload: SigninRequestPayload): Observable<any> {
     return this.http.post(`${this.url}/change-password`, signinRequestPayload);
   }
 
-  onSuccessfulLogin(loginDTO: AuthenticationResponse) {
-    // localStorage.setItem('name', loginDTO.name);
-    // localStorage.setItem('username', loginDTO.username);
-    // localStorage.setItem('token', loginDTO.token);
-    // localStorage.setItem('role', loginDTO.role);
+  getPrincipal() {
+    this.principal = JSON.parse(sessionStorage.getItem('pcpp'));
+    return this.principal;
+  }
+
+  setPrincipal(loginDTO: any) {
     sessionStorage.setItem('pcpp', JSON.stringify(loginDTO));
     this.loggedIn.next(true);
     this.setPrincipal(loginDTO);
   }
 
-  // getPrincipal(): Observable<AuthenticationResponse> {
-  //   // return this.principal.asObservable();
-  //   return JSON.parse(localStorage.getItem('pcpp'));
-  // }
-
-  getPrincipal() {
-    // return this.principal.asObservable();
-    this.principal = JSON.parse(sessionStorage.getItem('pcpp'));
-    return this.principal;
-  }
-
-  setPrincipal(p: AuthenticationResponse) {
-    this.principal = p;
-  }
-
   get isAuthenticated() {
-    // let token = this.principal.asObservable(); //localStorage.getItem('token');
 
     if (
       this.principal != null &&
@@ -91,7 +84,6 @@ export class AuthService {
     } else {
       this.loggedIn.next(false);
       sessionStorage.removeItem('pcpp');
-      // this.router.navigate(['/login']);
     }
 
     return this.loggedIn.asObservable();
@@ -109,12 +101,7 @@ export class AuthService {
   }
 
   isAdmin() {
-    // let role = '';
-    // this.getPrincipal().subscribe((data) => {
-    //   if (data) {
-    //     role = data.role;
-    //   }
-    // });
+
     return this.getPrincipal().role == 'ADMIN';
   }
 
@@ -125,4 +112,9 @@ export class AuthService {
   isInternalUser() {
     return this.isUserOfRole('INTERNAL_USER');
   }
+
+  public clientId(): string {
+    return `${this.oAuthClientId}`;
+  }
+
 }
