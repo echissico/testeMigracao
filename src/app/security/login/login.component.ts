@@ -41,7 +41,7 @@ export class LoginComponent implements OnInit {
           this.utils.giveFeedack('Utilizador logado com sucesso');
           this.signinForm.reset();
           this.authService.setPrincipal(data);
-          this.router.navigate(['/cidadao']);
+          this.router.navigate(['/admin']);
         }
       },
       error: (error) => {

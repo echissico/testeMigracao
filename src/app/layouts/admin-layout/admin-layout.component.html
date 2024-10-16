@@ -38,14 +38,14 @@
     </li>
     <hr class="sidebar-divider my-0" />
     <!-- Nav Item - Pages Collapse Menu -->
-    <li class="nav-item" *ngFor="let menu of principal.menus">
+    <li class="nav-item" *ngFor="let menu of menus">
       <a
         *ngIf="menu.routerLink; else elseBlock"
         class="nav-link"
         routerLink="{{ menu.routerLink }}"
         routerLinkActive="active"
       >
-        <i class="fas fa-fw fa-tachometer-alt"></i>
+        <i class="fa fa-user"></i>
         <span>{{ menu.label }}</span></a
       >
       <ng-template #elseBlock>

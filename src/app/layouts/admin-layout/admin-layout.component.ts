@@ -24,5 +24,21 @@ export class AdminLayoutComponent implements OnInit {
     if (this.principal == null) {
       this.router.navigate(['/login']);
     }
+
+    this.menus = [
+      {
+        "code": "1231",
+        "label": "Pagamento",
+        "routerLink": "",
+        "items": [
+          {
+            "code": "fa fa-user",
+            "label": "Pagar",
+            "routerLink": "/",
+          }
+
+        ]
+      }
+    ]
   }
 }
