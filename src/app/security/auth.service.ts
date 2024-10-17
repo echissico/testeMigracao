@@ -64,12 +64,12 @@ export class AuthService {
   }
 
   getPrincipal() {
-    this.principal = JSON.parse(sessionStorage.getItem('pcpp'));
+    this.principal = JSON.parse(sessionStorage.getItem('sespeCli'));
     return this.principal;
   }
 
   setPrincipal(loginDTO: any) {
-    sessionStorage.setItem('pcpp', JSON.stringify(loginDTO));
+    sessionStorage.setItem('sespeCli', JSON.stringify(loginDTO));
     this.loggedIn.next(true);
   }
 
@@ -82,14 +82,14 @@ export class AuthService {
       this.loggedIn.next(true);
     } else {
       this.loggedIn.next(false);
-      sessionStorage.removeItem('pcpp');
+      sessionStorage.removeItem('sespeCli');
     }
 
     return this.loggedIn.asObservable();
   }
 
   logout() {
-    sessionStorage.removeItem('pcpp');
+    sessionStorage.removeItem('sespeCli');
     this.setPrincipal(null);
     this.loggedIn.next(false);
     this.router.navigate(['/']);

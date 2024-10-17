@@ -22,7 +22,61 @@ export class AdminLayoutComponent implements OnInit {
   ngOnInit(): void {
     this.principal = this.authService.getPrincipal();
     if (this.principal == null) {
+
       this.router.navigate(['/login']);
+    }else{
+      if(this.principal?.accessProfileCode != "AGP"){
+        this.authService.logout();
+        this.router.navigate(['/login']);
+      }
     }
+
+    this.menus = [
+      {
+        "code": "1231",
+        "label": "Pagamento",
+        "routerLink": "",
+        "items": [
+          {
+            "code": "fa fa-user",
+            "label": "Pagar",
+            "routerLink": "/",
+          }
+
+        ]
+      },
+
+      {
+        "code": "12321",
+        "label": "Relatório",
+        "routerLink": "",
+        "items": [
+          {
+            "code": "fa fa-user",
+            "label": "Pagamento de Serviços",
+            "routerLink": "/",
+          },
+          {
+            "code": "fa fa-user",
+            "label": "Emissão do Certificado de Matricula",
+            "routerLink": "/",
+          }
+
+        ]
+      },
+      {
+        "code": "12314",
+        "label": "Consultar Processo",
+        "routerLink": "",
+        "items": [
+          {
+            "code": "fa fa-user",
+            "label": "Estágio do Processo",
+            "routerLink": "/",
+          }
+
+        ]
+      }
+    ]
   }
 }
