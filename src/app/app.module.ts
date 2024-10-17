@@ -57,6 +57,7 @@ import { FilterPipe } from './shared/pipes/Filter.pipe';
   ],
   exports: [
     RateComponent,
+    NuitComponent
   ],
   imports: [
     BrowserModule,
