@@ -37,12 +37,11 @@ export class LoginComponent implements OnInit {
     this.signinRequestPayload.password = this.signinForm.get('password').value;
     this.authService.login(this.signinRequestPayload).subscribe({
       next: (data) => {
-        if(data){
           this.utils.giveFeedack('Utilizador logado com sucesso');
           this.signinForm.reset();
           this.authService.setPrincipal(data);
-          this.router.navigate(['/admin']);
-        }
+          if(data?.accessProfileCode	== "AGL"){this.router.navigate(['/cidadao']);}
+          if(data?.accessProfileCode	== "AGP"){this.router.navigate(['/admin']);}
       },
       error: (error) => {
         this.signinForm.get('password').reset();

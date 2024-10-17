@@ -48,11 +48,6 @@ import { CitizenLayoutComponent } from './layouts/citizen-layout/citizen-layout.
 import { CitizenServicesPageComponent } from './citizen-pages/citizen-services-page/citizen-services-page.component';
 
 const routes: Routes = [
-  // {
-  //   path: 'admin',
-  //   redirectTo: 'admin/painel-fornecedor',
-  //   pathMatch: 'full',
-  // },
   {
     path: '',
     component: PublicLayoutComponent,
@@ -131,7 +126,6 @@ const routes: Routes = [
     //canActivate: [AuthGuard],
     children: [
       { path: '', component: CitizenServicesPageComponent },
-
 
       { path: 'logout', component: LogoutComponent },
     ],
