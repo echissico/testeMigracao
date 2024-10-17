@@ -1,6 +1,8 @@
 import { filter } from 'rxjs/operators';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { RateService } from '../rates.service';
+import { PagerService } from 'src/app/shared/pager/pager.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-rate',
@@ -13,13 +15,16 @@ export class RateComponent implements OnInit {
   @Output() selectedRateResult = new EventEmitter<any>();
   @Input() sonDelegation: string;
 
+  searchFilter: string = ''
   rate = {} as any
   rateSelected = {} as any
   hideSelected: boolean = false
   showSelected: boolean = false
 
   constructor(
-    private rateService: RateService
+    private rateService: RateService,
+    public pagerService: PagerService,
+    private router: Router
   ) { }
 
   ngOnInit(): void {
@@ -46,5 +51,6 @@ export class RateComponent implements OnInit {
   rateResult() {
       this.selectedRateResult.emit(this.rateSelected);
   }
+
 
 }

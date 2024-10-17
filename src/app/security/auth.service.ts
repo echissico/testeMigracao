@@ -16,7 +16,7 @@ import {
 })
 export class AuthService {
 
-  private readonly oAuthClientId = 'cHBzLXdlYjpwcHMtd2ViMjAyMQ==';
+  private readonly oAuthClientId = 'c2VzcGUtZnJvbnQtd2ViOnNlc3BlLWZyb250LXdlYjIwMjQ=';
 
   jwtService: JwtHelperService = new JwtHelperService();
 

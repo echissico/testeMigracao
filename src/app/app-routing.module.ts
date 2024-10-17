@@ -96,7 +96,7 @@ const routes: Routes = [
     //canActivate: [AuthGuard],
     children: [
       { path: '', component: WelcomeComponent },
-      { path: 'matricula', component: RegistrationComponent },
+      { path: 'servicos', component: RegistrationComponent },
       { path: 'pagamento', component: PaymentComponent },
       { path: 'proprietario', component: RegistrationOwnerComponent },
 
