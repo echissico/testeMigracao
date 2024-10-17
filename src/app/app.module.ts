@@ -2,9 +2,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { NgModule, ErrorHandler, LOCALE_ID, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-
 import { AuthInterceptor } from './security/interceptors/auth-interceptor';
 import { GlobalErrorHandler } from './security/global-error-handler';
 import { ErrorHandlerInterceptor } from './security/error-handler-interceptor';
@@ -31,9 +29,11 @@ import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { EffectiveModule } from './effective/effective.module';
 import { CitizenLayoutComponent } from './layouts/citizen-layout/citizen-layout.component';
 import { CitizenServicesPageComponent } from './citizen-pages/citizen-services-page/citizen-services-page.component';
-import { RateComponent } from './admin/rate/rate.component';
+import { RateComponent } from './admin/rates/rate/rate.component';
 import { PaymentComponent } from './admin/paymentf/payment/payment.component';
 import { RegistrationComponent } from './admin/registration/registration/registration.component';
+import { RegistrationMatriculaComponent } from './admin/registration/registration-matricula/registration-matricula.component';
+import { RegistrationOwnerComponent } from './admin/registration/registration-owner/registration-owner.component';
 
 
 @NgModule({
@@ -45,7 +45,9 @@ import { RegistrationComponent } from './admin/registration/registration/registr
     CitizenServicesPageComponent,
     RateComponent,
     PaymentComponent,
-    RegistrationComponent
+    RegistrationComponent,
+    RegistrationMatriculaComponent,
+    RegistrationOwnerComponent
   ],
   exports: [
     RateComponent,
