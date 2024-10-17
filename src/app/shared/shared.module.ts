@@ -6,6 +6,7 @@ import { AlertModule } from './components/alert/alert.module';
 import { StatusToStringPipe, StatusDisplayColorPipe, TenderStatusToStringPipe } from './pipes/pcp.pipe';
 import { SpinnerComponent } from './components/spinner/spinner.component';
 import { CommonModule } from '@angular/common';
+import { ProgressBarComponent } from './components/progress-bar/progress-bar.component';
 
 @NgModule({
     declarations: [
@@ -15,7 +16,8 @@ import { CommonModule } from '@angular/common';
         StatusToStringPipe,
         StatusDisplayColorPipe,
         TenderStatusToStringPipe,
-        SpinnerComponent
+        SpinnerComponent,
+        ProgressBarComponent
     ],
     exports: [
         PageHeaderComponent,

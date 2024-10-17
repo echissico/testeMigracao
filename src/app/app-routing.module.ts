@@ -46,17 +46,17 @@ import { EditDocumentComponent } from './pcp-admin/document/edit-document/edit-d
 import { BeneficiaryReportComponent } from './effective/beneficiary-report/beneficiary-report.component';
 import { CitizenLayoutComponent } from './layouts/citizen-layout/citizen-layout.component';
 import { CitizenServicesPageComponent } from './citizen-pages/citizen-services-page/citizen-services-page.component';
+import { WelcomeComponent } from './admin/welcome/welcome.component';
+import { RateComponent } from './admin/rates/rate/rate.component';
+import { RegistrationComponent } from './admin/registration/registration/registration.component';
+import { PaymentComponent } from './admin/paymentf/payment/payment.component';
+import { RegistrationOwnerComponent } from './admin/registration/registration-owner/registration-owner.component';
 import { CitizenServicesListComponent } from './citizen-pages/citizen-services-list/citizen-services-list.component';
 import { RegistrationOwnerComponent } from './citizen-pages/registration/registration-owner/registration-owner.component';
 import { RegistrationComponent } from './citizen-pages/registration/registration/registration.component';
 import { PaymentComponent } from './citizen-pages/paymentf/payment/payment.component';
 
 const routes: Routes = [
-  // {
-  //   path: 'admin',
-  //   redirectTo: 'admin/painel-fornecedor',
-  //   pathMatch: 'full',
-  // },
   {
     path: '',
     component: PublicLayoutComponent,
@@ -99,32 +99,31 @@ const routes: Routes = [
     component: AdminLayoutComponent,
     //canActivate: [AuthGuard],
     children: [
-      { path: '', component: PcpAdminComponent },
-      { path: 'ufsa', component: EnrolmentRequestComponent },
-      {
-        path: 'registar-item',
-        component: RequestItemInclusionComponent,
-      },
-      {
-        path: 'registar-preco-de-mercado',
-        component: RegisterPriceComponent,
-      },
+      { path: '', component: WelcomeComponent },
+      { path: 'servicos', component: RegistrationComponent },
+      { path: 'pagamento', component: PaymentComponent },
+      { path: 'proprietario', component: RegistrationOwnerComponent },
+
+
+
+
+
+      { path: 'registar-item', component: RequestItemInclusionComponent},
+      { path: 'registar-preco-de-mercado', component: RegisterPriceComponent},
       { path: 'consultar-utilizadores', component: UsersComponent },
       { path: 'cadastrar-utilizador', component: AddUserComponent },
-      {
-        path: 'cadastrar-representante',
-        component: AddRepresentativeComponent,
-      },
+      { path: 'cadastrar-representante', component: AddRepresentativeComponent},
       { path: 'trocar-senha', component: ChangePasswordComponent },
       { path: 'definicoes', component: EditUserComponent },
       { path: 'validar-conta/:username', component: ValidateUserComponent },
       { path: 'perguntas-frequentes', component: ListFaqsComponent },
       { path: 'adicionar-pergunta-frequente', component: AddFaqComponent },
       { path: 'editar-pergunta-frequente/:id', component: EditFaqComponent },
-
       { path: 'gerir-documentos', component: ListDocumentsComponent },
       { path: 'adicionar-documento', component: AddDocumentComponent },
       { path: 'editar-documento/:id', component: EditDocumentComponent },
+
+
 
       { path: 'logout', component: LogoutComponent },
     ],

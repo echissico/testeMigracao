@@ -38,14 +38,14 @@
     </li>
     <hr class="sidebar-divider my-0" />
     <!-- Nav Item - Pages Collapse Menu -->
-    <li class="nav-item" *ngFor="let menu of principal.menus">
+    <li class="nav-item" *ngFor="let menu of menus">
       <a
         *ngIf="menu.routerLink; else elseBlock"
         class="nav-link"
         routerLink="{{ menu.routerLink }}"
         routerLinkActive="active"
       >
-        <i class="fas fa-fw fa-tachometer-alt"></i>
+        <i class="fa fa-user"></i>
         <span>{{ menu.label }}</span></a
       >
       <ng-template #elseBlock>
@@ -153,10 +153,10 @@
     <footer class="sticky-footer bg-white mt-4">
       <div class="container my-auto">
         <div class="copyright text-center my-auto">
-          <span
+          <!-- <span
             >Copyright &copy; 2022 Portal de Contratação Pública. Todos os
             direitos reservados.</span
-          >
+          > -->
         </div>
       </div>
     </footer>

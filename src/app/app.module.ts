@@ -31,13 +31,17 @@ import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { EffectiveModule } from './effective/effective.module';
 import { CitizenLayoutComponent } from './layouts/citizen-layout/citizen-layout.component';
 import { CitizenServicesPageComponent } from './citizen-pages/citizen-services-page/citizen-services-page.component';
+import { RateComponent } from './admin/rates/rate/rate.component';
+import { PaymentComponent } from './admin/paymentf/payment/payment.component';
+import { RegistrationComponent } from './admin/registration/registration/registration.component';
+import { RegistrationMatriculaComponent } from './admin/registration/registration-matricula/registration-matricula.component';
+import { RegistrationOwnerComponent } from './admin/registration/registration-owner/registration-owner.component';
+import { NuitComponent } from './admin/commom/nuit/nuit.component';
+import { FilterPipe } from './shared/pipes/Filter.pipe';
+
 import { CitizenServicesListComponent } from './citizen-pages/citizen-services-list/citizen-services-list.component';
 import { MatTableModule } from '@angular/material/table';
 import { MatPaginatorModule } from '@angular/material/paginator';
-import { PaymentComponent } from './citizen-pages/paymentf/payment/payment.component';
-import { RegistrationMatriculaComponent } from './citizen-pages/registration/registration-matricula/registration-matricula.component';
-import { RegistrationOwnerComponent } from './citizen-pages/registration/registration-owner/registration-owner.component';
-import { RegistrationComponent } from './citizen-pages/registration/registration/registration.component';
 
 @NgModule({
   declarations: [AppComponent, PublicLayoutComponent, 
@@ -69,6 +73,7 @@ import { RegistrationComponent } from './citizen-pages/registration/registration
     ReferencePricesModule,
     FontAwesomeModule,
     PcpAdminModule,
+    ReactiveFormsModule,
     ReactiveFormsModule
   ],
   providers: [
@@ -86,6 +91,7 @@ import { RegistrationComponent } from './citizen-pages/registration/registration
     { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
     //{ provide: LOCALE_ID, useValue: 'pt-PT'},
   ],
+
   bootstrap: [AppComponent],
 })
 export class AppModule {}

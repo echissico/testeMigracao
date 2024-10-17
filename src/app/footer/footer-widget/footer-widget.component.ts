@@ -6,7 +6,7 @@ import { Component, OnInit, Input } from '@angular/core';
 })
 export class FooterWidgetComponent implements OnInit {
 
-  @Input() title: string = '';
+  @Input() title: string = 'INATRO';
 
   constructor() { }
 

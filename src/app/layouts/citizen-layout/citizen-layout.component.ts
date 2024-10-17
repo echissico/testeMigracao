@@ -9,7 +9,7 @@ import { AuthenticationResponse } from 'src/app/security/security.model';
   styleUrls: ['./citizen-layout.component.css']
 })
 export class CitizenLayoutComponent implements OnInit {
-  principal: AuthenticationResponse;
+  principal: any;
 
   constructor(
     private authService: AuthService,
@@ -20,6 +20,11 @@ export class CitizenLayoutComponent implements OnInit {
     this.principal = this.authService.getPrincipal();
     if (this.principal == null) {
       this.router.navigate(['/login']);
+    }else{
+      if(this.principal?.accessProfileCode != "AGL"){
+        this.authService.logout();
+        this.router.navigate(['/login']);
+      }
     }
   }
 

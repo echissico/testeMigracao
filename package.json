@@ -46,6 +46,8 @@
     "ngx-toastr": "^13.0.0",
     "rxjs": "~6.6.2",
     "tslib": "^2.0.0",
+    "turbocommons-ts": "^3.12.0",
+    "underscore": "^1.13.7",
     "zone.js": "~0.10.2"
   },
   "devDependencies": {
