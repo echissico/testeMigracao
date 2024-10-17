@@ -1,21 +1,23 @@
 <!-- Page Wrapper -->
 <div id="wrapper">
   <!-- Sidebar -->
-  <ul
-    class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion"
+  <ul style="background-color: rgb(38, 126, 75);"
+    class="navbar-nav sidebar sidebar-dark accordion"
     id="accordionSidebar"
   >
     <!-- Sidebar - Brand -->
-    <div class="sidebar-brand">
+    <div class="sidebar-brand text-white">
       <div class="user-details clearfix">
         <i class="fa fa-user"></i>
         <p>
-          <span class="user-nuit">{{ principal.username }}</span
-          ><br />{{ principal.name }}
+          <span class="user-nuit">{{ principal?.userFullName}}</span>
+          <br />
+          {{principal?.username}}
         </p>
       </div>
       <p class="user-profile">
-        <strong>Perfil:</strong> {{ principal.role | statusToString }}
+        <strong>Perfil:</strong> Cidadão
+        <!-- <strong>Perfil:</strong> {{ principal.accessProfileCode }} -->
       </p>
     </div>
 
@@ -36,14 +38,14 @@
     </li>
     <hr class="sidebar-divider my-0" />
     <!-- Nav Item - Pages Collapse Menu -->
-    <li class="nav-item" *ngFor="let menu of principal.menus">
+    <li class="nav-item" *ngFor="let menu of menus">
       <a
         *ngIf="menu.routerLink; else elseBlock"
         class="nav-link"
         routerLink="{{ menu.routerLink }}"
         routerLinkActive="active"
       >
-        <i class="fas fa-fw fa-tachometer-alt"></i>
+        <i class="fa fa-user"></i>
         <span>{{ menu.label }}</span></a
       >
       <ng-template #elseBlock>
@@ -99,8 +101,8 @@
           <i class="fa fa-bars"></i>
         </button>
         <img
-          src="../../assets/images/pcp-logo-hr.png"
-          alt="Portal de Contratação Pública"
+          src="../../assets/images/inatro-logo.png"
+          alt="INATRO"
           class="float-left mr-1"
           height="60"
         />

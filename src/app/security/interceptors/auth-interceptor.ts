@@ -3,12 +3,14 @@ import {
   HttpInterceptor,
   HttpRequest,
   HttpHandler,
+  HttpHeaders,
 } from '@angular/common/http';
 
 import { AuthService } from '../auth.service';
 
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
+
   constructor(private auth: AuthService) {}
 
   intercept(req: HttpRequest<any>, next: HttpHandler) {
@@ -19,6 +21,14 @@ export class AuthInterceptor implements HttpInterceptor {
       });
       return next.handle(cloneReq);
     }
+
+    req = req.clone({
+      setHeaders: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+        'Authorization': `Basic ${this.auth.clientId()}`
+      }
+    });
+
     return next.handle(req);
   }
 }

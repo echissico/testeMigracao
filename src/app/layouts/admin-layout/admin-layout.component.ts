@@ -9,7 +9,7 @@ import { AuthenticationResponse, Menu } from 'src/app/security/security.model';
   styleUrls: ['./admin-layout.component.css'],
 })
 export class AdminLayoutComponent implements OnInit {
-  principal: AuthenticationResponse;
+  principal: any;
   menus: Menu[];
 
   constructor(private authService: AuthService, private router: Router) {
@@ -20,15 +20,63 @@ export class AdminLayoutComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // this.authService.isAuthenticated.subscribe((response) => {
-    //   if (!response) {
-    //     this.router.navigate(['/login']);
-    //   }
-
-    // });
     this.principal = this.authService.getPrincipal();
     if (this.principal == null) {
+
       this.router.navigate(['/login']);
+    }else{
+      if(this.principal?.accessProfileCode != "AGP"){
+        this.authService.logout();
+        this.router.navigate(['/login']);
+      }
     }
+
+    this.menus = [
+      {
+        "code": "1231",
+        "label": "Pagamento",
+        "routerLink": "",
+        "items": [
+          {
+            "code": "fa fa-user",
+            "label": "Pagar",
+            "routerLink": "/",
+          }
+
+        ]
+      },
+
+      {
+        "code": "12321",
+        "label": "Relatório",
+        "routerLink": "",
+        "items": [
+          {
+            "code": "fa fa-user",
+            "label": "Pagamento de Serviços",
+            "routerLink": "/",
+          },
+          {
+            "code": "fa fa-user",
+            "label": "Emissão do Certificado de Matricula",
+            "routerLink": "/",
+          }
+
+        ]
+      },
+      {
+        "code": "12314",
+        "label": "Consultar Processo",
+        "routerLink": "",
+        "items": [
+          {
+            "code": "fa fa-user",
+            "label": "Estágio do Processo",
+            "routerLink": "/",
+          }
+
+        ]
+      }
+    ]
   }
 }

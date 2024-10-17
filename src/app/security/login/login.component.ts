@@ -26,12 +26,6 @@ export class LoginComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.authService.isAuthenticated.subscribe((response) => {
-      if (response) {
-        this.router.navigate(['admin']);
-      }
-    });
-
     this.signinForm = new FormGroup({
       username: new FormControl('', Validators.minLength(9)),
       password: new FormControl('', Validators.minLength(6)),
@@ -43,10 +37,11 @@ export class LoginComponent implements OnInit {
     this.signinRequestPayload.password = this.signinForm.get('password').value;
     this.authService.login(this.signinRequestPayload).subscribe({
       next: (data) => {
-        this.utils.giveFeedack('Utilizador logado com sucesso');
-        this.signinForm.reset();
-        this.authService.onSuccessfulLogin(data);
-        this.router.navigate(['/admin']);
+          this.utils.giveFeedack('Utilizador logado com sucesso');
+          this.signinForm.reset();
+          this.authService.setPrincipal(data);
+          if(data?.accessProfileCode	== "AGL"){this.router.navigate(['/cidadao']);}
+          if(data?.accessProfileCode	== "AGP"){this.router.navigate(['/admin']);}
       },
       error: (error) => {
         this.signinForm.get('password').reset();

@@ -1,4 +1,4 @@
-/* 
+/*
     Colors:
     Yellow: #f5bc12
     Green: #008c64
@@ -11,7 +11,7 @@
 @import "~@ng-select/ng-select/themes/default.theme.css";
 
 /*--------------------------------------------------------------
-# Ovewrite 
+# Ovewrite
 --------------------------------------------------------------*/
 @font-face {
   font-family: "Open Sans";
@@ -224,6 +224,7 @@ a:hover {
   background-position: center;
   background-size: cover;
   color: #ffffff;
+  text-align: center;
 }
 
 .page-header .page-title {
