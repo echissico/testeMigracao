@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { AuthService } from 'src/app/security/auth.service';
 
 @Component({
   selector: 'app-welcome',
@@ -6,10 +7,12 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./welcome.component.css']
 })
 export class WelcomeComponent implements OnInit {
+  principal: any;
 
-  constructor() { }
+  constructor(private authService: AuthService,) { }
 
   ngOnInit(): void {
+    this.principal = this.authService.getPrincipal();
   }
 
 }

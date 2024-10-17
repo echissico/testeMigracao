@@ -1,7 +1,7 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { NgModule, ErrorHandler, LOCALE_ID } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { NgModule, ErrorHandler, LOCALE_ID, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
@@ -31,10 +31,25 @@ import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { EffectiveModule } from './effective/effective.module';
 import { CitizenLayoutComponent } from './layouts/citizen-layout/citizen-layout.component';
 import { CitizenServicesPageComponent } from './citizen-pages/citizen-services-page/citizen-services-page.component';
-import { AdminComponent } from './admin/admin.component';
+import { RateComponent } from './admin/rate/rate.component';
+import { PaymentComponent } from './admin/paymentf/payment/payment.component';
+import { RegistrationComponent } from './admin/registration/registration/registration.component';
+
 
 @NgModule({
-  declarations: [AppComponent, PublicLayoutComponent, AdminLayoutComponent, CitizenLayoutComponent, CitizenServicesPageComponent, AdminComponent],
+  declarations: [
+    AppComponent,
+    PublicLayoutComponent,
+    AdminLayoutComponent,
+    CitizenLayoutComponent,
+    CitizenServicesPageComponent,
+    RateComponent,
+    PaymentComponent,
+    RegistrationComponent
+  ],
+  exports: [
+    RateComponent,
+  ],
   imports: [
     BrowserModule,
     BrowserAnimationsModule,
@@ -56,6 +71,7 @@ import { AdminComponent } from './admin/admin.component';
     ReferencePricesModule,
     FontAwesomeModule,
     PcpAdminModule,
+    ReactiveFormsModule,
   ],
   providers: [
     { provide: ErrorHandler, useClass: GlobalErrorHandler },
@@ -72,6 +88,7 @@ import { AdminComponent } from './admin/admin.component';
     { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
     //{ provide: LOCALE_ID, useValue: 'pt-PT'},
   ],
+
   bootstrap: [AppComponent],
 })
 export class AppModule {}

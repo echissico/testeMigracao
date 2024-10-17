@@ -39,7 +39,21 @@ export class AdminLayoutComponent implements OnInit {
         "items": [
           {
             "code": "fa fa-user",
-            "label": "Pagar",
+            "label": "Serviços",
+            "routerLink": "matricula",
+          }
+
+        ]
+      },
+
+      {
+        "code": "12314",
+        "label": "Consultar Processo",
+        "routerLink": "",
+        "items": [
+          {
+            "code": "fa fa-user",
+            "label": "Estágio do Processo",
             "routerLink": "/",
           }
 
@@ -64,19 +78,6 @@ export class AdminLayoutComponent implements OnInit {
 
         ]
       },
-      {
-        "code": "12314",
-        "label": "Consultar Processo",
-        "routerLink": "",
-        "items": [
-          {
-            "code": "fa fa-user",
-            "label": "Estágio do Processo",
-            "routerLink": "/",
-          }
-
-        ]
-      }
     ]
   }
 }
