@@ -21,14 +21,19 @@ export class NavBarComponent implements OnInit {
 
   isInternalUser = false;
   isExternalUser = false;
+  principal: any;
 
   constructor(private authService: AuthService) {}
 
   ngOnInit(): void {
     this.authService.isAuthenticated.subscribe((response) => {
       this.isLoggedIn = response;
+      if(this.isLoggedIn){
+        this.principal = this.authService.getPrincipal();
+      }
     });
     // this.isInternalUser = this.authService.isAdmin() || this.authService.isInternalUser();
     this.isExternalUser = this.authService.isExternalUser();
+    
   }
 }

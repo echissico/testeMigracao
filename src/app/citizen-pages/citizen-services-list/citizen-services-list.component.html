@@ -1,0 +1,76 @@
+<div class="container">
+    <!-- Tabela inicial com serviços -->
+    <div class="row mt-3 card border border-0 shadow" *ngIf="!showSelected">
+      <div class="col-md-12 my-3">
+        <label style="font-weight: bold;">SELECIONE A DELEGAÇÃO</label>
+      </div>
+      <div class="col-md-12">
+        <div class="form-group col-md-3">
+          <select name="delegacao" id="delegacao" class="form-control" (change)="onDelegationChange($event.target.value)">
+            <option *ngFor="let d of delegacoes" [value]="d">{{ d }}</option>
+          </select>
+        </div>
+      </div>
+      <div class="col-md-12 my-3">
+        <label>SELECIONE O SERVIÇO</label>
+      </div>
+      <div class="col-md-12" style="overflow-y:scroll; height:350px; max-height:350px;">
+        <table class="table table-striped table-sm">
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col">DESCRIÇÃO</th>
+              <th scope="col">VALOR</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let s of selectedServices">
+              <td>
+                <input
+                  type="checkbox"
+                  [checked]="s.selecionado"
+                  (change)="onSelectService(s, $event.target.checked)" />
+              </td>
+              <td>{{ s.descricao }}</td>
+              <td>{{ s.valor | number: '1.2-2' }} MZN</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  
+    <!-- Detalhes do serviço selecionado -->
+    <div class="row mt-3 card border border-0 shadow" *ngIf="showSelected">
+      <div class="col-md-12 my-3">
+        <label style="font-weight: bold;">SERVIÇO SELECIONADO</label>
+      </div>
+      <div class="col-md-12">
+        <table class="table table-striped table-sm">
+          <thead>
+            <tr>
+              <th scope="col">DESCRIÇÃO</th>
+              <th scope="col">VALOR</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="selectedService">
+              <td>{{ selectedService.descricao }}</td>
+              <td>{{ selectedService.valor | number: '1.2-2' }} MZN</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+  
+      <div class="modal-footer mt-1 p-1">
+        <a type="button" class="btn btn-warning text-white">Fechar</a>
+        <a type="button" class="btn btn-info text-white mx-1" (click)="onUncheckService()">Voltar</a>
+        <a type="button" class="btn btn-success text-white" (click)="serviceResult()">Continuar</a>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12 my-30">
+        <p>&nbsp;</p>
+      </div>
+    </div>
+  </div>
+  

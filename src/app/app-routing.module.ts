@@ -46,6 +46,10 @@ import { EditDocumentComponent } from './pcp-admin/document/edit-document/edit-d
 import { BeneficiaryReportComponent } from './effective/beneficiary-report/beneficiary-report.component';
 import { CitizenLayoutComponent } from './layouts/citizen-layout/citizen-layout.component';
 import { CitizenServicesPageComponent } from './citizen-pages/citizen-services-page/citizen-services-page.component';
+import { CitizenServicesListComponent } from './citizen-pages/citizen-services-list/citizen-services-list.component';
+import { RegistrationOwnerComponent } from './citizen-pages/registration/registration-owner/registration-owner.component';
+import { RegistrationComponent } from './citizen-pages/registration/registration/registration.component';
+import { PaymentComponent } from './citizen-pages/paymentf/payment/payment.component';
 
 const routes: Routes = [
   // {
@@ -131,8 +135,10 @@ const routes: Routes = [
     //canActivate: [AuthGuard],
     children: [
       { path: '', component: CitizenServicesPageComponent },
-
-
+      {path: 'servicos', component: CitizenServicesListComponent},
+      { path: 'matricula', component: RegistrationComponent },
+      { path: 'pagamento', component: PaymentComponent },
+      { path: 'proprietario', component: RegistrationOwnerComponent },
       { path: 'logout', component: LogoutComponent },
     ],
   },
