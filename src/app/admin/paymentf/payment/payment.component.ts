@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
   selector: 'app-payment',
@@ -7,9 +7,15 @@ import { Component, OnInit } from '@angular/core';
 })
 export class PaymentComponent implements OnInit {
 
+  @Input() servicesCode: string;
+
   constructor() { }
 
   ngOnInit(): void {
+
+
+
+
   }
 
 }

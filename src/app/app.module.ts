@@ -37,6 +37,7 @@ import { RegistrationComponent } from './admin/registration/registration/registr
 import { RegistrationMatriculaComponent } from './admin/registration/registration-matricula/registration-matricula.component';
 import { RegistrationOwnerComponent } from './admin/registration/registration-owner/registration-owner.component';
 import { NuitComponent } from './admin/commom/nuit/nuit.component';
+import { FilterPipe } from './shared/pipes/Filter.pipe';
 
 
 @NgModule({
@@ -51,10 +52,12 @@ import { NuitComponent } from './admin/commom/nuit/nuit.component';
     RegistrationComponent,
     RegistrationMatriculaComponent,
     RegistrationOwnerComponent,
-    NuitComponent
+    NuitComponent,
+    FilterPipe
   ],
   exports: [
     RateComponent,
+    NuitComponent
   ],
   imports: [
     BrowserModule,
