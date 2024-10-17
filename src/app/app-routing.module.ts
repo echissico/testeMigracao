@@ -46,6 +46,10 @@ import { EditDocumentComponent } from './pcp-admin/document/edit-document/edit-d
 import { BeneficiaryReportComponent } from './effective/beneficiary-report/beneficiary-report.component';
 import { CitizenLayoutComponent } from './layouts/citizen-layout/citizen-layout.component';
 import { CitizenServicesPageComponent } from './citizen-pages/citizen-services-page/citizen-services-page.component';
+import { WelcomeComponent } from './admin/welcome/welcome.component';
+import { RateComponent } from './admin/rate/rate.component';
+import { RegistrationComponent } from './admin/registration/registration/registration.component';
+import { PaymentComponent } from './admin/payment/payment.component';
 
 const routes: Routes = [
   {
@@ -90,32 +94,29 @@ const routes: Routes = [
     component: AdminLayoutComponent,
     //canActivate: [AuthGuard],
     children: [
-      { path: '', component: PcpAdminComponent },
-      { path: 'ufsa', component: EnrolmentRequestComponent },
-      {
-        path: 'registar-item',
-        component: RequestItemInclusionComponent,
-      },
-      {
-        path: 'registar-preco-de-mercado',
-        component: RegisterPriceComponent,
-      },
+      { path: '', component: WelcomeComponent },
+      { path: 'matricula', component: RegistrationComponent },
+      { path: 'pagamento', component: PaymentComponent },
+
+
+
+
+      { path: 'registar-item', component: RequestItemInclusionComponent},
+      { path: 'registar-preco-de-mercado', component: RegisterPriceComponent},
       { path: 'consultar-utilizadores', component: UsersComponent },
       { path: 'cadastrar-utilizador', component: AddUserComponent },
-      {
-        path: 'cadastrar-representante',
-        component: AddRepresentativeComponent,
-      },
+      { path: 'cadastrar-representante', component: AddRepresentativeComponent},
       { path: 'trocar-senha', component: ChangePasswordComponent },
       { path: 'definicoes', component: EditUserComponent },
       { path: 'validar-conta/:username', component: ValidateUserComponent },
       { path: 'perguntas-frequentes', component: ListFaqsComponent },
       { path: 'adicionar-pergunta-frequente', component: AddFaqComponent },
       { path: 'editar-pergunta-frequente/:id', component: EditFaqComponent },
-
       { path: 'gerir-documentos', component: ListDocumentsComponent },
       { path: 'adicionar-documento', component: AddDocumentComponent },
       { path: 'editar-documento/:id', component: EditDocumentComponent },
+
+
 
       { path: 'logout', component: LogoutComponent },
     ],
