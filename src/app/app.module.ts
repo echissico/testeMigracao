@@ -32,7 +32,7 @@ import { EffectiveModule } from './effective/effective.module';
 import { CitizenLayoutComponent } from './layouts/citizen-layout/citizen-layout.component';
 import { CitizenServicesPageComponent } from './citizen-pages/citizen-services-page/citizen-services-page.component';
 import { RateComponent } from './admin/rate/rate.component';
-import { PaymentComponent } from './admin/payment/payment.component';
+import { PaymentComponent } from './admin/paymentf/payment/payment.component';
 import { RegistrationComponent } from './admin/registration/registration/registration.component';
 
 

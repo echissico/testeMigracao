@@ -8,6 +8,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 })
 export class RateComponent implements OnInit {
 
+
   @Output() selectedRateResult = new EventEmitter<any>();
 
   rate = {} as any

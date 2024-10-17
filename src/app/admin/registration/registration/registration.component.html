@@ -18,9 +18,9 @@
 </div>
 <br>
 
-<app-rate *ngIf="selectedRate != null" (selectedRateResult)="rateResult($event)" ></app-rate>
+<app-rate *ngIf="selectedRate == null" (selectedRateResult)="rateResult($event)" ></app-rate>
 
-<div class="p-3 card border border-0 shadow"  *ngIf="selectedRate == null">
+<div class="p-3 card border border-0 shadow"  *ngIf="selectedRate != null">
   <form [formGroup]="form" (ngSubmit)="onPayment()">
     <div class="d-flex flex-row align-items-center justify-content-center justify-content-lg-start mt-3">
       <h4 class=" mb-0 me-3 text-muted text-lead">Atribuição da Matrícula</h4>

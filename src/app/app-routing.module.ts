@@ -49,7 +49,7 @@ import { CitizenServicesPageComponent } from './citizen-pages/citizen-services-p
 import { WelcomeComponent } from './admin/welcome/welcome.component';
 import { RateComponent } from './admin/rate/rate.component';
 import { RegistrationComponent } from './admin/registration/registration/registration.component';
-import { PaymentComponent } from './admin/payment/payment.component';
+import { PaymentComponent } from './admin/paymentf/payment/payment.component';
 
 const routes: Routes = [
   {
