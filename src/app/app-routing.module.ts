@@ -47,9 +47,10 @@ import { BeneficiaryReportComponent } from './effective/beneficiary-report/benef
 import { CitizenLayoutComponent } from './layouts/citizen-layout/citizen-layout.component';
 import { CitizenServicesPageComponent } from './citizen-pages/citizen-services-page/citizen-services-page.component';
 import { WelcomeComponent } from './admin/welcome/welcome.component';
-import { RateComponent } from './admin/rate/rate.component';
+import { RateComponent } from './admin/rates/rate/rate.component';
 import { RegistrationComponent } from './admin/registration/registration/registration.component';
 import { PaymentComponent } from './admin/paymentf/payment/payment.component';
+import { RegistrationOwnerComponent } from './admin/registration/registration-owner/registration-owner.component';
 
 const routes: Routes = [
   {
@@ -97,6 +98,8 @@ const routes: Routes = [
       { path: '', component: WelcomeComponent },
       { path: 'matricula', component: RegistrationComponent },
       { path: 'pagamento', component: PaymentComponent },
+      { path: 'proprietario', component: RegistrationOwnerComponent },
+
 
 
 
