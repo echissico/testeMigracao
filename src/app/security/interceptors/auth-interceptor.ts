@@ -14,7 +14,7 @@ export class AuthInterceptor implements HttpInterceptor {
   constructor(private auth: AuthService) {}
 
   intercept(req: HttpRequest<any>, next: HttpHandler) {
-    let token = this.auth.getPrincipal()?.token;
+    let token = this.auth.getPrincipal()?.access_token;
     if (token) {
       const cloneReq = req.clone({
         headers: req.headers.set('Authorization', `Bearer ${token}`),

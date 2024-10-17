@@ -2,7 +2,9 @@ import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { NgModule, ErrorHandler, LOCALE_ID, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+
 import { AuthInterceptor } from './security/interceptors/auth-interceptor';
 import { GlobalErrorHandler } from './security/global-error-handler';
 import { ErrorHandlerInterceptor } from './security/error-handler-interceptor';
@@ -34,6 +36,7 @@ import { PaymentComponent } from './admin/paymentf/payment/payment.component';
 import { RegistrationComponent } from './admin/registration/registration/registration.component';
 import { RegistrationMatriculaComponent } from './admin/registration/registration-matricula/registration-matricula.component';
 import { RegistrationOwnerComponent } from './admin/registration/registration-owner/registration-owner.component';
+import { NuitComponent } from './admin/commom/nuit/nuit.component';
 
 
 @NgModule({
@@ -47,7 +50,8 @@ import { RegistrationOwnerComponent } from './admin/registration/registration-ow
     PaymentComponent,
     RegistrationComponent,
     RegistrationMatriculaComponent,
-    RegistrationOwnerComponent
+    RegistrationOwnerComponent,
+    NuitComponent
   ],
   exports: [
     RateComponent,
