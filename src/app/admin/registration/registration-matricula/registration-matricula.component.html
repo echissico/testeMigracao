@@ -33,7 +33,7 @@
         <div class="form-group">
           <label class="form-label" for="address">Endereço</label>
           <input type="email" id="address" name="address" formControlName="address"  class="form-control"
-            placeholder="Introduz o seu Nº Identificação"/>
+            placeholder="Introduz o seu Endereço"/>
         </div>
       </div>
 
@@ -56,14 +56,11 @@
             placeholder="Introduz o Chassis" />
         </div>
       </div>
-
-
     </div>
-
 
     <div class="text-lg-start mt-4 pt-2">
       <a type="button" class="btn btn-warning text-white d-none" routerLink="/admin">Fechar</a>
-      <a type="button" class="btn btn-info text-white mx-1 d-none" routerLink="servicos">Voltar</a>
+      <a type="button" class="btn btn-info text-white mx-1 d-none" (click)="goBack()">Voltar</a>
       <button  type="button" class="btn btn-success">Continuar</button>
       <p></p>
     </div>

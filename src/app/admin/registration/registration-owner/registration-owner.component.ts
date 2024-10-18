@@ -8,6 +8,7 @@ import { FormGroup, FormControl, Validators } from '@angular/forms';
 })
 export class RegistrationOwnerComponent implements OnInit {
 
+  show
   form: FormGroup;
 
   constructor() { }

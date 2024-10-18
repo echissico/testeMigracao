@@ -59,6 +59,12 @@ export class RateService {
       }else{
         return of([]);
       }
+
+      return this.http.get<any[]>(`${this.url}/find-effective/${delegation}`);
+
+      return null;
+
+
     }
 
     getCategoryMatr(): Observable<any[]>{
