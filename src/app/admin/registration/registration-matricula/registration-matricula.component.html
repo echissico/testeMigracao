@@ -41,7 +41,7 @@
       <div class="col-md-4">
         <div class="form-group">
           <label class="form-label" for="modelIndicator">Indicativo do Modelo</label>
-          <select name="role" id="categ" formControlName="categ" class="form-control" required >
+          <select name="role" id="modelIndicator" formControlName="modelIndicator" class="form-control" required >
             <option [value]="null"> Selecione</option>
             <option *ngFor="let c of categ" [value]="c.code">
               {{ c.description }}
@@ -52,7 +52,7 @@
       <div class="col-md-4">
         <div class="form-group">
           <label class="form-label" for="chassis">Nº do Chassis</label>
-          <input type="email" id="chassis" class="form-control"  name="chassis" formControlName="chassis"
+          <input type="email" id="chassi" class="form-control"  name="chassi" formControlName="chassi"
             placeholder="Introduz o Chassis" />
         </div>
       </div>

@@ -1,0 +1,35 @@
+import { Timestamp } from "rxjs/internal/operators/timestamp"
+
+export interface RateModel{
+  id: number ,
+  creationDate: Date,
+  createdBy: number
+  updateDate: Date,
+  updatedBy: string
+  activationDate: Date,
+  activatedBy: number
+  state: number
+  active: boolean
+  code: string,
+  description: string,
+  parentId: number,
+  categories: CategoryModel[]
+
+}
+
+export interface CategoryModel{
+  id: number,
+  creationDate: Date,
+  createdBy: number
+  updateDate: Date,
+  updatedBy: string
+  activationDate: Date,
+  activatedBy: number
+  state: number
+  active: boolean
+  code: string,
+  description: string,
+  parentId: number,
+  rates: string
+}
+

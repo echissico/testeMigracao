@@ -9,7 +9,7 @@ import { ClientService } from 'src/app/security/client.service';
 })
 export class RateService {
 
-    private readonly ResourceUrl = '/rates';
+    private readonly ResourceUrl = '/licensingws/service-rate';
     private readonly url: string;
 
     constructor(private config: ClientService, private http: HttpClient) {
@@ -58,9 +58,11 @@ export class RateService {
         return of(rate);
       }
 
-      return this.http.get<any[]>(`${this.url}/find-effective/${delegation}`);
+      return this.http.get<any[]>(`${this.url}`);
 
       return null;
+
+
 
 
     }

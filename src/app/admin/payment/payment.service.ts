@@ -11,13 +11,17 @@ import { PaymentModel, ServiceRateModel } from './payment.model';
 export class PaymentService {
 
 
-    private readonly ResourceUrl = '/payments';
+    private readonly ResourceUrl = '/licensingws/payments';
     private readonly url: string;
 
     constructor(private config: ClientService, private http: HttpClient) {
         this.url = this.config.url(this.ResourceUrl);
     }
 
+
+    public getReference(serviceCode: String): Observable<PaymentModel>{
+      return this.http.get<PaymentModel>(this.config.url(`${this.ResourceUrl}/generate/${serviceCode}`));
+    }
 
     getService(): Observable<ServiceRateModel[]>{
       let categ = [
@@ -45,11 +49,11 @@ export class PaymentService {
       return of(categ);
     }
 
-    paymentMpesa(serviceCode: any): Observable<PaymentModel[]>{
-
-      return null;
+    public paymentByMpesa(payment: PaymentModel): Observable<PaymentModel> {
+      console.log(payment, "here");
+      return this.http.post<PaymentModel>(this.config.url(
+        `${this.ResourceUrl}/payment-by-mpesa`), payment);
     }
-
 
 
     // findEffectives(): Observable<EffetiveModel[]> {

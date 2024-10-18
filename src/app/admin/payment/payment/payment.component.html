@@ -42,20 +42,18 @@
       <table class="table" *ngIf="payment?.referenceIdentifier">
         <thead>
           <tr class="bg-light">
-            <th scope="col">Nº DE FACTURA:</th>
             <th scope="col">REFERÊNCIA</th>
-            <th scope="col">CODIGO DE ENTIDADE </th>
+            <th scope="col">CÓDIGO DE ENTIDADE </th>
             <th scope="col">ESTADO DE PAGAMENTO </th>
             <th scope="col">DATA LIMITE DE PAGAMENTO:</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>refere</td>
-            <td>entidade</td>
-            <td>des</td>
-            <td>des</td>
-            <td>des</td>
+            <td>{{payment?.transactionReference}}</td>
+            <td>{{payment?.entityCode}}</td>
+            <td>{{payment?.paymentState}}</td>
+            <td>{{payment?.referenceExpirationDate}}</td>
           </tr>
         </tbody>
       </table>
@@ -81,16 +79,14 @@
 
 
 
-      <fieldset class="font-weight-bold shadow m-3" *ngIf="payment?.referenceIdentifier" >
+      <fieldset class="font-weight-bold shadow m-3"  *ngIf="formPayment" >
         <legend class="w-auto text-muted m-3" style="font-size: large; ">MODO DE PAGAMENTO</legend>
         <label class="ml-2 text-muted ">Selecione o método de pagamento</label>
 
         <!-- <pre></pre> -->
         <pre></pre>
 
-
         <div class="row ml-4">
-
           <div class="col-sm-3">
             <div class="form-check">
               <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios1"
@@ -117,7 +113,7 @@
               <div class="input-group-prepend">
                 <span class="input-group-text" id="basic-addon1">+258</span>
               </div>
-              <input type="text" class="form-control" formControlName="customerMSISDN" maxlength="9"
+              <input type="text" class="form-control" [(ngModel)]="payment.customerMSISDN" maxlength="9"
                 oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');">
             </div>
             <span *ngIf="!form.get('customerMSISDN').valid && form.get('customerMSISDN').touched "
@@ -140,7 +136,7 @@
 
         <div class="col-md-12" *ngIf="inputMpesa">
           <button type="button" class="btn btn-danger" (click)="paymentByMpesa()"
-            [disabled]="!form.get('customerMSISDN').valid">Efectuar Pagamento</button>
+            >Efectuar Pagamento</button>
           <button type="button" class="btn btn-secondary" (click)="showFormRequest()">Fechar</button>
         </div>
 

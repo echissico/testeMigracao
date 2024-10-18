@@ -75,17 +75,96 @@ export class PaymentComponent implements OnInit {
 
   ngOnInit(): void {
     this.res = this.sonServicesRate
+
+
+
+    this.form = new FormGroup({
+      'nuit': new FormControl(null, Validators.required),
+      'revenueTypeCode': new FormControl(null, Validators.required),
+      'unitCode': new FormControl(null, [Validators.required, Validators.email]),
+      'unitDescription': new FormControl(null, Validators.required),
+      'customerMSISDN': new FormControl(null, [Validators.required, Validators.minLength(9)]),
+      'email': new FormControl(null,   [Validators.required, Validators.email,Validators.pattern('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$')])
+    });
+  }
+
+  totalRate(calRate: ServiceRateModel){
+
+
+
   }
 
 
 
 
 
-  public generateReference(processNumber: string) {
+  public generateReference(serviceCode: string) {
+
+    // this.spinner.show();
+    this.paymentService.getReference(serviceCode).subscribe(
+      (response) => {
+        this.payment = response;
+        console.log(response);
+        this.formRequest = true;
+        this.formInvoice = true;
+        this.btnGenerateReference = false;
+        this.btnPay = false;
+        this.btnInvoice = false;
+        this.btnClose = true;
+      })
 
   }
 
   public paymentByMpesa() {
+
+
+    // this.spinner.show();
+
+    this.paymentService.paymentByMpesa(this.payment).subscribe(
+      (response) => {
+        this.payment = response;
+        console.log("ENTROU")
+
+        if (response.responseCode != "INS-0" || "41"  || "06") {
+          this.formSuccess = false;
+          this.formErro = true;
+          this.formRequest = true;
+          this.formInvoice = true;
+          this.formPayment = true;
+          this.btnDownload = false;
+          this.btnReceipt = false;
+          this.btnClose = false;
+        }
+
+        if (response.responseCode == 'INS-0') {
+
+          console.log("entrou no sitio certo" + response.responseCode);
+          this.formRequest = true;
+          this.formInvoice = true;
+          this.formPayment = false;
+          this.formSuccess = true;
+          this.formErro = false;
+          this.btnGenerateReference = true
+          this.btnInvoice = true
+          this.btnPay = true
+          this.btnDownload = false;
+          this.btnReceipt = true;
+          this.btnClose = true;
+          this.showInputCard = false
+          // this.spinner.hide();
+        }
+
+        console.log("gravado com sucesso")
+        // this.spinner.hide();
+      },
+      (error) => {
+        console.log("entrou no sitio errado xs");
+        this.formSuccess = false;
+        this.formErro = false;
+        this.btnClose = true;
+        // this.spinner.hide();
+      }
+    );
 
   }
 

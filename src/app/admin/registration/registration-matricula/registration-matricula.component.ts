@@ -41,8 +41,8 @@ export class RegistrationMatriculaComponent implements OnInit {
       name: new FormControl(null, Validators.required),
       address: new FormControl(null, Validators.required),
       entityType: new FormControl(null, Validators.required),
-      chassis: new FormControl(null, Validators.required),
-      categ: new FormControl(null, Validators.required),
+      chassi: new FormControl(null, Validators.required),
+      licensePlate: new FormControl(null, Validators.required),
     });
 
 
@@ -64,12 +64,26 @@ export class RegistrationMatriculaComponent implements OnInit {
           this.form.controls.entityType.setValue('SINGULAR');
         }
       )
+    }else{
+
     }
   }
 
 
   goBack(){
     this.location.back()
+    let registration = {
+      "nuit":"number",
+      "name":"",
+      "address":"string",
+      "entityType":"singular ou colectivo",
+      "chassi":"string",
+      "modelIndicator":"Codigo da categoria | string",
+      "licensePlate":"string",
+      "vehicleModel":"string",
+      "brand":"string",
+      "owner":"user_id",
+    }
   }
 
 
