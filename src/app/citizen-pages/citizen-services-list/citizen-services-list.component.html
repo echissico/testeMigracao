@@ -33,6 +33,7 @@
 
 <app-registration-matricula *ngIf="showRegistrationMatricula"></app-registration-matricula>
 <app-registration-owner *ngIf="showRegistrationOwner"></app-registration-owner>
+<app-payment *ngIf="showPayment" [sonServicesRate]="servicesRate" (payment)="paymentResult($event)"></app-payment>
 
 
 <div class="text-lg-start mt-4 pt-2">

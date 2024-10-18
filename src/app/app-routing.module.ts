@@ -51,7 +51,7 @@ import { RateComponent } from './admin/rates/rate/rate.component';
 import { CitizenServicesListComponent } from './citizen-pages/citizen-services-list/citizen-services-list.component';
 import { CitizenRegistrationOwnerComponent } from './citizen-pages/citizen-registration/citizen-registration-owner/citizen-registration-owner.component';
 import { CitizenRegistrationComponent } from './citizen-pages/citizen-registration/citizen-registration/citizen-registration.component';
-import { CitizenPaymentComponent } from './citizen-pages/citizen-paymentf/citizen-payment/citizen-payment.component';
+import { CitizenPaymentComponent } from './citizen-pages/citizen-payment/citizen-payment/citizen-payment.component';
 import { RegistrationOwnerComponent } from './admin/registration/registration-owner/registration-owner.component';
 import { RegistrationComponent } from './admin/registration/registration/registration.component';
 import { PaymentComponent } from './admin/payment/payment/payment.component';
