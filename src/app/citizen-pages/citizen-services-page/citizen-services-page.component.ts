@@ -8,7 +8,7 @@ import { Router } from '@angular/router';
 })
 export class CitizenServicesPageComponent implements OnInit {
   
-  @Output() selectedServiceResult = new EventEmitter<any>();
+  //@Output() selectedServiceResult = new EventEmitter<any>();
 
   constructor(private router: Router) { }
 

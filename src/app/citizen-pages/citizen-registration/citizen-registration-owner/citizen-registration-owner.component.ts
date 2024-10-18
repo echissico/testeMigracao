@@ -2,11 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 
 @Component({
-  selector: 'app-registration-owner',
-  templateUrl: './registration-owner.component.html',
-  styleUrls: ['./registration-owner.component.css']
+  selector: 'app-citizen-registration-owner',
+  templateUrl: './citizen-registration-owner.component.html',
+  styleUrls: ['./citizen-registration-owner.component.css']
 })
-export class RegistrationOwnerComponent implements OnInit {
+export class CitizenRegistrationOwnerComponent implements OnInit {
 
   form: FormGroup;
 

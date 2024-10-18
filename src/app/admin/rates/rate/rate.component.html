@@ -27,7 +27,7 @@
     </table>
   </div>
 
-  <div class="card-footer ">
+  <div class="card-footer d-none">
     <a type="button" class="btn btn-warning text-white" routerLink="/admin">Fechar</a>
     <a type="button" class="btn btn-info text-white mx-1" routerLink="..">Voltar</a>
   </div>
@@ -64,10 +64,10 @@
     </table>
   </div>
 
-  <div class="card-footer ">
-    <a type="button" class="btn btn-warning text-white" routerLink="/admin" >Fechar</a>
-    <a type="button" class="btn btn-info text-white mx-1" (click)="onUncheckRate()">Voltar</a>
-    <a type="button" class="btn btn-success text-white" (click)="rateResult()" >Continuar</a>
+  <div class="card-footer">
+    <a type="button" class="btn btn-warning text-white  d-none" routerLink="/admin">Fechar</a>
+    <a type="button" class="btn btn-info text-white mx-1  d-none" (click)="onUncheckRate()">Voltar</a>
+    <a type="button" class="btn btn-success text-white" (click)="rateResult()">Continuar</a>
   </div>
 </div><!--fim tabela 2-->
 

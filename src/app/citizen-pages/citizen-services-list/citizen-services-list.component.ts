@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { Router } from '@angular/router';
+import { FormGroup } from '@angular/forms';
+import {Location} from '@angular/common';
 
 @Component({
   selector: 'app-citizen-services-list',
@@ -8,81 +9,49 @@ import { Router } from '@angular/router';
 })
 export class CitizenServicesListComponent implements OnInit {
 
-  @Output() selectedServiceResult = new EventEmitter<any>();
-  @Input() sonDelegation: string;
+  delegation : string = ''
+  delegacoes: string[] = ['Clique para selecionar', 'Central', 'Maputo Cidade', 'Maputo Provincia', 'Xai-xai', 'SOFALA'];
+  selectedRate: any = null;
+  form: FormGroup;
+  @Output() selectedDelegation = new EventEmitter<string>();
 
-  showSelected: boolean = false;
-  selectedService: any = {} as any;
-  delegacoes: string[] = ['Clique para selecionar', 'Central', 'Maputo Cidade', 'Maputo Provincia', 'Xai-xai'];
-  selectedServices: any[] = [];
-  
-  servicos = [
-    {
-      "delegacao": "Central",
-      "servicos": [
-        { "descricao": "Taxa de Matricula Motociclo", "valor": Math.random() * 900, "selecionado": false, "serviceForm": "form1" },
-        { "descricao": "Taxa de Matricula Máquina Agrícola", "valor": Math.random() * 900, "selecionado": false, "serviceForm": "form1" },
-        { "descricao": "Taxa de Matricula Máquina Industrial", "valor": Math.random() * 900, "selecionado": false, "serviceForm": "form1" }
-      ],
-    },
-    {
-      "delegacao": "Maputo Cidade",
-      "servicos": [
-        { "descricao": "Segunda via de livrete", "valor": Math.random() * 900, "selecionado": false, "serviceForm": "form2" },
-        { "descricao": "Substituição de livrete", "valor": Math.random() * 900, "selecionado": false, "serviceForm": "form1" },
-        { "descricao": "Vistoria extra de ligeiros (PB <= 3500 Kg)", "valor": Math.random() * 900, "selecionado": false, "serviceForm": "form1" }
-      ],
-    },
-    {
-      "delegacao": "Maputo Provincia",
-      "servicos": [
-        { "descricao": "Trespasse", "valor": Math.random() * 900, "selecionado": false, "serviceForm": "form1" },
-        { "descricao": "Multa de pesado (PB > 3500 Kg)", "valor": Math.random() * 900, "selecionado": false, "serviceForm": "form1" },
-        { "descricao": "Multa de ligeiro(PB <= 3500 Kg)", "valor": Math.random() * 900, "selecionado": false, "serviceForm": "form1" }
-      ],
-    },
-  ];
+  showRegistrationMatricula: boolean = false
+  showRegistrationOwner:  boolean = false
 
-  constructor(private router: Router) { }
+  constructor(private _location: Location) { }
 
-  ngOnInit(): void { }
+  ngOnInit(): void {
 
-  // Método que filtra os serviços da delegação selecionada
+
+  }
+
+  goBack(){
+    this._location.back();
+  }
+
+  rateResult($event: any){
+    this.selectedRate = $event
+    console.log( this.selectedRate,"here");
+    if(this.selectedRate[0]?.rateType == "form1"){
+      this.showRegistrationMatricula=true
+      this.showRegistrationOwner=false
+      console.log(this.showRegistrationMatricula);
+
+    }
+    if(this.selectedRate[0]?.rateType == "form2"){
+      this.showRegistrationMatricula=false
+      this.showRegistrationOwner=true
+    }
+  }
+
+  onPayment(){
+
+  }
+
   onDelegationChange(delegacao: string) {
     if (delegacao.indexOf('Clique para selecionar') < 0) {
-      this.selectedServices = this.servicos.find(s => s.delegacao === delegacao)?.servicos || [];
+      this.delegation = delegacao;
+      this.selectedDelegation.emit(this.delegation);
     }
   }
-
-  // Método para selecionar um serviço
-  onSelectService(service: any, isChecked: boolean) {
-    service.selecionado = isChecked;
-    if (isChecked) {
-      this.selectedService = service;
-      this.showSelected = true;
-    } else {
-      this.selectedService = null;
-      this.showSelected = false;
-    }
-  }
-
-  onUncheckService() {
-    this.selectedService = null;
-    this.showSelected = false;
-  }
-
-  serviceResult() {
-    // Ação ao clicar em "Continuar"serviceResult
-    console.log('Serviço Selecionado:', this.selectedService);
-    switch(this.selectedService.descricao){
-      case 'Segunda via de livrete':
-        this.router.navigate(['cidadao/matricula']);
-        break;
-      default:
-          break;
-    }
-  
-    this.selectedServiceResult.emit(this.selectedService);
-  }
-
 }

@@ -1,14 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
-import { NuitService } from '../../commom/nuit.service';
-import { NuitDetails } from '../../commom/commom.model';
+import { NuitDetails } from 'src/app/admin/commom/commom.model';
+import { NuitService } from 'src/app/admin/commom/nuit.service';
 
 @Component({
-  selector: 'app-registration-matricula',
-  templateUrl: './registration-matricula.component.html',
-  styleUrls: ['./registration-matricula.component.css']
+  selector: 'app-citizen-registration-matricula',
+  templateUrl: './citizen-registration-matricula.component.html',
+  styleUrls: ['./citizen-registration-matricula.component.css']
 })
-export class RegistrationMatriculaComponent implements OnInit {
+export class CitizenRegistrationMatriculaComponent implements OnInit {
 
   form: FormGroup;
   showPayment: boolean = false

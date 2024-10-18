@@ -42,15 +42,26 @@ import { FilterPipe } from './shared/pipes/Filter.pipe';
 import { CitizenServicesListComponent } from './citizen-pages/citizen-services-list/citizen-services-list.component';
 import { MatTableModule } from '@angular/material/table';
 import { MatPaginatorModule } from '@angular/material/paginator';
+import { CitizenRegistrationMatriculaComponent } from './citizen-pages/citizen-registration/citizen-registration-matricula/citizen-registration-matricula.component';
+import { CitizenRegistrationOwnerComponent } from './citizen-pages/citizen-registration/citizen-registration-owner/citizen-registration-owner.component';
+import { CitizenRegistrationComponent } from './citizen-pages/citizen-registration/citizen-registration/citizen-registration.component';
+import { CitizenPaymentComponent } from './citizen-pages/citizen-paymentf/citizen-payment/citizen-payment.component';
 
 @NgModule({
   declarations: [AppComponent, PublicLayoutComponent, 
     AdminLayoutComponent, CitizenLayoutComponent,
     CitizenServicesPageComponent, CitizenServicesListComponent,
+    RateComponent,
     PaymentComponent,
     RegistrationComponent,
     RegistrationMatriculaComponent,
-    RegistrationOwnerComponent
+    RegistrationOwnerComponent,
+    NuitComponent,
+    FilterPipe,
+    CitizenPaymentComponent,
+    CitizenRegistrationComponent,
+    CitizenRegistrationMatriculaComponent,
+    CitizenRegistrationOwnerComponent
 ],
   imports: [
     BrowserModule,
@@ -74,7 +85,6 @@ import { MatPaginatorModule } from '@angular/material/paginator';
     FontAwesomeModule,
     PcpAdminModule,
     ReactiveFormsModule,
-    ReactiveFormsModule
   ],
   providers: [
     { provide: ErrorHandler, useClass: GlobalErrorHandler },
