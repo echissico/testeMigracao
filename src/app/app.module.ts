@@ -56,7 +56,11 @@ import { PaymentComponent } from './admin/payment/payment/payment.component';
     CitizenRegistrationComponent,
     CitizenRegistrationMatriculaComponent,
     CitizenRegistrationOwnerComponent
-],
+  ],
+  exports: [
+    RateComponent,
+    NuitComponent
+  ],
   imports: [
     BrowserModule,
     BrowserAnimationsModule,
