@@ -20,7 +20,7 @@ export class PaymentService {
 
 
     public getReference(serviceCode: String): Observable<PaymentModel>{
-      return this.http.get<PaymentModel>(this.config.url(`${this.ResourceUrl}/generate/${serviceCode}`));
+      return this.http.get<PaymentModel>(this.config.url(`${this.ResourceUrl}/generate`));
     }
 
     getService(): Observable<ServiceRateModel[]>{

@@ -11,7 +11,7 @@ import { ServiceRateEnum } from '../registration.model';
 })
 export class RegistrationComponent implements OnInit {
 
-  selectedRate: ServiceRateModel ;
+  selectedRate: any ;
   form: FormGroup;
 
   showRegistrationMatricula: boolean = false
@@ -31,8 +31,9 @@ export class RegistrationComponent implements OnInit {
 
   rateResult($event: any){
     this.selectedRate = $event
-    if(this.selectedRate.code == ServiceRateEnum.MATRICULA){
-      this.showRegistrationMatricula=true
+    // if(this.selectedRate.code == ServiceRateEnum.MATRICULA){
+      if(this.selectedRate.rateType == "form1"){
+        this.showRegistrationMatricula=true
       this.showRegistrationOwner=false
       this.showPayment=false
     }

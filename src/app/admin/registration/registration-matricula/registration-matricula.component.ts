@@ -28,7 +28,7 @@ export class RegistrationMatriculaComponent implements OnInit {
 
   ngOnInit(): void {
 
-    this.rate.getCategoryMatr().subscribe(
+    this.rate.getRateServices('').subscribe(
       (response)=>{
         this.categ = response
         console.log(this.categ);
