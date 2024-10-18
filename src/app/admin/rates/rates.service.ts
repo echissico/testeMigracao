@@ -109,8 +109,8 @@ export class RateService {
       return of(categ);
     }
 
-    // findEffectives(): Observable<EffetiveModel[]> {
-    //     return this.http.get<EffetiveModel[]>(`${this.url}/find-effective`);
-    // }
+    findEffectives(): Observable<any[]> {
+        return this.http.get<any[]>(`${this.url}/find-effective`);
+    }
 
 }

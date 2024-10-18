@@ -13,6 +13,7 @@ import { HomeStatsComponent } from './stats/home-stats.component';
 import { RouterModule } from '@angular/router';
 import { TendersModule } from '../tenders/tenders.module';
 import { PaginationModule } from 'ngx-bootstrap/pagination';
+import { ServiceBlockComponent } from './service-block/service-block.component';
 
 
 
@@ -21,6 +22,7 @@ import { PaginationModule } from 'ngx-bootstrap/pagination';
     HomeComponent,
     SliderComponent,
     HomeStatsComponent,
+    ServiceBlockComponent,
   ],
   imports: [
     CommonModule,
