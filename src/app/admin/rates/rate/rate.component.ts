@@ -1,5 +1,5 @@
 import { filter } from 'rxjs/operators';
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { RateService } from '../rates.service';
 import { PagerService } from 'src/app/shared/pager/pager.service';
 import { Router } from '@angular/router';
@@ -9,7 +9,7 @@ import { Router } from '@angular/router';
   templateUrl: './rate.component.html',
   styleUrls: ['./rate.component.css']
 })
-export class RateComponent implements OnInit {
+export class RateComponent implements OnInit, OnChanges {
 
 
   @Output() selectedRateResult = new EventEmitter<any>();
@@ -27,10 +27,15 @@ export class RateComponent implements OnInit {
     private router: Router
   ) { }
 
+  ngOnChanges(changes: SimpleChanges): void {
+    this.ngOnInit()
+  }
+
   ngOnInit(): void {
+    //console.log(this.sonDelegation)
     this.rateService.getRateServices(this.sonDelegation).subscribe(
       (response)=>{
-        this.rate= response
+        this.rate = response;
       }
     )
 

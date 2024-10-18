@@ -48,8 +48,12 @@ import { CitizenLayoutComponent } from './layouts/citizen-layout/citizen-layout.
 import { CitizenServicesPageComponent } from './citizen-pages/citizen-services-page/citizen-services-page.component';
 import { WelcomeComponent } from './admin/welcome/welcome.component';
 import { RateComponent } from './admin/rates/rate/rate.component';
-import { RegistrationComponent } from './admin/registration/registration/registration.component';
+import { CitizenServicesListComponent } from './citizen-pages/citizen-services-list/citizen-services-list.component';
+import { CitizenRegistrationOwnerComponent } from './citizen-pages/citizen-registration/citizen-registration-owner/citizen-registration-owner.component';
+import { CitizenRegistrationComponent } from './citizen-pages/citizen-registration/citizen-registration/citizen-registration.component';
+import { CitizenPaymentComponent } from './citizen-pages/citizen-paymentf/citizen-payment/citizen-payment.component';
 import { RegistrationOwnerComponent } from './admin/registration/registration-owner/registration-owner.component';
+import { RegistrationComponent } from './admin/registration/registration/registration.component';
 import { PaymentComponent } from './admin/payment/payment/payment.component';
 
 const routes: Routes = [
@@ -129,7 +133,10 @@ const routes: Routes = [
     //canActivate: [AuthGuard],
     children: [
       { path: '', component: CitizenServicesPageComponent },
-
+      {path: 'servicos', component: CitizenServicesListComponent},
+      { path: 'matricula', component: CitizenRegistrationComponent },
+      { path: 'pagamento', component: CitizenPaymentComponent },
+      { path: 'proprietario', component: CitizenRegistrationOwnerComponent },
       { path: 'logout', component: LogoutComponent },
     ],
   },

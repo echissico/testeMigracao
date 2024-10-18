@@ -31,7 +31,7 @@ export class RegistrationMatriculaComponent implements OnInit {
     this.rate.getCategoryMatr().subscribe(
       (response)=>{
         this.categ = response
-        console.log(this.categ);
+        //console.log(this.categ);
 
       }
     )

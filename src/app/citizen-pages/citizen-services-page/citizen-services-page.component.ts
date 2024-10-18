@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-citizen-services-page',
@@ -6,10 +7,16 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./citizen-services-page.component.css']
 })
 export class CitizenServicesPageComponent implements OnInit {
+  
+  //@Output() selectedServiceResult = new EventEmitter<any>();
 
-  constructor() { }
+  constructor(private router: Router) { }
 
   ngOnInit(): void {
+  }
+
+  navigateToService(){
+    this.router.navigate(['cidadao/servicos']);
   }
 
 }

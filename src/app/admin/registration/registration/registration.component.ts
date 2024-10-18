@@ -31,7 +31,7 @@ export class RegistrationComponent implements OnInit {
 
   rateResult($event: any){
     this.selectedRate = $event
-    console.log( this.selectedRate,"here");
+    //console.log( this.selectedRate,"here");
     if(this.selectedRate[0]?.rateType == "form1"){
       this.showRegistrationMatricula=true
       this.showRegistrationOwner=false
