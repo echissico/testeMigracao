@@ -20,7 +20,8 @@
 
 <app-rate *ngIf="selectedRate == null" [sonDelegation]="delegation" (selectedRateResult)="rateResult($event)"></app-rate>
 
-<app-registration-matricula *ngIf="showRegistrationMatricula"></app-registration-matricula>
+<app-registration-matricula *ngIf="showRegistrationMatricula" (registrationMatricula)="matriculaResult($event)"></app-registration-matricula>
 <app-registration-owner *ngIf="showRegistrationOwner"></app-registration-owner>
+<app-payment *ngIf="showPayment" [sonServicesRate]="servicesRate" (payment)="paymentResult($event)"></app-payment>
 
 

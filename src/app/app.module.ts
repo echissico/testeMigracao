@@ -2,9 +2,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { NgModule, ErrorHandler, LOCALE_ID, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-
 import { AuthInterceptor } from './security/interceptors/auth-interceptor';
 import { GlobalErrorHandler } from './security/global-error-handler';
 import { ErrorHandlerInterceptor } from './security/error-handler-interceptor';
@@ -32,12 +30,12 @@ import { EffectiveModule } from './effective/effective.module';
 import { CitizenLayoutComponent } from './layouts/citizen-layout/citizen-layout.component';
 import { CitizenServicesPageComponent } from './citizen-pages/citizen-services-page/citizen-services-page.component';
 import { RateComponent } from './admin/rates/rate/rate.component';
-import { PaymentComponent } from './admin/paymentf/payment/payment.component';
 import { RegistrationComponent } from './admin/registration/registration/registration.component';
 import { RegistrationMatriculaComponent } from './admin/registration/registration-matricula/registration-matricula.component';
 import { RegistrationOwnerComponent } from './admin/registration/registration-owner/registration-owner.component';
 import { NuitComponent } from './admin/commom/nuit/nuit.component';
 import { FilterPipe } from './shared/pipes/Filter.pipe';
+import { PaymentComponent } from './admin/payment/payment/payment.component';
 
 
 @NgModule({
@@ -53,7 +51,7 @@ import { FilterPipe } from './shared/pipes/Filter.pipe';
     RegistrationMatriculaComponent,
     RegistrationOwnerComponent,
     NuitComponent,
-    FilterPipe
+    FilterPipe,
   ],
   exports: [
     RateComponent,

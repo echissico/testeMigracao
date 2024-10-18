@@ -19,9 +19,10 @@ import { ServiceBlockComponent } from './service-block/service-block.component';
 
 @NgModule({
   declarations: [
-    HomeComponent, 
-    SliderComponent, 
-    HomeStatsComponent, ServiceBlockComponent
+    HomeComponent,
+    SliderComponent,
+    HomeStatsComponent,
+    ServiceBlockComponent,
   ],
   imports: [
     CommonModule,
