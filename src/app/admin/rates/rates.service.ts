@@ -17,7 +17,7 @@ export class RateService {
     }
 
     getRateServices(delegation: string): Observable<any[]> {
-      if(delegation=="SOFALA"){
+      if(delegation == "SOFALA"){
         let rate = [
           {
             "id":1,
@@ -56,6 +56,8 @@ export class RateService {
           }
         ]
         return of(rate);
+      }else{
+        return of([]);
       }
 
       return this.http.get<any[]>(`${this.url}`);

@@ -1,6 +1,6 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { NgModule, ErrorHandler, LOCALE_ID, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { NgModule, ErrorHandler } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { AuthInterceptor } from './security/interceptors/auth-interceptor';
@@ -25,7 +25,6 @@ import { NetworkInterceptor } from './shared/interceptors/network.interceptor';
 import { PcpAdminModule } from './pcp-admin/pcp-admin.module';
 import { PublicLayoutComponent } from './layouts/public-layout/public-layout.component';
 import { AdminLayoutComponent } from './layouts/admin-layout/admin-layout.component';
-import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { EffectiveModule } from './effective/effective.module';
 import { CitizenLayoutComponent } from './layouts/citizen-layout/citizen-layout.component';
 import { CitizenServicesPageComponent } from './citizen-pages/citizen-services-page/citizen-services-page.component';
@@ -35,16 +34,17 @@ import { RegistrationMatriculaComponent } from './admin/registration/registratio
 import { RegistrationOwnerComponent } from './admin/registration/registration-owner/registration-owner.component';
 import { NuitComponent } from './admin/commom/nuit/nuit.component';
 import { FilterPipe } from './shared/pipes/Filter.pipe';
+import { CitizenServicesListComponent } from './citizen-pages/citizen-services-list/citizen-services-list.component';
+import { CitizenRegistrationMatriculaComponent } from './citizen-pages/citizen-registration/citizen-registration-matricula/citizen-registration-matricula.component';
+import { CitizenRegistrationOwnerComponent } from './citizen-pages/citizen-registration/citizen-registration-owner/citizen-registration-owner.component';
+import { CitizenRegistrationComponent } from './citizen-pages/citizen-registration/citizen-registration/citizen-registration.component';
+import { CitizenPaymentComponent } from './citizen-pages/citizen-paymentf/citizen-payment/citizen-payment.component';
 import { PaymentComponent } from './admin/payment/payment/payment.component';
 
-
 @NgModule({
-  declarations: [
-    AppComponent,
-    PublicLayoutComponent,
-    AdminLayoutComponent,
-    CitizenLayoutComponent,
-    CitizenServicesPageComponent,
+  declarations: [AppComponent, PublicLayoutComponent, 
+    AdminLayoutComponent, CitizenLayoutComponent,
+    CitizenServicesPageComponent, CitizenServicesListComponent,
     RateComponent,
     PaymentComponent,
     RegistrationComponent,
@@ -52,6 +52,10 @@ import { PaymentComponent } from './admin/payment/payment/payment.component';
     RegistrationOwnerComponent,
     NuitComponent,
     FilterPipe,
+    CitizenPaymentComponent,
+    CitizenRegistrationComponent,
+    CitizenRegistrationMatriculaComponent,
+    CitizenRegistrationOwnerComponent
   ],
   exports: [
     RateComponent,
