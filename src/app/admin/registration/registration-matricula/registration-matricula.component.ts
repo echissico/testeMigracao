@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { RateService } from '../../rates/rates.service';
 import { NuitService } from '../../commom/nuit.service';
 import { NuitDetails } from '../../commom/commom.model';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'app-registration-matricula',
@@ -11,6 +12,7 @@ import { NuitDetails } from '../../commom/commom.model';
 })
 export class RegistrationMatriculaComponent implements OnInit {
 
+  @Output() registrationMatricula = new EventEmitter<any>();
   form: FormGroup;
   showPayment: boolean = false
   hideForm: boolean = true
@@ -20,6 +22,7 @@ export class RegistrationMatriculaComponent implements OnInit {
   constructor(
     private rate: RateService,
     private nuitService: NuitService,
+    private location: Location
 
   ) { }
 
@@ -37,14 +40,9 @@ export class RegistrationMatriculaComponent implements OnInit {
       nuit: new FormControl(null, Validators.required),
       name: new FormControl(null, Validators.required),
       address: new FormControl(null, Validators.required),
-      bi: new FormControl(null, Validators.required),
       entityType: new FormControl(null, Validators.required),
-      categ: new FormControl(null, Validators.required),
-      modelIndicator: new FormControl(null, Validators.required),
-      model: new FormControl(null, Validators.required),
       chassis: new FormControl(null, Validators.required),
-      vehicleClass: new FormControl(null, Validators.required),
-      email: new FormControl(null, [Validators.required, Validators.email]),
+      categ: new FormControl(null, Validators.required),
     });
 
 
@@ -52,8 +50,7 @@ export class RegistrationMatriculaComponent implements OnInit {
   }
 
   onPayment(){
-    this.showPayment = true
-    this.hideForm = false
+    this.registrationMatricula.emit(this.form.value)
   }
 
   getNuitDetails(){
@@ -65,12 +62,15 @@ export class RegistrationMatriculaComponent implements OnInit {
           this.form.controls.name.setValue(this.nuitDetails?.taxpayer?.firstName);
           Number(nuit.substring(0,1))>=4? this.form.controls.entityType.setValue('COLECTIVO'):
           this.form.controls.entityType.setValue('SINGULAR');
-          let addressLocal = this.nuitDetails?.address?.neighbourhood+","+this.nuitDetails?.address?.neighbourhood+","+this.nuitDetails?.address?.neighbourhood;
-          this.form.controls.address.setValue(addressLocal)
-
         }
       )
     }
   }
+
+
+  goBack(){
+    this.location.back()
+  }
+
 
 }

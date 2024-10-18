@@ -32,3 +32,15 @@ export interface PaymentModel {
 	paymentMethod: string
 	applicationId: string
   }
+
+  export class ServiceRateModel{
+    description: string;
+    code: string;
+    rate: RateModel [];
+  }
+
+  export interface RateModel{
+    descriptionRate: string
+    amount: number
+
+  }

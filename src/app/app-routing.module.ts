@@ -49,8 +49,8 @@ import { CitizenServicesPageComponent } from './citizen-pages/citizen-services-p
 import { WelcomeComponent } from './admin/welcome/welcome.component';
 import { RateComponent } from './admin/rates/rate/rate.component';
 import { RegistrationComponent } from './admin/registration/registration/registration.component';
-import { PaymentComponent } from './admin/paymentf/payment/payment.component';
 import { RegistrationOwnerComponent } from './admin/registration/registration-owner/registration-owner.component';
+import { PaymentComponent } from './admin/payment/payment/payment.component';
 
 const routes: Routes = [
   {
@@ -97,9 +97,8 @@ const routes: Routes = [
     children: [
       { path: '', component: WelcomeComponent },
       { path: 'servicos', component: RegistrationComponent },
-      { path: 'pagamento', component: PaymentComponent },
       { path: 'proprietario', component: RegistrationOwnerComponent },
-
+      { path: 'pagamento', component: PaymentComponent },
 
 
 
