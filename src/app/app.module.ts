@@ -38,7 +38,7 @@ import { CitizenServicesListComponent } from './citizen-pages/citizen-services-l
 import { CitizenRegistrationMatriculaComponent } from './citizen-pages/citizen-registration/citizen-registration-matricula/citizen-registration-matricula.component';
 import { CitizenRegistrationOwnerComponent } from './citizen-pages/citizen-registration/citizen-registration-owner/citizen-registration-owner.component';
 import { CitizenRegistrationComponent } from './citizen-pages/citizen-registration/citizen-registration/citizen-registration.component';
-import { CitizenPaymentComponent } from './citizen-pages/citizen-paymentf/citizen-payment/citizen-payment.component';
+import { CitizenPaymentComponent } from './citizen-pages/citizen-payment/citizen-payment/citizen-payment.component';
 import { PaymentComponent } from './admin/payment/payment/payment.component';
 
 @NgModule({
