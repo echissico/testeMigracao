@@ -5,3 +5,8 @@ export interface RegistrationModel{
   entityType: string
   chassis: string
 }
+
+export enum  ServiceRateEnum{
+  MATRICULA = "0001",
+
+}

@@ -18,7 +18,7 @@
 </div>
 <br>
 
-<app-rate *ngIf="selectedRate == null" [sonDelegation]="delegation" (selectedRateResult)="rateResult($event)"></app-rate>
+<app-rate *ngIf="selectedRate == null"  (selectedRateResult)="rateResult($event)"></app-rate>
 
 <app-registration-matricula *ngIf="showRegistrationMatricula" (registrationMatricula)="matriculaResult($event)"></app-registration-matricula>
 <app-registration-owner *ngIf="showRegistrationOwner"></app-registration-owner>

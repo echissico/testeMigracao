@@ -55,7 +55,6 @@ export class PaymentService {
         `${this.ResourceUrl}/payment-by-mpesa`), payment);
     }
 
-
     // findEffectives(): Observable<EffetiveModel[]> {
     //     return this.http.get<EffetiveModel[]>(`${this.url}/find-effective`);
     // }

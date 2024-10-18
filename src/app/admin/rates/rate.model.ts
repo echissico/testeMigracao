@@ -13,6 +13,7 @@ export interface RateModel{
   code: string,
   description: string,
   parentId: number,
+  select:boolean
   categories: CategoryModel[]
 
 }

@@ -68,6 +68,7 @@ export class PaymentComponent implements OnInit {
   licenseNumber: string;
   showInputCard: boolean = false;
   res: ServiceRateModel;
+  total: number = 0;
 
   constructor(
     private paymentService: PaymentService,
@@ -86,10 +87,19 @@ export class PaymentComponent implements OnInit {
       'customerMSISDN': new FormControl(null, [Validators.required, Validators.minLength(9)]),
       'email': new FormControl(null,   [Validators.required, Validators.email,Validators.pattern('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$')])
     });
+
+    this.totalRate(this.res)
   }
 
   totalRate(calRate: ServiceRateModel){
+    calRate?.rate.forEach(e => {
+      if(e?.amount){
+        this.total =  this.total + e.amount
+      }
 
+    });
+
+    console.log(this.total);
 
 
   }
