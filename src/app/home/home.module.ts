@@ -19,9 +19,9 @@ import { PaginationModule } from 'ngx-bootstrap/pagination';
 
 @NgModule({
   declarations: [
-    HomeComponent, 
-    SliderComponent, 
-    // HomeStatsComponent, ServiceBlockComponent
+    HomeComponent,
+    SliderComponent,
+    HomeStatsComponent,
   ],
   imports: [
     CommonModule,
