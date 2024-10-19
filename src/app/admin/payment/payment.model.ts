@@ -33,14 +33,14 @@ export interface PaymentModel {
 	applicationId: string
   }
 
-  export class ServiceRateModel{
-    description: string;
-    code: string;
-    rate: RateModel [];
-  }
+  // export class ServiceRateModel{
+  //   description: string;
+  //   code: string;
+  //   rate: RateModel [];
+  // }
 
-  export interface RateModel{
-    descriptionRate: string
-    amount: number
+  // export interface RateModel{
+  //   descriptionRate: string
+  //   amount: number
 
-  }
+  // }

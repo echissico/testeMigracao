@@ -1,9 +1,10 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { RateService } from '../../rates/rates.service';
 import { NuitService } from '../../commom/nuit.service';
 import { NuitDetails } from '../../commom/commom.model';
 import { Location } from '@angular/common';
+import { ServiceRateModel } from '../../rates/rate.model';
 
 @Component({
   selector: 'app-registration-matricula',
@@ -13,28 +14,21 @@ import { Location } from '@angular/common';
 export class RegistrationMatriculaComponent implements OnInit {
 
   @Output() registrationMatricula = new EventEmitter<any>();
+  @Input() selectedServiceRate: ServiceRateModel
+
   form: FormGroup;
   showPayment: boolean = false
   hideForm: boolean = true
-  categ: any[];
   nuitDetails = {} as NuitDetails;
 
   constructor(
-    private rate: RateService,
     private nuitService: NuitService,
     private location: Location
 
   ) { }
 
   ngOnInit(): void {
-
-    this.rate.getRateServices('').subscribe(
-      (response)=>{
-        this.categ = response
-        console.log(this.categ);
-
-      }
-    )
+    console.log(this.selectedServiceRate);
 
     this.form = new FormGroup({
       nuit: new FormControl(null, Validators.required),
@@ -42,14 +36,12 @@ export class RegistrationMatriculaComponent implements OnInit {
       address: new FormControl(null, Validators.required),
       entityType: new FormControl(null, Validators.required),
       chassi: new FormControl(null, Validators.required),
-      licensePlate: new FormControl(null, Validators.required),
+      categoryCode: new FormControl(null, Validators.required),
     });
-
-
 
   }
 
-  onPayment(){
+  submitToParent(){
     this.registrationMatricula.emit(this.form.value)
   }
 
@@ -72,18 +64,6 @@ export class RegistrationMatriculaComponent implements OnInit {
 
   goBack(){
     this.location.back()
-    let registration = {
-      "nuit":"number",
-      "name":"",
-      "address":"string",
-      "entityType":"singular ou colectivo",
-      "chassi":"string",
-      "modelIndicator":"Codigo da categoria | string",
-      "licensePlate":"string",
-      "vehicleModel":"string",
-      "brand":"string",
-      "owner":"user_id",
-    }
   }
 
 

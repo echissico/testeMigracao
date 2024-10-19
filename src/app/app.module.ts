@@ -36,6 +36,8 @@ import { RegistrationOwnerComponent } from './admin/registration/registration-ow
 import { NuitComponent } from './admin/commom/nuit/nuit.component';
 import { FilterPipe } from './shared/pipes/Filter.pipe';
 import { PaymentComponent } from './admin/payment/payment/payment.component';
+import { AlertModule } from "./shared/components/alert/alert.module";
+import { ToastrComponent } from './shared/components/toastr/toastr.component';
 
 
 @NgModule({
@@ -79,8 +81,11 @@ import { PaymentComponent } from './admin/payment/payment/payment.component';
     FontAwesomeModule,
     PcpAdminModule,
     ReactiveFormsModule,
-  ],
+    AlertModule
+],
   providers: [
+    ToastrComponent,
+
     { provide: ErrorHandler, useClass: GlobalErrorHandler },
     {
       provide: HTTP_INTERCEPTORS,

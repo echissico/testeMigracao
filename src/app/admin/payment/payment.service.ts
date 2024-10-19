@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { ClientService } from 'src/app/security/client.service';
-import { PaymentModel, ServiceRateModel } from './payment.model';
+import { PaymentModel } from './payment.model';
 
 
 @Injectable({
@@ -23,7 +23,7 @@ export class PaymentService {
       return this.http.get<PaymentModel>(this.config.url(`${this.ResourceUrl}/generate`));
     }
 
-    getService(): Observable<ServiceRateModel[]>{
+    getService(): Observable<any[]>{
       let categ = [
        {
         "description":"Automóvel Pesados Misto (PB > 3500 kg/> 9 lugares)",

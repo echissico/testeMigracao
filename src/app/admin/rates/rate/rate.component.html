@@ -21,7 +21,7 @@
               class="form-check-label" type="checkbox" [value]="c.id" [checked]="c.select" (change)="onSelectRate($event)"/>
             </td>
             <td>{{ c.description }}</td>
-            <td>{{ c.amount }} </td>
+            <td>---</td>
         </tr>
         </tbody>
     </table>
@@ -47,7 +47,7 @@
         <tr>
             <th scope="col"></th>
             <th scope="col">DESCRIÇÃO</th>
-            <th scope="col">VALOR</th>
+            <!-- <th scope="col">VALOR</th> -->
         </tr>
         </thead>
         <tbody>
@@ -58,7 +58,7 @@
               class="form-check-label" type="checkbox" [value]="c.id" [checked]="true" (change)="onUncheckRate()"/>
             </td>
             <td>{{ c.description }}</td>
-            <td>{{ c.amount }} </td>
+            <!-- <td>{{ c.amount }} </td> -->
         </tr>
         </tbody>
     </table>

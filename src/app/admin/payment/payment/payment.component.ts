@@ -1,12 +1,15 @@
+import { CategoryModel, RateModel } from './../../rates/rate.model';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from 'src/app/security/auth.service';
 import { NuitService } from '../../commom/nuit.service';
-import { PaymentModel, ServiceRateModel } from '../payment.model';
+import { PaymentModel } from '../payment.model';
 import { PaymentService } from '../payment.service';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { StringUtils } from 'turbocommons-ts';
+import { ServiceRateModel } from '../../rates/rate.model';
+import { RegistrationLicensePlateModel } from '../../registration/registration.model';
 
 @Component({
   selector: 'app-payment',
@@ -15,10 +18,12 @@ import { StringUtils } from 'turbocommons-ts';
 })
 export class PaymentComponent implements OnInit {
 
-
   @Input() sonServicesRate: ServiceRateModel;
+  @Input() sonLicensePlate: RegistrationLicensePlateModel;
   @Output() paymentResult: EventEmitter<PaymentModel> = new EventEmitter<PaymentModel>();
 
+  CategoryModel: CategoryModel
+  rates: RateModel [] = []
 
   public form: FormGroup;
 
@@ -28,46 +33,36 @@ export class PaymentComponent implements OnInit {
   formRequest: boolean = true;
   formInvoice: boolean = false;
   formPayment: boolean = false;
-
+  formSuccess: boolean = false;
+  formErro: boolean = false;
   inputMpesa: boolean = false;
   inputMkesh: boolean = false;
   inputEmola: boolean = false;
   inputCard: boolean = false;
+  btnGenerateReference: boolean = false;
+  btnPay: boolean = true;
+  btnInvoice: boolean = true;
+  btnDownload: boolean = false;
+  btnDownl: boolean = false;
+  btnReceipt: boolean = false;
+  btnClose: boolean = false;
+  reprintStatus: boolean = false
+  showInputCard: boolean = false;
 
   fileToUpload: File | null = null;
   fieldMessage: String = 'Escolher ficheiro';
 
-  formSuccess: boolean = false;
-  formErro: boolean = false;
-
-  btnGenerateReference: boolean = false;
-  btnPay: boolean = true;
-  btnInvoice: boolean = true;
-
-  btnDownload: boolean = false;
-  btnDownl: boolean = false;
-  btnReceipt: boolean = false;
-
-  btnClose: boolean = false;
-
   transactionReference: string;
-
   holderNuit: string;
   holderName: string;
-
   processNumber: string;
   amount: number;
   currency: string;
   revenueTypeCode: string;
   revenueTypeDescription: string;
-
   paymentDescription: string;
   requestId: number;
-
-  reprintStatus: boolean = false
   licenseNumber: string;
-  showInputCard: boolean = false;
-  res: ServiceRateModel;
   total: number = 0;
 
   constructor(
@@ -75,9 +70,10 @@ export class PaymentComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.res = this.sonServicesRate
 
-
+    if(this.sonServicesRate && this.sonLicensePlate?.categoryCode){
+      this.filterRate(this.sonServicesRate, this.sonLicensePlate?.categoryCode)
+    }
 
     this.form = new FormGroup({
       'nuit': new FormControl(null, Validators.required),
@@ -88,28 +84,27 @@ export class PaymentComponent implements OnInit {
       'email': new FormControl(null,   [Validators.required, Validators.email,Validators.pattern('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$')])
     });
 
-    this.totalRate(this.res)
   }
 
-  totalRate(calRate: ServiceRateModel){
-    calRate?.rate.forEach(e => {
+  filterRate(serviceRate: ServiceRateModel, categoryCode: string){
+    serviceRate.categories.forEach(element => {
+      element.code==categoryCode?this.rates=element.rates:null;
+    })
+
+    this.totalRate(this.rates)
+    console.log(this.rates);
+
+  }
+
+  totalRate(rates: RateModel[]){
+    rates.forEach(e => {
       if(e?.amount){
         this.total =  this.total + e.amount
       }
-
     });
-
-    console.log(this.total);
-
-
   }
 
-
-
-
-
   public generateReference(serviceCode: string) {
-
     // this.spinner.show();
     this.paymentService.getReference(serviceCode).subscribe(
       (response) => {
@@ -122,14 +117,10 @@ export class PaymentComponent implements OnInit {
         this.btnInvoice = false;
         this.btnClose = true;
       })
-
   }
 
   public paymentByMpesa() {
-
-
     // this.spinner.show();
-
     this.paymentService.paymentByMpesa(this.payment).subscribe(
       (response) => {
         this.payment = response;
@@ -179,16 +170,10 @@ export class PaymentComponent implements OnInit {
   }
 
   public paymentByCard(){
-
-
   }
-
 
   public checkPaymentStatus(referenceIdentifier: string){
-
-
   }
-
 
   public showFormPayment() {
     this.formRequest = true;

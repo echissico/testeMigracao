@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
-import { PaymentModel, RateModel, ServiceRateModel } from '../../payment/payment.model';
 import { PaymentService } from '../../payment/payment.service';
-import { ServiceRateEnum } from '../registration.model';
+import { RegistrationLicensePlateModel, ServiceRateEnum } from '../registration.model';
+import { PaymentModel } from '../../payment/payment.model';
+import { ServiceRateModel } from '../../rates/rate.model';
 
 @Component({
   selector: 'app-registration',
@@ -11,13 +12,12 @@ import { ServiceRateEnum } from '../registration.model';
 })
 export class RegistrationComponent implements OnInit {
 
-  selectedRate: any ;
+  selectedServiceRate: ServiceRateModel;
   form: FormGroup;
-
   showRegistrationMatricula: boolean = false
   showRegistrationOwner:  boolean = false
   payment: PaymentModel;
-  matricula: PaymentModel;
+  licensePlate: RegistrationLicensePlateModel;
   showPayment: boolean;
   servicesRate: ServiceRateModel
 
@@ -29,10 +29,9 @@ export class RegistrationComponent implements OnInit {
 
   }
 
-  rateResult($event: any){
-    this.selectedRate = $event
-    // if(this.selectedRate.code == ServiceRateEnum.MATRICULA){
-      if(this.selectedRate.rateType == "form1"){
+  rateResult($event: ServiceRateModel){
+    this.selectedServiceRate = $event
+    if(this.selectedServiceRate.code == ServiceRateEnum.LICENSEPLATE){
         this.showRegistrationMatricula=true
       this.showRegistrationOwner=false
       this.showPayment=false
@@ -43,27 +42,14 @@ export class RegistrationComponent implements OnInit {
     this.payment = $event
   }
 
-  matriculaResult($event: PaymentModel){
-    this.matricula = $event
+  licensePlateResult($event: any){
+    this.licensePlate = $event
     this.showPayment = true
     this.showRegistrationMatricula = false
     this.showRegistrationOwner = false
-    this.getServiceRate()
-
-  }
-
-  getServiceRate(){
-    this.paymentService.getService().subscribe(
-      (response)=>{
-        this.servicesRate = response[0]
-        console.log( this.servicesRate, "o");
-
-      }
-    )
   }
 
   onPayment(){
-
   }
 
 }

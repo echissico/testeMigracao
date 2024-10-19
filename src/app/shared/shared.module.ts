@@ -7,6 +7,7 @@ import { StatusToStringPipe, StatusDisplayColorPipe, TenderStatusToStringPipe } 
 import { SpinnerComponent } from './components/spinner/spinner.component';
 import { CommonModule } from '@angular/common';
 import { ProgressBarComponent } from './components/progress-bar/progress-bar.component';
+import { ToastrComponent } from './components/toastr/toastr.component';
 
 @NgModule({
     declarations: [
@@ -17,7 +18,8 @@ import { ProgressBarComponent } from './components/progress-bar/progress-bar.com
         StatusDisplayColorPipe,
         TenderStatusToStringPipe,
         SpinnerComponent,
-        ProgressBarComponent
+        ProgressBarComponent,
+        ToastrComponent
     ],
     exports: [
         PageHeaderComponent,
@@ -26,7 +28,8 @@ import { ProgressBarComponent } from './components/progress-bar/progress-bar.com
         StatusToStringPipe,
         StatusDisplayColorPipe,
         TenderStatusToStringPipe,
-        SpinnerComponent
+        SpinnerComponent,
+        ToastrComponent
     ],
     imports: [
         CommonModule,

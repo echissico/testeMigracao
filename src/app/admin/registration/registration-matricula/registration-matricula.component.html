@@ -1,5 +1,5 @@
 <div class="p-3 card border border-0 shadow"  >
-  <form [formGroup]="form" (ngSubmit)="onPayment()">
+  <form [formGroup]="form" (ngSubmit)="submitToParent()">
     <div class="d-flex flex-row align-items-center justify-content-center justify-content-lg-start mt-3">
       <h4 class=" mb-0 me-3 text-muted text-lead">Atribuição da Matrícula</h4>
     </div>
@@ -37,13 +37,12 @@
         </div>
       </div>
 
-
       <div class="col-md-4">
         <div class="form-group">
-          <label class="form-label" for="modelIndicator">Indicativo do Modelo</label>
-          <select name="role" id="modelIndicator" formControlName="modelIndicator" class="form-control" required >
+          <label class="form-label" for="categoryCode">Classe do Veículo</label>
+          <select name="role" id="categoryCode" formControlName="categoryCode" class="form-control" required >
             <option [value]="null"> Selecione</option>
-            <option *ngFor="let c of categ" [value]="c.code">
+            <option *ngFor="let c of selectedServiceRate?.categories" [value]="c.code">
               {{ c.description }}
             </option>
           </select>

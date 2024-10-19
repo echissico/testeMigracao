@@ -12,13 +12,13 @@
             <div class="invoice-details">
               <address>
                 <strong>DESCRIÇÃO DO SERVIÇO: </strong>
-                {{res.description}}<br>
+                {{sonServicesRate.description}}<br>
               </address>
             </div>
           </div>
         </div>
 
-        <table class="table table-sm" *ngIf="res?.rate!=null">
+        <table class="table table-sm" *ngIf="rates!=null">
           <thead>
             <tr class="bg-light m-0 p-0">
               <th scope="col">TAXAS</th>
@@ -26,11 +26,11 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let r of res?.rate">
+            <tr *ngFor="let r of rates">
               <td >
-                <p class="text-muted mb-0">{{r.descriptionRate}}</p>
+                <p class="text-muted mb-0">{{r.description}}</p>
               </td>
-              <td class="text-muted mb-0">{{r.amount}}</td>
+              <td class="text-muted mb-0">{{r.amount}}.00</td>
             </tr>
           </tbody>
         </table>
@@ -68,22 +68,17 @@
 
       <pre></pre>
 
-      <button type="button" class="btn btn-primary mr-1" (click)="generateReference(processNumber)"
-      [disabled]="btnGenerateReference">Gerar Dados de Pagamento</button>
+      <div>
+        <button type="button" class="btn btn-primary mr-1" (click)="generateReference(processNumber)" [disabled]="btnGenerateReference">Gerar Dados de Pagamento</button>
+        <button class="btn btn-danger mr-1" type="button" (click)="showFormPayment()" [disabled]="btnPay"> Pagar Agora</button>
+        <button  [disabled]="btnInvoice"class="btn btn-info mr-1" (click)="checkPaymentStatus(payment?.referenceIdentifier)"> Actualizar o Pagamento </button>
+        <button type="button" class="btn btn-secondary mr-1" *ngIf="btnReceipt" (click)="reportRecipt()">Gerar Recibo</button>
+        <button type="button" class="btn btn-secondary ml-1">Voltar</button>
+        <button type="button" class="btn btn-link btn-lg float-right bg-light" *ngIf="btnClose"> Fechar</button>
 
-      <button class="btn btn-danger" type="button" (click)="showFormPayment()" [disabled]="btnPay"> Pagar Agora</button>
-      <button  [disabled]="btnInvoice"class="btn btn-info" (click)="checkPaymentStatus(payment?.referenceIdentifier)">
-        Actualizar o Pagamento </button>
-
-
-      <button type="button" class="btn btn-secondary mr-1" (click)="reportInv()"
-        [disabled]="btnInvoice">Emitir Aviso de Pagamento</button>
-
-      <button type="button" class="btn btn-secondary" *ngIf="btnReceipt" (click)="reportRecipt()">Gerar Recibo</button>
-      <button type="button" class="btn btn-link btn-lg float-right bg-light"
-        *ngIf="btnClose"> Fechar</button>
-      <button type="button" class="btn btn-secondary">Voltar</button>
-
+        <!-- <button type="button" class="btn btn-secondary mr-1" (click)="reportInv()"
+          [disabled]="btnInvoice">Emitir Aviso de Pagamento</button> -->
+      </div>
 
 
       <fieldset class="font-weight-bold shadow m-3"  *ngIf="formPayment" >
