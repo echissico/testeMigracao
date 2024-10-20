@@ -9,7 +9,7 @@ import { PaymentService } from '../payment.service';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { StringUtils } from 'turbocommons-ts';
 import { ServiceRateModel } from '../../rates/rate.model';
-import { RegistrationLicensePlateModel } from '../../registration/registration.model';
+import { RegistrationLicensePlateModel } from '../../registration/registration-matricula/model-and-service/registrationLicensePlate.model';
 
 @Component({
   selector: 'app-payment',

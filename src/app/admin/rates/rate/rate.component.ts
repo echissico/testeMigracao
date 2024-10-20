@@ -3,7 +3,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { RateService } from '../rates.service';
 import { PagerService } from 'src/app/shared/pager/pager.service';
 import { Router } from '@angular/router';
-import { RateModel } from '../rate.model';
+import { RateModel, ServiceRateModel } from '../rate.model';
 import { UtilsService } from 'src/app/shared/services/utils.service';
 import { ToastrService } from 'src/app/shared/components/toastr/toastr.service';
 import { AuthService } from 'src/app/security/auth.service';
@@ -15,13 +15,12 @@ import { AuthService } from 'src/app/security/auth.service';
 })
 export class RateComponent implements OnInit {
 
-
   @Output() selectedRateResult = new EventEmitter<any>();
 
   searchFilter: string = ''
-  rates: RateModel [] = []
-  rateSelected: RateModel [] = []
-  rate = {} as RateModel
+  rates: ServiceRateModel [] = []
+  rateSelected: ServiceRateModel [] = []
+  rate = {} as ServiceRateModel
   hideSelected: boolean = false
   showSelected: boolean = false
 
@@ -34,6 +33,12 @@ export class RateComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+
+    if(this.rateService.getRate()!=null){
+      this.rateSelected.push(this.rateService.getRate())
+      this.showSelected = true
+    }
+
     this.rateService.getRateServices(this.authService.getPrincipal().organicCode).subscribe(
       (response)=>{
         this.rates = response
@@ -54,12 +59,21 @@ export class RateComponent implements OnInit {
   }
 
   onUncheckRate(){
+    this.rateService.removeRate()
+    this.rateSelected = {} as any
+    this.showSelected = false
+  }
+
+  close(){
+    this.rateService.removeRate()
     this.rateSelected = {} as any
     this.showSelected = false
   }
 
   rateResult() {
+    console.log(this.rateSelected);
     this.rate = this.rateSelected[0]
+    this.rateService.setRate(this.rate)
     this.selectedRateResult.emit(this.rate);
   }
 

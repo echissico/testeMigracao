@@ -88,9 +88,9 @@ export class HomeComponent implements OnInit {
     this.findLaunchedTenders();
   }
 
-  
+
   findLaunchedTenders() {
-    
+
     this.tenderService
     .findLaunchedTenders(this.utils.cleanFilter(this.filter))
     .subscribe((response) => {

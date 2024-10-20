@@ -19,10 +19,10 @@
 <br> -->
 
 <!-- call child component -->
-<app-rate *ngIf="selectedServiceRate == null" (selectedRateResult)="rateResult($event)"></app-rate>
+<app-rate *ngIf="showRate" (selectedRateResult)="rateResult($event)"></app-rate>
 
 <app-registration-matricula *ngIf="showRegistrationMatricula" [selectedServiceRate]="selectedServiceRate"
-  (registrationMatricula)="licensePlateResult($event)"></app-registration-matricula>
+  (registrationMatricula)="licensePlateResult($event)"  (showRegistrationMatricula)="backToRate($event)"></app-registration-matricula>
 
 <app-registration-owner *ngIf="showRegistrationOwner"></app-registration-owner>
 

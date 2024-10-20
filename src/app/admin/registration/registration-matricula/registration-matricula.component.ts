@@ -5,6 +5,8 @@ import { NuitService } from '../../commom/nuit.service';
 import { NuitDetails } from '../../commom/commom.model';
 import { Location } from '@angular/common';
 import { ServiceRateModel } from '../../rates/rate.model';
+import { UtilsService } from 'src/app/shared/services/utils.service';
+import { RegistrationLicensePlateService } from './model-and-service/registrationLicensePlate.services';
 
 @Component({
   selector: 'app-registration-matricula',
@@ -14,6 +16,7 @@ import { ServiceRateModel } from '../../rates/rate.model';
 export class RegistrationMatriculaComponent implements OnInit {
 
   @Output() registrationMatricula = new EventEmitter<any>();
+  @Output() showRegistrationMatricula = new EventEmitter<boolean>();
   @Input() selectedServiceRate: ServiceRateModel
 
   form: FormGroup;
@@ -23,6 +26,8 @@ export class RegistrationMatriculaComponent implements OnInit {
 
   constructor(
     private nuitService: NuitService,
+    private utils: UtilsService,
+    private registLicensePlate: RegistrationLicensePlateService,
     private location: Location
 
   ) { }
@@ -42,7 +47,13 @@ export class RegistrationMatriculaComponent implements OnInit {
   }
 
   submitToParent(){
-    this.registrationMatricula.emit(this.form.value)
+    if (this.form.valid) {
+      this.registLicensePlate.setRegistrationPlate(this.form.value)
+      this.registrationMatricula.emit(this.form.value)
+    } else {
+      this.utils.showError("Por favor, Preencha devidamente o formulário")
+      console.log(this.form.errors);
+    }
   }
 
   getNuitDetails(){
@@ -63,7 +74,7 @@ export class RegistrationMatriculaComponent implements OnInit {
 
 
   goBack(){
-    this.location.back()
+    this.showRegistrationMatricula.emit(true)
   }
 
 
