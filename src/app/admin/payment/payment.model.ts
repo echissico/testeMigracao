@@ -1,6 +1,7 @@
 import { RateModel } from "../rates/rate.model"
 
 export interface PaymentModel {
+  status: string
 	invoiceNumber: string
 	receiptNumber: string
 	transactionReference: string
@@ -35,6 +36,7 @@ export interface PaymentModel {
   }
 
   export interface PaymentRequestModel{
+    status: string
     customerMSISDN: string
     businessData: string
     businessDataTemplete: string

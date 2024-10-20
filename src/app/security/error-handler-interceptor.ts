@@ -34,7 +34,8 @@ export class ErrorHandlerInterceptor implements HttpInterceptor {
             : error.message;
         }
         if(error.statusText == "Unauthorized"){
-          this.auth.logout()
+          this.auth.logoutLogin()
+          this.notifier.notify("Sessão Expirada");
         }
 
         this.notifier.notify(message);

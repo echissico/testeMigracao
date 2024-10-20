@@ -50,7 +50,6 @@ export interface RateModel{
   serviceRateCategoryCode: string
   serviceRateCategoryId: number
   amount: number
-
 }
 
 

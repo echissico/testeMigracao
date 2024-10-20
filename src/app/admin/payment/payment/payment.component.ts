@@ -94,8 +94,6 @@ export class PaymentComponent implements OnInit {
   }
 
   filterRate(serviceRate: ServiceRateModel, categoryCode: string){
-    console.log(serviceRate, categoryCode);
-
     serviceRate.categories.forEach(element => {
       element.code==categoryCode?this.rates=element.rates:null;
     })
@@ -133,7 +131,9 @@ export class PaymentComponent implements OnInit {
     this.paymentService.paymentByMpesa(this.payment).subscribe(
       (response) => {
         this.paymentResponse = response;
-        console.log(response)
+        if( this.paymentResponse?.status == "PROCESSED"){
+          this.utils.giveFeedack("Pagamento efectuado com sucesso")
+          console.log(response)
           this.formRequest = true;
           this.formInvoice = true;
           this.formPayment = false;
@@ -146,35 +146,37 @@ export class PaymentComponent implements OnInit {
           this.btnReceipt = true;
           this.btnClose = true;
           this.showInputCard = false
-
-        if (response.responseCode != "INS-0" || "41"  || "06") {
-          this.formSuccess = false;
-          this.formErro = true;
-          this.formRequest = true;
-          this.formInvoice = true;
-          this.formPayment = true;
-          this.btnDownload = false;
-          this.btnReceipt = false;
-          this.btnClose = false;
         }
 
-        if (response.responseCode == 'INS-0') {
 
-          console.log("entrou no sitio certo" + response.responseCode);
-          this.formRequest = true;
-          this.formInvoice = true;
-          this.formPayment = false;
-          this.formSuccess = true;
-          this.formErro = false;
-          this.btnGenerateReference = true
-          this.btnInvoice = true
-          this.btnPay = true
-          this.btnDownload = false;
-          this.btnReceipt = true;
-          this.btnClose = true;
-          this.showInputCard = false
-          // this.spinner.hide();
-        }
+        // if (response.responseCode != "INS-0" || "41"  || "06") {
+        //   this.formSuccess = false;
+        //   this.formErro = true;
+        //   this.formRequest = true;
+        //   this.formInvoice = true;
+        //   this.formPayment = true;
+        //   this.btnDownload = false;
+        //   this.btnReceipt = false;
+        //   this.btnClose = false;
+        // }
+
+        // if (response.responseCode == 'INS-0') {
+
+        //   console.log("entrou no sitio certo" + response.responseCode);
+        //   this.formRequest = true;
+        //   this.formInvoice = true;
+        //   this.formPayment = false;
+        //   this.formSuccess = true;
+        //   this.formErro = false;
+        //   this.btnGenerateReference = true
+        //   this.btnInvoice = true
+        //   this.btnPay = true
+        //   this.btnDownload = false;
+        //   this.btnReceipt = true;
+        //   this.btnClose = true;
+        //   this.showInputCard = false
+        //   // this.spinner.hide();
+        // }
 
         console.log("gravado com sucesso")
         // this.spinner.hide();
@@ -268,12 +270,29 @@ export class PaymentComponent implements OnInit {
   }
 
   public reportRecipt() {
-    // this.paymentService.reportRecipt(this.payment.transactionReference, this.processNumber).subscribe(
-    //   file => {
-    //     const report: Blob = new Blob([file], { type: 'application/pdf' });
-    //     const url = window.URL.createObjectURL(report);
-    //     window.open(url);
-    //   });
+
+    let licensePlateReport = {
+      "entityCode":"12441",
+      "applicant":"Edma",
+      "nuit":"123457154",
+      "username":"aaa",
+      "currency":"MZN",
+      "paymentPlatform":"M-pesa",
+      "issueReceiptDate":this.paymentResponse.paymentDate,
+      "transactionReference":this.paymentResponse.transactionReference,
+      "serviceDescription":this.sonServicesRate.description,
+      "paymentDate":this.paymentResponse.paymentDate,
+      "total":this.paymentResponse.amount,
+      "amount":this.paymentResponse.amount,
+      "rates": this.rates
+    }
+
+    this.paymentService.reportRecipt(licensePlateReport).subscribe(
+      file => {
+        const report: Blob = new Blob([file], { type: 'application/pdf' });
+        const url = window.URL.createObjectURL(report);
+        window.open(url);
+      });
   }
 
   previuos() {

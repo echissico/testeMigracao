@@ -30,6 +30,11 @@ export class PaymentService {
         `${this.ResourceUrl}/pay`), payment);
     }
 
+    public reportRecipt(licensePlateReport: any){
+      return this.http.post(this.config.url(`${this.ResourceUrl}`) + `s/recipt/transactionReference`, licensePlateReport, {responseType: 'arraybuffer'});
+    }
+
+
     // findEffectives(): Observable<EffetiveModel[]> {
     //     return this.http.get<EffetiveModel[]>(`${this.url}/find-effective`);
     // }

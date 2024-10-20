@@ -41,11 +41,7 @@ export class HomeComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.findAllModalities();
-    this.findAllProvinces();
-    this.findAllItemGroups();
-    this.findAllStatus();
-    this.findLaunchedTenders();
+
   }
 
   findAllModalities() {

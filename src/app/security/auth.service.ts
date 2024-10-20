@@ -95,6 +95,13 @@ export class AuthService {
     this.router.navigate(['/']);
   }
 
+  logoutLogin() {
+    sessionStorage.removeItem('sespeCli');
+    this.setPrincipal(null);
+    this.loggedIn.next(false);
+    this.router.navigate(['/login']);
+  }
+
   isUserOfRole(role: string) {
     return this.isAuthenticated && sessionStorage.getItem('role') == role;
   }
