@@ -1,4 +1,5 @@
 
+<alert></alert>
 <div class="card border border-0 shadow" >
   <div class="card-body">
 
@@ -30,54 +31,25 @@
               <td >
                 <p class="text-muted mb-0">{{r.description}}</p>
               </td>
-              <td class="text-muted mb-0">{{r.amount}}.00</td>
+              <td class="text-muted mb-0">{{r.amount}}.00 MZN</td>
+            </tr>
+            <tr>
+              <td >
+                <p class="text-muted mb-0 font-weight-bold"> Total:</p>
+              </td>
+              <td class="text-muted mb-0 font-weight-bold">{{total}}.00 MZN</td>
             </tr>
           </tbody>
         </table>
-
-        <div class="row mt-0">
-          <div class="col-md-10">
-            Total:
-          </div>
-          <div class="col-md-1">
-            {{total}}.00 MZN
-          </div>
-        </div>
-
       </fieldset>
 
       <pre></pre>
 
-      <table class="table" *ngIf="payment?.referenceIdentifier">
-        <thead>
-          <tr class="bg-light">
-            <th scope="col">REFERÊNCIA</th>
-            <th scope="col">ESTADO DE PAGAMENTO </th>
-            <th scope="col">DATA LIMITE DE PAGAMENTO:</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>{{payment?.transactionReference}}</td>
-            <td>{{payment?.paymentState}}</td>
-            <td>{{payment?.referenceExpirationDate}}</td>
-          </tr>
-        </tbody>
-      </table>
-      <!-- *ngIf="btnDownload" -->
-
-      <pre></pre>
-
       <div>
-        <button type="button" class="btn btn-primary mr-1" (click)="generateReference(processNumber)" [disabled]="btnGenerateReference">Gerar Dados de Pagamento</button>
-        <button class="btn btn-danger mr-1" type="button" (click)="showFormPayment()" [disabled]="btnPay"> Pagar Agora</button>
-        <button  [disabled]="btnInvoice"class="btn btn-info mr-1" (click)="checkPaymentStatus(payment?.referenceIdentifier)"> Actualizar o Pagamento </button>
+        <button class="btn btn-danger mr-1" type="button" (click)="showFormPayment()" *ngIf="!btnReceipt"> Pagar Agora</button>
         <button type="button" class="btn btn-secondary mr-1" *ngIf="btnReceipt" (click)="reportRecipt()">Gerar Recibo</button>
-        <button type="button" class="btn btn-secondary ml-1">Voltar</button>
+        <button type="button" class="btn btn-secondary" (click)="previuos()" *ngIf="!btnReceipt">Voltar</button>
         <button type="button" class="btn btn-link btn-lg float-right bg-light" *ngIf="btnClose"> Fechar</button>
-
-        <!-- <button type="button" class="btn btn-secondary mr-1" (click)="reportInv()"
-          [disabled]="btnInvoice">Emitir Aviso de Pagamento</button> -->
       </div>
 
 
@@ -114,7 +86,7 @@
               <div class="input-group-prepend">
                 <span class="input-group-text" id="basic-addon1">+258</span>
               </div>
-              <input type="text" class="form-control" [(ngModel)]="payment.customerMSISDN" maxlength="9"
+              <input type="number" class="form-control" [(ngModel)]="phoneNumber" maxlength="9"
                 oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');">
             </div>
             <span *ngIf="!form.get('customerMSISDN').valid && form.get('customerMSISDN').touched "
@@ -133,13 +105,13 @@
           </div>
         </div>
 
-        <div class="col-md-12" *ngIf="inputMpesa">
-          <button type="button" class="btn btn-danger" (click)="paymentByMpesa()"
+        <div class="col-md-12 mb-2" *ngIf="inputMpesa">
+          <button type="button" class="btn btn-danger mr-1" (click)="paymentByMpesa()"
             >Efectuar Pagamento</button>
           <button type="button" class="btn btn-secondary" (click)="showFormRequest()">Fechar</button>
         </div>
 
-        <div class="col-md-12" *ngIf="inputCard">
+        <div class="col-md-12 mb-2" *ngIf="inputCard">
           <button type="button" class="btn btn-danger" (click)="paymentByCard()"
             [disabled]="!form.get('email').valid">Prosseguir</button>
           <button type="button" class="btn btn-secondary" (click)="showFormRequest()">Fechar</button>
@@ -158,9 +130,9 @@
           <strong *ngIf="showInputCard==false">Pagamento Efectuado com Sucesso! <i class="fa fa-check"></i></strong>
           <!-- <strong *ngIf="showInputCard==true && payment?.paymentStateDescription=='NAO PAGO'">O Link do pagamento foi Solicitado com Sucesso! <i class="fa fa-check"></i></strong> <br> -->
         </div>
-        <p *ngIf="showInputCard==true && payment?.paymentStateDescription=='NAO PAGO'"> Link: <a [href]="payment?.paymentUrl" target="_blank"> {{payment?.paymentUrl}}</a></p>
-        <p *ngIf="showInputCard==true && payment?.paymentStateDescription=='NAO PAGO'"> Estado do Pagamento:  <strong class="text-danger">NÃO PAGO</strong></p>
-        <p *ngIf="showInputCard==true && payment?.paymentStateDescription=='PAGO'"> Estado do Pagamento:  <strong class="text-success">PAGO</strong></p>
+        <p *ngIf="showInputCard==true && paymentResponse?.paymentStateDescription=='NAO PAGO'"> Link: <a [href]="paymentResponse?.paymentUrl" target="_blank"> {{paymentResponse?.paymentUrl}}</a></p>
+        <p *ngIf="showInputCard==true && paymentResponse?.paymentStateDescription=='NAO PAGO'"> Estado do Pagamento:  <strong class="text-danger">NÃO PAGO</strong></p>
+        <p *ngIf="showInputCard==true && paymentResponse?.paymentStateDescription=='PAGO'"> Estado do Pagamento:  <strong class="text-success">PAGO</strong></p>
       </div>
 
       <div class="alert alert-light alert-dismissible fade show shadow" *ngIf="formErro" role="alert">
@@ -173,11 +145,9 @@
           <p class="mb-0"><span class="text-danger ">Erro: </span><span class="text-secondary"> Pagamento Não
               Efectuado!</span></p>
           <p><span class="text-danger">Messagem: </span><span class="text-secondary">
-              {{payment.responseDescription}}</span></p>
-
+              {{paymentResponse.responseDescription}}</span></p>
         </div>
       </div>
-
 
   </div>
 </div>

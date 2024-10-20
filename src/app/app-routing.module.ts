@@ -101,8 +101,6 @@ const routes: Routes = [
       { path: 'pagamento', component: PaymentComponent },
 
 
-
-
       { path: 'registar-item', component: RequestItemInclusionComponent},
       { path: 'registar-preco-de-mercado', component: RegisterPriceComponent},
       { path: 'consultar-utilizadores', component: UsersComponent },

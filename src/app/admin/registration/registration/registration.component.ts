@@ -5,6 +5,7 @@ import { RegistrationLicensePlateModel, ServiceRateEnum } from '../registration-
 import { PaymentModel } from '../../payment/payment.model';
 import { ServiceRateModel } from '../../rates/rate.model';
 import { RateService } from '../../rates/rates.service';
+import { RegistrationLicensePlateService } from '../registration-matricula/model-and-service/registrationLicensePlate.services';
 
 @Component({
   selector: 'app-registration',
@@ -26,11 +27,13 @@ export class RegistrationComponent implements OnInit {
   constructor(
     private paymentService: PaymentService,
     private rateService: RateService,
+    private licensePlateService: RegistrationLicensePlateService,
   ) { }
 
   ngOnInit(): void {
 
     this.rateService.removeRate()
+    this.licensePlateService.removeRegistrationPlate()
 
   }
 
@@ -55,11 +58,17 @@ export class RegistrationComponent implements OnInit {
     this.showRegistrationOwner = false
   }
 
-  backToRate($event: boolean){
-    console.log($event);
+  backToRate(){
     this.showRate = true
     this.showPayment = false
     this.showRegistrationMatricula = false
+    this.showRegistrationOwner = false
+  }
+
+  previous(){
+    this.showRate = false
+    this.showPayment = false
+    this.showRegistrationMatricula = true
     this.showRegistrationOwner = false
   }
 
