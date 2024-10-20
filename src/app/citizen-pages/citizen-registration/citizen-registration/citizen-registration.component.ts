@@ -7,6 +7,7 @@ import { ServiceRateModel } from '../../citizen-rates/citizen-rate.model';
 import { CitizenService } from '../../citizen-services-list/citizen.service';
 import { CitizenRateService } from '../../citizen-rates/citizen-rates.service';
 import { UtilsService } from 'src/app/shared/services/utils.service';
+import { CodeEmitterService } from '../../services/code-emitter.service';
 
 @Component({
   selector: 'app-citizen-registration',
@@ -28,13 +29,12 @@ export class CitizenRegistrationComponent implements OnInit {
   selectedDelegationId: number;
   selectedDelegationCode: string = '';
 
-  @Output() selectedDelegationEmitter = new EventEmitter<string>();
-
   constructor(
     private paymentService: CitizenPaymentService,
     private delegationsService: CitizenService,
     private rateService: CitizenRateService,
     private utils: UtilsService,
+    private codeEmitterService: CodeEmitterService
   ) { }
 
   ngOnInit(): void {
@@ -77,8 +77,7 @@ export class CitizenRegistrationComponent implements OnInit {
   onDelegationChange(delegacaoId: number) {
     //console.log(delegacao)
     this.selectedDelegationCode = this.inatroDelegations.filter(d => d.id == delegacaoId)[0].code;
-    console.log(this.selectedDelegationCode);
-    this.selectedDelegationEmitter.emit(this.selectedDelegationCode);
+    this.codeEmitterService.changeCode(this.selectedDelegationCode);
     
     /*if(this.selectedDelegationCode != null){
       this.rateService.getRateServices(this.selectedDelegationCode).subscribe(

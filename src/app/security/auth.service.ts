@@ -44,6 +44,9 @@ export class AuthService {
     return this.http.post(`${this.url}/signup`, signupRequestPayload);
   }
 
+  recover(nuit: string): Observable<any> {
+    return this.http.get(`${this.url}/users/recoverPassword/${nuit}`);
+  }
   citizenSignup(signupRequestPayload: SignupModel): Observable<any> {
     //return this.http.post(`${this.url}/users/create-external`, payload);
     return this.http.post(`${this.url}/users/create-external`, signupRequestPayload);

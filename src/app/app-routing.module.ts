@@ -58,6 +58,7 @@ import { CitizenRegistrationOwnerComponent } from './citizen-pages/citizen-regis
 import { CitizenPaymentComponent } from './citizen-pages/citizen-payment/citizen-payment/citizen-payment.component';
 import { CitizenServicesListComponent } from './citizen-pages/citizen-services-list/citizen-services-list.component';
 import { AdminSignUpComponent } from './security/admin-sign-up/admin-sign-up.component';
+import { RecoverPasswordComponent } from './security/recover-password/recover-password.component';
 
 const routes: Routes = [
   {
@@ -95,6 +96,8 @@ const routes: Routes = [
       { path: 'perguntas-frequentes', component: FaqComponent },
       { path: 'criar-conta', component: SignUpComponent },
       { path: 'login', component: LoginComponent },
+      { path: 'recuperar-senha', component: RecoverPasswordComponent },
+
     ],
   },
   {

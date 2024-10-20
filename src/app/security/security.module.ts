@@ -10,9 +10,10 @@ import { AlertModule } from '../shared/components/alert';
 import { LogoutComponent } from './logout/logout.component';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { AdminSignUpComponent } from './admin-sign-up/admin-sign-up.component';
+import { RecoverPasswordComponent } from './recover-password/recover-password.component';
 
 @NgModule({
-  declarations: [LoginComponent, SignUpComponent, LogoutComponent, AdminSignUpComponent],
+  declarations: [LoginComponent, SignUpComponent, LogoutComponent, AdminSignUpComponent, RecoverPasswordComponent],
   imports: [
     CommonModule,
     SharedModule,

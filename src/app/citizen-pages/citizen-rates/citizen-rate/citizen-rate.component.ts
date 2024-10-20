@@ -8,6 +8,7 @@ import { UtilsService } from 'src/app/shared/services/utils.service';
 import { ToastrService } from 'src/app/shared/components/toastr/toastr.service';
 import { AuthService } from 'src/app/security/auth.service';
 import { FormsModule } from '@angular/forms';
+import { CodeEmitterService } from '../../services/code-emitter.service';
 
 
 @Component({
@@ -19,7 +20,8 @@ export class CitizenRateComponent implements OnInit {
 
 
   @Output() selectedRateResult = new EventEmitter<any>();
-  @Input() delegationCode: string;
+
+  delegationCode: string;
 
   searchFilter: string = ''
   rates: RateModel [] = []
@@ -33,24 +35,31 @@ export class CitizenRateComponent implements OnInit {
     public pagerService: PagerService,
     private utils: UtilsService,
     private authService: AuthService,
-    private router: Router
+    private router: Router,
+    private codeEmitterService: CodeEmitterService
   ) { }
 
   ngOnInit(): void {
-    console.log(this.delegationCode);
-    this.delegationCode = '45K001141';//45J001141
-    if(this.delegationCode.length > 0){
-      this.rateService.getRateServices(this.delegationCode).subscribe(
-        (response)=>{
-          this.rates = response
-          this.utils.checkResponse(response,"")
-        },
-        (error)=>{
-          console.log(error);
-          this.utils.showError(error)
+    
+    this.codeEmitterService.currentCode.subscribe(
+      code => {
+        this.delegationCode = code;
+        console.log(this.delegationCode);
+        if(this.delegationCode.length > 0){
+          this.rateService.getRateServices(this.delegationCode).subscribe(
+            (response)=>{
+              this.rates = response
+              this.utils.checkResponse(response,"")
+            },
+            (error)=>{
+              console.log(error);
+              this.utils.showError(error)
+            }
+          )
         }
-      )
-    }
+      }
+    );
+    
   }
 
   onSelectRate($event: any){

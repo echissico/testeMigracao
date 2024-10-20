@@ -32,7 +32,7 @@
     </div>
   </div>
 
-<app-citizen-rate *ngIf="selectedServiceRate == null" [delegationCode]="selectedDelegationCode" (selectedRateResult)="rateResult($event)"></app-citizen-rate>
+<app-citizen-rate *ngIf="selectedServiceRate == null" (selectedRateResult)="rateResult($event)"></app-citizen-rate>
 
 <app-registration-matricula *ngIf="showRegistrationMatricula" [selectedServiceRate]="selectedServiceRate"
   (registrationMatricula)="licensePlateResult($event)"></app-registration-matricula>
@@ -42,5 +42,8 @@
 <app-citizen-payment *ngIf="showPayment" [sonServicesRate]="selectedServiceRate"  [sonLicensePlate]="licensePlate"
  (payment)="paymentResult($event)"></app-citizen-payment>
 
+ <p>
+  &nbsp;
+ </p>
 
 </div>
