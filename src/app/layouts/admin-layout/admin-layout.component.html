@@ -76,7 +76,17 @@
       </ng-template>
       <hr class="sidebar-divider my-0" />
     </li>
-
+    <li class="nav-item">
+      <a
+        class="nav-link"
+        routerLink="/admin/cadastrar-utilizador"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        <i class="fas fa-fw fa-tachometer-alt"></i>
+        <span>Cadastrar Utilizador</span></a
+      >
+    </li>
     <!-- Nav Item - Charts -->
     <li class="nav-item">
       <a class="nav-link" routerLink="/admin/logout"> <span>Sair</span></a>

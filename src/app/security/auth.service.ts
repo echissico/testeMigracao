@@ -10,6 +10,8 @@ import {
   SigninRequestPayload,
   SignupRequestPayload,
 } from './security.model';
+import { SignupModel } from './sign-up/signup.model';
+import { AdminSignupModel } from './admin-sign-up/admin-signup.model';
 
 @Injectable({
   providedIn: 'root',
@@ -40,6 +42,16 @@ export class AuthService {
 
   signup(signupRequestPayload: SignupRequestPayload): Observable<any> {
     return this.http.post(`${this.url}/signup`, signupRequestPayload);
+  }
+
+  citizenSignup(signupRequestPayload: SignupModel): Observable<any> {
+    //return this.http.post(`${this.url}/users/create-external`, payload);
+    return this.http.post(`${this.url}/users/create-external`, signupRequestPayload);
+  }
+
+  adminSignup(signupRequestPayload: AdminSignupModel): Observable<any> {
+    //return this.http.post(`${this.url}/users/create-external`, payload);
+    return this.http.post(`${this.url}/users/create-internal`, signupRequestPayload);
   }
 
   addRepresentative(

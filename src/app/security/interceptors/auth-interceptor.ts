@@ -22,6 +22,13 @@ export class AuthInterceptor implements HttpInterceptor {
       return next.handle(cloneReq);
     }
 
+    if(req.url.endsWith('authws/users/create-external')){
+      const cloneReq = req.clone({
+        headers: req.headers.set('Content-Type', 'application/json'),
+      });
+      return next.handle(cloneReq);
+    }
+
     req = req.clone({
       setHeaders: {
         'Content-Type': 'application/x-www-form-urlencoded',

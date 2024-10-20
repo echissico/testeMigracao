@@ -7,6 +7,11 @@
         class="float-left mr-1"
       />
     </a>
+    <div *ngIf="principal != null" class="user-details">
+      <span><b>Utilizador: </b>{{ principal.username }}</span><br>
+      <span><b>Nome completo: </b>{{ principal.userFullName }}</span><br>
+      <span><b>C&oacute;digo do org&acirc;nico: </b>{{ principal.organicCode }}</span>
+    </div>
     <button
       class="navbar-toggler"
       type="button"
@@ -28,6 +33,7 @@
           <a class="nav-link" routerLink="/">Início</a>
         </li>
         <li
+          *ngIf="!isLoggedIn"
           class="nav-item"
           routerLinkActive="active"
           [routerLinkActiveOptions]="{ exact: true }"
@@ -35,7 +41,7 @@
           <a class="nav-link" routerLink="/criar-conta">Criar Conta</a>
         </li>
 
-        <li class="nav-item dropdown" routerLinkActive="active">
+        <!-- <li class="nav-item dropdown" routerLinkActive="active">
           <a
             class="nav-link dropdown-toggle"
             href="#"
@@ -76,13 +82,13 @@
               >Consultar</a
             >
           </div>
-        </li>
+        </li> -->
         <li class="nav-item ml-2" *ngIf="!isLoggedIn">
-            <a class="nav-link btn btn-success btn-sm text-white" routerLink="login" >Login</a>
+            <a class="nav-link btn btn-success btn-sm text-white" routerLink="login" >Autenticar</a>
         </li>
         <li class="nav-item ml-2" *ngIf="isLoggedIn">
-          <a class="nav-link btn btn-warning btn-sm text-white" routerLink="logout" >Sair</a>
-      </li>
+          <a class="nav-link btn btn-danger btn-sm text-white" routerLink="logout" >Sair</a>
+        </li>
       </ul>
     </div>
   </div>

@@ -52,6 +52,13 @@ import { RegistrationComponent } from './admin/registration/registration/registr
 import { RegistrationOwnerComponent } from './admin/registration/registration-owner/registration-owner.component';
 import { PaymentComponent } from './admin/payment/payment/payment.component';
 
+
+import { CitizenRegistrationComponent } from './citizen-pages/citizen-registration/citizen-registration/citizen-registration.component';
+import { CitizenRegistrationOwnerComponent } from './citizen-pages/citizen-registration/citizen-registration-owner/citizen-registration-owner.component';
+import { CitizenPaymentComponent } from './citizen-pages/citizen-payment/citizen-payment/citizen-payment.component';
+import { CitizenServicesListComponent } from './citizen-pages/citizen-services-list/citizen-services-list.component';
+import { AdminSignUpComponent } from './security/admin-sign-up/admin-sign-up.component';
+
 const routes: Routes = [
   {
     path: '',
@@ -82,7 +89,7 @@ const routes: Routes = [
         component: BeneficiaryReportComponent,
       },
 
-      { path: 'sobre-o-portal', component: AboutComponent },
+      { path: 'servicos-disponiveis', component: AboutComponent },
       { path: 'contacte-nos', component: ContactComponent },
       { path: 'legislacao', component: LegislationComponent },
       { path: 'perguntas-frequentes', component: FaqComponent },
@@ -99,6 +106,7 @@ const routes: Routes = [
       { path: 'servicos', component: RegistrationComponent },
       { path: 'proprietario', component: RegistrationOwnerComponent },
       { path: 'pagamento', component: PaymentComponent },
+      { path: 'cadastrar-utilizador', component: AdminSignUpComponent },
 
 
 
@@ -129,6 +137,14 @@ const routes: Routes = [
     //canActivate: [AuthGuard],
     children: [
       { path: '', component: CitizenServicesPageComponent },
+
+      { path: 'servicos', component: CitizenRegistrationComponent },
+
+      // { path: 'servicos', component: CitizenServicesListComponent },
+      { path: 'proprietario', component: CitizenRegistrationOwnerComponent },
+      { path: 'pagamento', component: CitizenPaymentComponent },
+
+
 
       { path: 'logout', component: LogoutComponent },
     ],

@@ -7,7 +7,8 @@
         <img   src="./../assets/images/3.png" class="img-fluid" alt="Sample image">
       </div>
       <div class="col-md-8 col-lg-6 col-xl-4 offset-xl-1 m-0">
-        <form [formGroup]="signupForm" (ngSubmit)="signup()">
+        <alert></alert>
+        <form [formGroup]="signupForm">
           <div class="d-flex flex-row align-items-center justify-content-center justify-content-lg-start">
             <h2 class=" mb-0 me-3 text-success text-lead">Registe-se aqui</h2>
           </div>
@@ -17,16 +18,29 @@
             <div class="col-md-12">
               <!-- Email input -->
               <div class="form-group">
-                <label class="form-label" for="form3Example3">NUIT</label>
-                <input type="email" id="form3Example3" class="form-control "
-                  placeholder="Introduz o seu NUIT" />
+                <label class="form-label" for="username">NUIT*</label>
+                <input type="text" id="username" name="username" class="form-control "
+                  placeholder="Introduz o seu NUIT" formControlName="username" maxlength="9" minlength="9" required (keypress)="allowOnlyNumbers($event)" (keyup)="getNuitDetails()"/>
               </div>
+                <div *ngIf="signupForm.get('username').errors?.required && signupForm.get('username').touched" class="alert alert-danger">
+                  É obrigatório preencher o NUIT.
+                </div>
+                <div *ngIf="signupForm.get('username').errors?.minlength && signupForm.get('username').touched" class="alert alert-danger">
+                O NUIT n&atilde;o pode conter menos de 9 d&iacute;gitos.
+                </div>
+                <div *ngIf="signupForm.get('username').errors?.maxlength && signupForm.get('username').touched" class="alert alert-danger">
+                  O NUIT n&atilde;o pode conter mais de 9 d&iacute;gitos.
+                </div>
+                
             </div>
             <div class="col-md-12">
               <div class="form-group">
-                <label class="form-label" for="form3Example3">NOME</label>
-                <input type="email" id="form3Example3" class="form-control "
-                  placeholder="Nome" disabled/>
+                <label class="form-label" for="name">NOME*</label>
+                <input type="text" id="name" name="name" class="form-control"
+                formControlName="name" required readonly/>
+              </div>
+              <div *ngIf="signupForm.get('name').errors?.required && signupForm.get('name').touched" class="alert alert-danger">
+                É obrigatório preencher o Nome.
               </div>
             </div>
           </div>
@@ -34,16 +48,27 @@
           <div class="row">
             <div class="col-md-12">
               <div class="form-group">
-                <label class="form-label" for="form3Example3">Email</label>
-                <input type="email" id="form3Example3" class="form-control "
-                  placeholder="Introduz o seu Email" />
+                <label class="form-label" for="email">Email*</label>
+                <input type="email" id="email" name="email" class="form-control"
+                formControlName="email"
+                  placeholder="Introduz o seu Email" required/>
+              </div>
+              <div *ngIf="signupForm.get('email').errors?.required && signupForm.get('email').touched" class="alert alert-danger">
+                É obrigatório preencher o Email.
+              </div>
+              <div *ngIf="signupForm.get('email').errors?.email && signupForm.get('email').touched" class="alert alert-danger">
+                Email inv&aacute;lido.
               </div>
             </div>
             <div class="col-md-12">
               <div class="form-group">
-                <label class="form-label" for="form3Example3">Contacto</label>
-                <input type="email" id="form3Example3" class="form-control "
+                <label class="form-label" for="phone">Contacto*</label>
+                <input type="text" id="phone" name="phone" class="form-control" 
+                formControlName="phone"
                   placeholder="Introduz o seu Contacto" />
+              </div>
+              <div *ngIf="signupForm.get('phone').errors?.required && signupForm.get('phone').touched" class="alert alert-danger">
+                É obrigatório preencher o Contacto.
               </div>
             </div>
           </div>
@@ -51,8 +76,8 @@
           <div class="d-flex justify-content-between align-items-center">
             <!-- Checkbox -->
             <div class="form-check mb-0">
-              <input class="form-check-input me-2" type="checkbox" value="" id="form2Example3" />
-              <label class="form-check-label" for="form2Example3">
+              <input class="form-check-input me-2" type="checkbox" (change)="onChange($event)" id="agreeWithTerms" />
+              <label class="form-check-label" for="agreeWithTerms">
                 Sim, concordo com todos Termos e Condições
               </label>
             </div>
@@ -60,9 +85,10 @@
           </div>
 
           <div class="text-lg-start mt-4 pt-2">
-            <button  type="button" data-mdb-button-init data-mdb-ripple-init class="btn btn-success btn-lg"
-              style="padding-left: 2.5rem; padding-right: 2.5rem;">Submeter</button>
-            <p class="small fw-bold mt-2 pt-1 mb-0">Já tem uma conta? <a href="#!"
+            <button  type="submit" class="btn btn-primary btn-pcp"
+            [disabled]="!validateFields()"
+              style="padding-left: 2.5rem; padding-right: 2.5rem;" (click)="signup()">Submeter</button>
+            <p class="small fw-bold mt-2 pt-1 mb-0">Já tem uma conta? <a routerLink="/login"
                 class="link-danger">Autenticar</a></p>
           </div>
 

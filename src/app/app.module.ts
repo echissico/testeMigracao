@@ -38,6 +38,13 @@ import { FilterPipe } from './shared/pipes/Filter.pipe';
 import { PaymentComponent } from './admin/payment/payment/payment.component';
 import { AlertModule } from "./shared/components/alert/alert.module";
 import { ToastrComponent } from './shared/components/toastr/toastr.component';
+import { CitizenPaymentComponent } from './citizen-pages/citizen-payment/citizen-payment/citizen-payment.component';
+
+
+import { CitizenRateComponent } from './citizen-pages/citizen-rates/citizen-rate/citizen-rate.component';
+import { CitizenRegistrationComponent } from './citizen-pages/citizen-registration/citizen-registration/citizen-registration.component';
+import { CitizenRegistrationMatriculaComponent } from './citizen-pages/citizen-registration/citizen-registration-matricula/citizen-registration-matricula.component';
+import { CitizenRegistrationOwnerComponent } from './citizen-pages/citizen-registration/citizen-registration-owner/citizen-registration-owner.component';
 
 
 @NgModule({
@@ -53,6 +60,12 @@ import { ToastrComponent } from './shared/components/toastr/toastr.component';
     RegistrationMatriculaComponent,
     RegistrationOwnerComponent,
     NuitComponent,
+    CitizenRateComponent,
+    CitizenPaymentComponent,
+    CitizenRegistrationComponent,
+    CitizenRegistrationMatriculaComponent,
+    CitizenRegistrationOwnerComponent,
+
     FilterPipe,
   ],
   exports: [

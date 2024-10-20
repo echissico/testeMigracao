@@ -9,9 +9,10 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { AlertModule } from '../shared/components/alert';
 import { LogoutComponent } from './logout/logout.component';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { AdminSignUpComponent } from './admin-sign-up/admin-sign-up.component';
 
 @NgModule({
-  declarations: [LoginComponent, SignUpComponent, LogoutComponent],
+  declarations: [LoginComponent, SignUpComponent, LogoutComponent, AdminSignUpComponent],
   imports: [
     CommonModule,
     SharedModule,

@@ -1,10 +1,45 @@
 <div class="container my-5">
 
-  <div class="custom-file">
-    <label>Serviços</label>
-    <input type="file" class="custom-file-input" id="customFileLangHTML">
-    <label class="custom-file-label" for="customFileLangHTML" data-browse="Bestand kiezen">Voeg je document toe</label>
+  <!-- Título -->
+  <h2 class="mb-4 text-center">Serviços</h2>
+
+  <!-- Campo de pesquisa -->
+  <div class="row">
+      <div class="col-md-12">
+          <div class="mb-10">
+              <form>
+                  <div class="input-group">
+                      <!-- Ícone de pesquisa -->
+                      <span class="input-group-text d-none">
+                          <i class="icon font-search"></i>
+                      </span>
+
+                      <!-- Campo de pesquisa -->
+                      <input
+                          type="search"
+                          name="search"
+                          ngModel
+                          class="form-control form-control-lg background-secundary-color"
+                          placeholder="Procure um serviço"
+                          autocomplete="off"
+                      />
+                  </div>
+              </form>
+          </div>
+      </div>
   </div>
 
+  <!-- Card com link para outra página -->
+  <div class="row my-5">
+      <div class="col-md-2 offset-md-5">
+          <div class="card mt-10 service-card" style="cursor: pointer;" (click)="navigateToService()">
+              <div class="card-body text-center">
+                  <img src="assets/images/servicos-gear.jpg" alt="Serviços" width="100px" class="text-center">
+                  <h5 class="card-title text-center">Serviços</h5>
+              </div>
+          </div>
+      </div>
+  </div>
 
 </div>
+
