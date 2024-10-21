@@ -22,4 +22,12 @@ export class ClientService {
 
         return `${this.serouceServerUrl}${context}`;
     }
+
+
+
+    public psUrl(context: string): string {
+      return this.url(`/licensingws${context}`);
+    }
+
+
 }

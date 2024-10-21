@@ -23,6 +23,36 @@ export class PaymentService {
       return this.http.get<PaymentModel>(this.config.url(`${this.ResourceUrl}/generate`));
     }
 
+    public generateReport(paymentModel: PaymentModel): Observable<any> {
+      const apiUrl = this.config.url(`${this.ResourceUrl}/payment-report`);
+
+      console.log("Dados a serem enviados:", paymentModel);
+      console.log("URL da API:", apiUrl);
+
+      // Realiza a requisição POST com o corpo
+      return this.http.post<any>(apiUrl, paymentModel, { responseType: 'blob' as 'json' });
+    }
+
+
+
+
+    // public generateReport(paymentModel: PaymentModel): Observable<any> {
+    //   const apiUrl = this.config.url(`${this.ResourceUrl}/payment-report`);
+
+    //   const headers = new HttpHeaders({
+    //     'Accept': paymentModel.reportType === 'pdf' ? 'application/pdf' : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    //   });
+    //   console.log("Dados a serem enviados:", paymentModel);
+    //   console.log("URL da API:", apiUrl);
+
+    //   // Realiza a requisição POST com o corpo
+    //   return this.http.post<any>(apiUrl, paymentModel, {headers, responseType: 'blob' as 'json' });
+    // }
+
+
+
+
+
     getService(): Observable<any[]>{
       let categ = [
        {

@@ -51,6 +51,7 @@ import { RateComponent } from './admin/rates/rate/rate.component';
 import { RegistrationComponent } from './admin/registration/registration/registration.component';
 import { RegistrationOwnerComponent } from './admin/registration/registration-owner/registration-owner.component';
 import { PaymentComponent } from './admin/payment/payment/payment.component';
+import { PaymentReportComponent } from './reports/payment-report/payment-report.component';
 
 const routes: Routes = [
   {
@@ -98,7 +99,7 @@ const routes: Routes = [
       { path: '', component: WelcomeComponent },
       { path: 'servicos', component: RegistrationComponent },
       { path: 'proprietario', component: RegistrationOwnerComponent },
-      { path: 'pagamento', component: PaymentComponent },
+      {path:  'report', component:  PaymentReportComponent},
 
 
 

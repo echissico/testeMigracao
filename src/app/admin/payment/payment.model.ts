@@ -31,6 +31,9 @@ export interface PaymentModel {
 	paymentUrl: string
 	paymentMethod: string
 	applicationId: string
+  startDate:Date
+  endDate:Date
+  reportType:string
   }
 
   // export class ServiceRateModel{

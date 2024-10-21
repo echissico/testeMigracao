@@ -38,6 +38,7 @@ import { FilterPipe } from './shared/pipes/Filter.pipe';
 import { PaymentComponent } from './admin/payment/payment/payment.component';
 import { AlertModule } from "./shared/components/alert/alert.module";
 import { ToastrComponent } from './shared/components/toastr/toastr.component';
+import { PaymentReportComponent } from './reports/payment-report/payment-report.component';
 
 
 @NgModule({
@@ -54,6 +55,7 @@ import { ToastrComponent } from './shared/components/toastr/toastr.component';
     RegistrationOwnerComponent,
     NuitComponent,
     FilterPipe,
+    PaymentReportComponent,
   ],
   exports: [
     RateComponent,

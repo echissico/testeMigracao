@@ -26,6 +26,9 @@ export class RateService {
     }
 
 
+
+
+
     // getRateServices(delegation: string): Observable<any[]> {
     //     let rate = [
     //       {
