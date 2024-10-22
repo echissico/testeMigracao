@@ -9,8 +9,8 @@
       <div class="col-md-4">
         <!-- Email input -->
         <div class="form-group">
-          <label class="form-label" for="nuit">Matricula <span style="color: red">*</span></label>
-          <input type="text" id="licensePlate" class="form-control"  name="nuit" formControlName="licensePlate" required
+          <label class="form-label" for="licensePlate">Matricula <span style="color: red">*</span></label>
+          <input type="text" (input)="onFindCar()" id="licensePlate" class="form-control"  name="licensePlate" formControlName="licensePlate" required
             placeholder="Introduz o Número da Matrícula"/>
             <!-- <div *ngIf="name.invalid && (name.dirty || name.touched)" class="alert alert-danger"> -->
         </div>
@@ -18,24 +18,23 @@
       <div class="col-md-4">
         <div class="form-group">
           <label class="form-label" for="name">Nº do Chassi</label>
-          <input type="text" id="name" name="name" formControlName="name" class="form-control " placeholder="Nº do Chassi" disabled/>
+          <input type="text" id="name" name="name" formControlName="chassi" class="form-control " placeholder="Nº do Chassi" disabled required/>
         </div>
       </div>
       <div class="col-md-4">
         <div class="form-group">
           <label class="form-label" for="entityType">Marca</label>
           <input type="email" id="brand"  name="brand" formControlName="brand" class="form-control "
-            placeholder="Marca"disabled/>
+            placeholder="Marca" disabled required/>
         </div>
       </div>
       <div class="col-md-4">
         <div class="form-group">
           <label class="form-label" for="address">Modelo de viatura</label>
-          <input type="email" id="vehicleModel" name="vehicleModel" formControlName="address"  class="form-control"
-            placeholder="Introduz o Modelo da viatura" disabled/>
+          <input type="email" id="vehicleModel" name="vehicleModel" formControlName="vehicleModel"  class="form-control"
+            placeholder="Introduz o Modelo da viatura" disabled required/>
         </div>
       </div>
-
 
       <div class="col-md-4" *ngIf="">
         <div class="form-group">
