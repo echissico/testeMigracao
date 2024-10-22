@@ -46,7 +46,7 @@
       <pre></pre>
 
       <div>
-        <button class="btn btn-danger mr-1" type="button" (click)="showFormPayment()" *ngIf="!btnReceipt"> Pagar Agora</button>
+        <button class="btn btn-danger mr-1" type="button" (click)="showFormPayment()" *ngIf="!btnReceipt && !showPaying"> Pagar Agora</button>
         <button type="button" class="btn btn-secondary mr-1" *ngIf="btnReceipt" (click)="reportRecipt()">Gerar Recibo</button>
         <button type="button" class="btn btn-secondary" (click)="previuos()" *ngIf="!btnReceipt">Voltar</button>
         <button type="button" class="btn btn-link btn-lg float-right bg-light" *ngIf="btnClose"> Fechar</button>
