@@ -129,8 +129,8 @@ export class SignUpComponent implements OnInit {
         this.signupRequestPayload = {} as SignupRequestPayload;
       },
       error: (error) => {
-        //console.log(error.error['prettyMessage']);
-        //this.utils.showError(error.error['prettyMessage']);
+        // console.log(error.error['prettyMessage']);
+        this.utils.showError(error.error['prettyMessage']);
         },
       });
     }
