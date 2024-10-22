@@ -72,6 +72,7 @@ export class PaymentComponent implements OnInit {
   auth: any;
   phoneNumber: number
   businessData: RegistrationLicensePlateModel;
+  licensePlate: RegistrationLicensePlateModel;
 
   constructor(
     private paymentService: PaymentService,
@@ -81,6 +82,8 @@ export class PaymentComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+
+    this.licensePlate = this.licensePlateService.getRegistrationPlate()
 
     if(this.sonServicesRate && this.sonLicensePlate?.categoryCode){
       this.filterRate(this.sonServicesRate, this.sonLicensePlate?.categoryCode)
@@ -272,12 +275,11 @@ export class PaymentComponent implements OnInit {
   public reportRecipt() {
 
     let licensePlateReport = {
-      "entityCode":"12441",
-      "applicant":"Edma",
-      "nuit":"123457154",
-      "username":"aaa",
-      "currency":"MZN",
-      "paymentPlatform":"M-pesa",
+      "entityCode":"12351",
+      "organicDescription":this.paymentResponse.unitDescription,
+      "applicant":this.licensePlate.name,
+      "nuit":this.licensePlate.nuit,
+      "paymentPlatform":  this.payment.paymentMethod,
       "issueReceiptDate":this.paymentResponse.paymentDate,
       "transactionReference":this.paymentResponse.transactionReference,
       "serviceDescription":this.sonServicesRate.description,
