@@ -6,7 +6,7 @@ export const environment = {
   production: false,
     // apiUrl: 'http://172.31.4.197:8081/cedsif-pcp-api',
     // apiUrl: 'https://apipcp.portaldecontratacaopublica.rsig.gov.mz '
-    apiUrl: 'http://192.168.5.2:8081',
+    apiUrl: 'http://192.168.5.246:8081',
     // apiUrl: 'http://172.31.4.173:8086',
   };
 
