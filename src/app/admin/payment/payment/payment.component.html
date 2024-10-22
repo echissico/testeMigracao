@@ -106,8 +106,14 @@
         </div>
 
         <div class="col-md-12 mb-2" *ngIf="inputMpesa">
-          <button type="button" class="btn btn-danger mr-1" (click)="paymentByMpesa()"
+          <button *ngIf="!showPaying" type="button" class="btn btn-danger mr-1" (click)="paymentByMpesa()"
             >Efectuar Pagamento</button>
+            <button *ngIf="showPaying" type="button" class="btn btn-danger mr-1" disabled>
+              <span class="spinner-grow spinner-grow-sm" role="status" aria-hidden="true"></span>
+              Efectuando Pagamento...
+          </button>
+
+
           <button type="button" class="btn btn-secondary" (click)="showFormRequest()">Fechar</button>
         </div>
 

@@ -53,6 +53,8 @@ export class PaymentComponent implements OnInit {
   btnClose: boolean = false;
   reprintStatus: boolean = false
   showInputCard: boolean = false;
+  showPaying: boolean = false;
+
 
   fileToUpload: File | null = null;
   fieldMessage: String = 'Escolher ficheiro';
@@ -128,6 +130,7 @@ export class PaymentComponent implements OnInit {
   }
 
   public paymentByMpesa() {
+    this.showPaying = true
 
     this.setPaymentDetails()
 
@@ -150,6 +153,8 @@ export class PaymentComponent implements OnInit {
           this.btnClose = true;
           this.showInputCard = false
         }
+
+        this.showPaying = false
 
 
         // if (response.responseCode != "INS-0" || "41"  || "06") {
@@ -189,6 +194,7 @@ export class PaymentComponent implements OnInit {
         this.formSuccess = false;
         this.formErro = false;
         this.btnClose = true;
+        this.showPaying = false
         // this.spinner.hide();
       }
     );
@@ -274,13 +280,16 @@ export class PaymentComponent implements OnInit {
 
   public reportRecipt() {
 
+
+
     let licensePlateReport = {
+      "username":"n",
+      "currency":"MZN",
       "entityCode":"12351",
       "organicDescription":this.paymentResponse.unitDescription,
       "applicant":this.licensePlate.name,
       "nuit":this.licensePlate.nuit,
       "paymentPlatform":  this.payment.paymentMethod,
-      "issueReceiptDate":this.paymentResponse.paymentDate,
       "transactionReference":this.paymentResponse.transactionReference,
       "serviceDescription":this.sonServicesRate.description,
       "paymentDate":this.paymentResponse.paymentDate,
