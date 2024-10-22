@@ -6,6 +6,7 @@ import { PaymentModel } from '../../payment/payment.model';
 import { ServiceRateModel } from '../../rates/rate.model';
 import { RateService } from '../../rates/rates.service';
 import { RegistrationLicensePlateService } from '../registration-matricula/model-and-service/registrationLicensePlate.services';
+import { RegistrationOwnerService } from '../registration-owner/registration-owner-model-service/registration-owner.service';
 
 @Component({
   selector: 'app-registration',
@@ -28,23 +29,18 @@ export class RegistrationComponent implements OnInit {
     private paymentService: PaymentService,
     private rateService: RateService,
     private licensePlateService: RegistrationLicensePlateService,
+    private registrationOwnerService: RegistrationOwnerService,
   ) { }
 
   ngOnInit(): void {
-
     this.rateService.removeRate()
     this.licensePlateService.removeRegistrationPlate()
-
+    this.registrationOwnerService.removeRegistrationOwner()
   }
 
   rateResult($event: ServiceRateModel){
     this.selectedServiceRate = $event
-    if(this.selectedServiceRate.code == ServiceRateEnum.LICENSEPLATE){
-        this.showRegistrationMatricula=true
-      this.showRegistrationOwner=false
-      this.showPayment=false
-      this.showRate=false
-    }
+    this.checkTemplateForm()
   }
 
   paymentResult($event: PaymentModel){
@@ -66,13 +62,24 @@ export class RegistrationComponent implements OnInit {
   }
 
   previous(){
-    this.showRate = false
-    this.showPayment = false
-    this.showRegistrationMatricula = true
-    this.showRegistrationOwner = false
+    this.checkTemplateForm()
   }
 
-  onPayment(){
+  checkTemplateForm(){
+    if(this.selectedServiceRate.code == ServiceRateEnum.LICENSEPLATE){
+      this.showRegistrationMatricula=true
+      this.showRegistrationOwner=false
+      this.showPayment=false
+      this.showRate=false
+    }
+    if(this.selectedServiceRate.code == ServiceRateEnum.BOOKLET){
+      this.showRegistrationMatricula=false
+      this.showRegistrationOwner=true
+      this.showPayment=false
+      this.showRate=false
+    }
   }
+
+
 
 }

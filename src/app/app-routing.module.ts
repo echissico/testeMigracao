@@ -88,6 +88,7 @@ const routes: Routes = [
       { path: 'perguntas-frequentes', component: FaqComponent },
       { path: 'criar-conta', component: SignUpComponent },
       { path: 'login', component: LoginComponent },
+      { path: 'logout', component: LogoutComponent },
     ],
   },
   {

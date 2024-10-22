@@ -7,7 +7,7 @@ import { CarModel,  DetailedDriverModel, DriverModel } from './commin.model';
 @Injectable({
   providedIn: 'root'
 })
-export class RegistrationService {
+export class RegistrationOwnerService {
 
   private readonly moztiztUrl = '/licensingws/moztiz';
   private url;
@@ -32,4 +32,18 @@ export class RegistrationService {
     this.url = this.config.url(`${this.moztiztUrl}/driver/find-by-license-number/${licenseNumber}`);
     return this.http.get<DetailedDriverModel>(this.url);
   }
+
+
+  setRegistrationOwner(rate: CarModel){
+    sessionStorage.setItem('registrationOwner', JSON.stringify(rate));
+  }
+
+  getRegistrationOwner(): CarModel{
+    return JSON.parse(sessionStorage.getItem('registrationOwner'));
+  }
+
+  removeRegistrationOwner(){
+    sessionStorage.removeItem('registrationOwner');
+  }
+
 }
