@@ -2,8 +2,8 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Location } from '@angular/common';
 import { CitizenService } from './citizen.service';
-import { PaymentModel } from '../citizen-payment/citizen-payment.model';
-import { ServiceRateModel } from '../citizen-rates/citizen-rate.model';
+import { CitizenPaymentModel } from '../citizen-payment/citizen-payment.model';
+import { CitizenServiceRateModel } from '../citizen-rates/citizen-rate.model';
 import { CitizenPaymentService } from '../citizen-payment/citizen-payment.service';
 
 @Component({
@@ -20,15 +20,15 @@ export class CitizenServicesListComponent implements OnInit {
   form: FormGroup;
   
   @Output() selectedDelegation = new EventEmitter<string>();
-  @Input() sonServicesRate: ServiceRateModel; // Adicione esta linha
+  @Input() sonServicesRate: CitizenServiceRateModel; // Adicione esta linha
 
 
   showRegistrationMatricula: boolean = false;
   showRegistrationOwner: boolean = false;
-  payment: PaymentModel;
-  matricula: PaymentModel;
+  payment: CitizenPaymentModel;
+  matricula: CitizenPaymentModel;
   showPayment: boolean = false; // Inicialize como false
-  servicesRate: ServiceRateModel;
+  servicesRate: CitizenServiceRateModel;
 
   constructor(
     private _location: Location,
@@ -66,12 +66,12 @@ export class CitizenServicesListComponent implements OnInit {
     }
   }
 
-  paymentResult($event: PaymentModel) {
+  paymentResult($event: CitizenPaymentModel) {
     this.payment = $event;
     console.log(this.payment, "here");
   }
 
-  matriculaResult($event: PaymentModel) {
+  matriculaResult($event: CitizenPaymentModel) {
     this.matricula = $event;
     console.log(this.matricula, "here");
     this.showPayment = true;

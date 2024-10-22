@@ -2,8 +2,8 @@ import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { CitizenPaymentService } from '../../citizen-payment/citizen-payment.service';
 import { RegistrationLicensePlateModel, ServiceRateEnum } from '../citizen-registration.model';
-import { PaymentModel } from '../../citizen-payment/citizen-payment.model';
-import { ServiceRateModel } from '../../citizen-rates/citizen-rate.model';
+import {CitizenPaymentModel } from '../../citizen-payment/citizen-payment.model';
+import { CitizenServiceRateModel } from '../../citizen-rates/citizen-rate.model';
 import { CitizenService } from '../../citizen-services-list/citizen.service';
 import { CitizenRateService } from '../../citizen-rates/citizen-rates.service';
 import { UtilsService } from 'src/app/shared/services/utils.service';
@@ -16,14 +16,14 @@ import { CodeEmitterService } from '../../services/code-emitter.service';
 })
 export class CitizenRegistrationComponent implements OnInit {
 
-  selectedServiceRate: ServiceRateModel;
+  selectedServiceRate: CitizenServiceRateModel;
   form: FormGroup;
   showRegistrationMatricula: boolean = false
   showRegistrationOwner:  boolean = false
-  payment: PaymentModel;
+  payment: CitizenPaymentModel;
   licensePlate: RegistrationLicensePlateModel;
   showPayment: boolean;
-  servicesRate: ServiceRateModel;
+  servicesRate: CitizenServiceRateModel;
   inatroDelegations: any[] = [];
   delegationServices: any[] = [];
   selectedDelegationId: number;
@@ -51,7 +51,7 @@ export class CitizenRegistrationComponent implements OnInit {
 
   }
 
-  rateResult($event: ServiceRateModel){
+  rateResult($event: CitizenServiceRateModel){
     this.selectedServiceRate = $event
     if(this.selectedServiceRate.code == ServiceRateEnum.LICENSEPLATE){
         this.showRegistrationMatricula=true
@@ -60,7 +60,7 @@ export class CitizenRegistrationComponent implements OnInit {
     }
   }
 
-  paymentResult($event: PaymentModel){
+  paymentResult($event: CitizenPaymentModel){
     this.payment = $event
   }
 

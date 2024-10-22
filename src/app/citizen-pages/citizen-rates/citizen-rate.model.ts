@@ -1,6 +1,6 @@
 import { Timestamp } from "rxjs/internal/operators/timestamp"
 
-export interface ServiceRateModel{
+export interface CitizenServiceRateModel{
   id: number
   creationDate: Date
   createdBy: number
@@ -14,11 +14,11 @@ export interface ServiceRateModel{
   description: string
   parentId: number
   select:boolean
-  categories: CategoryModel[]
+  categories: CitizenCategoryModel[]
 
 }
 
-export interface CategoryModel{
+export interface CitizenCategoryModel{
   id: number
   creationDate: Date
   createdBy: number
@@ -31,10 +31,10 @@ export interface CategoryModel{
   code: string
   description: string
   parentId: number
-  rates: RateModel []
+  rates: CitizenRateModel []
 }
 
-export interface RateModel{
+export interface CitizenRateModel{
   id: number
   creationDate: Date
   createdBy: number

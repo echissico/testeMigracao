@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { ClientService } from 'src/app/security/client.service';
-import { PaymentModel } from './citizen-payment.model';
+import { CitizenPaymentModel } from './citizen-payment.model';
 
 
 @Injectable({
@@ -19,8 +19,8 @@ export class CitizenPaymentService {
     }
 
 
-    public getReference(serviceCode: String): Observable<PaymentModel>{
-      return this.http.get<PaymentModel>(this.config.url(`${this.ResourceUrl}/generate`));
+    public getReference(serviceCode: String): Observable<CitizenPaymentModel>{
+      return this.http.get<CitizenPaymentModel>(this.config.url(`${this.ResourceUrl}/generate`));
     }
 
 
@@ -51,9 +51,9 @@ export class CitizenPaymentService {
       return of(categ);
     }
 
-    public paymentByMpesa(payment: PaymentModel): Observable<PaymentModel> {
+    public paymentByMpesa(payment: CitizenPaymentModel): Observable<CitizenPaymentModel> {
       console.log(payment, "here");
-      return this.http.post<PaymentModel>(this.config.url(
+      return this.http.post<CitizenPaymentModel>(this.config.url(
         `${this.ResourceUrl}/payment-by-mpesa`), payment);
     }
 

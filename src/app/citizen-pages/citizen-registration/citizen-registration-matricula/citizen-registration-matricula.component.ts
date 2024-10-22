@@ -4,7 +4,7 @@ import { CitizenRateService } from '../../citizen-rates/citizen-rates.service';
 import { NuitService } from 'src/app/admin/commom/nuit.service';
 import { NuitDetails } from 'src/app/admin/commom/commom.model';
 import { Location } from '@angular/common';
-import { ServiceRateModel } from '../../citizen-rates/citizen-rate.model';
+import {CitizenServiceRateModel } from '../../citizen-rates/citizen-rate.model';
 
 @Component({
   selector: 'app-citizen-registration-matricula',
@@ -14,7 +14,7 @@ import { ServiceRateModel } from '../../citizen-rates/citizen-rate.model';
 export class CitizenRegistrationMatriculaComponent implements OnInit {
 
   @Output() registrationMatricula = new EventEmitter<any>();
-  @Input() selectedServiceRate: ServiceRateModel
+  @Input() selectedServiceRate: CitizenServiceRateModel
 
   form: FormGroup;
   showPayment: boolean = false

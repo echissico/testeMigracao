@@ -3,7 +3,7 @@ export interface RegistrationLicensePlateModel{
   name: string
   address: string
   entityType: string
-  chassis: string
+  chassi: string
   categoryCode: string
 }
 

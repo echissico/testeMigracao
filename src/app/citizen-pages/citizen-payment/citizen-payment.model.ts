@@ -1,5 +1,7 @@
+import { CitizenRateModel } from "../citizen-rates/citizen-rate.model"
 
-export interface PaymentModel {
+export interface CitizenPaymentModel {
+  status: string
 	invoiceNumber: string
 	receiptNumber: string
 	transactionReference: string
@@ -33,14 +35,15 @@ export interface PaymentModel {
 	applicationId: string
   }
 
-  // export class ServiceRateModel{
-  //   description: string;
-  //   code: string;
-  //   rate: RateModel [];
-  // }
-
-  // export interface RateModel{
-  //   descriptionRate: string
-  //   amount: number
-
-  // }
+  export interface CitizenPaymentRequestModel{
+    status: string
+    customerMSISDN: string
+    businessData: string
+    businessDataTemplete: string
+    email: string
+    payerIdentificationType: string
+    payerIdentificationNumber: string
+    paymentMethod: string
+    rates: CitizenRateModel[]
+    unitCode: string
+  }

@@ -3,7 +3,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { CitizenRateService } from '../citizen-rates.service';
 import { PagerService } from 'src/app/shared/pager/pager.service';
 import { Router } from '@angular/router';
-import { RateModel } from '../citizen-rate.model';
+import { CitizenRateModel } from '../citizen-rate.model';
 import { UtilsService } from 'src/app/shared/services/utils.service';
 import { ToastrService } from 'src/app/shared/components/toastr/toastr.service';
 import { AuthService } from 'src/app/security/auth.service';
@@ -24,9 +24,9 @@ export class CitizenRateComponent implements OnInit {
   delegationCode: string;
 
   searchFilter: string = ''
-  rates: RateModel [] = []
-  rateSelected: RateModel [] = []
-  rate = {} as RateModel
+  rates: CitizenRateModel [] = []
+  rateSelected: CitizenRateModel [] = []
+  rate = {} as CitizenRateModel
   hideSelected: boolean = false
   showSelected: boolean = false
 

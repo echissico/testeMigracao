@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { ClientService } from 'src/app/security/client.service';
-import { RateModel } from './citizen-rate.model';
+import { CitizenRateModel } from './citizen-rate.model';
 
 
 @Injectable({
@@ -17,8 +17,8 @@ export class CitizenRateService {
         this.url = this.config.url(this.ResourceUrl);
     }
 
-    getRateServices(unitCode: string): Observable<RateModel[]> {
-      return this.http.get<RateModel[]>(`${this.url}/find-by-unit-code/${unitCode}`);
+    getRateServices(unitCode: string): Observable<CitizenRateModel[]> {
+      return this.http.get<CitizenRateModel[]>(`${this.url}/find-by-unit-code/${unitCode}`);
     }
 
     findEffectives(): Observable<any[]> {
