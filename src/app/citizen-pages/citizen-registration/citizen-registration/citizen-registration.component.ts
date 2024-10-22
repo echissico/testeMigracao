@@ -28,6 +28,7 @@ export class CitizenRegistrationComponent implements OnInit {
   delegationServices: any[] = [];
   selectedDelegationId: number;
   selectedDelegationCode: string = '';
+  hideDelegationSelect: boolean;
 
   constructor(
     private paymentService: CitizenPaymentService,
@@ -38,6 +39,10 @@ export class CitizenRegistrationComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    
+    this.codeEmitterService.currentHideDelegationOption.subscribe(
+      option => this.hideDelegationSelect = option
+    );
 
     this.delegationsService.getINATRODelegations().subscribe(
       (delegations) => {

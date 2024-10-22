@@ -1,7 +1,7 @@
 import { CitizenRateModel } from "../citizen-rates/citizen-rate.model"
 
 export interface CitizenPaymentModel {
-  status: string
+    status: string
 	invoiceNumber: string
 	receiptNumber: string
 	transactionReference: string

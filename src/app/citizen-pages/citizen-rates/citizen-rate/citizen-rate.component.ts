@@ -41,6 +41,7 @@ export class CitizenRateComponent implements OnInit {
 
   ngOnInit(): void {
     
+    this.codeEmitterService.changeHideDelegationOption(false);
     this.codeEmitterService.currentCode.subscribe(
       code => {
         this.delegationCode = code;
@@ -76,6 +77,7 @@ export class CitizenRateComponent implements OnInit {
 
   rateResult() {
     this.rate = this.rateSelected[0]
+    this.codeEmitterService.changeHideDelegationOption(true);
     this.selectedRateResult.emit(this.rate);
   }
 

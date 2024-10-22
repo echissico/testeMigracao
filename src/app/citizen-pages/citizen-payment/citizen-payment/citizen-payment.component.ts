@@ -1,19 +1,14 @@
 import { CitizenCategoryModel, CitizenRateModel } from '../../citizen-rates/citizen-rate.model';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
 import { AuthService } from 'src/app/security/auth.service';
-import { NuitService } from 'src/app/admin/commom/nuit.service';
 import { CitizenPaymentModel, CitizenPaymentRequestModel } from '../citizen-payment.model';
 import { CitizenPaymentService } from '../citizen-payment.service';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
-import { StringUtils } from 'turbocommons-ts';
 import { CitizenServiceRateModel } from '../../citizen-rates/citizen-rate.model';
 import { RegistrationLicensePlateModel } from '../../citizen-registration/citizen-registration.model';
-import { PaymentService } from 'src/app/admin/payment/payment.service';
 import { RegistrationLicensePlateService } from 'src/app/admin/registration/registration-matricula/model-and-service/registrationLicensePlate.services';
 import { UtilsService } from 'src/app/shared/services/utils.service';
-import { PaymentRequestModel } from 'src/app/admin/payment/payment.model';
+import { PaymentService } from 'src/app/admin/payment/payment.service';
 
 @Component({
   selector: 'app-citizen-payment',
@@ -80,6 +75,7 @@ export class CitizenPaymentComponent implements OnInit {
 
   constructor(
     private paymentService: PaymentService,
+    //private paymentService: CitizenPaymentService,
     private authservice: AuthService,
     private licensePlateService: RegistrationLicensePlateService,
     private utils: UtilsService,

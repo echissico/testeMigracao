@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { ClientService } from 'src/app/security/client.service';
-import { CitizenPaymentModel } from './citizen-payment.model';
+import { CitizenPaymentModel, CitizenPaymentRequestModel } from './citizen-payment.model';
 
 
 @Injectable({
@@ -11,7 +11,7 @@ import { CitizenPaymentModel } from './citizen-payment.model';
 export class CitizenPaymentService {
 
 
-    private readonly ResourceUrl = '/licensingws/payments';
+    private readonly ResourceUrl = '/licensingws/payment';
     private readonly url: string;
 
     constructor(private config: ClientService, private http: HttpClient) {
@@ -51,10 +51,14 @@ export class CitizenPaymentService {
       return of(categ);
     }
 
-    public paymentByMpesa(payment: CitizenPaymentModel): Observable<CitizenPaymentModel> {
-      console.log(payment, "here");
+    public paymentByMpesa(payment: CitizenPaymentRequestModel): Observable<CitizenPaymentModel> {
+      console.log(payment, "Pagando");
       return this.http.post<CitizenPaymentModel>(this.config.url(
-        `${this.ResourceUrl}/payment-by-mpesa`), payment);
+        `${this.ResourceUrl}/pay`), payment);
+    }
+
+    public reportRecipt(licensePlateReport: any){
+      return this.http.post(this.config.url(`${this.ResourceUrl}`) + `s/recipt/transactionReference`, licensePlateReport, {responseType: 'arraybuffer'});
     }
 
     // findEffectives(): Observable<EffetiveModel[]> {
