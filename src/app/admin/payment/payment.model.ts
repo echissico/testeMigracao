@@ -1,5 +1,7 @@
+import { RateModel } from "../rates/rate.model"
 
 export interface PaymentModel {
+  status: string
 	invoiceNumber: string
 	receiptNumber: string
 	transactionReference: string
@@ -33,14 +35,16 @@ export interface PaymentModel {
 	applicationId: string
   }
 
-  // export class ServiceRateModel{
-  //   description: string;
-  //   code: string;
-  //   rate: RateModel [];
-  // }
+  export interface PaymentRequestModel{
+    status: string
+    customerMSISDN: string
+    businessData: string
+    businessDataTemplete: string
+    email: string
+    payerIdentificationType: string
+    payerIdentificationNumber: string
+    paymentMethod: string
+    rates: RateModel[]
+    unitCode: string
+  }
 
-  // export interface RateModel{
-  //   descriptionRate: string
-  //   amount: number
-
-  // }

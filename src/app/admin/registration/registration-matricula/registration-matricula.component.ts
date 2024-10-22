@@ -5,6 +5,9 @@ import { NuitService } from '../../commom/nuit.service';
 import { NuitDetails } from '../../commom/commom.model';
 import { Location } from '@angular/common';
 import { ServiceRateModel } from '../../rates/rate.model';
+import { UtilsService } from 'src/app/shared/services/utils.service';
+import { RegistrationLicensePlateService } from './model-and-service/registrationLicensePlate.services';
+import { RegistrationLicensePlateModel } from './model-and-service/registrationLicensePlate.model';
 
 @Component({
   selector: 'app-registration-matricula',
@@ -14,6 +17,7 @@ import { ServiceRateModel } from '../../rates/rate.model';
 export class RegistrationMatriculaComponent implements OnInit {
 
   @Output() registrationMatricula = new EventEmitter<any>();
+  @Output() showRate = new EventEmitter<boolean>();
   @Input() selectedServiceRate: ServiceRateModel
 
   form: FormGroup;
@@ -23,26 +27,48 @@ export class RegistrationMatriculaComponent implements OnInit {
 
   constructor(
     private nuitService: NuitService,
+    private utils: UtilsService,
+    private licensePlateService: RegistrationLicensePlateService,
     private location: Location
 
   ) { }
 
   ngOnInit(): void {
     console.log(this.selectedServiceRate);
+    this.OnInitForm(this.licensePlateService.getRegistrationPlate())
+  }
 
-    this.form = new FormGroup({
-      nuit: new FormControl(null, Validators.required),
-      name: new FormControl(null, Validators.required),
-      address: new FormControl(null, Validators.required),
-      entityType: new FormControl(null, Validators.required),
-      chassi: new FormControl(null, Validators.required),
-      categoryCode: new FormControl(null, Validators.required),
-    });
-
+  OnInitForm(data: RegistrationLicensePlateModel){
+    if(this.licensePlateService.getRegistrationPlate()!=null){
+      let l = this.licensePlateService.getRegistrationPlate()
+      this.form = new FormGroup({
+        nuit: new FormControl(l.nuit, Validators.required),
+        name: new FormControl(l.name, Validators.required),
+        address: new FormControl(l.address, Validators.required),
+        entityType: new FormControl(l.entityType, Validators.required),
+        chassi: new FormControl(l.chassi, Validators.required),
+        categoryCode: new FormControl(l.categoryCode, Validators.required),
+      });
+    }else{
+      this.form = new FormGroup({
+        nuit: new FormControl(null, Validators.required),
+        name: new FormControl(null, Validators.required),
+        address: new FormControl(null, Validators.required),
+        entityType: new FormControl(null, Validators.required),
+        chassi: new FormControl(null, Validators.required),
+        categoryCode: new FormControl(null, Validators.required),
+      });
+    }
   }
 
   submitToParent(){
-    this.registrationMatricula.emit(this.form.value)
+    if (this.form.valid) {
+      this.licensePlateService.setRegistrationPlate(this.form.value)
+      this.registrationMatricula.emit(this.form.value)
+    } else {
+      this.utils.showError("Por favor, Preencha devidamente o formulário")
+      console.log(this.form.errors);
+    }
   }
 
   getNuitDetails(){
@@ -54,16 +80,20 @@ export class RegistrationMatriculaComponent implements OnInit {
           this.form.controls.name.setValue(this.nuitDetails?.taxpayer?.firstName);
           Number(nuit.substring(0,1))>=4? this.form.controls.entityType.setValue('COLECTIVO'):
           this.form.controls.entityType.setValue('SINGULAR');
+        },
+        (error)=>{
+          this.utils.showError(`Dados do NUIT ${nuit} não encontrado`)
         }
       )
     }else{
-
-    }
+      this.form.controls.name.setValue(null);
+      this.form.controls.entityType.setValue(null);
+     }
   }
 
 
   goBack(){
-    this.location.back()
+    this.showRate.emit(true)
   }
 
 

@@ -16,6 +16,10 @@ export class NotificationService {
     this.alertService.error(message, this.options);
   }
 
+  warning(message: string){
+    this.alertService.warn(message, this.options);
+  }
+
   notifyNotFound(entity: string) {
     this.alertService.warn(
       `Não foi encontrado nenhum ${entity} com os filtros aplicados`,

@@ -1,15 +1,17 @@
+import { RegistrationLicensePlateService } from './../../registration/registration-matricula/model-and-service/registrationLicensePlate.services';
 import { CategoryModel, RateModel } from './../../rates/rate.model';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from 'src/app/security/auth.service';
 import { NuitService } from '../../commom/nuit.service';
-import { PaymentModel } from '../payment.model';
+import { PaymentModel, PaymentRequestModel } from '../payment.model';
 import { PaymentService } from '../payment.service';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { StringUtils } from 'turbocommons-ts';
 import { ServiceRateModel } from '../../rates/rate.model';
-import { RegistrationLicensePlateModel } from '../../registration/registration.model';
+import { RegistrationLicensePlateModel } from '../../registration/registration-matricula/model-and-service/registrationLicensePlate.model';
+import { UtilsService } from 'src/app/shared/services/utils.service';
 
 @Component({
   selector: 'app-payment',
@@ -20,7 +22,9 @@ export class PaymentComponent implements OnInit {
 
   @Input() sonServicesRate: ServiceRateModel;
   @Input() sonLicensePlate: RegistrationLicensePlateModel;
-  @Output() paymentResult: EventEmitter<PaymentModel> = new EventEmitter<PaymentModel>();
+  @Output() paymentResult = new EventEmitter<PaymentModel>();
+  @Output() showRegistrationMatricula = new EventEmitter<boolean>();
+
 
   CategoryModel: CategoryModel
   rates: RateModel [] = []
@@ -28,7 +32,8 @@ export class PaymentComponent implements OnInit {
   public form: FormGroup;
 
   public payments: PaymentModel[];
-  public payment = {} as PaymentModel;
+  public payment = {} as PaymentRequestModel;
+  public paymentResponse = {} as PaymentModel;
 
   formRequest: boolean = true;
   formInvoice: boolean = false;
@@ -48,6 +53,8 @@ export class PaymentComponent implements OnInit {
   btnClose: boolean = false;
   reprintStatus: boolean = false
   showInputCard: boolean = false;
+  showPaying: boolean = false;
+
 
   fileToUpload: File | null = null;
   fieldMessage: String = 'Escolher ficheiro';
@@ -64,22 +71,27 @@ export class PaymentComponent implements OnInit {
   requestId: number;
   licenseNumber: string;
   total: number = 0;
+  auth: any;
+  phoneNumber: number
+  businessData: RegistrationLicensePlateModel;
+  licensePlate: RegistrationLicensePlateModel;
 
   constructor(
     private paymentService: PaymentService,
+    private authservice: AuthService,
+    private licensePlateService: RegistrationLicensePlateService,
+    private utils: UtilsService,
   ) { }
 
   ngOnInit(): void {
+
+    this.licensePlate = this.licensePlateService.getRegistrationPlate()
 
     if(this.sonServicesRate && this.sonLicensePlate?.categoryCode){
       this.filterRate(this.sonServicesRate, this.sonLicensePlate?.categoryCode)
     }
 
     this.form = new FormGroup({
-      'nuit': new FormControl(null, Validators.required),
-      'revenueTypeCode': new FormControl(null, Validators.required),
-      'unitCode': new FormControl(null, [Validators.required, Validators.email]),
-      'unitDescription': new FormControl(null, Validators.required),
       'customerMSISDN': new FormControl(null, [Validators.required, Validators.minLength(9)]),
       'email': new FormControl(null,   [Validators.required, Validators.email,Validators.pattern('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$')])
     });
@@ -104,42 +116,30 @@ export class PaymentComponent implements OnInit {
     });
   }
 
-  public generateReference(serviceCode: string) {
-    // this.spinner.show();
-    this.paymentService.getReference(serviceCode).subscribe(
-      (response) => {
-        this.payment = response;
-        console.log(response);
-        this.formRequest = true;
-        this.formInvoice = true;
-        this.btnGenerateReference = false;
-        this.btnPay = false;
-        this.btnInvoice = false;
-        this.btnClose = true;
-      })
+  setPaymentDetails(){
+    this.auth = this.authservice.getPrincipal()
+    this.businessData = this.licensePlateService.getRegistrationPlate()
+
+    this.payment.rates = this.rates
+    this.payment.businessData = JSON.stringify(this.businessData)
+    this.payment.unitCode = this.auth?.organicCode
+    this.payment.paymentMethod = "mpesa"
+    this.payment.payerIdentificationType = "NUIT"
+    this.payment.payerIdentificationNumber = this.businessData?.nuit+""
+    this.payment.customerMSISDN = "258"+this.phoneNumber
   }
 
   public paymentByMpesa() {
-    // this.spinner.show();
+    this.showPaying = true
+
+    this.setPaymentDetails()
+
     this.paymentService.paymentByMpesa(this.payment).subscribe(
       (response) => {
-        this.payment = response;
-        console.log("ENTROU")
-
-        if (response.responseCode != "INS-0" || "41"  || "06") {
-          this.formSuccess = false;
-          this.formErro = true;
-          this.formRequest = true;
-          this.formInvoice = true;
-          this.formPayment = true;
-          this.btnDownload = false;
-          this.btnReceipt = false;
-          this.btnClose = false;
-        }
-
-        if (response.responseCode == 'INS-0') {
-
-          console.log("entrou no sitio certo" + response.responseCode);
+        this.paymentResponse = response;
+        if( this.paymentResponse?.status == "PROCESSED"){
+          this.utils.giveFeedack("Pagamento efectuado com sucesso")
+          console.log(response)
           this.formRequest = true;
           this.formInvoice = true;
           this.formPayment = false;
@@ -147,13 +147,44 @@ export class PaymentComponent implements OnInit {
           this.formErro = false;
           this.btnGenerateReference = true
           this.btnInvoice = true
-          this.btnPay = true
+          this.btnPay = false
           this.btnDownload = false;
           this.btnReceipt = true;
           this.btnClose = true;
           this.showInputCard = false
-          // this.spinner.hide();
         }
+
+        this.showPaying = false
+
+
+        // if (response.responseCode != "INS-0" || "41"  || "06") {
+        //   this.formSuccess = false;
+        //   this.formErro = true;
+        //   this.formRequest = true;
+        //   this.formInvoice = true;
+        //   this.formPayment = true;
+        //   this.btnDownload = false;
+        //   this.btnReceipt = false;
+        //   this.btnClose = false;
+        // }
+
+        // if (response.responseCode == 'INS-0') {
+
+        //   console.log("entrou no sitio certo" + response.responseCode);
+        //   this.formRequest = true;
+        //   this.formInvoice = true;
+        //   this.formPayment = false;
+        //   this.formSuccess = true;
+        //   this.formErro = false;
+        //   this.btnGenerateReference = true
+        //   this.btnInvoice = true
+        //   this.btnPay = true
+        //   this.btnDownload = false;
+        //   this.btnReceipt = true;
+        //   this.btnClose = true;
+        //   this.showInputCard = false
+        //   // this.spinner.hide();
+        // }
 
         console.log("gravado com sucesso")
         // this.spinner.hide();
@@ -163,6 +194,7 @@ export class PaymentComponent implements OnInit {
         this.formSuccess = false;
         this.formErro = false;
         this.btnClose = true;
+        this.showPaying = false
         // this.spinner.hide();
       }
     );
@@ -238,34 +270,47 @@ export class PaymentComponent implements OnInit {
   }
 
   public showInputCardMethod() {
+    this.utils.warning("Servico Indisponível, Selecione outro método de pagamento.")
+    return
     this.inputMpesa = false;
     this.inputMkesh = false;
     this.inputEmola = false;
     this.inputCard = true;
   }
 
-
-  public reportInv() {
-    // this.paymentService.reportInvoice(this.payment.transactionReference, this.processNumber).subscribe(
-    //   file => {
-    //     const report: Blob = new Blob([file], { type: 'application/pdf' });
-    //     const url = window.URL.createObjectURL(report);
-    //     window.open(url);
-
-    //     this.toastrService.success("Aviso de Pagamento Gerado com Sucesso");
-    //     console.log(report)
-    //   });
-  }
-
   public reportRecipt() {
-    // this.paymentService.reportRecipt(this.payment.transactionReference, this.processNumber).subscribe(
-    //   file => {
-    //     const report: Blob = new Blob([file], { type: 'application/pdf' });
-    //     const url = window.URL.createObjectURL(report);
-    //     window.open(url);
 
-    //   });
+
+
+    let licensePlateReport = {
+      "username":"n",
+      "currency":"MZN",
+      "entityCode":"12351",
+      "organicDescription":this.paymentResponse.unitDescription,
+      "applicant":this.licensePlate.name,
+      "nuit":this.licensePlate.nuit,
+      "paymentPlatform":  this.payment.paymentMethod,
+      "transactionReference":this.paymentResponse.transactionReference,
+      "serviceDescription":this.sonServicesRate.description,
+      "paymentDate":this.paymentResponse.paymentDate,
+      "total":this.paymentResponse.amount,
+      "amount":this.paymentResponse.amount,
+      "rates": this.rates
+    }
+
+    this.paymentService.reportRecipt(licensePlateReport).subscribe(
+      file => {
+        const report: Blob = new Blob([file], { type: 'application/pdf' });
+        const url = window.URL.createObjectURL(report);
+        window.open(url);
+      });
   }
+
+  previuos() {
+    this.showRegistrationMatricula.emit(true);
+  }
+
+
 
 
 }

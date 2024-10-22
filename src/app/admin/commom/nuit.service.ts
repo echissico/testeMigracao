@@ -27,4 +27,10 @@ export class NuitService {
     this.url = this.config.url(`${this.nuitUrl}/external/${nuit}`), { headers: { 'Skip-Interceptor': 'true' } };
     return this.http.get<NuitDetails>(this.url);
   }
+
+  //use it without authentication
+  public getNuitDetailsExternal(nuit): Observable<NuitDetails> {
+    this.url = this.config.url(`${this.nuitUrl}/external/${nuit}`), { headers: { 'Skip-Interceptor': 'true' } };
+    return this.http.get<NuitDetails>(this.url);
+  }
 }

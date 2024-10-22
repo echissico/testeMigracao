@@ -41,11 +41,7 @@ export class HomeComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.findAllModalities();
-    this.findAllProvinces();
-    this.findAllItemGroups();
-    this.findAllStatus();
-    this.findLaunchedTenders();
+
   }
 
   findAllModalities() {
@@ -88,9 +84,9 @@ export class HomeComponent implements OnInit {
     this.findLaunchedTenders();
   }
 
-  
+
   findLaunchedTenders() {
-    
+
     this.tenderService
     .findLaunchedTenders(this.utils.cleanFilter(this.filter))
     .subscribe((response) => {

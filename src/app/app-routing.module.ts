@@ -112,8 +112,6 @@ const routes: Routes = [
       { path: 'cadastrar-utilizador', component: AdminSignUpComponent },
 
 
-
-
       { path: 'registar-item', component: RequestItemInclusionComponent},
       { path: 'registar-preco-de-mercado', component: RegisterPriceComponent},
       { path: 'consultar-utilizadores', component: UsersComponent },

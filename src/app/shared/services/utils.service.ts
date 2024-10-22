@@ -38,4 +38,10 @@ export class UtilsService {
   public showError(message: string): void {
     this.nofifier.notify(message);
   }
+
+  public warning(message: string): void {
+    this.nofifier.warning(message);
+  }
+
+
 }
