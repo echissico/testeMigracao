@@ -98,6 +98,7 @@ const routes: Routes = [
       { path: 'login', component: LoginComponent },
       { path: 'recuperar-senha', component: RecoverPasswordComponent },
 
+      { path: 'logout', component: LogoutComponent },
     ],
   },
   {

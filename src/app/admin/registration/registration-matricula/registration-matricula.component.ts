@@ -17,6 +17,7 @@ import { RegistrationLicensePlateModel } from './model-and-service/registrationL
 export class RegistrationMatriculaComponent implements OnInit {
 
   @Output() registrationMatricula = new EventEmitter<any>();
+  @Output() registrationOwner = new EventEmitter<any>();
   @Output() showRate = new EventEmitter<boolean>();
   @Input() selectedServiceRate: ServiceRateModel
 

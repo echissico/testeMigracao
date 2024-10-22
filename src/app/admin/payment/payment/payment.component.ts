@@ -10,8 +10,10 @@ import { PaymentService } from '../payment.service';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { StringUtils } from 'turbocommons-ts';
 import { ServiceRateModel } from '../../rates/rate.model';
-import { RegistrationLicensePlateModel } from '../../registration/registration-matricula/model-and-service/registrationLicensePlate.model';
+import { RegistrationLicensePlateModel, ServiceRateEnum } from '../../registration/registration-matricula/model-and-service/registrationLicensePlate.model';
 import { UtilsService } from 'src/app/shared/services/utils.service';
+import { CarModel } from '../../registration/registration-owner/registration-owner-model-service/commin.model';
+import { RegistrationOwnerService } from '../../registration/registration-owner/registration-owner-model-service/registration-owner.service';
 
 @Component({
   selector: 'app-payment',
@@ -73,19 +75,26 @@ export class PaymentComponent implements OnInit {
   total: number = 0;
   auth: any;
   phoneNumber: number
-  businessData: RegistrationLicensePlateModel;
+  businessData: any;
   licensePlate: RegistrationLicensePlateModel;
+  car: CarModel;
 
   constructor(
     private paymentService: PaymentService,
     private authservice: AuthService,
     private licensePlateService: RegistrationLicensePlateService,
+    private registrationOwnerService: RegistrationOwnerService,
     private utils: UtilsService,
   ) { }
 
   ngOnInit(): void {
 
     this.licensePlate = this.licensePlateService.getRegistrationPlate()
+    this.car = this.registrationOwnerService.getRegistrationOwner()
+
+    if(this.sonServicesRate && this.sonServicesRate?.code == ServiceRateEnum.BOOKLET){
+      this.filterRate(this.sonServicesRate, null)
+    }
 
     if(this.sonServicesRate && this.sonLicensePlate?.categoryCode){
       this.filterRate(this.sonServicesRate, this.sonLicensePlate?.categoryCode)
@@ -99,6 +108,12 @@ export class PaymentComponent implements OnInit {
   }
 
   filterRate(serviceRate: ServiceRateModel, categoryCode: string){
+    if(serviceRate.code==ServiceRateEnum.BOOKLET){
+      this.rates = serviceRate?.categories[0]?.rates
+      this.totalRate(this.rates)
+      return
+    }
+
     serviceRate.categories.forEach(element => {
       element.code==categoryCode?this.rates=element.rates:null;
     })
@@ -118,7 +133,12 @@ export class PaymentComponent implements OnInit {
 
   setPaymentDetails(){
     this.auth = this.authservice.getPrincipal()
-    this.businessData = this.licensePlateService.getRegistrationPlate()
+
+    if(this.sonServicesRate.code==ServiceRateEnum.BOOKLET){
+      this.businessData = this.car
+    }else{
+      this.businessData = this.licensePlateService.getRegistrationPlate()
+    }
 
     this.payment.rates = this.rates
     this.payment.businessData = JSON.stringify(this.businessData)
@@ -280,15 +300,13 @@ export class PaymentComponent implements OnInit {
 
   public reportRecipt() {
 
-
-
     let licensePlateReport = {
       "username":"n",
       "currency":"MZN",
       "entityCode":"12351",
       "organicDescription":this.paymentResponse.unitDescription,
-      "applicant":this.licensePlate.name,
-      "nuit":this.licensePlate.nuit,
+      "applicant":this.licensePlate?.name?this.licensePlate?.name:null,
+      "nuit":this.licensePlate?.nuit?this.licensePlate.nuit:null,
       "paymentPlatform":  this.payment.paymentMethod,
       "transactionReference":this.paymentResponse.transactionReference,
       "serviceDescription":this.sonServicesRate.description,
