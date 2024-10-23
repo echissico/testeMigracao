@@ -303,6 +303,7 @@ export class PaymentComponent implements OnInit {
 
     let licensePlateReport = {
       "username":"n",
+      "numberPlate":this.car?.numberPlate,
       "currency":"MZN",
       "entityCode":"12351",
       "organicDescription":this.paymentResponse.unitDescription,
@@ -321,8 +322,18 @@ export class PaymentComponent implements OnInit {
       file => {
         const report: Blob = new Blob([file], { type: 'application/pdf' });
         const url = window.URL.createObjectURL(report);
-        window.open(url);
-      });
+
+        // Create a link element
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'recibo.pdf'; // Set the desired file name
+        document.body.appendChild(a); // Append the link to the body
+        a.click(); // Trigger the download
+        document.body.removeChild(a); // Remove the link after triggering the download
+        window.URL.revokeObjectURL(url); // Clean up the URL object
+      }
+    );
+
   }
 
   previuos() {

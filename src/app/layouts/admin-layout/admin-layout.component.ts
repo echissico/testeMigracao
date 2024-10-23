@@ -50,11 +50,11 @@ export class AdminLayoutComponent implements OnInit {
         "label": "Consultar Processo",
         "routerLink": "",
         "items": [
-          {
-            "code": "fa fa-user",
-            "label": "Estágio do Processo",
-            "routerLink": "/",
-          }
+          // {
+          //   "code": "fa fa-user",
+          //   "label": "Estágio do Processo",
+          //   "routerLink": null,
+          // }
 
         ]
       },
@@ -64,16 +64,16 @@ export class AdminLayoutComponent implements OnInit {
         "label": "Relatório",
         "routerLink": "",
         "items": [
-          {
-            "code": "fa fa-user",
-            "label": "Pagamento de Serviços",
-            "routerLink": "/",
-          },
-          {
-            "code": "fa fa-user",
-            "label": "Emissão do Certificado de Matricula",
-            "routerLink": "/",
-          }
+          // {
+          //   "code": "fa fa-user",
+          //   "label": "Pagamento de Serviços",
+          //   "routerLink": "",
+          // },
+          // {
+          //   "code": "fa fa-user",
+          //   "label": "Emissão do Certificado de Matricula",
+          //   "routerLink": "",
+          // }
 
         ]
       },

@@ -82,6 +82,7 @@
         routerLink="/admin/cadastrar-utilizador"
         routerLinkActive="active"
         [routerLinkActiveOptions]="{ exact: true }"
+        *ngIf="principal?.accessProfileCode=='AS'"
       >
         <i class="fas fa-fw fa-tachometer-alt"></i>
         <span>Cadastrar Utilizador</span></a

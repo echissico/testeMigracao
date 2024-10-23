@@ -71,10 +71,10 @@ export class AdminSignUpComponent implements OnInit {
       },
     )
   }
-  
+
   private initForm(){
     this.signupForm = new FormGroup({
-      'username': new FormControl(null, [Validators.required, 
+      'username': new FormControl(null, [Validators.required,
         Validators.minLength(9), Validators.maxLength(9)
       ]),
       'name': new FormControl('Nome de Teste', [Validators.required]),
@@ -99,7 +99,7 @@ export class AdminSignUpComponent implements OnInit {
   }
 
   signup() {
-    
+
     this.signupRequestPayload.username = this.signupForm.get('username').value;
     this.signupRequestPayload.phone = this.signupForm.get('phone').value;
     this.signupRequestPayload.email = this.signupForm.get('email').value;
@@ -122,7 +122,7 @@ export class AdminSignUpComponent implements OnInit {
         },
       });
     }
-    
+
 
   public allowOnlyNumbers(event) {
     return (event.charCode >= 48 && event.charCode <= 57)
@@ -135,8 +135,8 @@ export class AdminSignUpComponent implements OnInit {
         (response)=>{
           this.nuitDetails = response;
           this.signupForm.controls.name.setValue(this.nuitDetails?.taxpayer?.firstName);
-          Number(nuit.substring(0,1))>=4? this.signupForm.controls.entityType.setValue('COLECTIVO'):
-          this.signupForm.controls.entityType.setValue('SINGULAR');
+          // Number(nuit.substring(0,1))>=4? this.signupForm.controls.entityType.setValue('COLECTIVO'):
+          // this.signupForm.controls.entityType.setValue('SINGULAR');
         }
       )
     }else{
