@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 
 @Component({
-  selector: 'app-registration-owner',
+  selector: 'app-citizen-registration-owner',
   templateUrl: './citizen-registration-owner.component.html',
   styleUrls: ['./citizen-registration-owner.component.css']
 })
