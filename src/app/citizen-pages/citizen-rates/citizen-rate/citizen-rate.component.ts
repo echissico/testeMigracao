@@ -81,5 +81,11 @@ export class CitizenRateComponent implements OnInit {
     this.selectedRateResult.emit(this.rate);
   }
 
+  close(){
+    this.rateService.removeRate()
+    this.rateSelected = {} as any
+    this.showSelected = false
+  }
+
 
 }

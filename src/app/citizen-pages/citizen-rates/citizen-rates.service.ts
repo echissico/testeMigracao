@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { ClientService } from 'src/app/security/client.service';
-import { CitizenRateModel } from './citizen-rate.model';
+import { CitizenRateModel, CitizenServiceRateModel } from './citizen-rate.model';
 
 
 @Injectable({
@@ -23,6 +23,18 @@ export class CitizenRateService {
 
     findEffectives(): Observable<any[]> {
       return this.http.get<any[]>(`${this.url}/find-effective`);
+    }
+
+    setRate(rate: CitizenServiceRateModel){
+      sessionStorage.setItem('serviceRate', JSON.stringify(rate));
+    }
+
+    getRate(): CitizenServiceRateModel{
+      return JSON.parse(sessionStorage.getItem('serviceRate'));
+    }
+
+    removeRate(){
+      sessionStorage.removeItem('serviceRate');
     }
 
 
