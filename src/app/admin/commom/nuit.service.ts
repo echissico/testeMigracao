@@ -22,7 +22,6 @@ export class NuitService {
     this.url = this.config.url(`${this.nuitUrl}/${nuit}`);
     return this.http.get<NuitDetails>(this.url);
   }
-
   public getCitizenNuitDetails(nuit): Observable<NuitDetails> {
     this.url = this.config.url(`${this.nuitUrl}/external/${nuit}`), { headers: { 'Skip-Interceptor': 'true' } };
     return this.http.get<NuitDetails>(this.url);

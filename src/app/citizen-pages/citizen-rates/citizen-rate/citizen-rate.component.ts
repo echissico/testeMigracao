@@ -45,11 +45,13 @@ export class CitizenRateComponent implements OnInit {
     this.codeEmitterService.currentCode.subscribe(
       code => {
         this.delegationCode = code;
+        
         console.log(this.delegationCode);
         if(this.delegationCode.length > 0){
           this.rateService.getRateServices(this.delegationCode).subscribe(
             (response)=>{
-              this.rates = response
+              this.rates = response;
+              this.codeEmitterService.changeCode('');
               this.utils.checkResponse(response,"")
             },
             (error)=>{
