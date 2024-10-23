@@ -3,7 +3,7 @@
 <section class="vh-100 my-5">
   <div class="container-fluid h-custom">
     <div class="row d-flex justify-content-center align-items-center h-100">
-      
+
       <div class="col-md-12 m-0">
         <alert></alert>
         <form [formGroup]="signupForm">
@@ -19,7 +19,7 @@
                 <label class="form-label" for="username">NUIT*</label>
                 <input type="text" id="username" name="username" class="form-control "
                   placeholder="Introduz o seu NUIT" formControlName="username" maxlength="9" minlength="9" required (keypress)="allowOnlyNumbers($event)" (keyup)="getNuitDetails()"/>
-                  
+
               </div>
                 <div *ngIf="signupForm.get('username').errors?.required && signupForm.get('username').touched" class="alert alert-danger">
                   É obrigatório preencher o NUIT.
@@ -30,14 +30,14 @@
                 <div *ngIf="signupForm.get('username').errors?.maxlength && signupForm.get('username').touched" class="alert alert-danger">
                   O NUIT n&atilde;o pode conter mais de 9 d&iacute;gitos.
                 </div>
-                
+
             </div>
             <div class="col-sm-12 col-md-6">
               <div class="form-group ">
                 <label class="form-label" for="name">NOME*</label>
                 <input type="text" id="name" name="name" class="form-control"
                 formControlName="name" required readonly/>
-                
+
               </div>
               <div *ngIf="signupForm.get('name').errors?.required && signupForm.get('name').touched" class="alert alert-danger">
                 É obrigatório preencher o Nome.
@@ -52,7 +52,7 @@
                 <input type="email" id="email" name="email" class="form-control"
                 formControlName="email"
                   placeholder="Introduz o seu Email" required/>
-                  
+
               </div>
               <div *ngIf="signupForm.get('email').errors?.required && signupForm.get('email').touched" class="alert alert-danger">
                 É obrigatório preencher o Email.
@@ -64,7 +64,7 @@
             <div class="col-sm-12 col-md-6">
               <div class="form-group ">
                 <label class="form-label" for="phone">Contacto*</label>
-                <input type="text" id="phone" name="phone" class="form-control" 
+                <input type="text" id="phone" name="phone" class="form-control"
                 formControlName="phone"
                   placeholder="Introduz o seu Contacto" />
               </div>
@@ -110,13 +110,13 @@
               </div>
           </div>
 
-          
+
 
           <div class="text-lg-start mt-4 pt-2">
             <button  type="submit" class="btn btn-primary btn-pcp"
             [disabled]="!validateFields()"
               style="padding-left: 2.5rem; padding-right: 2.5rem;" (click)="signup()">Submeter</button>
-            
+
           </div>
 
         </form>

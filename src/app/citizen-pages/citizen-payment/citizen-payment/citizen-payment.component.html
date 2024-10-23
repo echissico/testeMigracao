@@ -49,7 +49,7 @@
         <button class="btn btn-danger mr-1" type="button" (click)="showFormPayment()" *ngIf="!btnReceipt && !showPaying"> Pagar Agora</button>
         <button type="button" class="btn btn-secondary mr-1" *ngIf="btnReceipt" (click)="reportRecipt()">Gerar Recibo</button>
         <button type="button" class="btn btn-secondary" (click)="previuos()" *ngIf="!btnReceipt">Voltar</button>
-        <button type="button" class="btn btn-link btn-lg float-right bg-light" *ngIf="btnClose"> Fechar</button>
+        <button type="button" class="btn btn-link btn-lg float-right bg-light" *ngIf="btnClose" routerLink="/admin" > Fechar</button>
       </div>
 
 
@@ -130,8 +130,8 @@
       <pre></pre>
       <div class="alert alert-light alert-dismissible fade show shadow text-secondary" *ngIf="formSuccess" role="alert">
         <div class="text-success" style="font-size: x-large;">
-          <button type="button" class="close text-dark" data-dismiss="alert" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
+          <button type="button" class="close text-dark" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
           </button>
           <strong *ngIf="showInputCard==false">Pagamento Efectuado com Sucesso! <i class="fa fa-check"></i></strong>
           <!-- <strong *ngIf="showInputCard==true && payment?.paymentStateDescription=='NAO PAGO'">O Link do pagamento foi Solicitado com Sucesso! <i class="fa fa-check"></i></strong> <br> -->
@@ -143,8 +143,8 @@
 
       <div class="alert alert-light alert-dismissible fade show shadow" *ngIf="formErro" role="alert">
 
-        <button type="button" class="close text-dark" data-dismiss="alert" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
+        <button type="button" class="close text-dark" data-dismiss="alert" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
         </button>
 
         <div style="font-size: x-large;">

@@ -32,7 +32,6 @@ import { CitizenServicesPageComponent } from './citizen-pages/citizen-services-p
 import { RateComponent } from './admin/rates/rate/rate.component';
 import { RegistrationComponent } from './admin/registration/registration/registration.component';
 import { RegistrationMatriculaComponent } from './admin/registration/registration-matricula/registration-matricula.component';
-import { RegistrationOwnerComponent } from './admin/registration/registration-owner/registration-owner.component';
 import { NuitComponent } from './admin/commom/nuit/nuit.component';
 import { FilterPipe } from './shared/pipes/Filter.pipe';
 import { PaymentComponent } from './admin/payment/payment/payment.component';
@@ -45,6 +44,7 @@ import { CitizenRateComponent } from './citizen-pages/citizen-rates/citizen-rate
 import { CitizenRegistrationComponent } from './citizen-pages/citizen-registration/citizen-registration/citizen-registration.component';
 import { CitizenRegistrationMatriculaComponent } from './citizen-pages/citizen-registration/citizen-registration-matricula/citizen-registration-matricula.component';
 import { CitizenRegistrationOwnerComponent } from './citizen-pages/citizen-registration/citizen-registration-owner/citizen-registration-owner.component';
+import { RegistrationOwnerComponent } from './admin/registration/registration-owner/registration-owner.component';
 
 
 @NgModule({

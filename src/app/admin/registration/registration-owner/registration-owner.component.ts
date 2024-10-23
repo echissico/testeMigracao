@@ -11,7 +11,6 @@ import { UtilsService } from 'src/app/shared/services/utils.service';
 export class RegistrationOwnerComponent implements OnInit {
 
   @Output() registrationOwner= new EventEmitter<any>();
-  show
   carFound: boolean = false;
   form: FormGroup;
 

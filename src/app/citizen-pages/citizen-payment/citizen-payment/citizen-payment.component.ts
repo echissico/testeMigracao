@@ -9,6 +9,10 @@ import { RegistrationLicensePlateModel } from '../../citizen-registration/citize
 import { RegistrationLicensePlateService } from 'src/app/admin/registration/registration-matricula/model-and-service/registrationLicensePlate.services';
 import { UtilsService } from 'src/app/shared/services/utils.service';
 import { PaymentService } from 'src/app/admin/payment/payment.service';
+import { RateModel, ServiceRateModel } from 'src/app/admin/rates/rate.model';
+import { ServiceRateEnum } from 'src/app/admin/registration/registration-matricula/model-and-service/registrationLicensePlate.model';
+import { RegistrationOwnerService } from 'src/app/admin/registration/registration-owner/registration-owner-model-service/registration-owner.service';
+import { CarModel } from 'src/app/admin/registration/registration-owner/registration-owner-model-service/commin.model';
 
 @Component({
   selector: 'app-citizen-payment',
@@ -70,20 +74,26 @@ export class CitizenPaymentComponent implements OnInit {
   total: number = 0;
   auth: any;
   phoneNumber: number
-  businessData: RegistrationLicensePlateModel;
+  businessData: any;
   licensePlate: RegistrationLicensePlateModel;
+  car: CarModel;
 
   constructor(
     private paymentService: PaymentService,
-    //private paymentService: CitizenPaymentService,
     private authservice: AuthService,
     private licensePlateService: RegistrationLicensePlateService,
+    private registrationOwnerService: RegistrationOwnerService,
     private utils: UtilsService,
   ) { }
 
   ngOnInit(): void {
 
     this.licensePlate = this.licensePlateService.getRegistrationPlate()
+    this.car = this.registrationOwnerService.getRegistrationOwner()
+
+    if(this.sonServicesRate && this.sonServicesRate?.code == ServiceRateEnum.BOOKLET){
+      this.filterRate(this.sonServicesRate, null)
+    }
 
     if(this.sonServicesRate && this.sonLicensePlate?.categoryCode){
       this.filterRate(this.sonServicesRate, this.sonLicensePlate?.categoryCode)
@@ -96,7 +106,13 @@ export class CitizenPaymentComponent implements OnInit {
 
   }
 
-  filterRate(serviceRate: CitizenServiceRateModel, categoryCode: string){
+  filterRate(serviceRate: ServiceRateModel, categoryCode: string){
+    if(serviceRate.code==ServiceRateEnum.BOOKLET){
+      this.rates = serviceRate?.categories[0]?.rates
+      this.totalRate(this.rates)
+      return
+    }
+
     serviceRate.categories.forEach(element => {
       element.code==categoryCode?this.rates=element.rates:null;
     })
@@ -106,7 +122,7 @@ export class CitizenPaymentComponent implements OnInit {
 
   }
 
-  totalRate(rates: CitizenRateModel[]){
+  totalRate(rates: RateModel[]){
     rates.forEach(e => {
       if(e?.amount){
         this.total =  this.total + e.amount
@@ -116,7 +132,12 @@ export class CitizenPaymentComponent implements OnInit {
 
   setPaymentDetails(){
     this.auth = this.authservice.getPrincipal()
-    this.businessData = this.licensePlateService.getRegistrationPlate()
+
+    if(this.sonServicesRate.code==ServiceRateEnum.BOOKLET){
+      this.businessData = this.car
+    }else{
+      this.businessData = this.licensePlateService.getRegistrationPlate()
+    }
 
     this.payment.rates = this.rates
     this.payment.businessData = JSON.stringify(this.businessData)
@@ -278,15 +299,13 @@ export class CitizenPaymentComponent implements OnInit {
 
   public reportRecipt() {
 
-
-
     let licensePlateReport = {
       "username":"n",
       "currency":"MZN",
       "entityCode":"12351",
       "organicDescription":this.paymentResponse.unitDescription,
-      "applicant":this.licensePlate.name,
-      "nuit":this.licensePlate.nuit,
+      "applicant":this.licensePlate?.name?this.licensePlate?.name:null,
+      "nuit":this.licensePlate?.nuit?this.licensePlate.nuit:null,
       "paymentPlatform":  this.payment.paymentMethod,
       "transactionReference":this.paymentResponse.transactionReference,
       "serviceDescription":this.sonServicesRate.description,
@@ -307,6 +326,7 @@ export class CitizenPaymentComponent implements OnInit {
   previuos() {
     this.showRegistrationMatricula.emit(true);
   }
+
 
 
 }
