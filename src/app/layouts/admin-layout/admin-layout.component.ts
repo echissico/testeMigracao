@@ -24,7 +24,7 @@ export class AdminLayoutComponent implements OnInit {
     if (this.principal == null) {
       this.router.navigate(['/login']);
     }else{
-      if(this.principal?.organicCode!=null){
+      if(!this.principal?.organicCode){
         this.authService.logout();
         this.router.navigate(['/login']);
       }

@@ -19,7 +19,7 @@ export class RegistrationComponent implements OnInit {
   selectedServiceRate: ServiceRateModel;
   form: FormGroup;
   showRegistrationMatricula: boolean = false
-  showRegistrationOwner:  boolean = false
+  showRegistrationOwner:  boolean = true
   payment: PaymentModel;
   licensePlate: RegistrationLicensePlateModel;
   showPayment: boolean;
@@ -73,6 +73,7 @@ export class RegistrationComponent implements OnInit {
       this.showRate=false
     }
     if(this.selectedServiceRate.code == ServiceRateEnum.BOOKLET){
+      console.log(this.selectedServiceRate, "kkkk");
       this.showRegistrationMatricula=false
       this.showRegistrationOwner=true
       this.showPayment=false

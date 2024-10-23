@@ -11,7 +11,6 @@ import { UtilsService } from 'src/app/shared/services/utils.service';
 export class RegistrationOwnerComponent implements OnInit {
 
   @Output() registrationOwner= new EventEmitter<any>();
-  show
   carFound: boolean = false;
   form: FormGroup;
 
@@ -21,6 +20,8 @@ export class RegistrationOwnerComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    console.log("over here");
+
     this.onInitForm()
   }
 
@@ -30,13 +31,16 @@ export class RegistrationOwnerComponent implements OnInit {
       this.form = new FormGroup({
         numberPlate: new FormControl(owner?.numberPlate, Validators.required),
         chassisNumber: new FormControl(owner?.chassisNumber, Validators.required),
-        owner: new FormControl(owner?.owner, Validators.required),
+        brand: new FormControl(owner?.brand, Validators.required),
+        modelIndicator: new FormControl(owner?.model, Validators.required),
+        model: new FormControl(owner?.model, Validators.required),
       });
     }else{
       this.form = new FormGroup({
         numberPlate: new FormControl(null, Validators.required),
         chassisNumber: new FormControl(null, Validators.required),
-        owner: new FormControl(null, Validators.required),
+        brand: new FormControl(null, Validators.required),
+        model: new FormControl(null, Validators.required),
       });
     }
 
@@ -50,7 +54,8 @@ export class RegistrationOwnerComponent implements OnInit {
         next: (data) => {
           this.form.controls['numberPlate'].setValue(data.numberPlate);
           this.form.controls['chassisNumber'].setValue(data.chassisNumber);
-          this.form.controls['owner'].setValue(data.owner);
+          this.form.controls['brand'].setValue(data.brand);
+          this.form.controls['model'].setValue(data.model);
 
           this.registrationOwnerService.removeRegistrationOwner()
           this.registrationOwnerService.setRegistrationOwner(this.form.value)

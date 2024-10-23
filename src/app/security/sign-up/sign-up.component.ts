@@ -19,7 +19,7 @@ export class SignUpComponent implements OnInit {
   signupRequestPayload = {} as SignupModel;
   public signupForm!: FormGroup;
   agreedWithTerms : boolean = false;
-  
+
   isCollectivePerson = true;
   isSingularPerson = true;
   nuitDetails = {} as NuitDetails;
@@ -36,7 +36,7 @@ export class SignUpComponent implements OnInit {
 
   private initForm(){
     this.signupForm = new FormGroup({
-      'username': new FormControl(null, [Validators.required, 
+      'username': new FormControl(null, [Validators.required,
         Validators.minLength(9), Validators.maxLength(9)
       ]),
       'name': new FormControl(null, [Validators.required]),
@@ -45,7 +45,7 @@ export class SignUpComponent implements OnInit {
     });
   }
 
-  
+
   public allowOnlyNumbers(event) {
     return (event.charCode >= 48 && event.charCode <= 57)
   }
@@ -89,7 +89,7 @@ export class SignUpComponent implements OnInit {
     }
   }
 
-  
+
 
   validateFields(): boolean {
     return (
@@ -103,7 +103,7 @@ export class SignUpComponent implements OnInit {
 
   signup() {
 
-    
+
     this.signupRequestPayload.username = this.signupForm.get('username').value;
     this.signupRequestPayload.phone = this.signupForm.get('phone').value;
     this.signupRequestPayload.email = this.signupForm.get('email').value;
@@ -134,5 +134,5 @@ export class SignUpComponent implements OnInit {
         },
       });
     }
-    
+
 }

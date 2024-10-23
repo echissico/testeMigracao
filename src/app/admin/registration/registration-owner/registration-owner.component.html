@@ -23,11 +23,26 @@
           <input type="text" id="chassisNumber" name="chassisNumber" formControlName="chassisNumber" class="form-control " placeholder="Nº do Chassi" disabled required/>
         </div>
       </div>
-      <div class="col-md-4" *ngIf="!carFound && showOwner">
+      <div class="col-md-4">
         <div class="form-group">
-          <label class="form-label" for="owner">Proprietário</label>
-          <input type="email" id="owner"  name="owner" formControlName="owner" class="form-control "
-            placeholder="Introduz o Proprietário" disabled required/>
+          <label class="form-label" for="entityType">Marca</label>
+          <input type="email" id="brand"  name="brand" formControlName="brand" class="form-control "
+            placeholder="Marca" disabled required/>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="form-group">
+          <label class="form-label" for="address">Modelo de viatura</label>
+          <input type="email" id="model" name="model" formControlName="model"  class="form-control"
+            placeholder="Introduz o Modelo da viatura" disabled required/>
+        </div>
+      </div>
+
+      <div class="col-md-4" *ngIf="">
+        <div class="form-group">
+          <label class="form-label" for="modelIndicator">Proprietário</label>
+          <input type="email" id="modelIndicator" name="modelIndicator" formControlName="modelIndicator"  class="form-control "
+            placeholder="Introduz o Proprietário"/>
         </div>
       </div>
 
