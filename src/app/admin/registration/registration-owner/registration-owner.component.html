@@ -23,7 +23,7 @@
           <input type="text" id="chassisNumber" name="chassisNumber" formControlName="chassisNumber" class="form-control " placeholder="Nº do Chassi" disabled required/>
         </div>
       </div>
-      <div class="col-md-4" *ngIf="!carFound">
+      <div class="col-md-4" *ngIf="!carFound && showOwner">
         <div class="form-group">
           <label class="form-label" for="owner">Proprietário</label>
           <input type="email" id="owner"  name="owner" formControlName="owner" class="form-control "

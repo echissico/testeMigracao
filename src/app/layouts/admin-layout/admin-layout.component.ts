@@ -22,10 +22,9 @@ export class AdminLayoutComponent implements OnInit {
   ngOnInit(): void {
     this.principal = this.authService.getPrincipal();
     if (this.principal == null) {
-
       this.router.navigate(['/login']);
     }else{
-      if(this.principal?.accessProfileCode != "AGP"){
+      if(this.principal?.organicCode!=null){
         this.authService.logout();
         this.router.navigate(['/login']);
       }

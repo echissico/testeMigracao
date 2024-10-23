@@ -40,8 +40,7 @@ export class LoginComponent implements OnInit {
           this.utils.giveFeedack('Utilizador logado com sucesso');
           this.signinForm.reset();
           this.authService.setPrincipal(data);
-          if(data?.accessProfileCode	== "AGL"){this.router.navigate(['/cidadao']);}
-          if(data?.accessProfileCode	== "AGP"){this.router.navigate(['/admin']);}
+          data?.organicCode?this.router.navigate(['/admin']):this.router.navigate(['/cidadao']);
       },
       error: (error) => {
         this.signinForm.get('password').reset();
