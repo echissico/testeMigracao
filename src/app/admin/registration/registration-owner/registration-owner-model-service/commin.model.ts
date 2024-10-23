@@ -7,6 +7,7 @@ export interface CarModel {
   chassisNumber:String,
   motorNumber:String,
   recordDate:String
+  owner:string
 }
 
 export interface DriverModel {

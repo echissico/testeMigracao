@@ -28,6 +28,7 @@ export class ErrorHandlerInterceptor implements HttpInterceptor {
       catchError((error: HttpErrorResponse) => {
         let message =
           'Ocorreu um erro inesperado. Contacte o administrador';
+          message = ""
         if (error.error && error.status > 0 && error.status < 500) {
           message = error.error['prettyMessage']
             ? error.error['prettyMessage']

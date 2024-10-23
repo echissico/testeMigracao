@@ -11,6 +11,7 @@ import { UtilsService } from 'src/app/shared/services/utils.service';
 export class RegistrationOwnerComponent implements OnInit {
 
   @Output() registrationOwner= new EventEmitter<any>();
+  showOwner: boolean = false;
   carFound: boolean = false;
   form: FormGroup;
 
@@ -20,8 +21,6 @@ export class RegistrationOwnerComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    console.log("over here");
-
     this.onInitForm()
   }
 
@@ -31,16 +30,18 @@ export class RegistrationOwnerComponent implements OnInit {
       this.form = new FormGroup({
         numberPlate: new FormControl(owner?.numberPlate, Validators.required),
         chassisNumber: new FormControl(owner?.chassisNumber, Validators.required),
-        brand: new FormControl(owner?.brand, Validators.required),
-        modelIndicator: new FormControl(owner?.model, Validators.required),
-        model: new FormControl(owner?.model, Validators.required),
+        brand: new FormControl(owner?.brand, ),
+        model: new FormControl(owner?.model, ),
+        owner: new FormControl(null, [Validators.pattern('[-_a-zA-Z0-9]*')]),
       });
     }else{
       this.form = new FormGroup({
         numberPlate: new FormControl(null, Validators.required),
         chassisNumber: new FormControl(null, Validators.required),
-        brand: new FormControl(null, Validators.required),
-        model: new FormControl(null, Validators.required),
+        brand: new FormControl(null, ),
+        model: new FormControl(null, ),
+        owner: new FormControl(null, [Validators.pattern('[-_a-zA-Z0-9]*')]),
+
       });
     }
 
@@ -65,9 +66,11 @@ export class RegistrationOwnerComponent implements OnInit {
               this.form.get(field).disable();
           });
           this.carFound = true;
+          this.showOwner = false;
         },
         error: (err) => {
           this.carFound = false;
+          this.showOwner = true;
           Object.keys(this.form.controls).forEach(field => {
             if(field !== 'numberPlate')
               this.form.get(field).setValue('');
@@ -84,6 +87,11 @@ export class RegistrationOwnerComponent implements OnInit {
 
 
   submitToParent(){
+
+    if(this.showOwner = true){
+      this.form.get('numberPlate').value
+    }
+
     if (this.form.valid) {
       this.registrationOwner.emit(this.registrationOwnerService.getRegistrationOwner())
     } else {

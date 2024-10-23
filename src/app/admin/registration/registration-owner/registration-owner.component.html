@@ -11,7 +11,7 @@
       <div class="col-md-4">
         <!-- Email input -->
         <div class="form-group">
-          <label class="form-label" for="licensePlate">Matricula <span style="color: red">*</span></label>
+          <label class="form-label" for="licensePlate">Matrícula <span style="color: red">*</span></label>
           <input type="text" (input)="onFindCar()" id="numberPlate" class="form-control"  name="numberPlate" formControlName="numberPlate" required
             placeholder="Introduz o Número da Matrícula"/>
             <!-- <div *ngIf="name.invalid && (name.dirty || name.touched)" class="alert alert-danger"> -->
@@ -23,25 +23,25 @@
           <input type="text" id="chassisNumber" name="chassisNumber" formControlName="chassisNumber" class="form-control " placeholder="Nº do Chassi" disabled required/>
         </div>
       </div>
-      <div class="col-md-4">
+      <div class="col-md-4" *ngIf="!showOwner">
         <div class="form-group">
           <label class="form-label" for="entityType">Marca</label>
           <input type="email" id="brand"  name="brand" formControlName="brand" class="form-control "
-            placeholder="Marca" disabled required/>
+            placeholder="Marca" disabled/>
         </div>
       </div>
-      <div class="col-md-4">
+      <div class="col-md-4" *ngIf="!showOwner">
         <div class="form-group">
           <label class="form-label" for="address">Modelo de viatura</label>
           <input type="email" id="model" name="model" formControlName="model"  class="form-control"
-            placeholder="Introduz o Modelo da viatura" disabled required/>
+            placeholder="Introduz o Modelo da viatura" disabled/>
         </div>
       </div>
 
-      <div class="col-md-4" *ngIf="">
+      <div class="col-md-4" *ngIf="showOwner">
         <div class="form-group">
-          <label class="form-label" for="modelIndicator">Proprietário</label>
-          <input type="email" id="modelIndicator" name="modelIndicator" formControlName="modelIndicator"  class="form-control "
+          <label class="form-label" for="owner">Proprietário</label>
+          <input type="email" id="owner" name="owner" formControlName="owner"  class="form-control"
             placeholder="Introduz o Proprietário"/>
         </div>
       </div>

@@ -37,7 +37,7 @@
 <app-registration-matricula *ngIf="showRegistrationMatricula" [selectedServiceRate]="selectedServiceRate"
   (registrationMatricula)="licensePlateResult($event)"></app-registration-matricula>
 
-<app-registration-owner *ngIf="showRegistrationOwner"></app-registration-owner>
+<app-citizen-registration-owner  *ngIf="showRegistrationOwner"></app-citizen-registration-owner>
 
 <app-citizen-payment *ngIf="showPayment" [sonServicesRate]="selectedServiceRate"  [sonLicensePlate]="licensePlate"
  (payment)="paymentResult($event)"></app-citizen-payment>
