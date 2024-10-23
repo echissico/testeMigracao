@@ -19,7 +19,7 @@ export class RegistrationComponent implements OnInit {
   selectedServiceRate: ServiceRateModel;
   form: FormGroup;
   showRegistrationMatricula: boolean = false
-  showRegistrationOwner:  boolean = true
+  showRegistrationOwner:  boolean = false
   payment: PaymentModel;
   licensePlate: RegistrationLicensePlateModel;
   showPayment: boolean;

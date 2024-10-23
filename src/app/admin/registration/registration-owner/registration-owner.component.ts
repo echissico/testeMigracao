@@ -20,8 +20,6 @@ export class RegistrationOwnerComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    console.log("over here");
-
     this.onInitForm()
   }
 

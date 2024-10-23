@@ -78,9 +78,13 @@ export class RegistrationMatriculaComponent implements OnInit {
       this.nuitService.getNuitDetails(nuit).subscribe(
         (response)=>{
           this.nuitDetails = response;
-          this.form.controls.name.setValue(this.nuitDetails?.taxpayer?.firstName);
-          Number(nuit.substring(0,1))>=4? this.form.controls.entityType.setValue('COLECTIVO'):
-          this.form.controls.entityType.setValue('SINGULAR');
+          if(Number(nuit.substring(0,1))>=4){
+              this.form.controls.entityType.setValue('COLECTIVO');
+              this.form.controls.name.setValue(this.nuitDetails?.taxpayer?.taxpayerNames);
+          }else{
+            this.form.controls.entityType.setValue('SINGULAR');
+            this.form.controls.name.setValue(this.nuitDetails?.taxpayer?.firstName+" "+this.nuitDetails?.taxpayer?.surname);
+          }
         },
         (error)=>{
           this.utils.showError(`Dados do NUIT ${nuit} não encontrado`)
