@@ -30,7 +30,6 @@ export class PaymentReportService {
   getProvincas(): Observable<Provincia[]> {
     const provincias: Provincia[] = [
       { id: 10000077075, code: '10000077075', description: 'transactionReference' },
-      { id: 2, code: 'P2', description: 'Província 2' },
       // Adicione mais províncias conforme necessário
     ];
     console.log('getProvincas returning:', provincias);
@@ -40,8 +39,11 @@ export class PaymentReportService {
   // Método para obter os tipos de serviço
   getTiposServico(): Observable<TipoServico[]> {
     const tiposServico: TipoServico[] = [
-      { id: 1, description: 'Serviço A' },
-      { id: 2, description: 'Serviço B' },
+      { id: 1,  code: 'Taxa de Matricula Automóvel Pesado de Passageiro', description: '0001' },
+      { id: 2,  code: 'Aprovação de modelo',description: '0002' },
+      { id: 3,  code: 'Emissao do Livrete', description: '0003' },
+
+
       // Adicione mais tipos de serviço conforme necessário
     ];
     return of(tiposServico);
@@ -50,8 +52,8 @@ export class PaymentReportService {
   // Método para obter os estados de pagamento
   getEstadosPagamento(): Observable<EstadoPagamento[]> {
     const estadosPagamento: EstadoPagamento[] = [
-      { id: 1, description: 'Pago' },
-      { id: 2, description: 'Pendente' },
+      { id: 1, description: 'PROCESSED' },
+      { id: 2, description: 'PENDING' },
       // Adicione mais estados de pagamento conforme necessário
     ];
     return of(estadosPagamento);
@@ -61,7 +63,7 @@ export class PaymentReportService {
   getFiltrosPesquisa(): Observable<FiltrosPesquisa> {
     return of({
       provincia: { id: 1, code: 'P1', description: 'Província 1' },
-      tipoServico: { id: 1, description: 'Serviço A' },
+      tipoServico: { id: 1,code: '0001',description:'Serviço A' },
       estadoPagamento: { id: 1, description: 'Pago' }
     });
   }
@@ -86,6 +88,7 @@ export interface Provincia {
 
 export interface TipoServico {
   id: number;
+  code: string;
   description: string;
 }
 

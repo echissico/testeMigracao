@@ -30,3 +30,17 @@
 .btn-fixed-size:focus {
   transform: none;     /* Impede que efeitos de clique alterem o tamanho */
 }
+
+.radio-option input[type="radio"] {
+  /* Reduzindo o tamanho dos botões de rádio */
+  transform: scale(0.3);
+  /* Ajustando o espaçamento ao redor dos botões de rádio */
+  margin-right: 1px;
+  margin-left: 1px;
+}
+.radio-option input[type="radio"] {
+  transform: none;
+  width: auto;
+  height: auto;
+}
+

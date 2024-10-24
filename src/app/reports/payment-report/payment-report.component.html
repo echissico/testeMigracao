@@ -86,13 +86,13 @@
     <!-- Opção para escolher o método de download -->
     <div class="form-group">
       <label>Escolha o método de download:</label>
-      <div>
+      <div id="radio">
         <label class="radio-option">
-          <input type="radio" name="downloadMethod" value="pdf" [(ngModel)]="selectedDownloadMethod" (change)="validateForm()" required />
+          <input type="radio" name="downloadMethod" value="pdf" name="selectedDownloadMethod" class="form-control" formControlName="selectedDownloadMethod" required />
           PDF
         </label>
         <label class="radio-option">
-          <input type="radio" name="downloadMethod" value="xls" [(ngModel)]="selectedDownloadMethod" (change)="validateForm()" required />
+          <input type="radio" name="downloadMethod" value="xls" name="selectedDownloadMethod" class="form-control" formControlName="selectedDownloadMethod" required />
           XLS
         </label>
       </div>
@@ -107,7 +107,7 @@
         <!-- A classe gap-2 adiciona espaço entre os botões -->
         <button type="button" class="btn btn-info btn-sm text-white btn-fixed-size mx-1" routerLink="/admin">Voltar</button>
         <button type="button" class="btn btn-secondary btn-sm static-button btn-fixed-size" (click)="clearFilters()">Limpar Filtros</button>
-        <button type="button" class="btn btn-primary btn-sm static-button btn-fixed-size" (click)="generateReport()" [disabled]="!isFormValid || !selectedDownloadMethod">
+        <button type="submit" class="btn btn-primary btn-sm static-button btn-fixed-size" [disabled]="!isFormValid || !selectedDownloadMethod">
           Gerar Relatório
         </button>
 

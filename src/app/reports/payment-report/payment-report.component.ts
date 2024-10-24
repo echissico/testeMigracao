@@ -2,6 +2,7 @@ import { PaymentService } from './../../admin/payment/payment.service';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { EstadoPagamento, PaymentReportService, Provincia, TipoServico } from 'src/app/reportService/payment-report.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { RateModel } from 'src/app/admin/rates/rate.model';
 
 @Component({
   selector: 'app-payment-report',
@@ -14,6 +15,7 @@ export class PaymentReportComponent implements OnInit {
   provincias: Provincia[] = [];
   tiposServico: TipoServico[] = [];
   estadosPagamento: EstadoPagamento[] = [];
+  Rates: any[] = [];
   form: FormGroup;
   reportUrl: string | null = null; // URL do relatório
 
@@ -27,15 +29,17 @@ export class PaymentReportComponent implements OnInit {
     this.loadProvincas();
     this.loadTiposServico();
     this.loadEstadosPagamento();
+    this.getRates();
     this.form = this.formBuilder.group({
       transactionReference: ['', Validators.required],
       tipoServico: ['', Validators.required],
       state: ['', Validators.required],
       startDate: ['', Validators.required],
       endDate: ['', Validators.required],
+      selectedDownloadMethod: ['', Validators.required],
     });
-
     this.form.valueChanges.subscribe(() => {
+
       this.validateForm(); // Chame a validação sempre que o valor do formulário mudar
     });
   }
@@ -77,11 +81,12 @@ export class PaymentReportComponent implements OnInit {
     this.isFormValid = this.form.valid && this.selectedDownloadMethod !== null; // Adiciona a validação do método de download
   }
 
-  onSubmit() {
+  onSubmit() { console.log("teste")
     if (this.isFormValid) {
       const valoresSelecionados = this.form.value;
       console.log('Valores selecionados:', valoresSelecionados);
       this.generateReport();
+
     }
   }
 
@@ -95,8 +100,9 @@ export class PaymentReportComponent implements OnInit {
   generateReport() {
     if (this.isFormValid) {
       const reportData = this.form.value;
-      reportData.reportType = this.selectedDownloadMethod; // Adiciona o tipo de relatório ao modelo
+      //reportData.reportType = this.selectedDownloadMethod; // Adiciona o tipo de relatório ao modelo
 
+      console.log(this.selectedDownloadMethod)
       this.paymentService.generateReport(reportData).subscribe(
         (response: Blob) => {
           const url = window.URL.createObjectURL(response);
@@ -118,6 +124,25 @@ export class PaymentReportComponent implements OnInit {
     }
   }
 
+  getRates(){
+
+    this.paymentService.findAllRates().subscribe(
+
+      (response: Blob) => {
+        const url = window.URL.createObjectURL(response);
+
+        console.log(response,"Rates")
+
+       // this.Rates=response;
+
+      },
+      (error) => {
+        console.error('Erro ao gerar o relatório:', error);
+      }
+    );
+  }
+
+
   private renderInIframe(url: string) {
     const iframe = document.createElement('iframe');
     iframe.style.display = 'none'; // Ocultar o iframe
@@ -135,4 +160,20 @@ export class PaymentReportComponent implements OnInit {
       console.error('Nenhum relatório gerado para download.');
     }
   }
+
+
+// generateReport() {
+//   if (this.isFormValid) {
+//     const reportData = this.form.value;
+//     //reportData.reportType = this.selectedDownloadMethod; // Adiciona o tipo de relatório ao modelo
+
+//     console.log(this.selectedDownloadMethod)
+//     this.paymentService.generateReport(reportData).subscribe(
+
+//   } else {
+//     console.error('O formulário não é válido.');
+//   }
+// }
+
+
 }

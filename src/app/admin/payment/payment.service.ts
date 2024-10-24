@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { ClientService } from 'src/app/security/client.service';
 import { PaymentModel } from './payment.model';
+import { RateModel } from '../rates/rate.model';
 
 
 @Injectable({
@@ -10,7 +11,7 @@ import { PaymentModel } from './payment.model';
 })
 export class PaymentService {
 
-
+    private readonly ResourceRate = '/licensingws/rate';
     private readonly ResourceUrl = '/licensingws/payments';
     private readonly url: string;
 
@@ -34,20 +35,27 @@ export class PaymentService {
     }
 
 
+    public findAllRates(): Observable<any> {
+      const apiUrl = this.config.url(`${this.ResourceRate}/find-all`);
+
+      return this.http.get<any>(apiUrl);
+    }
 
 
-    // public generateReport(paymentModel: PaymentModel): Observable<any> {
-    //   const apiUrl = this.config.url(`${this.ResourceUrl}/payment-report`);
 
-    //   const headers = new HttpHeaders({
-    //     'Accept': paymentModel.reportType === 'pdf' ? 'application/pdf' : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-    //   });
-    //   console.log("Dados a serem enviados:", paymentModel);
-    //   console.log("URL da API:", apiUrl);
 
-    //   // Realiza a requisição POST com o corpo
-    //   return this.http.post<any>(apiUrl, paymentModel, {headers, responseType: 'blob' as 'json' });
-    // }
+     public generateReporit(paymentModel: PaymentModel): Observable<any> {
+       const apiUrl = this.config.url(`${this.ResourceUrl}/payment-report`);
+
+       const headers = new HttpHeaders({
+        'Accept': paymentModel.reportType === 'pdf' ? 'application/pdf' : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      });
+      console.log("Dados a serem enviados:", paymentModel);
+      console.log("URL da API:", apiUrl);
+
+      // Realiza a requisição POST com o corpo
+      return this.http.post<any>(apiUrl, paymentModel, {headers, responseType: 'blob' as 'json' });
+    }
 
 
 
