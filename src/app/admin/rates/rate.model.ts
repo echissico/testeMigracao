@@ -15,7 +15,7 @@ export interface ServiceRateModel{
   parentId: number
   select:boolean
   categories: CategoryModel[]
-
+  scenario: string
 }
 
 export interface CategoryModel{

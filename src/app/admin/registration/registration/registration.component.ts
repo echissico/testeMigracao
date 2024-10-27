@@ -66,14 +66,13 @@ export class RegistrationComponent implements OnInit {
   }
 
   checkTemplateForm(){
-    if(this.selectedServiceRate.code == ServiceRateEnum.LICENSEPLATE){
+    if(this.selectedServiceRate.scenario == ServiceRateEnum.LICENSEPLATE_SCENARIO){
       this.showRegistrationMatricula=true
       this.showRegistrationOwner=false
       this.showPayment=false
       this.showRate=false
     }
-    if(this.selectedServiceRate.code == ServiceRateEnum.BOOKLET){
-      console.log(this.selectedServiceRate, "kkkk");
+    if(this.selectedServiceRate.scenario == ServiceRateEnum.BOOKLET_SCENARIO){
       this.showRegistrationMatricula=false
       this.showRegistrationOwner=true
       this.showPayment=false
