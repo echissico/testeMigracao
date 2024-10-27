@@ -1,7 +1,8 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { RegistrationOwnerService } from './registration-owner-model-service/registration-owner.service';
 import { UtilsService } from 'src/app/shared/services/utils.service';
+import { ServiceRateModel } from '../../rates/rate.model';
 
 @Component({
   selector: 'app-registration-owner',
@@ -11,6 +12,7 @@ import { UtilsService } from 'src/app/shared/services/utils.service';
 export class RegistrationOwnerComponent implements OnInit {
 
   @Output() registrationOwner= new EventEmitter<any>();
+  @Input() selectedServiceRate: ServiceRateModel
   showOwner: boolean = false;
   carFound: boolean = false;
   form: FormGroup;
@@ -25,6 +27,8 @@ export class RegistrationOwnerComponent implements OnInit {
   }
 
   onInitForm(){
+    console.log(this.selectedServiceRate);
+
     if(this.registrationOwnerService.getRegistrationOwner()!=null){
       let owner = this.registrationOwnerService.getRegistrationOwner()
       this.form = new FormGroup({
