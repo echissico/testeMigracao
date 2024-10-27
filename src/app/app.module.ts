@@ -45,6 +45,8 @@ import { CitizenRegistrationComponent } from './citizen-pages/citizen-registrati
 import { CitizenRegistrationMatriculaComponent } from './citizen-pages/citizen-registration/citizen-registration-matricula/citizen-registration-matricula.component';
 import { CitizenRegistrationOwnerComponent } from './citizen-pages/citizen-registration/citizen-registration-owner/citizen-registration-owner.component';
 import { RegistrationOwnerComponent } from './admin/registration/registration-owner/registration-owner.component';
+import { PaymentReportComponent } from './report/payment-report/payment-report.component';
+import { CertificatePlateNumberComponent } from './report/certificate-plate-number/certificate-plate-number.component';
 
 
 @NgModule({
@@ -66,7 +68,17 @@ import { RegistrationOwnerComponent } from './admin/registration/registration-ow
     CitizenRegistrationMatriculaComponent,
     CitizenRegistrationOwnerComponent,
 
+
+
     FilterPipe,
+
+
+
+    PaymentReportComponent,
+
+
+
+    CertificatePlateNumberComponent,
   ],
   exports: [
     RateComponent,
