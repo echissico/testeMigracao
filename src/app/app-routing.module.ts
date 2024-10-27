@@ -1,3 +1,4 @@
+import { CertificatePlateNumberComponent } from './report/certificate-plate-number/certificate-plate-number.component';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 
@@ -113,6 +114,7 @@ const routes: Routes = [
       { path: 'pagamento', component: PaymentComponent },
       { path: 'cadastrar-utilizador', component: AdminSignUpComponent },
       {path:  'report', component:  PaymentReportComponent},
+      {path:  'certificate', component:  CertificatePlateNumberComponent},
 
 
       { path: 'registar-item', component: RequestItemInclusionComponent},

@@ -3,6 +3,8 @@ import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { EstadoPagamento, PaymentReportService, Provincia, TipoServico } from 'src/app/reportService/payment-report.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { RateModel } from 'src/app/admin/rates/rate.model';
+import { AlertService } from 'src/app/shared/components/alert';
+import { UtilsService } from 'src/app/shared/services/utils.service';
 
 
 @Component({
@@ -23,16 +25,15 @@ export class PaymentReportComponent implements OnInit {
   constructor(private dataService: PaymentReportService,
               private formBuilder: FormBuilder,
               private changes: ChangeDetectorRef,
-              private paymentService: PaymentService) {}
+              private paymentService: PaymentService,
+            private util :UtilsService) {}
 
   ngOnInit(): void {
-    console.log('ngOnInit chamado');
-    this.loadProvincas();
-    this.loadTiposServico();
-    this.loadEstadosPagamento();
-    this.getRates();
+   // console.log('ngOnInit chamado');
+
+   //this.getRates();
     this.form = this.formBuilder.group({
-      transactionReference: ['', Validators.required],
+      province: ['', Validators.required],
       //tipoServico: ['', Validators.required],
       code: ['', Validators.required],
       status: ['', Validators.required],
@@ -44,6 +45,10 @@ export class PaymentReportComponent implements OnInit {
 
       this.validateForm(); // Chame a validação sempre que o valor do formulário mudar
     });
+
+    this.loadProvincas();
+    this.loadTiposServico();
+    this.loadEstadosPagamento();
   }
 
   loadProvincas(): void {
@@ -51,7 +56,7 @@ export class PaymentReportComponent implements OnInit {
       console.log('Províncias:', data);
       this.provincias = data;
       if (this.provincias.length > 0) {
-        this.form.get('transactionReference')?.setValue(this.provincias[0].id);
+        this.form.get('province')?.setValue(this.provincias[0].id);
       }
       this.changes.detectChanges();
     });
@@ -107,6 +112,12 @@ export class PaymentReportComponent implements OnInit {
       console.log(this.selectedDownloadMethod)
       this.paymentService.generateReport(reportData).subscribe(
         (response: Blob) => {
+
+          if(response.size==0){
+            this.util.showError('Erro ao gerar o relatório Verifique os parametros introduzidos:');
+          }
+
+          console.log(response)
           const url = window.URL.createObjectURL(response);
           this.renderInIframe(url); // Renderiza o PDF em um iframe (opcional)
           this.reportUrl = url; // Armazena a URL do relatório
@@ -119,6 +130,7 @@ export class PaymentReportComponent implements OnInit {
         },
         (error) => {
           console.error('Erro ao gerar o relatório:', error);
+          this.util.giveFeedack('Erro ao gerar o relatório:')
         }
       );
     } else {

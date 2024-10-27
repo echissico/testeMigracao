@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { ClientService } from 'src/app/security/client.service';
 import { PaymentModel, PaymentRequestModel } from './payment.model';
+import { MoztizRequestDTO } from '../rates/rate.model';
 
 
 @Injectable({
@@ -31,11 +32,19 @@ export class PaymentService {
       return this.http.post(this.config.url(`${this.ResourceUrl}`) + `s/recipt/transactionReference`, licensePlateReport, {responseType: 'arraybuffer'});
     }
 
+    public generateCertificate(moztizRequestDTO: MoztizRequestDTO): Observable<any> {
+      console.log(moztizRequestDTO);
 
-    // findEffectives(): Observable<EffetiveModel[]> {
-    //     return this.http.get<EffetiveModel[]>(`${this.url}/find-effective`);
-    // }
+      // Configura o cabeçalho Content-Type como application/json
+      const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
 
+      // Envia o objeto moztizRequestDTO como JSON no corpo da requisição
+      return this.http.post(
+        `${this.config.url(this.ResourceUrl)}/Find-by/numberPlate/`,
+        moztizRequestDTO,
+        { headers, responseType: 'arraybuffer' }
+      );
+    }
 
 
     public getReference(serviceCode: String): Observable<PaymentModel>{
