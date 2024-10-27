@@ -116,10 +116,21 @@ export class AdminSignUpComponent implements OnInit {
         this.signupForm.reset();
         this.signupRequestPayload = {} as AdminSignupModel;
       },
+
       error: (error) => {
-        //console.log(error.error['prettyMessage']);
+        const rawMessage = error.error['rawMessage'];
+        
+        // Extrai a última parte da mensagem após os últimos dois pontos
+        const lastPart = rawMessage.split(':').pop().trim();
+        
         this.utils.showError(error.error['prettyMessage']);
-        },
+        this.utils.showError(lastPart);
+    }, 
+      // error: (error) => {
+      //   //console.log(error.error['prettyMessage']);
+      //   this.utils.showError(error.error['prettyMessage']);
+      //   this.utils.showError(error.error['rawMessage']);
+      //   },
       });
     }
     

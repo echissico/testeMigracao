@@ -131,6 +131,7 @@ export class SignUpComponent implements OnInit {
       error: (error) => {
         // console.log(error.error['prettyMessage']);
         this.utils.showError(error.error['prettyMessage']);
+        this.utils.showError(error.error);
         },
       });
     }
