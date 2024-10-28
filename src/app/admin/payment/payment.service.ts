@@ -12,8 +12,9 @@ import { MoztizRequestDTO } from '../rates/rate.model';
 export class PaymentService {
 
 
-    private readonly ResourceUrl = '/licensingws/payments';
-    private readonly url: string;
+  private readonly ResourceUrl = '/licensingws/payments';
+  private readonly ResourceUrlNew = '/licensingws/payment';
+  private readonly url: string;
     private readonly ResourceRate = '/licensingws/rate';
 
 
@@ -23,13 +24,12 @@ export class PaymentService {
 
 
     public paymentByMpesa(payment: PaymentRequestModel): Observable<PaymentModel> {
-      console.log(payment, "Pagando");
       return this.http.post<PaymentModel>(this.config.url(
-        `${this.ResourceUrl}/pay`), payment);
+        `${this.ResourceUrlNew}/pay`), payment);
     }
 
     public reportRecipt(licensePlateReport: any){
-      return this.http.post(this.config.url(`${this.ResourceUrl}`) + `s/recipt/transactionReference`, licensePlateReport, {responseType: 'arraybuffer'});
+      return this.http.post(this.config.url(`${this.ResourceUrl}`) + `/recipt/transactionReference`, licensePlateReport, {responseType: 'arraybuffer'});
     }
 
     public generateCertificate(moztizRequestDTO: MoztizRequestDTO): Observable<any> {

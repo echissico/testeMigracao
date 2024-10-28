@@ -74,11 +74,11 @@ export class AdminLayoutComponent implements OnInit {
           //   "label": "Emissão do Certificado de Matricula",
           //   "routerLink": "",
           // },
-          {
-            "code": "fa fa-user",
-            "label": "Emissão do Certificado de Matricula",
-            "routerLink": "certificate",
-          },
+          // {
+          //   "code": "fa fa-user",
+          //   "label": "Emissão do Certificado de Matricula",
+          //   "routerLink": "certificate",
+          // },
 
 
         ]

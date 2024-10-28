@@ -7841,16 +7841,6 @@ class AdminLayoutComponent {
                         "label": "Pagamento de Serviços",
                         "routerLink": "report",
                     },
-                    // {
-                    //   "code": "fa fa-user",
-                    //   "label": "Emissão do Certificado de Matricula",
-                    //   "routerLink": "",
-                    // },
-                    {
-                        "code": "fa fa-user",
-                        "label": "Emissão do Certificado de Matricula",
-                        "routerLink": "certificate",
-                    },
                 ]
             },
         ];
@@ -10681,15 +10671,15 @@ class PaymentService {
         this.config = config;
         this.http = http;
         this.ResourceUrl = '/licensingws/payments';
+        this.ResourceUrlNew = '/licensingws/payment';
         this.ResourceRate = '/licensingws/rate';
         this.url = this.config.url(this.ResourceUrl);
     }
     paymentByMpesa(payment) {
-        console.log(payment, "Pagando");
-        return this.http.post(this.config.url(`${this.ResourceUrl}/pay`), payment);
+        return this.http.post(this.config.url(`${this.ResourceUrlNew}/pay`), payment);
     }
     reportRecipt(licensePlateReport) {
-        return this.http.post(this.config.url(`${this.ResourceUrl}`) + `s/recipt/transactionReference`, licensePlateReport, { responseType: 'arraybuffer' });
+        return this.http.post(this.config.url(`${this.ResourceUrl}`) + `/recipt/transactionReference`, licensePlateReport, { responseType: 'arraybuffer' });
     }
     generateCertificate(moztizRequestDTO) {
         console.log(moztizRequestDTO);
