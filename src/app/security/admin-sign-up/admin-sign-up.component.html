@@ -97,16 +97,15 @@
                 </div>-->
               </div>
               <div class=" col-sm-12 col-md-6">
+
+
                 <div class="form-group">
-                  <label class="form-label" for="accessLevelCode">N&iacute;vel de acesso*</label>
-                  <select name="accessLevelCode" id="accessLevelCode" class="form-control" (change)="onAccessLevelChange($event.target.value)">
+                  <label class="form-label" for="accessLevelCode">Nível de acesso*</label>
+                  <select name="accessLevelCode" id="accessLevelCode" class="form-control" (change)="onAccessLevelChange($event.target.value)" formControlName="accessLevelCode">
                     <option value="">Clique para selecionar</option>
-                    <option *ngFor="let acessLevel of accessLevels" [value]="acessLevel">N&iacute;vel {{ acessLevel }}</option>
+                    <option *ngFor="let accessLevel of accessLevels" [value]="accessLevel">Nível {{ accessLevel }}</option>
                   </select>
-                </div><!--
-                <div *ngIf="signupForm.get('accessLevelCode').errors?.required && signupForm.get('accessLevelCode').touched" class="alert alert-danger">
-                  É obrigatório preencher o N&iacute;vel de Acesso.
-                </div>-->
+                </div>
               </div>
           </div>
 
