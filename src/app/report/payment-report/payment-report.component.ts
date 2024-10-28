@@ -5,6 +5,8 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { RateModel } from 'src/app/admin/rates/rate.model';
 import { AlertService } from 'src/app/shared/components/alert';
 import { UtilsService } from 'src/app/shared/services/utils.service';
+import { RateService } from 'src/app/admin/rates/rates.service';
+import { AuthService } from 'src/app/security/auth.service';
 
 
 @Component({
@@ -22,11 +24,15 @@ export class PaymentReportComponent implements OnInit {
   form: FormGroup;
   reportUrl: string | null = null; // URL do relatório
 
-  constructor(private dataService: PaymentReportService,
-              private formBuilder: FormBuilder,
-              private changes: ChangeDetectorRef,
-              private paymentService: PaymentService,
-            private util :UtilsService) {}
+  constructor(
+    private dataService: PaymentReportService,
+    private formBuilder: FormBuilder,
+    private changes: ChangeDetectorRef,
+    private paymentService: PaymentService,
+    private util :UtilsService,
+    private rateService : RateService,
+    private authservice: AuthService,
+  ) {}
 
   ngOnInit(): void {
    // console.log('ngOnInit chamado');
@@ -47,6 +53,7 @@ export class PaymentReportComponent implements OnInit {
     });
 
     this.loadProvincas();
+
     this.loadTiposServico();
     this.loadEstadosPagamento();
   }
@@ -63,14 +70,16 @@ export class PaymentReportComponent implements OnInit {
   }
 
   loadTiposServico(): void {
-    this.dataService.getTiposServico().subscribe(data => {
-      console.log('Tipos de Serviço:', data);
-      this.tiposServico = data;
-      if (this.tiposServico.length > 0) {
-        this.form.get('tipoServico')?.setValue(this.tiposServico[0].id);
+    this.rateService.getRateServices(this.authservice.getPrincipal()?.organicCode).subscribe(
+      (data)=>{
+        this.tiposServico = data;
+
+        if (this.tiposServico.length > 0) {
+          this.form.get('tipoServico')?.setValue(this.tiposServico[0].id);
+        }
+        this.changes.detectChanges();
       }
-      this.changes.detectChanges();
-    });
+    )
   }
 
   loadEstadosPagamento(): void {
@@ -88,12 +97,12 @@ export class PaymentReportComponent implements OnInit {
     this.isFormValid = this.form.valid && this.selectedDownloadMethod !== null; // Adiciona a validação do método de download
   }
 
-  onSubmit() { console.log("teste")
+  onSubmit() {
+    console.log("teste")
     if (this.isFormValid) {
       const valoresSelecionados = this.form.value;
       console.log('Valores selecionados:', valoresSelecionados);
       this.generateReport();
-
     }
   }
 

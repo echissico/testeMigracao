@@ -34,7 +34,7 @@
             <td>
               <label>Seleciona o tipo de serviço</label>
               <select name="code" class="form-control" formControlName="code" placeholder="Selecione">
-                <option *ngFor="let service of tiposServico" [value]="service.description">
+                <option *ngFor="let service of tiposServico" [value]="service.code">
                   {{ service.code }} - {{ service.description }}
                 </option>
               </select>
@@ -62,7 +62,7 @@
             <!-- Campo 4 - Data de Início -->
             <td>
               <label>Data de Início</label>
-              <input type="datetime-local" name="startDate" class="form-control" formControlName="startDate" />
+              <input type="date" name="startDate" class="form-control" formControlName="startDate" />
               <span *ngIf="!form.get('startDate')?.valid && form.get('startDate')?.touched" class="help-block text-danger">
                 Selecione uma data de início válida!
               </span>
@@ -71,7 +71,7 @@
             <!-- Campo 5 - Data de Fim -->
             <td>
               <label>Data de Fim</label>
-              <input type="datetime-local" name="endDate" class="form-control" formControlName="endDate" />
+              <input type="date" name="endDate" class="form-control" formControlName="endDate" />
               <span *ngIf="!form.get('endDate')?.valid && form.get('endDate')?.touched" class="help-block text-danger">
                 Selecione uma data de fim válida!
               </span>

@@ -9317,8 +9317,8 @@
       var ServiceRateEnum;
 
       (function (ServiceRateEnum) {
-        ServiceRateEnum["LICENSEPLATE"] = "0001";
-        ServiceRateEnum["BOOKLET"] = "0002";
+        ServiceRateEnum["LICENSEPLATE_SCENARIO"] = "1";
+        ServiceRateEnum["BOOKLET_SCENARIO"] = "2";
       })(ServiceRateEnum || (ServiceRateEnum = {}));
       /***/
 
@@ -9589,6 +9589,12 @@
 
           _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
         }
+
+        if (rf & 2) {
+          var ctx_r2 = _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵnextContext"]();
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵproperty"]("selectedServiceRate", ctx_r2.selectedServiceRate);
+        }
       }
 
       function RegistrationComponent_app_payment_3_Template(rf, ctx) {
@@ -9676,15 +9682,14 @@
         }, {
           key: "checkTemplateForm",
           value: function checkTemplateForm() {
-            if (this.selectedServiceRate.code == _registration_matricula_model_and_service_registrationLicensePlate_model__WEBPACK_IMPORTED_MODULE_1__["ServiceRateEnum"].LICENSEPLATE) {
+            if (this.selectedServiceRate.scenario == _registration_matricula_model_and_service_registrationLicensePlate_model__WEBPACK_IMPORTED_MODULE_1__["ServiceRateEnum"].LICENSEPLATE_SCENARIO) {
               this.showRegistrationMatricula = true;
               this.showRegistrationOwner = false;
               this.showPayment = false;
               this.showRate = false;
             }
 
-            if (this.selectedServiceRate.code == _registration_matricula_model_and_service_registrationLicensePlate_model__WEBPACK_IMPORTED_MODULE_1__["ServiceRateEnum"].BOOKLET) {
-              console.log(this.selectedServiceRate, "kkkk");
+            if (this.selectedServiceRate.scenario == _registration_matricula_model_and_service_registrationLicensePlate_model__WEBPACK_IMPORTED_MODULE_1__["ServiceRateEnum"].BOOKLET_SCENARIO) {
               this.showRegistrationMatricula = false;
               this.showRegistrationOwner = true;
               this.showPayment = false;
@@ -9705,14 +9710,14 @@
         selectors: [["app-registration"]],
         decls: 4,
         vars: 4,
-        consts: [[3, "selectedRateResult", 4, "ngIf"], [3, "selectedServiceRate", "registrationMatricula", "showRate", 4, "ngIf"], [3, "registrationOwner", 4, "ngIf"], [3, "sonServicesRate", "sonLicensePlate", "payment", "showRegistrationMatricula", 4, "ngIf"], [3, "selectedRateResult"], [3, "selectedServiceRate", "registrationMatricula", "showRate"], [3, "registrationOwner"], [3, "sonServicesRate", "sonLicensePlate", "payment", "showRegistrationMatricula"]],
+        consts: [[3, "selectedRateResult", 4, "ngIf"], [3, "selectedServiceRate", "registrationMatricula", "showRate", 4, "ngIf"], [3, "selectedServiceRate", "registrationOwner", 4, "ngIf"], [3, "sonServicesRate", "sonLicensePlate", "payment", "showRegistrationMatricula", 4, "ngIf"], [3, "selectedRateResult"], [3, "selectedServiceRate", "registrationMatricula", "showRate"], [3, "selectedServiceRate", "registrationOwner"], [3, "sonServicesRate", "sonLicensePlate", "payment", "showRegistrationMatricula"]],
         template: function RegistrationComponent_Template(rf, ctx) {
           if (rf & 1) {
             _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtemplate"](0, RegistrationComponent_app_rate_0_Template, 1, 0, "app-rate", 0);
 
             _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtemplate"](1, RegistrationComponent_app_registration_matricula_1_Template, 1, 1, "app-registration-matricula", 1);
 
-            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtemplate"](2, RegistrationComponent_app_registration_owner_2_Template, 1, 0, "app-registration-owner", 2);
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtemplate"](2, RegistrationComponent_app_registration_owner_2_Template, 1, 1, "app-registration-owner", 2);
 
             _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtemplate"](3, RegistrationComponent_app_payment_3_Template, 1, 2, "app-payment", 3);
           }
@@ -14200,6 +14205,240 @@
     },
 
     /***/
+    "M4wM":
+    /*!*********************************************************!*\
+      !*** ./src/app/reportService/payment-report.service.ts ***!
+      \*********************************************************/
+
+    /*! exports provided: PaymentReportService */
+
+    /***/
+    function M4wM(module, __webpack_exports__, __webpack_require__) {
+      "use strict";
+
+      __webpack_require__.r(__webpack_exports__);
+      /* harmony export (binding) */
+
+
+      __webpack_require__.d(__webpack_exports__, "PaymentReportService", function () {
+        return PaymentReportService;
+      });
+      /* harmony import */
+
+
+      var _angular_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(
+      /*! @angular/core */
+      "fXoL");
+      /* harmony import */
+
+
+      var rxjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(
+      /*! rxjs */
+      "qCKp");
+      /* harmony import */
+
+
+      var _angular_common_http__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(
+      /*! @angular/common/http */
+      "tk/3");
+      /* harmony import */
+
+
+      var _security_client_service__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(
+      /*! ../security/client.service */
+      "vovE");
+
+      var PaymentReportService = /*#__PURE__*/function () {
+        function PaymentReportService(http, clientService) {
+          _classCallCheck(this, PaymentReportService);
+
+          this.http = http;
+          this.clientService = clientService;
+          this.report = '/request';
+        }
+
+        _createClass(PaymentReportService, [{
+          key: "generateReport",
+          value: function generateReport() {
+            this.url = this.clientService.psUrl("".concat(this.report, "/payment-report"));
+            return this.http.get(this.url);
+          } // Método para obter as províncias
+
+        }, {
+          key: "getProvincas",
+          value: function getProvincas() {
+            var provincias = [{
+              id: 10000077075,
+              code: '01',
+              description: 'MAPUTO CIDADE'
+            }, {
+              id: 10000077075,
+              code: '02',
+              description: 'MAPUTO PROVINCIA'
+            }, {
+              id: 10000077075,
+              code: '03',
+              description: '	Gaza'
+            }, {
+              id: 10000077075,
+              code: '04',
+              description: 'INHAMBANE'
+            }, {
+              id: 10000077075,
+              code: '05',
+              description: 'MANICA'
+            }, {
+              id: 10000077075,
+              code: '06',
+              description: 'SOFALA'
+            }, {
+              id: 10000077075,
+              code: '07',
+              description: 'ZAMBEZIA'
+            }, {
+              id: 10000077075,
+              code: '08',
+              description: 'TETE'
+            }, {
+              id: 10000077075,
+              code: '09',
+              description: 'NAMPULA'
+            }, {
+              id: 10000077075,
+              code: '10',
+              description: 'NIASSA'
+            }, {
+              id: 10000077075,
+              code: '11',
+              description: 'CABO DELGADO'
+            }];
+            console.log('getProvincas returning:', provincias);
+            return Object(rxjs__WEBPACK_IMPORTED_MODULE_1__["of"])(provincias);
+          } // Método para obter os tipos de serviço
+
+        }, {
+          key: "getTiposServico",
+          value: function getTiposServico() {
+            var tiposServico = [{
+              id: 1,
+              code: 'Segunda Via Livrete',
+              description: '0001'
+            }, {
+              id: 2,
+              code: 'Automóvel Pesados Misto (PB > 3500 kg/> 9 lugares)',
+              description: '0001'
+            }, {
+              id: 3,
+              code: 'Motociclo (Cilindrada > 50 cm3)',
+              description: '0002'
+            }, {
+              id: 4,
+              code: 'Automóvel Ligeiro de Passageiro  (<= 9 lugares)',
+              description: '0003'
+            }, {
+              id: 5,
+              code: 'Automóvel Pesado de Passageiro (>9 lugares)',
+              description: '0004'
+            }, {
+              id: 6,
+              code: 'Automóvel Ligeiro de mercadorias (PB <= 3500 kg)',
+              description: '0005'
+            }, {
+              id: 7,
+              code: 'Automóvel Pesado de Mercadorias (PB > 3500 kg)',
+              description: '0006'
+            }, {
+              id: 8,
+              code: 'Máquina Agrícola',
+              description: '0007'
+            }, {
+              id: 9,
+              code: 'Reboque Ligeiro (PB <= 3500 kg)',
+              description: '0008'
+            }, {
+              id: 10,
+              code: 'Reboque Pesado (PB > 1500kg)',
+              description: '0009'
+            }, {
+              id: 11,
+              code: 'Máquina Industrial',
+              description: '0010'
+            }, {
+              id: 12,
+              code: 'Automóvel Ligeiro Misto (PB <= 3500 kg/<= 9 lugares)',
+              description: '0011'
+            }];
+            return Object(rxjs__WEBPACK_IMPORTED_MODULE_1__["of"])(tiposServico);
+          } // Método para obter os estados de pagamento
+
+        }, {
+          key: "getEstadosPagamento",
+          value: function getEstadosPagamento() {
+            var estadosPagamento = [{
+              id: 1,
+              description: 'PROCESSED'
+            }, {
+              id: 2,
+              description: 'PENDING'
+            }];
+            return Object(rxjs__WEBPACK_IMPORTED_MODULE_1__["of"])(estadosPagamento);
+          } // Método para obter todos os filtros de pesquisa
+
+        }, {
+          key: "getFiltrosPesquisa",
+          value: function getFiltrosPesquisa() {
+            return Object(rxjs__WEBPACK_IMPORTED_MODULE_1__["of"])({
+              provincia: {
+                id: 1,
+                code: 'P1',
+                description: 'Província 1'
+              },
+              tipoServico: {
+                id: 1,
+                code: '0001',
+                description: 'Serviço A'
+              },
+              estadoPagamento: {
+                id: 1,
+                description: 'Pago'
+              }
+            });
+          }
+        }]);
+
+        return PaymentReportService;
+      }();
+
+      PaymentReportService.ɵfac = function PaymentReportService_Factory(t) {
+        return new (t || PaymentReportService)(_angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵinject"](_angular_common_http__WEBPACK_IMPORTED_MODULE_2__["HttpClient"]), _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵinject"](_security_client_service__WEBPACK_IMPORTED_MODULE_3__["ClientService"]));
+      };
+
+      PaymentReportService.ɵprov = _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵdefineInjectable"]({
+        token: PaymentReportService,
+        factory: PaymentReportService.ɵfac,
+        providedIn: 'root'
+      });
+      /*@__PURE__*/
+
+      (function () {
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵsetClassMetadata"](PaymentReportService, [{
+          type: _angular_core__WEBPACK_IMPORTED_MODULE_0__["Injectable"],
+          args: [{
+            providedIn: 'root'
+          }]
+        }], function () {
+          return [{
+            type: _angular_common_http__WEBPACK_IMPORTED_MODULE_2__["HttpClient"]
+          }, {
+            type: _security_client_service__WEBPACK_IMPORTED_MODULE_3__["ClientService"]
+          }];
+        }, null);
+      })();
+      /***/
+
+    },
+
+    /***/
     "MIvt":
     /*!********************************************************!*\
       !*** ./src/app/pcp-admin/document/document.service.ts ***!
@@ -15548,17 +15787,20 @@
               "code": "12321",
               "label": "Relatório",
               "routerLink": "",
-              "items": [// {
-                //   "code": "fa fa-user",
-                //   "label": "Pagamento de Serviços",
-                //   "routerLink": "",
-                // },
-                // {
-                //   "code": "fa fa-user",
-                //   "label": "Emissão do Certificado de Matricula",
-                //   "routerLink": "",
-                // }
-              ]
+              "items": [{
+                "code": "fa fa-user",
+                "label": "Pagamento de Serviços",
+                "routerLink": "report"
+              }, // {
+              //   "code": "fa fa-user",
+              //   "label": "Emissão do Certificado de Matricula",
+              //   "routerLink": "",
+              // },
+              {
+                "code": "fa fa-user",
+                "label": "Emissão do Certificado de Matricula",
+                "routerLink": "certificate"
+              }]
             }];
           }
         }]);
@@ -15574,7 +15816,7 @@
         type: AdminLayoutComponent,
         selectors: [["app-admin-layout"]],
         decls: 53,
-        vars: 6,
+        vars: 7,
         consts: [["id", "wrapper"], ["id", "accordionSidebar", 1, "navbar-nav", "sidebar", "sidebar-dark", "accordion", 2, "background-color", "rgb(38, 126, 75)"], [1, "sidebar-brand", "text-white"], [1, "user-details", "clearfix"], [1, "fa", "fa-user"], [1, "user-nuit"], [1, "user-profile"], [1, "sidebar-divider", "my-0", "mb-5"], [1, "nav-item"], ["routerLink", "/admin", "routerLinkActive", "active", 1, "nav-link", 3, "routerLinkActiveOptions"], [1, "fas", "fa-fw", "fa-tachometer-alt"], [1, "sidebar-divider", "my-0"], ["class", "nav-item", 4, "ngFor", "ngForOf"], ["class", "nav-link", "routerLink", "/admin/cadastrar-utilizador", "routerLinkActive", "active", 3, "routerLinkActiveOptions", 4, "ngIf"], ["routerLink", "/admin/logout", 1, "nav-link"], ["id", "content-wrapper", 1, "d-flex", "flex-column"], ["id", "content"], [1, "navbar", "navbar-expand", "navbar-light", "bg-white", "topbar", "mb-4", "static-top", "shadow"], ["id", "sidebarToggleTop", 1, "btn", "btn-link", "d-md-none", "rounded-circle", "mr-3"], [1, "fa", "fa-bars"], ["src", "../../assets/images/inatro-logo.png", "alt", "INATRO", "height", "60", 1, "float-left", "mr-1"], [1, "navbar-nav", "ml-auto"], [1, "topbar-divider", "d-none", "d-sm-block"], [1, "nav-item", "dropdown", "no-arrow"], ["href", "#", "id", "userDropdown", "role", "button", "data-toggle", "dropdown", "aria-haspopup", "true", "aria-expanded", "false", 1, "nav-link", "dropdown-toggle"], [1, "mr-2", "d-none", "d-lg-inline", "text-gray-600", "small"], ["routerLink", "definicoes", 1, "dropdown-item"], [1, "fa", "fa-cog", "rounded-circle"], ["aria-labelledby", "userDropdown", 1, "dropdown-menu", "dropdown-menu-right", "shadow", "animated--grow-in"], ["routerLink", "logout", 1, "dropdown-item"], [1, "container-fluid", "pcp-admin-content"], [1, "sticky-footer", "bg-white", "mt-4"], [1, "container", "my-auto"], [1, "copyright", "text-center", "my-auto"], ["href", "#page-top", 1, "scroll-to-top", "rounded"], [1, "fas", "fa-angle-up"], ["class", "nav-link", "routerLinkActive", "active", 3, "routerLink", 4, "ngIf", "ngIfElse"], ["elseBlock", ""], ["routerLinkActive", "active", 1, "nav-link", 3, "routerLink"], ["data-toggle", "collapse", "aria-expanded", "true", 1, "nav-link", "collapsed"], ["data-parent", "#accordionSidebar", 1, "collapse", 3, "id"], [1, "bg-whitex", "py-2", "collapse-inner"], ["class", "collapse-item", 3, "routerLink", 4, "ngFor", "ngForOf"], [1, "collapse-item", 3, "routerLink"], ["routerLink", "/admin/cadastrar-utilizador", "routerLinkActive", "active", 1, "nav-link", 3, "routerLinkActiveOptions"]],
         template: function AdminLayoutComponent_Template(rf, ctx) {
           if (rf & 1) {
@@ -15612,7 +15854,7 @@
 
             _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
 
-            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](13, " Agente de Pagamento ");
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](13);
 
             _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
 
@@ -15754,9 +15996,13 @@
 
             _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtextInterpolate1"](" ", ctx.principal == null ? null : ctx.principal.username, " ");
 
-            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵadvance"](7);
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵadvance"](4);
 
-            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵproperty"]("routerLinkActiveOptions", _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵpureFunction0"](5, _c0));
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtextInterpolate1"](" ", ctx.principal.accessProfileDescription, " ");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵadvance"](3);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵproperty"]("routerLinkActiveOptions", _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵpureFunction0"](6, _c0));
 
             _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵadvance"](5);
 
@@ -19506,6 +19752,8 @@
         }, {
           key: "onInitForm",
           value: function onInitForm() {
+            console.log(this.selectedServiceRate);
+
             if (this.registrationOwnerService.getRegistrationOwner() != null) {
               var owner = this.registrationOwnerService.getRegistrationOwner();
               this.form = new _angular_forms__WEBPACK_IMPORTED_MODULE_1__["FormGroup"]({
@@ -19591,11 +19839,14 @@
       RegistrationOwnerComponent.ɵcmp = _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵdefineComponent"]({
         type: RegistrationOwnerComponent,
         selectors: [["app-registration-owner"]],
+        inputs: {
+          selectedServiceRate: "selectedServiceRate"
+        },
         outputs: {
           registrationOwner: "registrationOwner"
         },
         decls: 31,
-        vars: 5,
+        vars: 6,
         consts: [[1, "p-3", "card", "border", "border-0", "shadow"], [3, "formGroup", "ngSubmit"], [1, "d-flex", "flex-row", "align-items-center", "justify-content-center", "justify-content-lg-start", "mt-3"], [1, "mb-0", "me-3", "text-muted", "text-lead"], [1, "row"], [1, "col-md-4"], [1, "form-group"], ["for", "licensePlate", 1, "form-label"], [2, "color", "red"], ["type", "text", "id", "numberPlate", "name", "numberPlate", "formControlName", "numberPlate", "required", "", "placeholder", "Introduz o N\xFAmero da Matr\xEDcula", 1, "form-control", 3, "input"], ["for", "name", 1, "form-label"], ["type", "text", "id", "chassisNumber", "name", "chassisNumber", "formControlName", "chassisNumber", "placeholder", "N\xBA do Chassi", "disabled", "", "required", "", 1, "form-control"], ["class", "col-md-4", 4, "ngIf"], [1, "text-lg-start", "mt-4", "pt-2"], ["type", "button", "routerLink", "/admin", 1, "btn", "btn-warning", "text-white"], ["type", "button", "routerLink", "/admin", 1, "btn", "btn-info", "text-white", "mx-1"], ["type", "submit", "data-mdb-button-init", "", "data-mdb-ripple-init", "", 1, "btn", "btn-success", 2, "padding-left", "2.5rem", "padding-right", "2.5rem", 3, "disabled"], ["for", "entityType", 1, "form-label"], ["type", "email", "id", "brand", "name", "brand", "formControlName", "brand", "placeholder", "Marca", "disabled", "", 1, "form-control"], ["for", "address", 1, "form-label"], ["type", "email", "id", "model", "name", "model", "formControlName", "model", "placeholder", "Introduz o Modelo da viatura", "disabled", "", 1, "form-control"], ["for", "owner", 1, "form-label"], ["type", "email", "id", "owner", "name", "owner", "formControlName", "owner", "placeholder", "Introduz o Propriet\xE1rio", 1, "form-control"]],
         template: function RegistrationOwnerComponent_Template(rf, ctx) {
           if (rf & 1) {
@@ -19613,7 +19864,7 @@
 
             _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](4, "h4", 3);
 
-            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](5, "Segunda Via de Livrete");
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](5);
 
             _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
 
@@ -19709,7 +19960,11 @@
 
             _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵproperty"]("formGroup", ctx.form);
 
-            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵadvance"](18);
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵadvance"](3);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtextInterpolate"](ctx.selectedServiceRate == null ? null : ctx.selectedServiceRate.description);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵadvance"](15);
 
             _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵproperty"]("ngIf", !ctx.showOwner);
 
@@ -19748,6 +20003,9 @@
         }, {
           registrationOwner: [{
             type: _angular_core__WEBPACK_IMPORTED_MODULE_0__["Output"]
+          }],
+          selectedServiceRate: [{
+            type: _angular_core__WEBPACK_IMPORTED_MODULE_0__["Input"]
           }]
         });
       })();
@@ -20565,6 +20823,18 @@
       var _admin_registration_registration_owner_registration_owner_component__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(
       /*! ./admin/registration/registration-owner/registration-owner.component */
       "Xuim");
+      /* harmony import */
+
+
+      var _report_payment_report_payment_report_component__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(
+      /*! ./report/payment-report/payment-report.component */
+      "cqRv");
+      /* harmony import */
+
+
+      var _report_certificate_plate_number_certificate_plate_number_component__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(
+      /*! ./report/certificate-plate-number/certificate-plate-number.component */
+      "mJ8t");
 
       var AppModule = function AppModule() {
         _classCallCheck(this, AppModule);
@@ -20599,7 +20869,7 @@
 
       (function () {
         (typeof ngJitMode === "undefined" || ngJitMode) && _angular_core__WEBPACK_IMPORTED_MODULE_2__["ɵɵsetNgModuleScope"](AppModule, {
-          declarations: [_app_component__WEBPACK_IMPORTED_MODULE_9__["AppComponent"], _layouts_public_layout_public_layout_component__WEBPACK_IMPORTED_MODULE_25__["PublicLayoutComponent"], _layouts_admin_layout_admin_layout_component__WEBPACK_IMPORTED_MODULE_26__["AdminLayoutComponent"], _layouts_citizen_layout_citizen_layout_component__WEBPACK_IMPORTED_MODULE_28__["CitizenLayoutComponent"], _citizen_pages_citizen_services_page_citizen_services_page_component__WEBPACK_IMPORTED_MODULE_29__["CitizenServicesPageComponent"], _admin_rates_rate_rate_component__WEBPACK_IMPORTED_MODULE_30__["RateComponent"], _admin_payment_payment_payment_component__WEBPACK_IMPORTED_MODULE_35__["PaymentComponent"], _admin_registration_registration_registration_component__WEBPACK_IMPORTED_MODULE_31__["RegistrationComponent"], _admin_registration_registration_matricula_registration_matricula_component__WEBPACK_IMPORTED_MODULE_32__["RegistrationMatriculaComponent"], _admin_registration_registration_owner_registration_owner_component__WEBPACK_IMPORTED_MODULE_43__["RegistrationOwnerComponent"], _admin_commom_nuit_nuit_component__WEBPACK_IMPORTED_MODULE_33__["NuitComponent"], _citizen_pages_citizen_rates_citizen_rate_citizen_rate_component__WEBPACK_IMPORTED_MODULE_39__["CitizenRateComponent"], _citizen_pages_citizen_payment_citizen_payment_citizen_payment_component__WEBPACK_IMPORTED_MODULE_38__["CitizenPaymentComponent"], _citizen_pages_citizen_registration_citizen_registration_citizen_registration_component__WEBPACK_IMPORTED_MODULE_40__["CitizenRegistrationComponent"], _citizen_pages_citizen_registration_citizen_registration_matricula_citizen_registration_matricula_component__WEBPACK_IMPORTED_MODULE_41__["CitizenRegistrationMatriculaComponent"], _citizen_pages_citizen_registration_citizen_registration_owner_citizen_registration_owner_component__WEBPACK_IMPORTED_MODULE_42__["CitizenRegistrationOwnerComponent"], _shared_pipes_Filter_pipe__WEBPACK_IMPORTED_MODULE_34__["FilterPipe"]],
+          declarations: [_app_component__WEBPACK_IMPORTED_MODULE_9__["AppComponent"], _layouts_public_layout_public_layout_component__WEBPACK_IMPORTED_MODULE_25__["PublicLayoutComponent"], _layouts_admin_layout_admin_layout_component__WEBPACK_IMPORTED_MODULE_26__["AdminLayoutComponent"], _layouts_citizen_layout_citizen_layout_component__WEBPACK_IMPORTED_MODULE_28__["CitizenLayoutComponent"], _citizen_pages_citizen_services_page_citizen_services_page_component__WEBPACK_IMPORTED_MODULE_29__["CitizenServicesPageComponent"], _admin_rates_rate_rate_component__WEBPACK_IMPORTED_MODULE_30__["RateComponent"], _admin_payment_payment_payment_component__WEBPACK_IMPORTED_MODULE_35__["PaymentComponent"], _admin_registration_registration_registration_component__WEBPACK_IMPORTED_MODULE_31__["RegistrationComponent"], _admin_registration_registration_matricula_registration_matricula_component__WEBPACK_IMPORTED_MODULE_32__["RegistrationMatriculaComponent"], _admin_registration_registration_owner_registration_owner_component__WEBPACK_IMPORTED_MODULE_43__["RegistrationOwnerComponent"], _admin_commom_nuit_nuit_component__WEBPACK_IMPORTED_MODULE_33__["NuitComponent"], _citizen_pages_citizen_rates_citizen_rate_citizen_rate_component__WEBPACK_IMPORTED_MODULE_39__["CitizenRateComponent"], _citizen_pages_citizen_payment_citizen_payment_citizen_payment_component__WEBPACK_IMPORTED_MODULE_38__["CitizenPaymentComponent"], _citizen_pages_citizen_registration_citizen_registration_citizen_registration_component__WEBPACK_IMPORTED_MODULE_40__["CitizenRegistrationComponent"], _citizen_pages_citizen_registration_citizen_registration_matricula_citizen_registration_matricula_component__WEBPACK_IMPORTED_MODULE_41__["CitizenRegistrationMatriculaComponent"], _citizen_pages_citizen_registration_citizen_registration_owner_citizen_registration_owner_component__WEBPACK_IMPORTED_MODULE_42__["CitizenRegistrationOwnerComponent"], _shared_pipes_Filter_pipe__WEBPACK_IMPORTED_MODULE_34__["FilterPipe"], _report_payment_report_payment_report_component__WEBPACK_IMPORTED_MODULE_44__["PaymentReportComponent"], _report_certificate_plate_number_certificate_plate_number_component__WEBPACK_IMPORTED_MODULE_45__["CertificatePlateNumberComponent"]],
           imports: [_angular_platform_browser__WEBPACK_IMPORTED_MODULE_0__["BrowserModule"], _angular_platform_browser_animations__WEBPACK_IMPORTED_MODULE_1__["BrowserAnimationsModule"], _app_routing_module__WEBPACK_IMPORTED_MODULE_8__["AppRoutingModule"], _shared_shared_module__WEBPACK_IMPORTED_MODULE_17__["SharedModule"], _header_header_module__WEBPACK_IMPORTED_MODULE_11__["HeaderModule"], _home_home_module__WEBPACK_IMPORTED_MODULE_12__["HomeModule"], _tenders_tenders_module__WEBPACK_IMPORTED_MODULE_13__["TendersModule"], _contracts_contracts_module__WEBPACK_IMPORTED_MODULE_14__["ContractsModule"], _effective_effective_module__WEBPACK_IMPORTED_MODULE_27__["EffectiveModule"], _catalog_catalog_module__WEBPACK_IMPORTED_MODULE_15__["CatalogModule"], _suppliers_suppliers_module__WEBPACK_IMPORTED_MODULE_16__["SuppliersModule"], _footer_footer_module__WEBPACK_IMPORTED_MODULE_10__["FooterModule"], _pages_pages_module__WEBPACK_IMPORTED_MODULE_18__["PagesModule"], _security_security_module__WEBPACK_IMPORTED_MODULE_19__["SecurityModule"], _angular_common_http__WEBPACK_IMPORTED_MODULE_20__["HttpClientModule"], _angular_forms__WEBPACK_IMPORTED_MODULE_3__["FormsModule"], _contracting_plan_contracting_plan_module__WEBPACK_IMPORTED_MODULE_21__["ContractingPlanModule"], _reference_prices_reference_prices_module__WEBPACK_IMPORTED_MODULE_22__["ReferencePricesModule"], _fortawesome_angular_fontawesome__WEBPACK_IMPORTED_MODULE_4__["FontAwesomeModule"], _pcp_admin_pcp_admin_module__WEBPACK_IMPORTED_MODULE_24__["PcpAdminModule"], _angular_forms__WEBPACK_IMPORTED_MODULE_3__["ReactiveFormsModule"], _shared_components_alert_alert_module__WEBPACK_IMPORTED_MODULE_36__["AlertModule"]],
           exports: [_admin_rates_rate_rate_component__WEBPACK_IMPORTED_MODULE_30__["RateComponent"], _admin_commom_nuit_nuit_component__WEBPACK_IMPORTED_MODULE_33__["NuitComponent"]]
         });
@@ -20611,7 +20881,7 @@
         _angular_core__WEBPACK_IMPORTED_MODULE_2__["ɵsetClassMetadata"](AppModule, [{
           type: _angular_core__WEBPACK_IMPORTED_MODULE_2__["NgModule"],
           args: [{
-            declarations: [_app_component__WEBPACK_IMPORTED_MODULE_9__["AppComponent"], _layouts_public_layout_public_layout_component__WEBPACK_IMPORTED_MODULE_25__["PublicLayoutComponent"], _layouts_admin_layout_admin_layout_component__WEBPACK_IMPORTED_MODULE_26__["AdminLayoutComponent"], _layouts_citizen_layout_citizen_layout_component__WEBPACK_IMPORTED_MODULE_28__["CitizenLayoutComponent"], _citizen_pages_citizen_services_page_citizen_services_page_component__WEBPACK_IMPORTED_MODULE_29__["CitizenServicesPageComponent"], _admin_rates_rate_rate_component__WEBPACK_IMPORTED_MODULE_30__["RateComponent"], _admin_payment_payment_payment_component__WEBPACK_IMPORTED_MODULE_35__["PaymentComponent"], _admin_registration_registration_registration_component__WEBPACK_IMPORTED_MODULE_31__["RegistrationComponent"], _admin_registration_registration_matricula_registration_matricula_component__WEBPACK_IMPORTED_MODULE_32__["RegistrationMatriculaComponent"], _admin_registration_registration_owner_registration_owner_component__WEBPACK_IMPORTED_MODULE_43__["RegistrationOwnerComponent"], _admin_commom_nuit_nuit_component__WEBPACK_IMPORTED_MODULE_33__["NuitComponent"], _citizen_pages_citizen_rates_citizen_rate_citizen_rate_component__WEBPACK_IMPORTED_MODULE_39__["CitizenRateComponent"], _citizen_pages_citizen_payment_citizen_payment_citizen_payment_component__WEBPACK_IMPORTED_MODULE_38__["CitizenPaymentComponent"], _citizen_pages_citizen_registration_citizen_registration_citizen_registration_component__WEBPACK_IMPORTED_MODULE_40__["CitizenRegistrationComponent"], _citizen_pages_citizen_registration_citizen_registration_matricula_citizen_registration_matricula_component__WEBPACK_IMPORTED_MODULE_41__["CitizenRegistrationMatriculaComponent"], _citizen_pages_citizen_registration_citizen_registration_owner_citizen_registration_owner_component__WEBPACK_IMPORTED_MODULE_42__["CitizenRegistrationOwnerComponent"], _shared_pipes_Filter_pipe__WEBPACK_IMPORTED_MODULE_34__["FilterPipe"]],
+            declarations: [_app_component__WEBPACK_IMPORTED_MODULE_9__["AppComponent"], _layouts_public_layout_public_layout_component__WEBPACK_IMPORTED_MODULE_25__["PublicLayoutComponent"], _layouts_admin_layout_admin_layout_component__WEBPACK_IMPORTED_MODULE_26__["AdminLayoutComponent"], _layouts_citizen_layout_citizen_layout_component__WEBPACK_IMPORTED_MODULE_28__["CitizenLayoutComponent"], _citizen_pages_citizen_services_page_citizen_services_page_component__WEBPACK_IMPORTED_MODULE_29__["CitizenServicesPageComponent"], _admin_rates_rate_rate_component__WEBPACK_IMPORTED_MODULE_30__["RateComponent"], _admin_payment_payment_payment_component__WEBPACK_IMPORTED_MODULE_35__["PaymentComponent"], _admin_registration_registration_registration_component__WEBPACK_IMPORTED_MODULE_31__["RegistrationComponent"], _admin_registration_registration_matricula_registration_matricula_component__WEBPACK_IMPORTED_MODULE_32__["RegistrationMatriculaComponent"], _admin_registration_registration_owner_registration_owner_component__WEBPACK_IMPORTED_MODULE_43__["RegistrationOwnerComponent"], _admin_commom_nuit_nuit_component__WEBPACK_IMPORTED_MODULE_33__["NuitComponent"], _citizen_pages_citizen_rates_citizen_rate_citizen_rate_component__WEBPACK_IMPORTED_MODULE_39__["CitizenRateComponent"], _citizen_pages_citizen_payment_citizen_payment_citizen_payment_component__WEBPACK_IMPORTED_MODULE_38__["CitizenPaymentComponent"], _citizen_pages_citizen_registration_citizen_registration_citizen_registration_component__WEBPACK_IMPORTED_MODULE_40__["CitizenRegistrationComponent"], _citizen_pages_citizen_registration_citizen_registration_matricula_citizen_registration_matricula_component__WEBPACK_IMPORTED_MODULE_41__["CitizenRegistrationMatriculaComponent"], _citizen_pages_citizen_registration_citizen_registration_owner_citizen_registration_owner_component__WEBPACK_IMPORTED_MODULE_42__["CitizenRegistrationOwnerComponent"], _shared_pipes_Filter_pipe__WEBPACK_IMPORTED_MODULE_34__["FilterPipe"], _report_payment_report_payment_report_component__WEBPACK_IMPORTED_MODULE_44__["PaymentReportComponent"], _report_certificate_plate_number_certificate_plate_number_component__WEBPACK_IMPORTED_MODULE_45__["CertificatePlateNumberComponent"]],
             exports: [_admin_rates_rate_rate_component__WEBPACK_IMPORTED_MODULE_30__["RateComponent"], _admin_commom_nuit_nuit_component__WEBPACK_IMPORTED_MODULE_33__["NuitComponent"]],
             imports: [_angular_platform_browser__WEBPACK_IMPORTED_MODULE_0__["BrowserModule"], _angular_platform_browser_animations__WEBPACK_IMPORTED_MODULE_1__["BrowserAnimationsModule"], _app_routing_module__WEBPACK_IMPORTED_MODULE_8__["AppRoutingModule"], _shared_shared_module__WEBPACK_IMPORTED_MODULE_17__["SharedModule"], _header_header_module__WEBPACK_IMPORTED_MODULE_11__["HeaderModule"], _home_home_module__WEBPACK_IMPORTED_MODULE_12__["HomeModule"], _tenders_tenders_module__WEBPACK_IMPORTED_MODULE_13__["TendersModule"], _contracts_contracts_module__WEBPACK_IMPORTED_MODULE_14__["ContractsModule"], _effective_effective_module__WEBPACK_IMPORTED_MODULE_27__["EffectiveModule"], _catalog_catalog_module__WEBPACK_IMPORTED_MODULE_15__["CatalogModule"], _suppliers_suppliers_module__WEBPACK_IMPORTED_MODULE_16__["SuppliersModule"], _footer_footer_module__WEBPACK_IMPORTED_MODULE_10__["FooterModule"], _pages_pages_module__WEBPACK_IMPORTED_MODULE_18__["PagesModule"], _security_security_module__WEBPACK_IMPORTED_MODULE_19__["SecurityModule"], _angular_common_http__WEBPACK_IMPORTED_MODULE_20__["HttpClientModule"], _angular_forms__WEBPACK_IMPORTED_MODULE_3__["FormsModule"], _contracting_plan_contracting_plan_module__WEBPACK_IMPORTED_MODULE_21__["ContractingPlanModule"], _reference_prices_reference_prices_module__WEBPACK_IMPORTED_MODULE_22__["ReferencePricesModule"], _fortawesome_angular_fontawesome__WEBPACK_IMPORTED_MODULE_4__["FontAwesomeModule"], _pcp_admin_pcp_admin_module__WEBPACK_IMPORTED_MODULE_24__["PcpAdminModule"], _angular_forms__WEBPACK_IMPORTED_MODULE_3__["ReactiveFormsModule"], _shared_components_alert_alert_module__WEBPACK_IMPORTED_MODULE_36__["AlertModule"]],
             providers: [_shared_components_toastr_toastr_component__WEBPACK_IMPORTED_MODULE_37__["ToastrComponent"], {
@@ -20666,15 +20936,15 @@
       /* harmony import */
 
 
-      var src_app_security_client_service__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(
-      /*! src/app/security/client.service */
-      "vovE");
+      var _angular_common_http__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(
+      /*! @angular/common/http */
+      "tk/3");
       /* harmony import */
 
 
-      var _angular_common_http__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(
-      /*! @angular/common/http */
-      "tk/3");
+      var src_app_security_client_service__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(
+      /*! src/app/security/client.service */
+      "vovE");
 
       var PaymentService = /*#__PURE__*/function () {
         function PaymentService(config, http) {
@@ -20682,16 +20952,12 @@
 
           this.config = config;
           this.http = http;
-          this.ResourceUrl = '/licensingws/payment';
+          this.ResourceUrl = '/licensingws/payments';
+          this.ResourceRate = '/licensingws/rate';
           this.url = this.config.url(this.ResourceUrl);
         }
 
         _createClass(PaymentService, [{
-          key: "getReference",
-          value: function getReference(serviceCode) {
-            return this.http.get(this.config.url("".concat(this.ResourceUrl, "/generate")));
-          }
-        }, {
           key: "paymentByMpesa",
           value: function paymentByMpesa(payment) {
             console.log(payment, "Pagando");
@@ -20704,13 +20970,49 @@
               responseType: 'arraybuffer'
             });
           }
+        }, {
+          key: "generateCertificate",
+          value: function generateCertificate(moztizRequestDTO) {
+            console.log(moztizRequestDTO); // Configura o cabeçalho Content-Type como application/json
+
+            var headers = new _angular_common_http__WEBPACK_IMPORTED_MODULE_1__["HttpHeaders"]({
+              'Content-Type': 'application/json'
+            }); // Envia o objeto moztizRequestDTO como JSON no corpo da requisição
+
+            return this.http.post("".concat(this.config.url(this.ResourceUrl), "/Find-by/numberPlate/"), moztizRequestDTO, {
+              headers: headers,
+              responseType: 'arraybuffer'
+            });
+          }
+        }, {
+          key: "getReference",
+          value: function getReference(serviceCode) {
+            return this.http.get(this.config.url("".concat(this.ResourceUrl, "/generate")));
+          }
+        }, {
+          key: "generateReport",
+          value: function generateReport(paymentModel) {
+            var apiUrl = this.config.url("".concat(this.ResourceUrl, "/payment-report"));
+            console.log("Dados a serem enviados:", paymentModel);
+            console.log("URL da API:", apiUrl); // Realiza a requisição POST com o corpo
+
+            return this.http.post(apiUrl, paymentModel, {
+              responseType: 'blob'
+            });
+          }
+        }, {
+          key: "findAllRates",
+          value: function findAllRates() {
+            var apiUrl = this.config.url("".concat(this.ResourceRate, "/find-all"));
+            return this.http.get(apiUrl);
+          }
         }]);
 
         return PaymentService;
       }();
 
       PaymentService.ɵfac = function PaymentService_Factory(t) {
-        return new (t || PaymentService)(_angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵinject"](src_app_security_client_service__WEBPACK_IMPORTED_MODULE_1__["ClientService"]), _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵinject"](_angular_common_http__WEBPACK_IMPORTED_MODULE_2__["HttpClient"]));
+        return new (t || PaymentService)(_angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵinject"](src_app_security_client_service__WEBPACK_IMPORTED_MODULE_2__["ClientService"]), _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵinject"](_angular_common_http__WEBPACK_IMPORTED_MODULE_1__["HttpClient"]));
       };
 
       PaymentService.ɵprov = _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵdefineInjectable"]({
@@ -20728,9 +21030,9 @@
           }]
         }], function () {
           return [{
-            type: src_app_security_client_service__WEBPACK_IMPORTED_MODULE_1__["ClientService"]
+            type: src_app_security_client_service__WEBPACK_IMPORTED_MODULE_2__["ClientService"]
           }, {
-            type: _angular_common_http__WEBPACK_IMPORTED_MODULE_2__["HttpClient"]
+            type: _angular_common_http__WEBPACK_IMPORTED_MODULE_1__["HttpClient"]
           }];
         }, null);
       })();
@@ -21675,6 +21977,745 @@
     },
 
     /***/
+    "cqRv":
+    /*!*******************************************************************!*\
+      !*** ./src/app/report/payment-report/payment-report.component.ts ***!
+      \*******************************************************************/
+
+    /*! exports provided: PaymentReportComponent */
+
+    /***/
+    function cqRv(module, __webpack_exports__, __webpack_require__) {
+      "use strict";
+
+      __webpack_require__.r(__webpack_exports__);
+      /* harmony export (binding) */
+
+
+      __webpack_require__.d(__webpack_exports__, "PaymentReportComponent", function () {
+        return PaymentReportComponent;
+      });
+      /* harmony import */
+
+
+      var _angular_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(
+      /*! @angular/core */
+      "fXoL");
+      /* harmony import */
+
+
+      var _angular_forms__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(
+      /*! @angular/forms */
+      "3Pt+");
+      /* harmony import */
+
+
+      var src_app_reportService_payment_report_service__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(
+      /*! src/app/reportService/payment-report.service */
+      "M4wM");
+      /* harmony import */
+
+
+      var _admin_payment_payment_service__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(
+      /*! ./../../admin/payment/payment.service */
+      "Zdxq");
+      /* harmony import */
+
+
+      var src_app_shared_services_utils_service__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(
+      /*! src/app/shared/services/utils.service */
+      "kh7C");
+      /* harmony import */
+
+
+      var src_app_admin_rates_rates_service__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(
+      /*! src/app/admin/rates/rates.service */
+      "K620");
+      /* harmony import */
+
+
+      var src_app_security_auth_service__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(
+      /*! src/app/security/auth.service */
+      "JZt4");
+      /* harmony import */
+
+
+      var _angular_common__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(
+      /*! @angular/common */
+      "ofXK");
+      /* harmony import */
+
+
+      var _angular_router__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(
+      /*! @angular/router */
+      "tyNb");
+      /* harmony import */
+
+
+      var _shared_components_alert_alert_component__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(
+      /*! ../../shared/components/alert/alert.component */
+      "FYjP");
+
+      function PaymentReportComponent_option_18_Template(rf, ctx) {
+        if (rf & 1) {
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](0, "option", 29);
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](1);
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+        }
+
+        if (rf & 2) {
+          var provincia_r10 = ctx.$implicit;
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵproperty"]("value", provincia_r10.id);
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵadvance"](1);
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtextInterpolate2"](" ", provincia_r10.code, " - ", provincia_r10.description, " ");
+        }
+      }
+
+      function PaymentReportComponent_span_19_Template(rf, ctx) {
+        if (rf & 1) {
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](0, "span", 30);
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](1, " Selecione a Prov\xEDncia! ");
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+        }
+      }
+
+      function PaymentReportComponent_option_24_Template(rf, ctx) {
+        if (rf & 1) {
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](0, "option", 29);
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](1);
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+        }
+
+        if (rf & 2) {
+          var service_r11 = ctx.$implicit;
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵproperty"]("value", service_r11.code);
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵadvance"](1);
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtextInterpolate2"](" ", service_r11.code, " - ", service_r11.description, " ");
+        }
+      }
+
+      function PaymentReportComponent_span_25_Template(rf, ctx) {
+        if (rf & 1) {
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](0, "span", 30);
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](1, " Selecione um tipo de servi\xE7o v\xE1lido! ");
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+        }
+      }
+
+      function PaymentReportComponent_option_30_Template(rf, ctx) {
+        if (rf & 1) {
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](0, "option", 29);
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](1);
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+        }
+
+        if (rf & 2) {
+          var state_r12 = ctx.$implicit;
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵproperty"]("value", state_r12.description);
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵadvance"](1);
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtextInterpolate1"](" ", state_r12.description, " ");
+        }
+      }
+
+      function PaymentReportComponent_span_31_Template(rf, ctx) {
+        if (rf & 1) {
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](0, "span", 30);
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](1, " Selecione um estado de pagamento! ");
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+        }
+      }
+
+      function PaymentReportComponent_span_37_Template(rf, ctx) {
+        if (rf & 1) {
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](0, "span", 30);
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](1, " Selecione uma data de in\xEDcio v\xE1lida! ");
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+        }
+      }
+
+      function PaymentReportComponent_span_42_Template(rf, ctx) {
+        if (rf & 1) {
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](0, "span", 30);
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](1, " Selecione uma data de fim v\xE1lida! ");
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+        }
+      }
+
+      function PaymentReportComponent_span_56_Template(rf, ctx) {
+        if (rf & 1) {
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](0, "span", 30);
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](1, " Selecione um m\xE9todo de download! ");
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+        }
+      }
+
+      function PaymentReportComponent_button_65_Template(rf, ctx) {
+        if (rf & 1) {
+          var _r14 = _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵgetCurrentView"]();
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](0, "button", 31);
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵlistener"]("click", function PaymentReportComponent_button_65_Template_button_click_0_listener() {
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵrestoreView"](_r14);
+
+            var ctx_r13 = _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵnextContext"]();
+
+            return ctx_r13.downloadReport();
+          });
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](1, "Baixar Relat\xF3rio");
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+        }
+      }
+
+      var PaymentReportComponent = /*#__PURE__*/function () {
+        function PaymentReportComponent(dataService, formBuilder, changes, paymentService, util, rateService, authservice) {
+          _classCallCheck(this, PaymentReportComponent);
+
+          this.dataService = dataService;
+          this.formBuilder = formBuilder;
+          this.changes = changes;
+          this.paymentService = paymentService;
+          this.util = util;
+          this.rateService = rateService;
+          this.authservice = authservice;
+          this.selectedDownloadMethod = 'pdf'; // PDF como padrão
+
+          this.isFormValid = false;
+          this.provincias = [];
+          this.tiposServico = [];
+          this.estadosPagamento = [];
+          this.Rates = [];
+          this.reportUrl = null; // URL do relatório
+        }
+
+        _createClass(PaymentReportComponent, [{
+          key: "ngOnInit",
+          value: function ngOnInit() {
+            var _this65 = this;
+
+            // console.log('ngOnInit chamado');
+            //this.getRates();
+            this.form = this.formBuilder.group({
+              province: ['', _angular_forms__WEBPACK_IMPORTED_MODULE_1__["Validators"].required],
+              //tipoServico: ['', Validators.required],
+              code: ['', _angular_forms__WEBPACK_IMPORTED_MODULE_1__["Validators"].required],
+              status: ['', _angular_forms__WEBPACK_IMPORTED_MODULE_1__["Validators"].required],
+              startDate: ['', _angular_forms__WEBPACK_IMPORTED_MODULE_1__["Validators"].required],
+              endDate: ['', _angular_forms__WEBPACK_IMPORTED_MODULE_1__["Validators"].required],
+              selectedDownloadMethod: ['', _angular_forms__WEBPACK_IMPORTED_MODULE_1__["Validators"].required]
+            });
+            this.form.valueChanges.subscribe(function () {
+              _this65.validateForm(); // Chame a validação sempre que o valor do formulário mudar
+
+            });
+            this.loadProvincas();
+            this.loadTiposServico();
+            this.loadEstadosPagamento();
+          }
+        }, {
+          key: "loadProvincas",
+          value: function loadProvincas() {
+            var _this66 = this;
+
+            this.dataService.getProvincas().subscribe(function (data) {
+              var _a;
+
+              console.log('Províncias:', data);
+              _this66.provincias = data;
+
+              if (_this66.provincias.length > 0) {
+                (_a = _this66.form.get('province')) === null || _a === void 0 ? void 0 : _a.setValue(_this66.provincias[0].id);
+              }
+
+              _this66.changes.detectChanges();
+            });
+          }
+        }, {
+          key: "loadTiposServico",
+          value: function loadTiposServico() {
+            var _this67 = this;
+
+            var _a;
+
+            this.rateService.getRateServices((_a = this.authservice.getPrincipal()) === null || _a === void 0 ? void 0 : _a.organicCode).subscribe(function (data) {
+              var _a;
+
+              _this67.tiposServico = data;
+
+              if (_this67.tiposServico.length > 0) {
+                (_a = _this67.form.get('tipoServico')) === null || _a === void 0 ? void 0 : _a.setValue(_this67.tiposServico[0].id);
+              }
+
+              _this67.changes.detectChanges();
+            });
+          }
+        }, {
+          key: "loadEstadosPagamento",
+          value: function loadEstadosPagamento() {
+            var _this68 = this;
+
+            this.dataService.getEstadosPagamento().subscribe(function (data) {
+              var _a;
+
+              console.log('Estados de Pagamento:', data);
+              _this68.estadosPagamento = data;
+
+              if (_this68.estadosPagamento.length > 0) {
+                (_a = _this68.form.get('state')) === null || _a === void 0 ? void 0 : _a.setValue(_this68.estadosPagamento[0].id);
+              }
+
+              _this68.changes.detectChanges();
+            });
+          }
+        }, {
+          key: "validateForm",
+          value: function validateForm() {
+            this.isFormValid = this.form.valid && this.selectedDownloadMethod !== null; // Adiciona a validação do método de download
+          }
+        }, {
+          key: "onSubmit",
+          value: function onSubmit() {
+            console.log("teste");
+
+            if (this.isFormValid) {
+              var valoresSelecionados = this.form.value;
+              console.log('Valores selecionados:', valoresSelecionados);
+              this.generateReport();
+            }
+          }
+        }, {
+          key: "clearFilters",
+          value: function clearFilters() {
+            this.form.reset(); // Limpa o formulário
+
+            this.selectedDownloadMethod = 'pdf'; // Reinicia o método de download para o padrão
+
+            this.validateForm(); // Valida após limpar
+
+            this.reportUrl = null; // Limpa a URL do relatório
+          }
+        }, {
+          key: "generateReport",
+          value: function generateReport() {
+            var _this69 = this;
+
+            if (this.isFormValid) {
+              var reportData = this.form.value; //reportData.reportType = this.selectedDownloadMethod; // Adiciona o tipo de relatório ao modelo
+
+              console.log(this.selectedDownloadMethod);
+              this.paymentService.generateReport(reportData).subscribe(function (response) {
+                if (response.size == 0) {
+                  _this69.util.showError('Erro ao gerar o relatório Verifique os parametros introduzidos:');
+                }
+
+                console.log(response);
+                var url = window.URL.createObjectURL(response);
+
+                _this69.renderInIframe(url); // Renderiza o PDF em um iframe (opcional)
+
+
+                _this69.reportUrl = url; // Armazena a URL do relatório
+                // Inicia o download do arquivo
+
+                var link = document.createElement('a');
+                link.href = url;
+                link.download = "relatorio.".concat(_this69.selectedDownloadMethod); // Define a extensão correta
+
+                link.click(); // Simula o clique para iniciar o download
+              }, function (error) {
+                console.error('Erro ao gerar o relatório:', error);
+
+                _this69.util.giveFeedack('Erro ao gerar o relatório:');
+              });
+            } else {
+              console.error('O formulário não é válido.');
+            }
+          }
+        }, {
+          key: "getRates",
+          value: function getRates() {
+            this.paymentService.findAllRates().subscribe(function (response) {
+              var url = window.URL.createObjectURL(response);
+              console.log(response, "Rates"); // this.Rates=response;
+            }, function (error) {
+              console.error('Erro ao gerar o relatório:', error);
+            });
+          }
+        }, {
+          key: "renderInIframe",
+          value: function renderInIframe(url) {
+            var iframe = document.createElement('iframe');
+            iframe.style.display = 'none'; // Ocultar o iframe
+
+            iframe.src = url;
+            document.body.appendChild(iframe);
+          }
+        }, {
+          key: "downloadReport",
+          value: function downloadReport() {
+            if (this.reportUrl) {
+              var link = document.createElement('a');
+              link.href = this.reportUrl;
+              link.download = "relatorio.".concat(this.selectedDownloadMethod); // Baixar com a extensão correta
+
+              link.click();
+            } else {
+              console.error('Nenhum relatório gerado para download.');
+            }
+          }
+        }]);
+
+        return PaymentReportComponent;
+      }();
+
+      PaymentReportComponent.ɵfac = function PaymentReportComponent_Factory(t) {
+        return new (t || PaymentReportComponent)(_angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵdirectiveInject"](src_app_reportService_payment_report_service__WEBPACK_IMPORTED_MODULE_2__["PaymentReportService"]), _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵdirectiveInject"](_angular_forms__WEBPACK_IMPORTED_MODULE_1__["FormBuilder"]), _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵdirectiveInject"](_angular_core__WEBPACK_IMPORTED_MODULE_0__["ChangeDetectorRef"]), _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵdirectiveInject"](_admin_payment_payment_service__WEBPACK_IMPORTED_MODULE_3__["PaymentService"]), _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵdirectiveInject"](src_app_shared_services_utils_service__WEBPACK_IMPORTED_MODULE_4__["UtilsService"]), _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵdirectiveInject"](src_app_admin_rates_rates_service__WEBPACK_IMPORTED_MODULE_5__["RateService"]), _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵdirectiveInject"](src_app_security_auth_service__WEBPACK_IMPORTED_MODULE_6__["AuthService"]));
+      };
+
+      PaymentReportComponent.ɵcmp = _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵdefineComponent"]({
+        type: PaymentReportComponent,
+        selectors: [["app-payment-report"]],
+        decls: 67,
+        vars: 12,
+        consts: [[1, "main-content"], [1, "row", "mb-4"], [1, "col-md-12", "text-center"], [1, "font-weight-bold"], [3, "formGroup", "ngSubmit"], [1, "table-responsive"], [1, "table", "table-bordered"], ["colspan", "4", 1, "text-center", "table-header"], ["name", "province", "formControlName", "province", "placeholder", "Selecione", 1, "form-control"], [3, "value", 4, "ngFor", "ngForOf"], ["class", "help-block text-danger", 4, "ngIf"], ["name", "code", "formControlName", "code", "placeholder", "Selecione", 1, "form-control"], ["name", "status", "formControlName", "status", "placeholder", "Selecione", 1, "form-control"], ["type", "date", "name", "startDate", "formControlName", "startDate", 1, "form-control"], ["type", "date", "name", "endDate", "formControlName", "endDate", 1, "form-control"], ["colspan", "2"], [1, "form-group"], ["id", "radio"], [1, "radio-option"], ["type", "radio", "name", "selectedDownloadMethod", "value", "pdf", "formControlName", "selectedDownloadMethod", "required", ""], ["src", "assets/images/pdf-icon.png", "alt", "PDF", "width", "24", "height", "24", 2, "margin-left", "5px"], ["type", "radio", "name", "selectedDownloadMethod", "value", "xls", "formControlName", "selectedDownloadMethod", "required", ""], ["src", "assets/images/xls-icon.png", "alt", "XLS", "width", "24", "height", "24", 2, "margin-left", "5px"], [1, "row", "mt-2"], [1, "col-md-4", "d-flex", "gap-2"], ["type", "button", "routerLink", "/admin", 1, "btn", "btn-info", "btn-sm", "text-white", "btn-fixed-size", "mx-1"], ["type", "button", 1, "btn", "btn-secondary", "btn-sm", "static-button", "btn-fixed-size", 3, "click"], ["type", "submit", 1, "btn", "btn-primary", "btn-sm", "static-button", "btn-fixed-size", 3, "disabled"], ["type", "button", "class", "btn btn-warning btn-sm text-white btn-fixed-size", 3, "click", 4, "ngIf"], [3, "value"], [1, "help-block", "text-danger"], ["type", "button", 1, "btn", "btn-warning", "btn-sm", "text-white", "btn-fixed-size", 3, "click"]],
+        template: function PaymentReportComponent_Template(rf, ctx) {
+          if (rf & 1) {
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](0, "div", 0);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](1, "div", 1);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](2, "div", 2);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](3, "h2", 3);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](4, "Relat\xF3rio de Pagamentos");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](5, "form", 4);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵlistener"]("ngSubmit", function PaymentReportComponent_Template_form_ngSubmit_5_listener() {
+              return ctx.onSubmit();
+            });
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](6, "div", 5);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](7, "table", 6);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](8, "thead");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](9, "tr");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](10, "th", 7);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](11, "Filtros de Pesquisa");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](12, "tbody");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](13, "tr");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](14, "td");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](15, "label");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](16, "Seleciona Prov\xEDncia ");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](17, "select", 8);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtemplate"](18, PaymentReportComponent_option_18_Template, 2, 3, "option", 9);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtemplate"](19, PaymentReportComponent_span_19_Template, 2, 0, "span", 10);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](20, "td");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](21, "label");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](22, "Seleciona o tipo de servi\xE7o");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](23, "select", 11);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtemplate"](24, PaymentReportComponent_option_24_Template, 2, 3, "option", 9);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtemplate"](25, PaymentReportComponent_span_25_Template, 2, 0, "span", 10);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](26, "td");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](27, "label");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](28, "Estado de Pagamento ");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](29, "select", 12);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtemplate"](30, PaymentReportComponent_option_30_Template, 2, 2, "option", 9);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtemplate"](31, PaymentReportComponent_span_31_Template, 2, 0, "span", 10);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](32, "tr");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](33, "td");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](34, "label");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](35, "Data de In\xEDcio");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelement"](36, "input", 13);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtemplate"](37, PaymentReportComponent_span_37_Template, 2, 0, "span", 10);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](38, "td");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](39, "label");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](40, "Data de Fim");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelement"](41, "input", 14);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtemplate"](42, PaymentReportComponent_span_42_Template, 2, 0, "span", 10);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelement"](43, "td", 15);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](44, "div", 16);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](45, "label");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](46, "Selecione o Formato a Baixar:");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](47, "div", 17);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](48, "label", 18);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelement"](49, "input", 19);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelement"](50, "img", 20);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](51, " PDF ");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](52, "label", 18);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelement"](53, "input", 21);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelement"](54, "img", 22);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](55, " XLS ");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtemplate"](56, PaymentReportComponent_span_56_Template, 2, 0, "span", 10);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](57, "div", 23);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](58, "div", 24);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](59, "button", 25);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](60, "Voltar");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](61, "button", 26);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵlistener"]("click", function PaymentReportComponent_Template_button_click_61_listener() {
+              return ctx.clearFilters();
+            });
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](62, "Limpar Filtros");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](63, "button", 27);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](64, " Gerar Relat\xF3rio ");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtemplate"](65, PaymentReportComponent_button_65_Template, 2, 0, "button", 28);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelement"](66, "alert");
+          }
+
+          if (rf & 2) {
+            var tmp_2_0 = null;
+            var tmp_4_0 = null;
+            var tmp_6_0 = null;
+            var tmp_7_0 = null;
+            var tmp_8_0 = null;
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵadvance"](5);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵproperty"]("formGroup", ctx.form);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵadvance"](13);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵproperty"]("ngForOf", ctx.provincias);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵadvance"](1);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵproperty"]("ngIf", !((tmp_2_0 = ctx.form.get("province")) == null ? null : tmp_2_0.valid) && ((tmp_2_0 = ctx.form.get("province")) == null ? null : tmp_2_0.touched));
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵadvance"](5);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵproperty"]("ngForOf", ctx.tiposServico);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵadvance"](1);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵproperty"]("ngIf", !((tmp_4_0 = ctx.form.get("code")) == null ? null : tmp_4_0.valid) && ((tmp_4_0 = ctx.form.get("code")) == null ? null : tmp_4_0.touched));
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵadvance"](5);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵproperty"]("ngForOf", ctx.estadosPagamento);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵadvance"](1);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵproperty"]("ngIf", !((tmp_6_0 = ctx.form.get("status")) == null ? null : tmp_6_0.valid) && ((tmp_6_0 = ctx.form.get("status")) == null ? null : tmp_6_0.touched));
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵadvance"](6);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵproperty"]("ngIf", !((tmp_7_0 = ctx.form.get("startDate")) == null ? null : tmp_7_0.valid) && ((tmp_7_0 = ctx.form.get("startDate")) == null ? null : tmp_7_0.touched));
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵadvance"](5);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵproperty"]("ngIf", !((tmp_8_0 = ctx.form.get("endDate")) == null ? null : tmp_8_0.valid) && ((tmp_8_0 = ctx.form.get("endDate")) == null ? null : tmp_8_0.touched));
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵadvance"](14);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵproperty"]("ngIf", !ctx.selectedDownloadMethod);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵadvance"](7);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵproperty"]("disabled", !ctx.isFormValid || !ctx.selectedDownloadMethod);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵadvance"](2);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵproperty"]("ngIf", ctx.reportUrl);
+          }
+        },
+        directives: [_angular_forms__WEBPACK_IMPORTED_MODULE_1__["ɵangular_packages_forms_forms_y"], _angular_forms__WEBPACK_IMPORTED_MODULE_1__["NgControlStatusGroup"], _angular_forms__WEBPACK_IMPORTED_MODULE_1__["FormGroupDirective"], _angular_forms__WEBPACK_IMPORTED_MODULE_1__["SelectControlValueAccessor"], _angular_forms__WEBPACK_IMPORTED_MODULE_1__["NgControlStatus"], _angular_forms__WEBPACK_IMPORTED_MODULE_1__["FormControlName"], _angular_common__WEBPACK_IMPORTED_MODULE_7__["NgForOf"], _angular_common__WEBPACK_IMPORTED_MODULE_7__["NgIf"], _angular_forms__WEBPACK_IMPORTED_MODULE_1__["DefaultValueAccessor"], _angular_forms__WEBPACK_IMPORTED_MODULE_1__["RadioControlValueAccessor"], _angular_forms__WEBPACK_IMPORTED_MODULE_1__["RequiredValidator"], _angular_router__WEBPACK_IMPORTED_MODULE_8__["RouterLink"], _shared_components_alert_alert_component__WEBPACK_IMPORTED_MODULE_9__["AlertComponent"], _angular_forms__WEBPACK_IMPORTED_MODULE_1__["NgSelectOption"], _angular_forms__WEBPACK_IMPORTED_MODULE_1__["ɵangular_packages_forms_forms_x"]],
+        styles: [".table-header[_ngcontent-%COMP%] {\r\n  background-color: green;\r\n  color: white;\r\n}\r\n\r\n.row[_ngcontent-%COMP%] {\r\n  margin-top: 10px; \r\n}\r\n\r\n.btn[_ngcontent-%COMP%] {\r\n  margin-right: 0.5rem; \r\n  width: 150px;\r\n  width: 150px;\r\n}\r\n\r\n.radio-option[_ngcontent-%COMP%] {\r\n  margin-bottom: 10px; \r\n  display: block; \r\n}\r\n\r\n.btn-fixed-size[_ngcontent-%COMP%] {\r\n  padding: 5px 10px;   \r\n  font-size: 0.875rem; \r\n  white-space: nowrap; \r\n  min-width: 130px;    \r\n}\r\n\r\n.btn-fixed-size[_ngcontent-%COMP%]:active, .btn-fixed-size[_ngcontent-%COMP%]:focus {\r\n  transform: none;     \r\n}\r\n\r\n.radio-option[_ngcontent-%COMP%]   input[type=\"radio\"][_ngcontent-%COMP%] {\r\n  \r\n  transform: scale(0.3);\r\n  \r\n  margin-right: 1px;\r\n  margin-left: 1px;\r\n}\r\n\r\n.radio-option[_ngcontent-%COMP%]   input[type=\"radio\"][_ngcontent-%COMP%] {\r\n  transform: none;\r\n  width: auto;\r\n  height: auto;\r\n}\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbInNyYy9hcHAvcmVwb3J0L3BheW1lbnQtcmVwb3J0L3BheW1lbnQtcmVwb3J0LmNvbXBvbmVudC5jc3MiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUE7RUFDRSx1QkFBdUI7RUFDdkIsWUFBWTtBQUNkOztBQUVBO0VBQ0UsZ0JBQWdCLEVBQUUsc0NBQXNDO0FBQzFEOztBQUVBO0VBQ0Usb0JBQW9CLEVBQUUseUNBQXlDO0VBQy9ELFlBQVk7RUFDWixZQUFZO0FBQ2Q7O0FBRUE7RUFDRSxtQkFBbUIsRUFBRSx3Q0FBd0M7RUFDN0QsY0FBYyxFQUFFLG9EQUFvRDtBQUN0RTs7QUFHQTtFQUNFLGlCQUFpQixJQUFJLDhCQUE4QjtFQUNuRCxtQkFBbUIsRUFBRSx1Q0FBdUM7RUFDNUQsbUJBQW1CLEVBQUUscURBQXFEO0VBQzFFLGdCQUFnQixLQUFLLDREQUE0RDtBQUNuRjs7QUFFQTs7RUFFRSxlQUFlLE1BQU0sbURBQW1EO0FBQzFFOztBQUVBO0VBQ0UsNENBQTRDO0VBQzVDLHFCQUFxQjtFQUNyQix5REFBeUQ7RUFDekQsaUJBQWlCO0VBQ2pCLGdCQUFnQjtBQUNsQjs7QUFDQTtFQUNFLGVBQWU7RUFDZixXQUFXO0VBQ1gsWUFBWTtBQUNkIiwiZmlsZSI6InNyYy9hcHAvcmVwb3J0L3BheW1lbnQtcmVwb3J0L3BheW1lbnQtcmVwb3J0LmNvbXBvbmVudC5jc3MiLCJzb3VyY2VzQ29udGVudCI6WyIudGFibGUtaGVhZGVyIHtcclxuICBiYWNrZ3JvdW5kLWNvbG9yOiBncmVlbjtcclxuICBjb2xvcjogd2hpdGU7XHJcbn1cclxuXHJcbi5yb3cge1xyXG4gIG1hcmdpbi10b3A6IDEwcHg7IC8qIEFqdXN0YSBhIG1hcmdlbSBzdXBlcmlvciBkYSBsaW5oYSAqL1xyXG59XHJcblxyXG4uYnRuIHtcclxuICBtYXJnaW4tcmlnaHQ6IDAuNXJlbTsgLyogQWRpY2lvbmEgbWFyZ2VtIMOgIGRpcmVpdGEgZG9zIGJvdMO1ZXMgKi9cclxuICB3aWR0aDogMTUwcHg7XHJcbiAgd2lkdGg6IDE1MHB4O1xyXG59XHJcblxyXG4ucmFkaW8tb3B0aW9uIHtcclxuICBtYXJnaW4tYm90dG9tOiAxMHB4OyAvKiBBanVzdGUgYSBtYXJnZW0gY29uZm9ybWUgbmVjZXNzw6FyaW8gKi9cclxuICBkaXNwbGF5OiBibG9jazsgLyogR2FyYW50ZSBxdWUgY2FkYSBvcMOnw6NvIGVzdGVqYSBlbSB1bWEgbm92YSBsaW5oYSAqL1xyXG59XHJcblxyXG5cclxuLmJ0bi1maXhlZC1zaXplIHtcclxuICBwYWRkaW5nOiA1cHggMTBweDsgICAvKiBNYW50w6ltIHVtIHBhZGRpbmcgcGVxdWVubyAqL1xyXG4gIGZvbnQtc2l6ZTogMC44NzVyZW07IC8qIE1hbnTDqW0gdW0gdGFtYW5obyBkZSBmb250ZSBwZXF1ZW5vICovXHJcbiAgd2hpdGUtc3BhY2U6IG5vd3JhcDsgLyogR2FyYW50ZSBxdWUgbyB0ZXh0byBuw6NvIHF1ZWJyZSBwYXJhIG5vdmFzIGxpbmhhcyAqL1xyXG4gIG1pbi13aWR0aDogMTMwcHg7ICAgIC8qIERlZmluZSB1bWEgbGFyZ3VyYSBtw61uaW1hIHBhcmEgb3MgYm90w7Vlcywgc2UgbmVjZXNzw6FyaW8gKi9cclxufVxyXG5cclxuLmJ0bi1maXhlZC1zaXplOmFjdGl2ZSxcclxuLmJ0bi1maXhlZC1zaXplOmZvY3VzIHtcclxuICB0cmFuc2Zvcm06IG5vbmU7ICAgICAvKiBJbXBlZGUgcXVlIGVmZWl0b3MgZGUgY2xpcXVlIGFsdGVyZW0gbyB0YW1hbmhvICovXHJcbn1cclxuXHJcbi5yYWRpby1vcHRpb24gaW5wdXRbdHlwZT1cInJhZGlvXCJdIHtcclxuICAvKiBSZWR1emluZG8gbyB0YW1hbmhvIGRvcyBib3TDtWVzIGRlIHLDoWRpbyAqL1xyXG4gIHRyYW5zZm9ybTogc2NhbGUoMC4zKTtcclxuICAvKiBBanVzdGFuZG8gbyBlc3Bhw6dhbWVudG8gYW8gcmVkb3IgZG9zIGJvdMO1ZXMgZGUgcsOhZGlvICovXHJcbiAgbWFyZ2luLXJpZ2h0OiAxcHg7XHJcbiAgbWFyZ2luLWxlZnQ6IDFweDtcclxufVxyXG4ucmFkaW8tb3B0aW9uIGlucHV0W3R5cGU9XCJyYWRpb1wiXSB7XHJcbiAgdHJhbnNmb3JtOiBub25lO1xyXG4gIHdpZHRoOiBhdXRvO1xyXG4gIGhlaWdodDogYXV0bztcclxufVxyXG5cclxuIl19 */"]
+      });
+      /*@__PURE__*/
+
+      (function () {
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵsetClassMetadata"](PaymentReportComponent, [{
+          type: _angular_core__WEBPACK_IMPORTED_MODULE_0__["Component"],
+          args: [{
+            selector: 'app-payment-report',
+            templateUrl: './payment-report.component.html',
+            styleUrls: ['./payment-report.component.css']
+          }]
+        }], function () {
+          return [{
+            type: src_app_reportService_payment_report_service__WEBPACK_IMPORTED_MODULE_2__["PaymentReportService"]
+          }, {
+            type: _angular_forms__WEBPACK_IMPORTED_MODULE_1__["FormBuilder"]
+          }, {
+            type: _angular_core__WEBPACK_IMPORTED_MODULE_0__["ChangeDetectorRef"]
+          }, {
+            type: _admin_payment_payment_service__WEBPACK_IMPORTED_MODULE_3__["PaymentService"]
+          }, {
+            type: src_app_shared_services_utils_service__WEBPACK_IMPORTED_MODULE_4__["UtilsService"]
+          }, {
+            type: src_app_admin_rates_rates_service__WEBPACK_IMPORTED_MODULE_5__["RateService"]
+          }, {
+            type: src_app_security_auth_service__WEBPACK_IMPORTED_MODULE_6__["AuthService"]
+          }];
+        }, null);
+      })();
+      /***/
+
+    },
+
+    /***/
     "ct+p":
     /*!*************************************!*\
       !*** ./src/app/home/home.module.ts ***!
@@ -22222,13 +23263,13 @@
         }, {
           key: "getNuitDetails",
           value: function getNuitDetails() {
-            var _this65 = this;
+            var _this70 = this;
 
             var nuit = this.signupForm.get('username').value;
 
             if (nuit.length == 9) {
               this.nuitService.getCitizenNuitDetails(nuit).subscribe(function (response) {
-                _this65.nuitDetails = response; // this.signupForm.controls.name.setValue(this.nuitDetails?.taxpayer?.firstName);
+                _this70.nuitDetails = response; // this.signupForm.controls.name.setValue(this.nuitDetails?.taxpayer?.firstName);
                 // Number(nuit.substring(0,1))>=4? this.signupForm.controls.entityType.setValue('COLECTIVO'):
                 // this.signupForm.controls.entityType.setValue('SINGULAR');
               });
@@ -22242,7 +23283,7 @@
         }, {
           key: "signup",
           value: function signup() {
-            var _this66 = this;
+            var _this71 = this;
 
             this.signupRequestPayload.username = this.signupForm.get('username').value;
             this.signupRequestPayload.phone = this.signupForm.get('phone').value;
@@ -22259,15 +23300,17 @@
 
             this.authService.citizenSignup(this.signupRequestPayload).subscribe({
               next: function next(data) {
-                _this66.utils.giveFeedack('Conta criada com sucesso. A conta ficará activa após a validacão.');
+                _this71.utils.giveFeedack('Conta criada com sucesso. A conta ficará activa após a validacão.');
 
-                _this66.signupForm.reset();
+                _this71.signupForm.reset();
 
-                _this66.signupRequestPayload = {};
+                _this71.signupRequestPayload = {};
               },
               error: function error(_error12) {
                 // console.log(error.error['prettyMessage']);
-                _this66.utils.showError(_error12.error['prettyMessage']);
+                _this71.utils.showError(_error12.error['prettyMessage']);
+
+                _this71.utils.showError(_error12.error);
               }
             });
           }
@@ -22723,13 +23766,13 @@
         _createClass(NavBarComponent, [{
           key: "ngOnInit",
           value: function ngOnInit() {
-            var _this67 = this;
+            var _this72 = this;
 
             this.authService.isAuthenticated.subscribe(function (response) {
-              _this67.isLoggedIn = response;
+              _this72.isLoggedIn = response;
 
-              if (_this67.isLoggedIn) {
-                _this67.principal = _this67.authService.getPrincipal();
+              if (_this72.isLoggedIn) {
+                _this72.principal = _this72.authService.getPrincipal();
               }
             }); // this.isInternalUser = this.authService.isAdmin() || this.authService.isInternalUser();
 
@@ -23062,13 +24105,13 @@
         _createClass(AdminSignUpComponent, [{
           key: "ngOnInit",
           value: function ngOnInit() {
-            var _this68 = this;
+            var _this73 = this;
 
             this.initForm();
             this.citizenService.getINATRODelegations().subscribe(function (delegations) {
-              _this68.delegationsList = delegations;
+              _this73.delegationsList = delegations;
             }, function (error) {
-              _this68.utils.showError('Erro ao buscar unidades');
+              _this73.utils.showError('Erro ao buscar unidades');
             });
             /*this.citizenService.getProfiles().subscribe(
               (profiles) => {
@@ -23125,7 +24168,7 @@
         }, {
           key: "signup",
           value: function signup() {
-            var _this69 = this;
+            var _this74 = this;
 
             this.signupRequestPayload.username = this.signupForm.get('username').value;
             this.signupRequestPayload.phone = this.signupForm.get('phone').value;
@@ -23136,15 +24179,20 @@
             console.log(this.signupRequestPayload);
             this.authService.adminSignup(this.signupRequestPayload).subscribe({
               next: function next(data) {
-                _this69.utils.giveFeedack('Conta criada com sucesso. A conta ficará activa após a validacão.');
+                _this74.utils.giveFeedack('Conta criada com sucesso. A conta ficará activa após a validacão.');
 
-                _this69.signupForm.reset();
+                _this74.signupForm.reset();
 
-                _this69.signupRequestPayload = {};
+                _this74.signupRequestPayload = {};
               },
               error: function error(_error13) {
-                //console.log(error.error['prettyMessage']);
-                _this69.utils.showError(_error13.error['prettyMessage']);
+                var rawMessage = _error13.error['rawMessage']; // Extrai a última parte da mensagem após os últimos dois pontos
+
+                var lastPart = rawMessage.split(':').pop().trim();
+
+                _this74.utils.showError(_error13.error['prettyMessage']);
+
+                _this74.utils.showError(lastPart);
               }
             });
           }
@@ -23156,7 +24204,7 @@
         }, {
           key: "getNuitDetails",
           value: function getNuitDetails() {
-            var _this70 = this;
+            var _this75 = this;
 
             var nuit = this.signupForm.get('username').value;
 
@@ -23164,9 +24212,9 @@
               this.nuitService.getCitizenNuitDetails(nuit).subscribe(function (response) {
                 var _a, _b;
 
-                _this70.nuitDetails = response;
+                _this75.nuitDetails = response;
 
-                _this70.signupForm.controls.name.setValue((_b = (_a = _this70.nuitDetails) === null || _a === void 0 ? void 0 : _a.taxpayer) === null || _b === void 0 ? void 0 : _b.firstName); // Number(nuit.substring(0,1))>=4? this.signupForm.controls.entityType.setValue('COLECTIVO'):
+                _this75.signupForm.controls.name.setValue((_b = (_a = _this75.nuitDetails) === null || _a === void 0 ? void 0 : _a.taxpayer) === null || _b === void 0 ? void 0 : _b.firstName); // Number(nuit.substring(0,1))>=4? this.signupForm.controls.entityType.setValue('COLECTIVO'):
                 // this.signupForm.controls.entityType.setValue('SINGULAR');
 
               });
@@ -23707,7 +24755,7 @@
         }, {
           key: "getNuitDetails",
           value: function getNuitDetails() {
-            var _this71 = this;
+            var _this76 = this;
 
             var nuit = this.form.get('nuit').value;
 
@@ -23715,11 +24763,11 @@
               this.nuitService.getNuitDetails(nuit).subscribe(function (response) {
                 var _a, _b;
 
-                _this71.nuitDetails = response;
+                _this76.nuitDetails = response;
 
-                _this71.form.controls.name.setValue((_b = (_a = _this71.nuitDetails) === null || _a === void 0 ? void 0 : _a.taxpayer) === null || _b === void 0 ? void 0 : _b.firstName);
+                _this76.form.controls.name.setValue((_b = (_a = _this76.nuitDetails) === null || _a === void 0 ? void 0 : _a.taxpayer) === null || _b === void 0 ? void 0 : _b.firstName);
 
-                Number(nuit.substring(0, 1)) >= 4 ? _this71.form.controls.entityType.setValue('COLECTIVO') : _this71.form.controls.entityType.setValue('SINGULAR');
+                Number(nuit.substring(0, 1)) >= 4 ? _this76.form.controls.entityType.setValue('COLECTIVO') : _this76.form.controls.entityType.setValue('SINGULAR');
               });
             } else {}
           }
@@ -24238,11 +25286,11 @@
         _createClass(FooterComponent, [{
           key: "ngOnInit",
           value: function ngOnInit() {
-            var _this72 = this;
+            var _this77 = this;
 
             this.currentYear = new Date().getFullYear();
             this.authService.isAuthenticated.subscribe(function (response) {
-              _this72.isLoggedIn = response;
+              _this77.isLoggedIn = response;
             });
           }
         }]);
@@ -24755,13 +25803,13 @@
         _createClass(CitizenRegistrationComponent, [{
           key: "ngOnInit",
           value: function ngOnInit() {
-            var _this73 = this;
+            var _this78 = this;
 
             this.codeEmitterService.currentHideDelegationOption.subscribe(function (option) {
-              return _this73.hideDelegationSelect = option;
+              return _this78.hideDelegationSelect = option;
             });
             this.delegationsService.getINATRODelegations().subscribe(function (delegations) {
-              _this73.inatroDelegations = delegations; //console.log(this.tstDelegations);
+              _this78.inatroDelegations = delegations; //console.log(this.tstDelegations);
             }, function (error) {
               console.log("Erro ao recuperar delegações do INATRO: " + error.message);
             });
@@ -25166,13 +26214,13 @@
         }, {
           key: "searchSuppliers",
           value: function searchSuppliers() {
-            var _this74 = this;
+            var _this79 = this;
 
             this.supplierService.findSuppliers(this.utils.cleanFilter(this.filter)).subscribe(function (response) {
-              _this74.utils.checkResponse(response.content, 'fornecedor');
+              _this79.utils.checkResponse(response.content, 'fornecedor');
 
-              _this74.page = response;
-              _this74.suppliers = response.content;
+              _this79.page = response;
+              _this79.suppliers = response.content;
             });
           }
         }]);
@@ -25691,13 +26739,13 @@
         }, {
           key: "searchPrices",
           value: function searchPrices() {
-            var _this75 = this;
+            var _this80 = this;
 
             this.referencePriceService.findReferencePrices(this.utils.cleanFilter(this.filter)).subscribe(function (response) {
-              _this75.utils.checkResponse(response.content, 'preço de mercado');
+              _this80.utils.checkResponse(response.content, 'preço de mercado');
 
-              _this75.page = response;
-              _this75.refPrices = response.content;
+              _this80.page = response;
+              _this80.refPrices = response.content;
             });
           }
         }]);
@@ -26105,17 +27153,17 @@
         _createClass(EnrolmentUpdateRequestComponent, [{
           key: "ngOnInit",
           value: function ngOnInit() {
-            var _this76 = this;
+            var _this81 = this;
 
             this.stepper = new bs_stepper__WEBPACK_IMPORTED_MODULE_2___default.a(document.querySelector('#stepper2'), {
               linear: true,
               animation: true
             });
             this.supplierService.findSupplier(this.principal.username).subscribe(function (data) {
-              _this76.supplier = data;
+              _this81.supplier = data;
             });
             this.supplierService.findFinalizedEnrollments(this.principal.username).subscribe(function (data) {
-              _this76.enrollments = data;
+              _this81.enrollments = data;
             });
           }
         }, {
@@ -26128,7 +27176,7 @@
         }, {
           key: "goToStep3",
           value: function goToStep3() {
-            var _this77 = this;
+            var _this82 = this;
 
             this.documents = [];
 
@@ -26138,7 +27186,7 @@
                   var doc = {};
                   doc.documentType = element.documentType;
 
-                  _this77.documents.push(doc);
+                  _this82.documents.push(doc);
                 });
               });
             } else {
@@ -26162,12 +27210,12 @@
         }, {
           key: "uploadFile",
           value: function uploadFile(e, index) {
-            var _this78 = this;
+            var _this83 = this;
 
             this.file = e.target.files[0];
             this.convertFile(this.file).subscribe(function (base64) {
-              _this78.documents[index].content = base64;
-              _this78.documents[index].fileName = _this78.file.name;
+              _this83.documents[index].content = base64;
+              _this83.documents[index].fileName = _this83.file.name;
             });
           }
         }, {
@@ -26186,7 +27234,7 @@
         }, {
           key: "submit",
           value: function submit() {
-            var _this79 = this;
+            var _this84 = this;
 
             var message = 'O número de documentos carregados não corresponde ao número de documentos exigidos para inscrição';
 
@@ -26203,9 +27251,9 @@
             this.enrollmentRequest.personType = this.selectedEnrollment.personType;
             this.enrollmentRequest.documents = this.documents;
             this.supplierService.submitEnrollmentUpdateRequest(this.enrollmentRequest, []).subscribe(function (data) {
-              _this79.utils.giveFeedack('Operação realizada com sucesso');
+              _this84.utils.giveFeedack('Operação realizada com sucesso');
 
-              _this79.router.navigate(['/admin/painel-fornecedor']);
+              _this84.router.navigate(['/admin/painel-fornecedor']);
             });
           }
         }]);
@@ -27482,7 +28530,7 @@
             this.licensePlate = this.licensePlateService.getRegistrationPlate();
             this.car = this.registrationOwnerService.getRegistrationOwner();
 
-            if (this.sonServicesRate && ((_a = this.sonServicesRate) === null || _a === void 0 ? void 0 : _a.code) == _registration_registration_matricula_model_and_service_registrationLicensePlate_model__WEBPACK_IMPORTED_MODULE_2__["ServiceRateEnum"].BOOKLET) {
+            if (this.sonServicesRate && ((_a = this.sonServicesRate) === null || _a === void 0 ? void 0 : _a.scenario) == _registration_registration_matricula_model_and_service_registrationLicensePlate_model__WEBPACK_IMPORTED_MODULE_2__["ServiceRateEnum"].BOOKLET_SCENARIO) {
               this.filterRate(this.sonServicesRate, null);
             }
 
@@ -27498,18 +28546,18 @@
         }, {
           key: "filterRate",
           value: function filterRate(serviceRate, categoryCode) {
-            var _this80 = this;
+            var _this85 = this;
 
             var _a;
 
-            if (serviceRate.code == _registration_registration_matricula_model_and_service_registrationLicensePlate_model__WEBPACK_IMPORTED_MODULE_2__["ServiceRateEnum"].BOOKLET) {
+            if (serviceRate.scenario == _registration_registration_matricula_model_and_service_registrationLicensePlate_model__WEBPACK_IMPORTED_MODULE_2__["ServiceRateEnum"].BOOKLET_SCENARIO) {
               this.rates = (_a = serviceRate === null || serviceRate === void 0 ? void 0 : serviceRate.categories[0]) === null || _a === void 0 ? void 0 : _a.rates;
               this.totalRate(this.rates);
               return;
             }
 
             serviceRate.categories.forEach(function (element) {
-              element.code == categoryCode ? _this80.rates = element.rates : null;
+              element.code == categoryCode ? _this85.rates = element.rates : null;
             });
             this.totalRate(this.rates);
             console.log(this.rates);
@@ -27517,11 +28565,11 @@
         }, {
           key: "totalRate",
           value: function totalRate(rates) {
-            var _this81 = this;
+            var _this86 = this;
 
             rates.forEach(function (e) {
               if (e === null || e === void 0 ? void 0 : e.amount) {
-                _this81.total = _this81.total + e.amount;
+                _this86.total = _this86.total + e.amount;
               }
             });
           }
@@ -27532,7 +28580,7 @@
 
             this.auth = this.authservice.getPrincipal();
 
-            if (this.sonServicesRate.code == _registration_registration_matricula_model_and_service_registrationLicensePlate_model__WEBPACK_IMPORTED_MODULE_2__["ServiceRateEnum"].BOOKLET) {
+            if (this.sonServicesRate.scenario == _registration_registration_matricula_model_and_service_registrationLicensePlate_model__WEBPACK_IMPORTED_MODULE_2__["ServiceRateEnum"].BOOKLET_SCENARIO) {
               this.businessData = this.car;
             } else {
               this.businessData = this.licensePlateService.getRegistrationPlate();
@@ -27549,34 +28597,34 @@
         }, {
           key: "paymentByMpesa",
           value: function paymentByMpesa() {
-            var _this82 = this;
+            var _this87 = this;
 
             this.showPaying = true;
             this.setPaymentDetails();
             this.paymentService.paymentByMpesa(this.payment).subscribe(function (response) {
               var _a;
 
-              _this82.paymentResponse = response;
+              _this87.paymentResponse = response;
 
-              if (((_a = _this82.paymentResponse) === null || _a === void 0 ? void 0 : _a.status) == "PROCESSED") {
-                _this82.utils.giveFeedack("Pagamento efectuado com sucesso");
+              if (((_a = _this87.paymentResponse) === null || _a === void 0 ? void 0 : _a.status) == "PROCESSED") {
+                _this87.utils.giveFeedack("Pagamento efectuado com sucesso");
 
                 console.log(response);
-                _this82.formRequest = true;
-                _this82.formInvoice = true;
-                _this82.formPayment = false;
-                _this82.formSuccess = true;
-                _this82.formErro = false;
-                _this82.btnGenerateReference = true;
-                _this82.btnInvoice = true;
-                _this82.btnPay = false;
-                _this82.btnDownload = false;
-                _this82.btnReceipt = true;
-                _this82.btnClose = true;
-                _this82.showInputCard = false;
+                _this87.formRequest = true;
+                _this87.formInvoice = true;
+                _this87.formPayment = false;
+                _this87.formSuccess = true;
+                _this87.formErro = false;
+                _this87.btnGenerateReference = true;
+                _this87.btnInvoice = true;
+                _this87.btnPay = false;
+                _this87.btnDownload = false;
+                _this87.btnReceipt = true;
+                _this87.btnClose = true;
+                _this87.showInputCard = false;
               }
 
-              _this82.showPaying = false; // if (response.responseCode != "INS-0" || "41"  || "06") {
+              _this87.showPaying = false; // if (response.responseCode != "INS-0" || "41"  || "06") {
               //   this.formSuccess = false;
               //   this.formErro = true;
               //   this.formRequest = true;
@@ -27607,12 +28655,12 @@
             }, function (error) {
               console.log("entrou no sitio errado xs");
 
-              _this82.utils.showError("Transacção não ocorreu com sucesso");
+              _this87.utils.showError("Transacção não ocorreu com sucesso");
 
-              _this82.formSuccess = false;
-              _this82.formErro = false;
-              _this82.btnClose = true;
-              _this82.showPaying = false; // this.spinner.hide();
+              _this87.formSuccess = false;
+              _this87.formErro = false;
+              _this87.btnClose = true;
+              _this87.showPaying = false; // this.spinner.hide();
             });
           }
         }, {
@@ -28396,7 +29444,7 @@
         }, {
           key: "changePassword",
           value: function changePassword() {
-            var _this83 = this;
+            var _this88 = this;
 
             this.validatePasswords();
             this.signinRequestPayload.username = this.principal.username;
@@ -28404,9 +29452,9 @@
             console.log(this.signinRequestPayload);
             this.authService.changePassword(this.signinRequestPayload).subscribe({
               next: function next(data) {
-                _this83.utils.giveFeedack('Senha actualizada com sucesso');
+                _this88.utils.giveFeedack('Senha actualizada com sucesso');
 
-                _this83.signupForm.reset();
+                _this88.signupForm.reset();
               },
               error: function error(_error14) {//console.log(error.error['prettyMessage']);
                 //this.utils.showError(error.error['prettyMessage']);
@@ -29044,13 +30092,13 @@
         }, {
           key: "findPreventedSuppliers",
           value: function findPreventedSuppliers() {
-            var _this84 = this;
+            var _this89 = this;
 
             this.supplierService.findPreventedSuppliers(this.utils.cleanFilter(this.filter)).subscribe(function (response) {
-              _this84.utils.checkResponse(response.content, 'Fornecedor Impedido');
+              _this89.utils.checkResponse(response.content, 'Fornecedor Impedido');
 
-              _this84.page = response;
-              _this84.suppliers = response.content;
+              _this89.page = response;
+              _this89.suppliers = response.content;
             });
           }
         }]);
@@ -29283,6 +30331,225 @@
     },
 
     /***/
+    "mJ8t":
+    /*!***************************************************************************************!*\
+      !*** ./src/app/report/certificate-plate-number/certificate-plate-number.component.ts ***!
+      \***************************************************************************************/
+
+    /*! exports provided: CertificatePlateNumberComponent */
+
+    /***/
+    function mJ8t(module, __webpack_exports__, __webpack_require__) {
+      "use strict";
+
+      __webpack_require__.r(__webpack_exports__);
+      /* harmony export (binding) */
+
+
+      __webpack_require__.d(__webpack_exports__, "CertificatePlateNumberComponent", function () {
+        return CertificatePlateNumberComponent;
+      });
+      /* harmony import */
+
+
+      var _angular_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(
+      /*! @angular/core */
+      "fXoL");
+      /* harmony import */
+
+
+      var src_app_admin_payment_payment_service__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(
+      /*! src/app/admin/payment/payment.service */
+      "Zdxq");
+      /* harmony import */
+
+
+      var src_app_shared_services_utils_service__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(
+      /*! src/app/shared/services/utils.service */
+      "kh7C");
+      /* harmony import */
+
+
+      var _angular_forms__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(
+      /*! @angular/forms */
+      "3Pt+");
+      /* harmony import */
+
+
+      var _angular_common__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(
+      /*! @angular/common */
+      "ofXK");
+
+      function CertificatePlateNumberComponent_div_6_li_4_Template(rf, ctx) {
+        if (rf & 1) {
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](0, "li");
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](1);
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+        }
+
+        if (rf & 2) {
+          var result_r2 = ctx.$implicit;
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵadvance"](1);
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtextInterpolate"](result_r2);
+        }
+      }
+
+      function CertificatePlateNumberComponent_div_6_Template(rf, ctx) {
+        if (rf & 1) {
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](0, "div");
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](1, "h3");
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](2, "Resultados:");
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](3, "ul");
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtemplate"](4, CertificatePlateNumberComponent_div_6_li_4_Template, 2, 1, "li", 4);
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+        }
+
+        if (rf & 2) {
+          var ctx_r0 = _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵnextContext"]();
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵadvance"](4);
+
+          _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵproperty"]("ngForOf", ctx_r0.results);
+        }
+      }
+
+      var CertificatePlateNumberComponent = /*#__PURE__*/function () {
+        function CertificatePlateNumberComponent(paymentService, util) {
+          _classCallCheck(this, CertificatePlateNumberComponent);
+
+          this.paymentService = paymentService;
+          this.util = util;
+          this.numberPlate = '';
+          this.results = []; // Simulação de dados para busca
+
+          this.data = ['Angular', 'React', 'Vue', 'Svelte', 'Ember', 'Backbone', 'jQuery', 'Django', 'Flask', 'Ruby on Rails'];
+        }
+
+        _createClass(CertificatePlateNumberComponent, [{
+          key: "ngOnInit",
+          value: function ngOnInit() {
+            throw new Error('Method not implemented.');
+          } // Método que é chamado ao digitar no campo de entrada
+          // Método que é chamado ao clicar no botão de busca
+
+        }, {
+          key: "search",
+          value: function search() {
+            var moztiz = {};
+            console.log(this.numberPlate);
+            this.moztiz.numberPlate = this.numberPlate;
+            console.log(this.moz);
+
+            if (this.numberPlate) {
+              this.paymentService.generateCertificate(this.moztiz).subscribe(function (response) {
+                console.log(response);
+                var report = new Blob([response], {
+                  type: "application/pdf"
+                });
+                var url = window.URL.createObjectURL(report);
+                window.open(url);
+              }, function (error) {
+                console.error('Erro ao gerar recibo', error);
+              });
+            }
+          }
+        }]);
+
+        return CertificatePlateNumberComponent;
+      }();
+
+      CertificatePlateNumberComponent.ɵfac = function CertificatePlateNumberComponent_Factory(t) {
+        return new (t || CertificatePlateNumberComponent)(_angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵdirectiveInject"](src_app_admin_payment_payment_service__WEBPACK_IMPORTED_MODULE_1__["PaymentService"]), _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵdirectiveInject"](src_app_shared_services_utils_service__WEBPACK_IMPORTED_MODULE_2__["UtilsService"]));
+      };
+
+      CertificatePlateNumberComponent.ɵcmp = _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵdefineComponent"]({
+        type: CertificatePlateNumberComponent,
+        selectors: [["app-certificate-plate-number"]],
+        decls: 7,
+        vars: 2,
+        consts: [[1, "search-container"], ["type", "text", "placeholder", "Digite para buscar...", 3, "ngModel", "ngModelChange"], [3, "click"], [4, "ngIf"], [4, "ngFor", "ngForOf"]],
+        template: function CertificatePlateNumberComponent_Template(rf, ctx) {
+          if (rf & 1) {
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](0, "div", 0);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](1, "h2");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](2, "Busca de Informa\xE7\xF5es");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](3, "input", 1);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵlistener"]("ngModelChange", function CertificatePlateNumberComponent_Template_input_ngModelChange_3_listener($event) {
+              return ctx.numberPlate = $event;
+            });
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementStart"](4, "button", 2);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵlistener"]("click", function CertificatePlateNumberComponent_Template_button_click_4_listener() {
+              return ctx.search();
+            });
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtext"](5, "Buscar");
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵtemplate"](6, CertificatePlateNumberComponent_div_6_Template, 5, 1, "div", 3);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵelementEnd"]();
+          }
+
+          if (rf & 2) {
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵadvance"](3);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵproperty"]("ngModel", ctx.numberPlate);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵadvance"](3);
+
+            _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵproperty"]("ngIf", ctx.results.length > 0);
+          }
+        },
+        directives: [_angular_forms__WEBPACK_IMPORTED_MODULE_3__["DefaultValueAccessor"], _angular_forms__WEBPACK_IMPORTED_MODULE_3__["NgControlStatus"], _angular_forms__WEBPACK_IMPORTED_MODULE_3__["NgModel"], _angular_common__WEBPACK_IMPORTED_MODULE_4__["NgIf"], _angular_common__WEBPACK_IMPORTED_MODULE_4__["NgForOf"]],
+        styles: [".search-container[_ngcontent-%COMP%] {\r\n  max-width: 400px; \r\n  margin: 20px auto; \r\n  padding: 20px; \r\n  border: 1px solid #ccc; \r\n  border-radius: 8px; \r\n  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); \r\n  background-color: #f9f9f9; \r\n}\r\n\r\nh2[_ngcontent-%COMP%] {\r\n  text-align: center; \r\n}\r\n\r\n.search-input[_ngcontent-%COMP%] {\r\n  width: 100%; \r\n  padding: 10px; \r\n  margin: 10px 0; \r\n  border: 1px solid #ccc; \r\n  border-radius: 4px; \r\n  font-size: 16px; \r\n}\r\n\r\n.search-button[_ngcontent-%COMP%] {\r\n  width: 100%; \r\n  padding: 10px; \r\n  border: none; \r\n  border-radius: 4px; \r\n  background-color: #007bff; \r\n  color: white; \r\n  font-size: 16px; \r\n  cursor: pointer; \r\n  transition: background-color 0.3s; \r\n}\r\n\r\n.search-button[_ngcontent-%COMP%]:hover {\r\n  background-color: #0056b3; \r\n}\r\n\r\nul[_ngcontent-%COMP%] {\r\n  list-style-type: none; \r\n  padding: 0; \r\n}\r\n\r\nli[_ngcontent-%COMP%] {\r\n  padding: 5px; \r\n  border-bottom: 1px solid #eee; \r\n}\r\n\r\nli[_ngcontent-%COMP%]:last-child {\r\n  border-bottom: none; \r\n}\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbInNyYy9hcHAvcmVwb3J0L2NlcnRpZmljYXRlLXBsYXRlLW51bWJlci9jZXJ0aWZpY2F0ZS1wbGF0ZS1udW1iZXIuY29tcG9uZW50LmNzcyJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFBQTtFQUNFLGdCQUFnQixFQUFFLGtDQUFrQztFQUNwRCxpQkFBaUIsRUFBRSwyQkFBMkI7RUFDOUMsYUFBYSxFQUFFLDRCQUE0QjtFQUMzQyxzQkFBc0IsRUFBRSxzQkFBc0I7RUFDOUMsa0JBQWtCLEVBQUUsd0JBQXdCO0VBQzVDLHlDQUF5QyxFQUFFLGlCQUFpQjtFQUM1RCx5QkFBeUIsRUFBRSxnQkFBZ0I7QUFDN0M7O0FBRUE7RUFDRSxrQkFBa0IsRUFBRSx3QkFBd0I7QUFDOUM7O0FBRUE7RUFDRSxXQUFXLEVBQUUsa0JBQWtCO0VBQy9CLGFBQWEsRUFBRSx3QkFBd0I7RUFDdkMsY0FBYyxFQUFFLDBCQUEwQjtFQUMxQyxzQkFBc0IsRUFBRSxzQkFBc0I7RUFDOUMsa0JBQWtCLEVBQUUsd0JBQXdCO0VBQzVDLGVBQWUsRUFBRSxxQkFBcUI7QUFDeEM7O0FBRUE7RUFDRSxXQUFXLEVBQUUsa0JBQWtCO0VBQy9CLGFBQWEsRUFBRSx3QkFBd0I7RUFDdkMsWUFBWSxFQUFFLHdCQUF3QjtFQUN0QyxrQkFBa0IsRUFBRSx3QkFBd0I7RUFDNUMseUJBQXlCLEVBQUUsc0JBQXNCO0VBQ2pELFlBQVksRUFBRSxpQkFBaUI7RUFDL0IsZUFBZSxFQUFFLHFCQUFxQjtFQUN0QyxlQUFlLEVBQUUsOENBQThDO0VBQy9ELGlDQUFpQyxFQUFFLG9CQUFvQjtBQUN6RDs7QUFFQTtFQUNFLHlCQUF5QixFQUFFLCtDQUErQztBQUM1RTs7QUFFQTtFQUNFLHFCQUFxQixFQUFFLGtDQUFrQztFQUN6RCxVQUFVLEVBQUUsaUNBQWlDO0FBQy9DOztBQUVBO0VBQ0UsWUFBWSxFQUFFLDJDQUEyQztFQUN6RCw2QkFBNkIsRUFBRSxrQ0FBa0M7QUFDbkU7O0FBRUE7RUFDRSxtQkFBbUIsRUFBRSxrQ0FBa0M7QUFDekQiLCJmaWxlIjoic3JjL2FwcC9yZXBvcnQvY2VydGlmaWNhdGUtcGxhdGUtbnVtYmVyL2NlcnRpZmljYXRlLXBsYXRlLW51bWJlci5jb21wb25lbnQuY3NzIiwic291cmNlc0NvbnRlbnQiOlsiLnNlYXJjaC1jb250YWluZXIge1xyXG4gIG1heC13aWR0aDogNDAwcHg7IC8qIExpbWl0YSBhIGxhcmd1cmEgZG8gY29udGFpbmVyICovXHJcbiAgbWFyZ2luOiAyMHB4IGF1dG87IC8qIENlbnRyYWxpemEgbyBjb250YWluZXIgKi9cclxuICBwYWRkaW5nOiAyMHB4OyAvKiBBZGljaW9uYSBlc3Bhw6dvIGludGVybm8gKi9cclxuICBib3JkZXI6IDFweCBzb2xpZCAjY2NjOyAvKiBCb3JkYSBjaW56YSBjbGFyYSAqL1xyXG4gIGJvcmRlci1yYWRpdXM6IDhweDsgLyogQm9yZGFzIGFycmVkb25kYWRhcyAqL1xyXG4gIGJveC1zaGFkb3c6IDAgMnB4IDEwcHggcmdiYSgwLCAwLCAwLCAwLjEpOyAvKiBTb21icmEgc3V0aWwgKi9cclxuICBiYWNrZ3JvdW5kLWNvbG9yOiAjZjlmOWY5OyAvKiBGdW5kbyBjbGFybyAqL1xyXG59XHJcblxyXG5oMiB7XHJcbiAgdGV4dC1hbGlnbjogY2VudGVyOyAvKiBDZW50cmFsaXphIG8gdMOtdHVsbyAqL1xyXG59XHJcblxyXG4uc2VhcmNoLWlucHV0IHtcclxuICB3aWR0aDogMTAwJTsgLyogTGFyZ3VyYSB0b3RhbCAqL1xyXG4gIHBhZGRpbmc6IDEwcHg7IC8qIEVzcGHDp2FtZW50byBpbnRlcm5vICovXHJcbiAgbWFyZ2luOiAxMHB4IDA7IC8qIE1hcmdlbSBhY2ltYSBlIGFiYWl4byAqL1xyXG4gIGJvcmRlcjogMXB4IHNvbGlkICNjY2M7IC8qIEJvcmRhIGNpbnphIGNsYXJhICovXHJcbiAgYm9yZGVyLXJhZGl1czogNHB4OyAvKiBCb3JkYXMgYXJyZWRvbmRhZGFzICovXHJcbiAgZm9udC1zaXplOiAxNnB4OyAvKiBUYW1hbmhvIGRhIGZvbnRlICovXHJcbn1cclxuXHJcbi5zZWFyY2gtYnV0dG9uIHtcclxuICB3aWR0aDogMTAwJTsgLyogTGFyZ3VyYSB0b3RhbCAqL1xyXG4gIHBhZGRpbmc6IDEwcHg7IC8qIEVzcGHDp2FtZW50byBpbnRlcm5vICovXHJcbiAgYm9yZGVyOiBub25lOyAvKiBSZW1vdmUgYm9yZGEgcGFkcsOjbyAqL1xyXG4gIGJvcmRlci1yYWRpdXM6IDRweDsgLyogQm9yZGFzIGFycmVkb25kYWRhcyAqL1xyXG4gIGJhY2tncm91bmQtY29sb3I6ICMwMDdiZmY7IC8qIENvciBkZSBmdW5kbyBhenVsICovXHJcbiAgY29sb3I6IHdoaXRlOyAvKiBUZXh0byBicmFuY28gKi9cclxuICBmb250LXNpemU6IDE2cHg7IC8qIFRhbWFuaG8gZGEgZm9udGUgKi9cclxuICBjdXJzb3I6IHBvaW50ZXI7IC8qIE11ZGEgbyBjdXJzb3IgcGFyYSBpbmRpY2FyIHF1ZSDDqSBjbGljw6F2ZWwgKi9cclxuICB0cmFuc2l0aW9uOiBiYWNrZ3JvdW5kLWNvbG9yIDAuM3M7IC8qIFRyYW5zacOnw6NvIHN1YXZlICovXHJcbn1cclxuXHJcbi5zZWFyY2gtYnV0dG9uOmhvdmVyIHtcclxuICBiYWNrZ3JvdW5kLWNvbG9yOiAjMDA1NmIzOyAvKiBDb3IgZGUgZnVuZG8gbWFpcyBlc2N1cmEgYW8gcGFzc2FyIG8gbW91c2UgKi9cclxufVxyXG5cclxudWwge1xyXG4gIGxpc3Qtc3R5bGUtdHlwZTogbm9uZTsgLyogUmVtb3ZlIG9zIG1hcmNhZG9yZXMgZGEgbGlzdGEgKi9cclxuICBwYWRkaW5nOiAwOyAvKiBSZW1vdmUgbyBlc3Bhw6dhbWVudG8gaW50ZXJubyAqL1xyXG59XHJcblxyXG5saSB7XHJcbiAgcGFkZGluZzogNXB4OyAvKiBFc3Bhw6dhbWVudG8gaW50ZXJubyBub3MgaXRlbnMgZGEgbGlzdGEgKi9cclxuICBib3JkZXItYm90dG9tOiAxcHggc29saWQgI2VlZTsgLyogQm9yZGEgZW50cmUgb3MgaXRlbnMgZGEgbGlzdGEgKi9cclxufVxyXG5cclxubGk6bGFzdC1jaGlsZCB7XHJcbiAgYm9yZGVyLWJvdHRvbTogbm9uZTsgLyogUmVtb3ZlIGEgYm9yZGEgZG8gw7psdGltbyBpdGVtICovXHJcbn1cclxuIl19 */"]
+      });
+      /*@__PURE__*/
+
+      (function () {
+        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵsetClassMetadata"](CertificatePlateNumberComponent, [{
+          type: _angular_core__WEBPACK_IMPORTED_MODULE_0__["Component"],
+          args: [{
+            selector: 'app-certificate-plate-number',
+            templateUrl: './certificate-plate-number.component.html',
+            styleUrls: ['./certificate-plate-number.component.css']
+          }]
+        }], function () {
+          return [{
+            type: src_app_admin_payment_payment_service__WEBPACK_IMPORTED_MODULE_1__["PaymentService"]
+          }, {
+            type: src_app_shared_services_utils_service__WEBPACK_IMPORTED_MODULE_2__["UtilsService"]
+          }];
+        }, null);
+      })();
+      /***/
+
+    },
+
+    /***/
     "moki":
     /*!****************************************************************!*\
       !*** ./src/app/effective/beneficiary/beneficiary.component.ts ***!
@@ -29446,10 +30713,10 @@
         _createClass(FaqComponent, [{
           key: "ngOnInit",
           value: function ngOnInit() {
-            var _this85 = this;
+            var _this90 = this;
 
             this.faqService.findAllFaqs().subscribe(function (response) {
-              _this85.faqs = response;
+              _this90.faqs = response;
             });
           }
         }]);
@@ -29626,10 +30893,10 @@
         }, {
           key: "updateUser",
           value: function updateUser() {
-            var _this86 = this;
+            var _this91 = this;
 
             this.userService.updateUser(this.userData).subscribe(function (data) {
-              _this86.utils.giveFeedack('Conta actualizada com sucesso');
+              _this91.utils.giveFeedack('Conta actualizada com sucesso');
             });
           }
         }]);
@@ -30116,11 +31383,11 @@
         _createClass(TopBarComponent, [{
           key: "ngOnInit",
           value: function ngOnInit() {
-            var _this87 = this;
+            var _this92 = this;
 
             //this.isAuthenticated = this.authService.isAuthenticated;
             this.authService.isAuthenticated.subscribe(function (response) {
-              _this87.isLoggedIn = response;
+              _this92.isLoggedIn = response;
             });
           }
         }]);
@@ -31566,13 +32833,13 @@
         }, {
           key: "recover",
           value: function recover() {
-            var _this88 = this;
+            var _this93 = this;
 
             var nuit = this.recoverForm.get('username').value;
             this.authService.recover(nuit).subscribe(function (message) {
-              _this88.utils.giveFeedack(message);
+              _this93.utils.giveFeedack(message);
             }, function (error) {
-              return _this88.utils.showError(error);
+              return _this93.utils.showError(error);
             });
           }
         }]);
@@ -32655,7 +33922,7 @@
 
       var EnrolmentRequestComponent = /*#__PURE__*/function () {
         function EnrolmentRequestComponent(fb, supplierService, authService, userService, utils, router) {
-          var _this89 = this;
+          var _this94 = this;
 
           _classCallCheck(this, EnrolmentRequestComponent);
 
@@ -32695,7 +33962,7 @@
           if (this.principal.role == 'REPRESENTATIVE') {
             this.supplierNuit = this.principal.supplierNuit;
             this.userService.findUser(this.supplierNuit).subscribe(function (data) {
-              _this89.supplierName = data.fullname;
+              _this94.supplierName = data.fullname;
             });
           } else {
             this.supplierNuit = this.principal.username;
@@ -32722,10 +33989,10 @@
           this.enrolRequest = {};
           this.existingEnrolment = {};
           this.supplierService.findAllCAESections().subscribe(function (data) {
-            _this89.caeSections = data;
+            _this94.caeSections = data;
           });
           this.supplierService.findAllIndustries().subscribe(function (data) {
-            _this89.allIndustries = data;
+            _this94.allIndustries = data;
           });
           this.enrolRequestForm = fb.group({
             requestType: new _angular_forms__WEBPACK_IMPORTED_MODULE_1__["FormControl"](null, _angular_forms__WEBPACK_IMPORTED_MODULE_1__["Validators"].required),
@@ -32781,7 +34048,7 @@
         }, {
           key: "goToStep3",
           value: function goToStep3() {
-            var _this90 = this;
+            var _this95 = this;
 
             this.documents = [];
             this.enrolRequest.supplierNuit = this.supplierNuit;
@@ -32792,18 +34059,18 @@
               if (this.enrolRequest.personType) {
                 this.supplierService.checkEnrollments(this.enrolRequest).subscribe({
                   next: function next(data) {
-                    _this90.documents = [];
+                    _this95.documents = [];
 
-                    _this90.supplierService.findRequiredDocuments(_this90.enrolRequestForm.get('personType').value, _this90.enrolRequestForm.get('selectedIndustries').value).subscribe(function (data) {
+                    _this95.supplierService.findRequiredDocuments(_this95.enrolRequestForm.get('personType').value, _this95.enrolRequestForm.get('selectedIndustries').value).subscribe(function (data) {
                       data.forEach(function (element) {
                         var doc = {};
                         doc.documentType = element.documentType;
 
-                        _this90.documents.push(doc);
+                        _this95.documents.push(doc);
                       });
                     });
 
-                    _this90.stepper.next();
+                    _this95.stepper.next();
                   },
                   error: function error(_error15) {//console.log(error.error['prettyMessage']);
                   }
@@ -32814,10 +34081,10 @@
             if (this.requestType == 'SAC') {
               this.supplierService.checkEnrollmentRequests(this.enrolRequest).subscribe({
                 next: function next(data) {
-                  var docIds = _this90.enrolRequestForm.get('selectedDocuments').value;
+                  var docIds = _this95.enrolRequestForm.get('selectedDocuments').value;
 
                   docIds.forEach(function (id) {
-                    var found = _this90.supplierDocuments.find(function (d) {
+                    var found = _this95.supplierDocuments.find(function (d) {
                       return d.id == id;
                     });
 
@@ -32826,20 +34093,20 @@
                       doc.documentType = found.documentType;
                       doc.uploaded = true;
 
-                      _this90.documents.push(doc);
+                      _this95.documents.push(doc);
                     }
                   });
 
-                  _this90.supplierService.findRequiredDocuments(_this90.enrolRequest.personType, _this90.enrolRequestForm.get('selectedIndustries').value).subscribe(function (data) {
+                  _this95.supplierService.findRequiredDocuments(_this95.enrolRequest.personType, _this95.enrolRequestForm.get('selectedIndustries').value).subscribe(function (data) {
                     data.forEach(function (element) {
                       var docType = element.documentType;
 
-                      var found = _this90.supplierDocuments.find(function (d) {
+                      var found = _this95.supplierDocuments.find(function (d) {
                         return d.documentType == docType;
                       });
 
                       if (!found) {
-                        var added = _this90.documents.find(function (d) {
+                        var added = _this95.documents.find(function (d) {
                           return d.documentType == docType;
                         });
 
@@ -32847,13 +34114,13 @@
                           var doc = {};
                           doc.documentType = docType;
 
-                          _this90.documents.push(doc);
+                          _this95.documents.push(doc);
                         }
                       }
                     });
                   });
 
-                  _this90.stepper.next();
+                  _this95.stepper.next();
                 },
                 error: function error(_error16) {//console.log(error.error['prettyMessage']);
                 }
@@ -32863,11 +34130,11 @@
         }, {
           key: "goToStep4",
           value: function goToStep4() {
-            var _this91 = this;
+            var _this96 = this;
 
             this.selectedIndustries = [];
             this.industryIds.forEach(function (id) {
-              _this91.selectedIndustries = _this91.selectedIndustries.concat(_this91.allIndustries.filter(function (i) {
+              _this96.selectedIndustries = _this96.selectedIndustries.concat(_this96.allIndustries.filter(function (i) {
                 return i.id == id;
               }));
             });
@@ -32901,13 +34168,13 @@
         }, {
           key: "uploadFile",
           value: function uploadFile(e, index) {
-            var _this92 = this;
+            var _this97 = this;
 
             this.file = e.target.files[0];
             this.convertFile(this.file).subscribe(function (base64) {
-              _this92.documents[index].content = base64;
-              _this92.documents[index].uploaded = true;
-              _this92.documents[index].fileName = _this92.file.name;
+              _this97.documents[index].content = base64;
+              _this97.documents[index].uploaded = true;
+              _this97.documents[index].fileName = _this97.file.name;
             });
           }
         }, {
@@ -32940,7 +34207,7 @@
         }, {
           key: "submit",
           value: function submit() {
-            var _this93 = this;
+            var _this98 = this;
 
             this.documents.forEach(function (doc) {
               if (!doc.content) {
@@ -32951,17 +34218,17 @@
 
             if (this.requestType == 'SIC') {
               this.supplierService.submitEnrollmentRequest(this.enrolRequest, this.industryIds).subscribe(function (data) {
-                _this93.utils.giveFeedack('Operação realizada com sucesso');
+                _this98.utils.giveFeedack('Operação realizada com sucesso');
 
-                _this93.router.navigate(['/admin']);
+                _this98.router.navigate(['/admin']);
               });
             }
 
             if (this.requestType == 'SAC') {
               this.supplierService.submitEnrollmentUpdateRequest(this.enrolRequest, this.industryIds).subscribe(function (data) {
-                _this93.utils.giveFeedack('Operação realizada com sucesso');
+                _this98.utils.giveFeedack('Operação realizada com sucesso');
 
-                _this93.router.navigate(['/admin']);
+                _this98.router.navigate(['/admin']);
               });
             }
           }
@@ -33007,17 +34274,17 @@
         }, {
           key: "onRadioSelect",
           value: function onRadioSelect(event) {
-            var _this94 = this;
+            var _this99 = this;
 
             this.supplier = {};
             this.requestType = event.target.value;
 
             if (this.requestType == 'SAC') {
               this.supplierService.findSupplier(this.supplierNuit).subscribe(function (data) {
-                _this94.supplier = data;
+                _this99.supplier = data;
               });
               this.supplierService.findFinalizedEnrollments(this.supplierNuit).subscribe(function (data) {
-                _this94.enrollments = data;
+                _this99.enrollments = data;
               });
             } else {
               this.enrollments = [];
@@ -33026,18 +34293,18 @@
         }, {
           key: "selectEnrollment",
           value: function selectEnrollment() {
-            var _this95 = this;
+            var _this100 = this;
 
             this.selectedEnrollment = {};
             this.selectedEnrollment = this.enrollments[this.enrolRequestForm.get('selectedEnrollmentIndex').value];
             this.supplierService.findDisabledDocuments(this.supplierNuit).subscribe(function (response) {
-              _this95.supplierDocuments = response;
+              _this100.supplierDocuments = response;
             });
           }
         }, {
           key: "filterIndustry",
           value: function filterIndustry() {
-            var _this96 = this;
+            var _this101 = this;
 
             var _a, _b;
 
@@ -33046,12 +34313,12 @@
 
             if (this.filter.code || this.filter.name) {
               this.supplierService.findIndustries(this.utils.cleanFilter(this.filter)).subscribe(function (data) {
-                _this96.industries = data;
+                _this101.industries = data;
               });
               this.searchedForIndustries = true;
             } else {
               this.supplierService.findAllIndustries().subscribe(function (data) {
-                _this96.industries = data;
+                _this101.industries = data;
               });
               this.searchedForIndustries = false;
             }
@@ -33730,10 +34997,10 @@
         _createClass(PageHeaderComponent, [{
           key: "ngOnInit",
           value: function ngOnInit() {
-            var _this97 = this;
+            var _this102 = this;
 
             this.authService.isAuthenticated.subscribe(function (response) {
-              _this97.isLoggedIn = response;
+              _this102.isLoggedIn = response;
             }); //this.principal = this.authService.getPrincipal();
           }
         }]);
@@ -34014,12 +35281,12 @@
         _createClass(SupplierRegistrationComponent, [{
           key: "ngOnInit",
           value: function ngOnInit() {
-            var _this98 = this;
+            var _this103 = this;
 
             var category = {};
             category.name = 'Cadastro Único';
             this.docService.findDocumentsByCategoryName(category).subscribe(function (response) {
-              _this98.docs = response;
+              _this103.docs = response;
             });
           }
         }, {
@@ -34266,487 +35533,505 @@
       /* harmony import */
 
 
-      var _angular_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(
+      var _report_certificate_plate_number_certificate_plate_number_component__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(
+      /*! ./report/certificate-plate-number/certificate-plate-number.component */
+      "mJ8t");
+      /* harmony import */
+
+
+      var _angular_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(
       /*! @angular/core */
       "fXoL");
       /* harmony import */
 
 
-      var _angular_router__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(
+      var _angular_router__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(
       /*! @angular/router */
       "tyNb");
       /* harmony import */
 
 
-      var _home_home_component__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(
+      var _home_home_component__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(
       /*! ./home/home.component */
       "9vUh");
       /* harmony import */
 
 
-      var _contracting_plan_contracting_plan_component__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(
+      var _contracting_plan_contracting_plan_component__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(
       /*! ./contracting-plan/contracting-plan.component */
       "0qyO");
       /* harmony import */
 
 
-      var _tenders_tenders_component__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(
+      var _tenders_tenders_component__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(
       /*! ./tenders/tenders.component */
       "2H35");
       /* harmony import */
 
 
-      var _tenders_view_tender_view_tender_component__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(
+      var _tenders_view_tender_view_tender_component__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(
       /*! ./tenders/view-tender/view-tender.component */
       "Qwrx");
       /* harmony import */
 
 
-      var _contracts_contracts_component__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(
+      var _contracts_contracts_component__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(
       /*! ./contracts/contracts.component */
       "GncD");
       /* harmony import */
 
 
-      var _catalog_catalog_component__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(
+      var _catalog_catalog_component__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(
       /*! ./catalog/catalog.component */
       "EcwE");
       /* harmony import */
 
 
-      var _reference_prices_reference_prices_component__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(
+      var _reference_prices_reference_prices_component__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(
       /*! ./reference-prices/reference-prices.component */
       "hZLn");
       /* harmony import */
 
 
-      var _pages_supplier_registration_supplier_registration_component__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(
+      var _pages_supplier_registration_supplier_registration_component__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(
       /*! ./pages/supplier-registration/supplier-registration.component */
       "uFbf");
       /* harmony import */
 
 
-      var _suppliers_suppliers_component__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(
+      var _suppliers_suppliers_component__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(
       /*! ./suppliers/suppliers.component */
       "geK/");
       /* harmony import */
 
 
-      var _pages_about_about_component__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(
+      var _pages_about_about_component__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(
       /*! ./pages/about/about.component */
       "rVrE");
       /* harmony import */
 
 
-      var _pages_contact_contact_component__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(
+      var _pages_contact_contact_component__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(
       /*! ./pages/contact/contact.component */
       "XEn3");
       /* harmony import */
 
 
-      var _pages_legislation_legislation_component__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(
+      var _pages_legislation_legislation_component__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(
       /*! ./pages/legislation/legislation.component */
       "Sjon");
       /* harmony import */
 
 
-      var _pages_faq_faq_component__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(
+      var _pages_faq_faq_component__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(
       /*! ./pages/faq/faq.component */
       "nCDp");
       /* harmony import */
 
 
-      var _pages_not_found_not_found_component__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(
+      var _pages_not_found_not_found_component__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(
       /*! ./pages/not-found/not-found.component */
       "v2M4");
       /* harmony import */
 
 
-      var _security_login_login_component__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(
+      var _security_login_login_component__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(
       /*! ./security/login/login.component */
       "InD/");
       /* harmony import */
 
 
-      var _catalog_request_item_inclusion_request_item_inclusion_component__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(
+      var _catalog_request_item_inclusion_request_item_inclusion_component__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(
       /*! ./catalog/request-item-inclusion/request-item-inclusion.component */
       "81FP");
       /* harmony import */
 
 
-      var _suppliers_prevented_suppliers_prevented_suppliers_component__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(
+      var _suppliers_prevented_suppliers_prevented_suppliers_component__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(
       /*! ./suppliers/prevented-suppliers/prevented-suppliers.component */
       "ljCQ");
       /* harmony import */
 
 
-      var _security_sign_up_sign_up_component__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(
+      var _security_sign_up_sign_up_component__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(
       /*! ./security/sign-up/sign-up.component */
       "dnZ/");
       /* harmony import */
 
 
-      var _tenders_direct_award_direct_award_component__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(
+      var _tenders_direct_award_direct_award_component__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(
       /*! ./tenders/direct-award/direct-award.component */
       "92dT");
       /* harmony import */
 
 
-      var _pcp_admin_users_users_component__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(
+      var _pcp_admin_users_users_component__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(
       /*! ./pcp-admin/users/users.component */
       "IKEL");
       /* harmony import */
 
 
-      var _pcp_admin_users_add_user_add_user_component__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(
+      var _pcp_admin_users_add_user_add_user_component__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(
       /*! ./pcp-admin/users/add-user/add-user.component */
       "bXzq");
       /* harmony import */
 
 
-      var _pcp_admin_users_change_password_change_password_component__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(
+      var _pcp_admin_users_change_password_change_password_component__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(
       /*! ./pcp-admin/users/change-password/change-password.component */
       "lRPu");
       /* harmony import */
 
 
-      var _security_logout_logout_component__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(
+      var _security_logout_logout_component__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(
       /*! ./security/logout/logout.component */
       "DFJr");
       /* harmony import */
 
 
-      var _layouts_public_layout_public_layout_component__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(
+      var _layouts_public_layout_public_layout_component__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(
       /*! ./layouts/public-layout/public-layout.component */
       "ACm+");
       /* harmony import */
 
 
-      var _layouts_admin_layout_admin_layout_component__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(
+      var _layouts_admin_layout_admin_layout_component__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(
       /*! ./layouts/admin-layout/admin-layout.component */
       "P6kD");
       /* harmony import */
 
 
-      var _pcp_admin_users_validate_user_validate_user_component__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(
+      var _pcp_admin_users_validate_user_validate_user_component__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(
       /*! ./pcp-admin/users/validate-user/validate-user.component */
       "Occ4");
       /* harmony import */
 
 
-      var _reference_prices_register_price_register_price_component__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(
+      var _reference_prices_register_price_register_price_component__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(
       /*! ./reference-prices/register-price/register-price.component */
       "xqN9");
       /* harmony import */
 
 
-      var _pcp_admin_users_edit_user_edit_user_component__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(
+      var _pcp_admin_users_edit_user_edit_user_component__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(
       /*! ./pcp-admin/users/edit-user/edit-user.component */
       "nN+a");
       /* harmony import */
 
 
-      var _pcp_admin_faq_list_faqs_list_faqs_component__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(
+      var _pcp_admin_faq_list_faqs_list_faqs_component__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(
       /*! ./pcp-admin/faq/list-faqs/list-faqs.component */
       "2/nN");
       /* harmony import */
 
 
-      var _pcp_admin_faq_add_faq_add_faq_component__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(
+      var _pcp_admin_faq_add_faq_add_faq_component__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(
       /*! ./pcp-admin/faq/add-faq/add-faq.component */
       "96IW");
       /* harmony import */
 
 
-      var _pcp_admin_faq_edit_faq_edit_faq_component__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(
+      var _pcp_admin_faq_edit_faq_edit_faq_component__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(
       /*! ./pcp-admin/faq/edit-faq/edit-faq.component */
       "J5cJ");
       /* harmony import */
 
 
-      var _pcp_admin_users_add_representative_add_representative_component__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(
+      var _pcp_admin_users_add_representative_add_representative_component__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(
       /*! ./pcp-admin/users/add-representative/add-representative.component */
       "Iubt");
       /* harmony import */
 
 
-      var _pcp_admin_document_list_documents_list_documents_component__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(
+      var _pcp_admin_document_list_documents_list_documents_component__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(
       /*! ./pcp-admin/document/list-documents/list-documents.component */
       "1j2e");
       /* harmony import */
 
 
-      var _pcp_admin_document_add_document_add_document_component__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(
+      var _pcp_admin_document_add_document_add_document_component__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(
       /*! ./pcp-admin/document/add-document/add-document.component */
       "yNmn");
       /* harmony import */
 
 
-      var _pcp_admin_document_edit_document_edit_document_component__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(
+      var _pcp_admin_document_edit_document_edit_document_component__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(
       /*! ./pcp-admin/document/edit-document/edit-document.component */
       "9FLL");
       /* harmony import */
 
 
-      var _effective_beneficiary_report_beneficiary_report_component__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(
+      var _effective_beneficiary_report_beneficiary_report_component__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(
       /*! ./effective/beneficiary-report/beneficiary-report.component */
       "LZwv");
       /* harmony import */
 
 
-      var _layouts_citizen_layout_citizen_layout_component__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(
+      var _layouts_citizen_layout_citizen_layout_component__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(
       /*! ./layouts/citizen-layout/citizen-layout.component */
       "Lz1f");
       /* harmony import */
 
 
-      var _citizen_pages_citizen_services_page_citizen_services_page_component__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(
+      var _citizen_pages_citizen_services_page_citizen_services_page_component__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(
       /*! ./citizen-pages/citizen-services-page/citizen-services-page.component */
       "OGND");
       /* harmony import */
 
 
-      var _admin_welcome_welcome_component__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(
+      var _admin_welcome_welcome_component__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(
       /*! ./admin/welcome/welcome.component */
       "H5O8");
       /* harmony import */
 
 
-      var _admin_registration_registration_registration_component__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(
+      var _admin_registration_registration_registration_component__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(
       /*! ./admin/registration/registration/registration.component */
       "Gdzw");
       /* harmony import */
 
 
-      var _admin_registration_registration_owner_registration_owner_component__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(
+      var _admin_registration_registration_owner_registration_owner_component__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(
       /*! ./admin/registration/registration-owner/registration-owner.component */
       "Xuim");
       /* harmony import */
 
 
-      var _admin_payment_payment_payment_component__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(
+      var _admin_payment_payment_payment_component__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(
       /*! ./admin/payment/payment/payment.component */
       "iD88");
       /* harmony import */
 
 
-      var _citizen_pages_citizen_registration_citizen_registration_citizen_registration_component__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(
+      var _citizen_pages_citizen_registration_citizen_registration_citizen_registration_component__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(
       /*! ./citizen-pages/citizen-registration/citizen-registration/citizen-registration.component */
       "gBqQ");
       /* harmony import */
 
 
-      var _citizen_pages_citizen_registration_citizen_registration_owner_citizen_registration_owner_component__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(
+      var _citizen_pages_citizen_registration_citizen_registration_owner_citizen_registration_owner_component__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(
       /*! ./citizen-pages/citizen-registration/citizen-registration-owner/citizen-registration-owner.component */
       "pDYP");
       /* harmony import */
 
 
-      var _citizen_pages_citizen_payment_citizen_payment_citizen_payment_component__WEBPACK_IMPORTED_MODULE_46__ = __webpack_require__(
+      var _citizen_pages_citizen_payment_citizen_payment_citizen_payment_component__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(
       /*! ./citizen-pages/citizen-payment/citizen-payment/citizen-payment.component */
       "wvnW");
       /* harmony import */
 
 
-      var _security_admin_sign_up_admin_sign_up_component__WEBPACK_IMPORTED_MODULE_47__ = __webpack_require__(
+      var _security_admin_sign_up_admin_sign_up_component__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(
       /*! ./security/admin-sign-up/admin-sign-up.component */
       "eqCL");
       /* harmony import */
 
 
-      var _security_recover_password_recover_password_component__WEBPACK_IMPORTED_MODULE_48__ = __webpack_require__(
+      var _security_recover_password_recover_password_component__WEBPACK_IMPORTED_MODULE_49__ = __webpack_require__(
       /*! ./security/recover-password/recover-password.component */
       "t8RD");
+      /* harmony import */
+
+
+      var _report_payment_report_payment_report_component__WEBPACK_IMPORTED_MODULE_50__ = __webpack_require__(
+      /*! ./report/payment-report/payment-report.component */
+      "cqRv");
 
       var routes = [{
         path: '',
-        component: _layouts_public_layout_public_layout_component__WEBPACK_IMPORTED_MODULE_25__["PublicLayoutComponent"],
+        component: _layouts_public_layout_public_layout_component__WEBPACK_IMPORTED_MODULE_26__["PublicLayoutComponent"],
         //pathMatch: 'full',
         children: [{
           path: '',
-          component: _home_home_component__WEBPACK_IMPORTED_MODULE_2__["HomeComponent"],
+          component: _home_home_component__WEBPACK_IMPORTED_MODULE_3__["HomeComponent"],
           pathMatch: 'full'
         }, {
           path: 'plano-de-contratacao',
-          component: _contracting_plan_contracting_plan_component__WEBPACK_IMPORTED_MODULE_3__["ContractingPlanComponent"]
+          component: _contracting_plan_contracting_plan_component__WEBPACK_IMPORTED_MODULE_4__["ContractingPlanComponent"]
         }, {
           path: 'concursos',
-          component: _tenders_tenders_component__WEBPACK_IMPORTED_MODULE_4__["TendersComponent"]
+          component: _tenders_tenders_component__WEBPACK_IMPORTED_MODULE_5__["TendersComponent"]
         }, {
           path: 'concursos/:number',
-          component: _tenders_view_tender_view_tender_component__WEBPACK_IMPORTED_MODULE_5__["ViewTenderComponent"]
+          component: _tenders_view_tender_view_tender_component__WEBPACK_IMPORTED_MODULE_6__["ViewTenderComponent"]
         }, {
           path: 'ajustes-directos',
-          component: _tenders_direct_award_direct_award_component__WEBPACK_IMPORTED_MODULE_20__["DirectAwardComponent"]
+          component: _tenders_direct_award_direct_award_component__WEBPACK_IMPORTED_MODULE_21__["DirectAwardComponent"]
         }, {
           path: 'contratos',
-          component: _contracts_contracts_component__WEBPACK_IMPORTED_MODULE_6__["ContractsComponent"]
+          component: _contracts_contracts_component__WEBPACK_IMPORTED_MODULE_7__["ContractsComponent"]
         }, {
           path: 'consultar-bens-e-servicos',
-          component: _catalog_catalog_component__WEBPACK_IMPORTED_MODULE_7__["CatalogComponent"]
+          component: _catalog_catalog_component__WEBPACK_IMPORTED_MODULE_8__["CatalogComponent"]
         }, {
           path: 'solicitar-inclusao-de-novo-item',
-          component: _catalog_request_item_inclusion_request_item_inclusion_component__WEBPACK_IMPORTED_MODULE_17__["RequestItemInclusionComponent"]
+          component: _catalog_request_item_inclusion_request_item_inclusion_component__WEBPACK_IMPORTED_MODULE_18__["RequestItemInclusionComponent"]
         }, {
           path: 'precos-de-referencia',
-          component: _reference_prices_reference_prices_component__WEBPACK_IMPORTED_MODULE_8__["ReferencePricesComponent"]
+          component: _reference_prices_reference_prices_component__WEBPACK_IMPORTED_MODULE_9__["ReferencePricesComponent"]
         }, {
           path: 'cadastro-unico',
-          component: _pages_supplier_registration_supplier_registration_component__WEBPACK_IMPORTED_MODULE_9__["SupplierRegistrationComponent"]
+          component: _pages_supplier_registration_supplier_registration_component__WEBPACK_IMPORTED_MODULE_10__["SupplierRegistrationComponent"]
         }, {
           path: 'consultar-inscricao',
-          component: _suppliers_suppliers_component__WEBPACK_IMPORTED_MODULE_10__["SuppliersComponent"]
+          component: _suppliers_suppliers_component__WEBPACK_IMPORTED_MODULE_11__["SuppliersComponent"]
         }, {
           path: 'fornecedores-impedidos',
-          component: _suppliers_prevented_suppliers_prevented_suppliers_component__WEBPACK_IMPORTED_MODULE_18__["PreventedSuppliersComponent"]
+          component: _suppliers_prevented_suppliers_prevented_suppliers_component__WEBPACK_IMPORTED_MODULE_19__["PreventedSuppliersComponent"]
         }, {
           path: 'beneficiarios-efetivos',
-          component: _effective_beneficiary_report_beneficiary_report_component__WEBPACK_IMPORTED_MODULE_37__["BeneficiaryReportComponent"]
+          component: _effective_beneficiary_report_beneficiary_report_component__WEBPACK_IMPORTED_MODULE_38__["BeneficiaryReportComponent"]
         }, {
           path: 'servicos-disponiveis',
-          component: _pages_about_about_component__WEBPACK_IMPORTED_MODULE_11__["AboutComponent"]
+          component: _pages_about_about_component__WEBPACK_IMPORTED_MODULE_12__["AboutComponent"]
         }, {
           path: 'contacte-nos',
-          component: _pages_contact_contact_component__WEBPACK_IMPORTED_MODULE_12__["ContactComponent"]
+          component: _pages_contact_contact_component__WEBPACK_IMPORTED_MODULE_13__["ContactComponent"]
         }, {
           path: 'legislacao',
-          component: _pages_legislation_legislation_component__WEBPACK_IMPORTED_MODULE_13__["LegislationComponent"]
+          component: _pages_legislation_legislation_component__WEBPACK_IMPORTED_MODULE_14__["LegislationComponent"]
         }, {
           path: 'perguntas-frequentes',
-          component: _pages_faq_faq_component__WEBPACK_IMPORTED_MODULE_14__["FaqComponent"]
+          component: _pages_faq_faq_component__WEBPACK_IMPORTED_MODULE_15__["FaqComponent"]
         }, {
           path: 'criar-conta',
-          component: _security_sign_up_sign_up_component__WEBPACK_IMPORTED_MODULE_19__["SignUpComponent"]
+          component: _security_sign_up_sign_up_component__WEBPACK_IMPORTED_MODULE_20__["SignUpComponent"]
         }, {
           path: 'login',
-          component: _security_login_login_component__WEBPACK_IMPORTED_MODULE_16__["LoginComponent"]
+          component: _security_login_login_component__WEBPACK_IMPORTED_MODULE_17__["LoginComponent"]
         }, {
           path: 'recuperar-senha',
-          component: _security_recover_password_recover_password_component__WEBPACK_IMPORTED_MODULE_48__["RecoverPasswordComponent"]
+          component: _security_recover_password_recover_password_component__WEBPACK_IMPORTED_MODULE_49__["RecoverPasswordComponent"]
         }, {
           path: 'logout',
-          component: _security_logout_logout_component__WEBPACK_IMPORTED_MODULE_24__["LogoutComponent"]
+          component: _security_logout_logout_component__WEBPACK_IMPORTED_MODULE_25__["LogoutComponent"]
         }]
       }, {
         path: 'admin',
-        component: _layouts_admin_layout_admin_layout_component__WEBPACK_IMPORTED_MODULE_26__["AdminLayoutComponent"],
+        component: _layouts_admin_layout_admin_layout_component__WEBPACK_IMPORTED_MODULE_27__["AdminLayoutComponent"],
         //canActivate: [AuthGuard],
         children: [{
           path: '',
-          component: _admin_welcome_welcome_component__WEBPACK_IMPORTED_MODULE_40__["WelcomeComponent"]
+          component: _admin_welcome_welcome_component__WEBPACK_IMPORTED_MODULE_41__["WelcomeComponent"]
         }, {
           path: 'servicos',
-          component: _admin_registration_registration_registration_component__WEBPACK_IMPORTED_MODULE_41__["RegistrationComponent"]
+          component: _admin_registration_registration_registration_component__WEBPACK_IMPORTED_MODULE_42__["RegistrationComponent"]
         }, {
           path: 'proprietario',
-          component: _admin_registration_registration_owner_registration_owner_component__WEBPACK_IMPORTED_MODULE_42__["RegistrationOwnerComponent"]
+          component: _admin_registration_registration_owner_registration_owner_component__WEBPACK_IMPORTED_MODULE_43__["RegistrationOwnerComponent"]
         }, {
           path: 'pagamento',
-          component: _admin_payment_payment_payment_component__WEBPACK_IMPORTED_MODULE_43__["PaymentComponent"]
+          component: _admin_payment_payment_payment_component__WEBPACK_IMPORTED_MODULE_44__["PaymentComponent"]
         }, {
           path: 'cadastrar-utilizador',
-          component: _security_admin_sign_up_admin_sign_up_component__WEBPACK_IMPORTED_MODULE_47__["AdminSignUpComponent"]
+          component: _security_admin_sign_up_admin_sign_up_component__WEBPACK_IMPORTED_MODULE_48__["AdminSignUpComponent"]
+        }, {
+          path: 'report',
+          component: _report_payment_report_payment_report_component__WEBPACK_IMPORTED_MODULE_50__["PaymentReportComponent"]
+        }, {
+          path: 'certificate',
+          component: _report_certificate_plate_number_certificate_plate_number_component__WEBPACK_IMPORTED_MODULE_0__["CertificatePlateNumberComponent"]
         }, {
           path: 'registar-item',
-          component: _catalog_request_item_inclusion_request_item_inclusion_component__WEBPACK_IMPORTED_MODULE_17__["RequestItemInclusionComponent"]
+          component: _catalog_request_item_inclusion_request_item_inclusion_component__WEBPACK_IMPORTED_MODULE_18__["RequestItemInclusionComponent"]
         }, {
           path: 'registar-preco-de-mercado',
-          component: _reference_prices_register_price_register_price_component__WEBPACK_IMPORTED_MODULE_28__["RegisterPriceComponent"]
+          component: _reference_prices_register_price_register_price_component__WEBPACK_IMPORTED_MODULE_29__["RegisterPriceComponent"]
         }, {
           path: 'consultar-utilizadores',
-          component: _pcp_admin_users_users_component__WEBPACK_IMPORTED_MODULE_21__["UsersComponent"]
+          component: _pcp_admin_users_users_component__WEBPACK_IMPORTED_MODULE_22__["UsersComponent"]
         }, {
           path: 'cadastrar-utilizador',
-          component: _pcp_admin_users_add_user_add_user_component__WEBPACK_IMPORTED_MODULE_22__["AddUserComponent"]
+          component: _pcp_admin_users_add_user_add_user_component__WEBPACK_IMPORTED_MODULE_23__["AddUserComponent"]
         }, {
           path: 'cadastrar-representante',
-          component: _pcp_admin_users_add_representative_add_representative_component__WEBPACK_IMPORTED_MODULE_33__["AddRepresentativeComponent"]
+          component: _pcp_admin_users_add_representative_add_representative_component__WEBPACK_IMPORTED_MODULE_34__["AddRepresentativeComponent"]
         }, {
           path: 'trocar-senha',
-          component: _pcp_admin_users_change_password_change_password_component__WEBPACK_IMPORTED_MODULE_23__["ChangePasswordComponent"]
+          component: _pcp_admin_users_change_password_change_password_component__WEBPACK_IMPORTED_MODULE_24__["ChangePasswordComponent"]
         }, {
           path: 'definicoes',
-          component: _pcp_admin_users_edit_user_edit_user_component__WEBPACK_IMPORTED_MODULE_29__["EditUserComponent"]
+          component: _pcp_admin_users_edit_user_edit_user_component__WEBPACK_IMPORTED_MODULE_30__["EditUserComponent"]
         }, {
           path: 'validar-conta/:username',
-          component: _pcp_admin_users_validate_user_validate_user_component__WEBPACK_IMPORTED_MODULE_27__["ValidateUserComponent"]
+          component: _pcp_admin_users_validate_user_validate_user_component__WEBPACK_IMPORTED_MODULE_28__["ValidateUserComponent"]
         }, {
           path: 'perguntas-frequentes',
-          component: _pcp_admin_faq_list_faqs_list_faqs_component__WEBPACK_IMPORTED_MODULE_30__["ListFaqsComponent"]
+          component: _pcp_admin_faq_list_faqs_list_faqs_component__WEBPACK_IMPORTED_MODULE_31__["ListFaqsComponent"]
         }, {
           path: 'adicionar-pergunta-frequente',
-          component: _pcp_admin_faq_add_faq_add_faq_component__WEBPACK_IMPORTED_MODULE_31__["AddFaqComponent"]
+          component: _pcp_admin_faq_add_faq_add_faq_component__WEBPACK_IMPORTED_MODULE_32__["AddFaqComponent"]
         }, {
           path: 'editar-pergunta-frequente/:id',
-          component: _pcp_admin_faq_edit_faq_edit_faq_component__WEBPACK_IMPORTED_MODULE_32__["EditFaqComponent"]
+          component: _pcp_admin_faq_edit_faq_edit_faq_component__WEBPACK_IMPORTED_MODULE_33__["EditFaqComponent"]
         }, {
           path: 'gerir-documentos',
-          component: _pcp_admin_document_list_documents_list_documents_component__WEBPACK_IMPORTED_MODULE_34__["ListDocumentsComponent"]
+          component: _pcp_admin_document_list_documents_list_documents_component__WEBPACK_IMPORTED_MODULE_35__["ListDocumentsComponent"]
         }, {
           path: 'adicionar-documento',
-          component: _pcp_admin_document_add_document_add_document_component__WEBPACK_IMPORTED_MODULE_35__["AddDocumentComponent"]
+          component: _pcp_admin_document_add_document_add_document_component__WEBPACK_IMPORTED_MODULE_36__["AddDocumentComponent"]
         }, {
           path: 'editar-documento/:id',
-          component: _pcp_admin_document_edit_document_edit_document_component__WEBPACK_IMPORTED_MODULE_36__["EditDocumentComponent"]
+          component: _pcp_admin_document_edit_document_edit_document_component__WEBPACK_IMPORTED_MODULE_37__["EditDocumentComponent"]
         }, {
           path: 'logout',
-          component: _security_logout_logout_component__WEBPACK_IMPORTED_MODULE_24__["LogoutComponent"]
+          component: _security_logout_logout_component__WEBPACK_IMPORTED_MODULE_25__["LogoutComponent"]
         }]
       }, {
         path: 'cidadao',
-        component: _layouts_citizen_layout_citizen_layout_component__WEBPACK_IMPORTED_MODULE_38__["CitizenLayoutComponent"],
+        component: _layouts_citizen_layout_citizen_layout_component__WEBPACK_IMPORTED_MODULE_39__["CitizenLayoutComponent"],
         //canActivate: [AuthGuard],
         children: [{
           path: '',
-          component: _citizen_pages_citizen_services_page_citizen_services_page_component__WEBPACK_IMPORTED_MODULE_39__["CitizenServicesPageComponent"]
+          component: _citizen_pages_citizen_services_page_citizen_services_page_component__WEBPACK_IMPORTED_MODULE_40__["CitizenServicesPageComponent"]
         }, {
           path: 'servicos',
-          component: _citizen_pages_citizen_registration_citizen_registration_citizen_registration_component__WEBPACK_IMPORTED_MODULE_44__["CitizenRegistrationComponent"]
+          component: _citizen_pages_citizen_registration_citizen_registration_citizen_registration_component__WEBPACK_IMPORTED_MODULE_45__["CitizenRegistrationComponent"]
         }, // { path: 'servicos', component: CitizenServicesListComponent },
         {
           path: 'proprietario',
-          component: _citizen_pages_citizen_registration_citizen_registration_owner_citizen_registration_owner_component__WEBPACK_IMPORTED_MODULE_45__["CitizenRegistrationOwnerComponent"]
+          component: _citizen_pages_citizen_registration_citizen_registration_owner_citizen_registration_owner_component__WEBPACK_IMPORTED_MODULE_46__["CitizenRegistrationOwnerComponent"]
         }, {
           path: 'pagamento',
-          component: _citizen_pages_citizen_payment_citizen_payment_citizen_payment_component__WEBPACK_IMPORTED_MODULE_46__["CitizenPaymentComponent"]
+          component: _citizen_pages_citizen_payment_citizen_payment_citizen_payment_component__WEBPACK_IMPORTED_MODULE_47__["CitizenPaymentComponent"]
         }, {
           path: 'logout',
-          component: _security_logout_logout_component__WEBPACK_IMPORTED_MODULE_24__["LogoutComponent"]
+          component: _security_logout_logout_component__WEBPACK_IMPORTED_MODULE_25__["LogoutComponent"]
         }]
       }, {
         path: '**',
-        component: _pages_not_found_not_found_component__WEBPACK_IMPORTED_MODULE_15__["NotFoundComponent"]
+        component: _pages_not_found_not_found_component__WEBPACK_IMPORTED_MODULE_16__["NotFoundComponent"]
       }];
 
       var AppRoutingModule = function AppRoutingModule() {
         _classCallCheck(this, AppRoutingModule);
       };
 
-      AppRoutingModule.ɵmod = _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵdefineNgModule"]({
+      AppRoutingModule.ɵmod = _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵdefineNgModule"]({
         type: AppRoutingModule
       });
-      AppRoutingModule.ɵinj = _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵdefineInjector"]({
+      AppRoutingModule.ɵinj = _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵdefineInjector"]({
         factory: function AppRoutingModule_Factory(t) {
           return new (t || AppRoutingModule)();
         },
-        imports: [[_angular_router__WEBPACK_IMPORTED_MODULE_1__["RouterModule"].forRoot(routes)], _angular_router__WEBPACK_IMPORTED_MODULE_1__["RouterModule"]]
+        imports: [[_angular_router__WEBPACK_IMPORTED_MODULE_2__["RouterModule"].forRoot(routes)], _angular_router__WEBPACK_IMPORTED_MODULE_2__["RouterModule"]]
       });
 
       (function () {
-        (typeof ngJitMode === "undefined" || ngJitMode) && _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵɵsetNgModuleScope"](AppRoutingModule, {
-          imports: [_angular_router__WEBPACK_IMPORTED_MODULE_1__["RouterModule"]],
-          exports: [_angular_router__WEBPACK_IMPORTED_MODULE_1__["RouterModule"]]
+        (typeof ngJitMode === "undefined" || ngJitMode) && _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵsetNgModuleScope"](AppRoutingModule, {
+          imports: [_angular_router__WEBPACK_IMPORTED_MODULE_2__["RouterModule"]],
+          exports: [_angular_router__WEBPACK_IMPORTED_MODULE_2__["RouterModule"]]
         });
       })();
       /*@__PURE__*/
 
 
       (function () {
-        _angular_core__WEBPACK_IMPORTED_MODULE_0__["ɵsetClassMetadata"](AppRoutingModule, [{
-          type: _angular_core__WEBPACK_IMPORTED_MODULE_0__["NgModule"],
+        _angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵsetClassMetadata"](AppRoutingModule, [{
+          type: _angular_core__WEBPACK_IMPORTED_MODULE_1__["NgModule"],
           args: [{
-            imports: [_angular_router__WEBPACK_IMPORTED_MODULE_1__["RouterModule"].forRoot(routes)],
-            exports: [_angular_router__WEBPACK_IMPORTED_MODULE_1__["RouterModule"]]
+            imports: [_angular_router__WEBPACK_IMPORTED_MODULE_2__["RouterModule"].forRoot(routes)],
+            exports: [_angular_router__WEBPACK_IMPORTED_MODULE_2__["RouterModule"]]
           }]
         }], null, null);
       })();
@@ -34812,6 +36097,11 @@
             }
 
             return "".concat(this.serouceServerUrl).concat(context);
+          }
+        }, {
+          key: "psUrl",
+          value: function psUrl(context) {
+            return this.url("/licensingws".concat(context));
           }
         }]);
 
@@ -35768,7 +37058,7 @@
             this.licensePlate = this.licensePlateService.getRegistrationPlate();
             this.car = this.registrationOwnerService.getRegistrationOwner();
 
-            if (this.sonServicesRate && ((_a = this.sonServicesRate) === null || _a === void 0 ? void 0 : _a.code) == src_app_admin_registration_registration_matricula_model_and_service_registrationLicensePlate_model__WEBPACK_IMPORTED_MODULE_2__["ServiceRateEnum"].BOOKLET) {
+            if (this.sonServicesRate && ((_a = this.sonServicesRate) === null || _a === void 0 ? void 0 : _a.scenario) == src_app_admin_registration_registration_matricula_model_and_service_registrationLicensePlate_model__WEBPACK_IMPORTED_MODULE_2__["ServiceRateEnum"].BOOKLET_SCENARIO) {
               this.filterRate(this.sonServicesRate, null);
             }
 
@@ -35784,18 +37074,18 @@
         }, {
           key: "filterRate",
           value: function filterRate(serviceRate, categoryCode) {
-            var _this99 = this;
+            var _this104 = this;
 
             var _a;
 
-            if (serviceRate.code == src_app_admin_registration_registration_matricula_model_and_service_registrationLicensePlate_model__WEBPACK_IMPORTED_MODULE_2__["ServiceRateEnum"].BOOKLET) {
+            if (serviceRate.scenario == src_app_admin_registration_registration_matricula_model_and_service_registrationLicensePlate_model__WEBPACK_IMPORTED_MODULE_2__["ServiceRateEnum"].BOOKLET_SCENARIO) {
               this.rates = (_a = serviceRate === null || serviceRate === void 0 ? void 0 : serviceRate.categories[0]) === null || _a === void 0 ? void 0 : _a.rates;
               this.totalRate(this.rates);
               return;
             }
 
             serviceRate.categories.forEach(function (element) {
-              element.code == categoryCode ? _this99.rates = element.rates : null;
+              element.code == categoryCode ? _this104.rates = element.rates : null;
             });
             this.totalRate(this.rates);
             console.log(this.rates);
@@ -35803,11 +37093,11 @@
         }, {
           key: "totalRate",
           value: function totalRate(rates) {
-            var _this100 = this;
+            var _this105 = this;
 
             rates.forEach(function (e) {
               if (e === null || e === void 0 ? void 0 : e.amount) {
-                _this100.total = _this100.total + e.amount;
+                _this105.total = _this105.total + e.amount;
               }
             });
           }
@@ -35818,7 +37108,7 @@
 
             this.auth = this.authservice.getPrincipal();
 
-            if (this.sonServicesRate.code == src_app_admin_registration_registration_matricula_model_and_service_registrationLicensePlate_model__WEBPACK_IMPORTED_MODULE_2__["ServiceRateEnum"].BOOKLET) {
+            if (this.sonServicesRate.scenario == src_app_admin_registration_registration_matricula_model_and_service_registrationLicensePlate_model__WEBPACK_IMPORTED_MODULE_2__["ServiceRateEnum"].BOOKLET_SCENARIO) {
               this.businessData = this.car;
             } else {
               this.businessData = this.licensePlateService.getRegistrationPlate();
@@ -35835,34 +37125,34 @@
         }, {
           key: "paymentByMpesa",
           value: function paymentByMpesa() {
-            var _this101 = this;
+            var _this106 = this;
 
             this.showPaying = true;
             this.setPaymentDetails();
             this.paymentService.paymentByMpesa(this.payment).subscribe(function (response) {
               var _a;
 
-              _this101.paymentResponse = response;
+              _this106.paymentResponse = response;
 
-              if (((_a = _this101.paymentResponse) === null || _a === void 0 ? void 0 : _a.status) == "PROCESSED") {
-                _this101.utils.giveFeedack("Pagamento efectuado com sucesso");
+              if (((_a = _this106.paymentResponse) === null || _a === void 0 ? void 0 : _a.status) == "PROCESSED") {
+                _this106.utils.giveFeedack("Pagamento efectuado com sucesso");
 
                 console.log(response);
-                _this101.formRequest = true;
-                _this101.formInvoice = true;
-                _this101.formPayment = false;
-                _this101.formSuccess = true;
-                _this101.formErro = false;
-                _this101.btnGenerateReference = true;
-                _this101.btnInvoice = true;
-                _this101.btnPay = false;
-                _this101.btnDownload = false;
-                _this101.btnReceipt = true;
-                _this101.btnClose = true;
-                _this101.showInputCard = false;
+                _this106.formRequest = true;
+                _this106.formInvoice = true;
+                _this106.formPayment = false;
+                _this106.formSuccess = true;
+                _this106.formErro = false;
+                _this106.btnGenerateReference = true;
+                _this106.btnInvoice = true;
+                _this106.btnPay = false;
+                _this106.btnDownload = false;
+                _this106.btnReceipt = true;
+                _this106.btnClose = true;
+                _this106.showInputCard = false;
               }
 
-              _this101.showPaying = false; // if (response.responseCode != "INS-0" || "41"  || "06") {
+              _this106.showPaying = false; // if (response.responseCode != "INS-0" || "41"  || "06") {
               //   this.formSuccess = false;
               //   this.formErro = true;
               //   this.formRequest = true;
@@ -35892,10 +37182,10 @@
               console.log("gravado com sucesso"); // this.spinner.hide();
             }, function (error) {
               console.log("entrou no sitio errado xs");
-              _this101.formSuccess = false;
-              _this101.formErro = false;
-              _this101.btnClose = true;
-              _this101.showPaying = false; // this.spinner.hide();
+              _this106.formSuccess = false;
+              _this106.formErro = false;
+              _this106.btnClose = true;
+              _this106.showPaying = false; // this.spinner.hide();
             });
           }
         }, {
@@ -36409,17 +37699,17 @@
         _createClass(RegisterPriceComponent, [{
           key: "ngOnInit",
           value: function ngOnInit() {
-            var _this102 = this;
+            var _this107 = this;
 
             this.stepper = new bs_stepper__WEBPACK_IMPORTED_MODULE_2___default.a(document.querySelector('#marketPriceStepper'), {
               linear: false,
               animation: true
             });
             this.catalogService.findAllGroups().subscribe(function (response) {
-              _this102.groups = response;
+              _this107.groups = response;
             });
             this.refPriceService.findAllProvinces().subscribe(function (response) {
-              _this102.provinces = response;
+              _this107.provinces = response;
             });
             this.proposalForm = new _angular_forms__WEBPACK_IMPORTED_MODULE_1__["FormGroup"]({
               itemCode: new _angular_forms__WEBPACK_IMPORTED_MODULE_1__["FormControl"](null, _angular_forms__WEBPACK_IMPORTED_MODULE_1__["Validators"].required),
@@ -36434,12 +37724,12 @@
         }, {
           key: "handleChange",
           value: function handleChange(e) {
-            var _this103 = this;
+            var _this108 = this;
 
             if (e) {
               this.selectedProvince = e;
               this.refPriceService.findDistricts(e).subscribe(function (response) {
-                _this103.districts = response;
+                _this108.districts = response;
               });
             }
           }
@@ -36453,35 +37743,35 @@
         }, {
           key: "changeGroup",
           value: function changeGroup(e) {
-            var _this104 = this;
+            var _this109 = this;
 
             this.subgroups = [];
 
             if (e) {
               delete e.family;
               this.catalogService.findSubgroupsByGroup(e).subscribe(function (response) {
-                _this104.subgroups = response;
+                _this109.subgroups = response;
               });
             }
           }
         }, {
           key: "changeSubgroup",
           value: function changeSubgroup(e) {
-            var _this105 = this;
+            var _this110 = this;
 
             this.metaitems = [];
 
             if (e) {
               delete e.group;
               this.catalogService.findMetaitemsBySubgroup(e).subscribe(function (response) {
-                _this105.metaitems = response;
+                _this110.metaitems = response;
               });
             }
           }
         }, {
           key: "changeMeta",
           value: function changeMeta(e) {
-            var _this106 = this;
+            var _this111 = this;
 
             this.items = [];
 
@@ -36489,27 +37779,27 @@
               delete e.subgroup;
               delete e.description;
               this.catalogService.findItemsByMeta(e).subscribe(function (response) {
-                _this106.items = response;
+                _this111.items = response;
               });
             }
           }
         }, {
           key: "searchItems",
           value: function searchItems() {
-            var _this107 = this;
+            var _this112 = this;
 
             this.filter.code = this.proposalForm.get('searchCode').value;
             this.filter.description = this.proposalForm.get('searchDesc').value;
             this.catalogService.findItems(this.utils.cleanFilter(this.filter)).subscribe(function (response) {
-              _this107.utils.checkResponse(response.content, 'Item');
+              _this112.utils.checkResponse(response.content, 'Item');
 
-              _this107.items = response.content;
+              _this112.items = response.content;
             });
           }
         }, {
           key: "onSelectItem",
           value: function onSelectItem(e) {
-            var _this108 = this;
+            var _this113 = this;
 
             this.acquisitionUnits = [];
 
@@ -36518,8 +37808,8 @@
               var meta = e.metaItem;
               delete meta.subgroup;
               this.catalogService.findAcquisitionUnitsByMeta(meta).subscribe(function (response) {
-                _this108.acquisitionUnits = response;
-                console.log(_this108.acquisitionUnits);
+                _this113.acquisitionUnits = response;
+                console.log(_this113.acquisitionUnits);
               });
             }
           }
@@ -36542,22 +37832,22 @@
         }, {
           key: "onSubmit",
           value: function onSubmit() {
-            var _this109 = this;
+            var _this114 = this;
 
             this.proposal.supplierNuit = this.authService.getPrincipal().username;
             this.refPriceService.createProposal(this.proposal).subscribe({
               next: function next(data) {
-                _this109.utils.giveFeedack('Proposta submetida com sucesso');
+                _this114.utils.giveFeedack('Proposta submetida com sucesso');
 
-                _this109.proposalForm.reset();
+                _this114.proposalForm.reset();
 
-                _this109.proposal = {};
-                _this109.selectedItem = {};
-                _this109.selectedProvince = {};
-                _this109.selectdDistrict = {};
-                _this109.items = [];
+                _this114.proposal = {};
+                _this114.selectedItem = {};
+                _this114.selectedProvince = {};
+                _this114.selectdDistrict = {};
+                _this114.items = [];
 
-                _this109.stepper.previous();
+                _this114.stepper.previous();
               },
               error: function error(_error17) {//console.log(error.error['prettyMessage']);
                 //this.utils.showError(error.error['prettyMessage']);
@@ -37245,14 +38535,14 @@
         _createClass(AddDocumentComponent, [{
           key: "ngOnInit",
           value: function ngOnInit() {
-            var _this110 = this;
+            var _this115 = this;
 
             this.stepper = new bs_stepper__WEBPACK_IMPORTED_MODULE_2___default.a(document.querySelector('#addDocStepper'), {
               linear: false,
               animation: true
             });
             this.docService.findAllCategories().subscribe(function (response) {
-              _this110.categories = response;
+              _this115.categories = response;
             });
             this.documentForm = new _angular_forms__WEBPACK_IMPORTED_MODULE_1__["FormGroup"]({
               name: new _angular_forms__WEBPACK_IMPORTED_MODULE_1__["FormControl"](null, _angular_forms__WEBPACK_IMPORTED_MODULE_1__["Validators"].required),
@@ -37284,11 +38574,11 @@
         }, {
           key: "setFile",
           value: function setFile(e) {
-            var _this111 = this;
+            var _this116 = this;
 
             this.file = e.target.files[0];
             this.convertFile(this.file).subscribe(function (base64) {
-              _this111.document.content = base64;
+              _this116.document.content = base64;
             });
           }
         }, {
@@ -37321,13 +38611,13 @@
         }, {
           key: "submit",
           value: function submit() {
-            var _this112 = this;
+            var _this117 = this;
 
             this.docService.createDocument(this.document).subscribe({
               next: function next(data) {
-                _this112.utils.giveFeedack('Documento adicionado com sucesso');
+                _this117.utils.giveFeedack('Documento adicionado com sucesso');
 
-                _this112.router.navigate(['/admin/gerir-documentos']);
+                _this117.router.navigate(['/admin/gerir-documentos']);
               },
               error: function error(_error18) {//console.log(error.error['prettyMessage']);
                 //this.utils.showError(error.error['prettyMessage']);
@@ -37963,7 +39253,7 @@
         _createClass(SupplierDashboardComponent, [{
           key: "ngOnInit",
           value: function ngOnInit() {
-            var _this113 = this;
+            var _this118 = this;
 
             // this.authService.getPrincipal().subscribe((data) => {
             //   this.principal = data;
@@ -37972,13 +39262,13 @@
 
             if (this.principal != null) {
               this.supplierService.findSupplier(this.principal.username).subscribe(function (response) {
-                _this113.supplier = response;
+                _this118.supplier = response;
               });
               this.supplierService.findSupplierDocuments(this.principal.username).subscribe(function (response) {
-                _this113.documents = response;
+                _this118.documents = response;
               });
               this.supplierService.findEnrolmentRequests(this.principal.username).subscribe(function (data) {
-                _this113.enrollments = data;
+                _this118.enrollments = data;
                 console.log(data);
               });
             }
