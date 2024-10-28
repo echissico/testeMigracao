@@ -9,20 +9,21 @@ import { UtilsService } from 'src/app/shared/services/utils.service';
   styleUrls: ['./certificate-plate-number.component.css']
 })
 export class CertificatePlateNumberComponent implements OnInit {
-  public moz: any; // Public
-  moztiz: any;
 
+  public moz: any; // Public
+  moztiz = {} as MoztizRequestDTO;
+  numberPlate: string = '';
+  results: string[] = [];
 
   constructor(
     private paymentService: PaymentService,
-  private util :UtilsService) {}
+    private util :UtilsService
+  ) {}
 
   ngOnInit(): void {
-    throw new Error('Method not implemented.');
   }
 
-  numberPlate: string = '';
-  results: string[] = [];
+
 
   // Simulação de dados para busca
   private data: string[] = [
@@ -41,34 +42,30 @@ export class CertificatePlateNumberComponent implements OnInit {
   // Método que é chamado ao digitar no campo de entrada
   // Método que é chamado ao clicar no botão de busca
   search() {
+    console.log(this.numberPlate, "aaaa")
 
-
-    const moztiz: any = {};
-    console.log(this.numberPlate)
     this.moztiz.numberPlate = this.numberPlate;
-    console.log(this.moz);
 
     if(this.numberPlate){
-
       this.paymentService.generateCertificate(this.moztiz).subscribe(
+        file => {
+          const report: Blob = new Blob([file], { type: 'application/pdf' });
+          const url = window.URL.createObjectURL(report);
 
-
-
-        response => {
-          console.log(response);
-          const report : Blob = new Blob([response], {type: "application/pdf"})
-          const url = window.URL.createObjectURL(report)
-          window.open(url);
-
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'certificado.pdf';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          window.URL.revokeObjectURL(url);
         },
         error => {
-          console.error('Erro ao gerar recibo', error);
+          console.error('Erro ao gerar documento', error);
         }
       );
     }
-
-
-
-
   }
+
+
 }

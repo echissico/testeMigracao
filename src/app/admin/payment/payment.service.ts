@@ -33,16 +33,10 @@ export class PaymentService {
     }
 
     public generateCertificate(moztizRequestDTO: MoztizRequestDTO): Observable<any> {
-      console.log(moztizRequestDTO);
-
-      // Configura o cabeçalho Content-Type como application/json
-      const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
-
-      // Envia o objeto moztizRequestDTO como JSON no corpo da requisição
       return this.http.post(
-        `${this.config.url(this.ResourceUrl)}/Find-by/numberPlate/`,
+        `${this.config.url(this.ResourceUrl)}/find-by/numberPlate`,
         moztizRequestDTO,
-        { headers, responseType: 'arraybuffer' }
+        { responseType: 'arraybuffer' }
       );
     }
 

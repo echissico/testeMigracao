@@ -67,18 +67,9 @@ import { CertificatePlateNumberComponent } from './report/certificate-plate-numb
     CitizenRegistrationComponent,
     CitizenRegistrationMatriculaComponent,
     CitizenRegistrationOwnerComponent,
-
-
-
-    FilterPipe,
-
-
-
-    PaymentReportComponent,
-
-
-
     CertificatePlateNumberComponent,
+    PaymentReportComponent,
+    FilterPipe,
   ],
   exports: [
     RateComponent,

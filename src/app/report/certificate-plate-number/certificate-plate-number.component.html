@@ -1,11 +1,15 @@
 <div class="search-container">
-  <h2>Busca de Informações</h2>
-  <input
-    type="text"
-    [(ngModel)]="numberPlate"
-    placeholder="Digite para buscar..."
-  />
-  <button (click)="search()">Buscar</button> <!-- Botão de submissão -->
+  <h3 class="text-muted text-center">Busca de Informações</h3>
+  <div class="row text-center justify-content-center">
+    <div class="col-md-8 p-0">
+      <input class="form-control" type="text" [(ngModel)]="numberPlate" placeholder="Digite a Matrícula..."/>
+    </div>
+    <div class="col-md-3 p-0">
+      <button type="button" class="btn btn-info mb-1" (click)="search()">Buscar</button> <!-- Botão de submissão -->
+    </div>
+  </div>
+
+  <alert></alert>
 
   <div *ngIf="results.length > 0">
     <h3>Resultados:</h3>

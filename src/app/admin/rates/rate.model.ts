@@ -55,8 +55,6 @@ export interface RateModel{
 
 
 export interface MoztizRequestDTO{
-
   numberPlate:string;
-
 }
 
