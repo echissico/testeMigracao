@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { DomSanitizer } from '@angular/platform-browser';
 import { PaymentService } from 'src/app/admin/payment/payment.service';
 import { MoztizRequestDTO } from 'src/app/admin/rates/rate.model';
 import { UtilsService } from 'src/app/shared/services/utils.service';
@@ -11,12 +12,18 @@ import { UtilsService } from 'src/app/shared/services/utils.service';
 export class CertificatePlateNumberComponent implements OnInit {
 
   public moz: any; // Public
-  moztiz = {} as MoztizRequestDTO;
   numberPlate: string = '';
   results: string[] = [];
+  public safeUrl: any;
+  showPdf: boolean = false;
+  showPreview: boolean = false;
+  loading: boolean = false
+  docType: number = null;
+  docNumber: string;
 
   constructor(
     private paymentService: PaymentService,
+    private sanitizer: DomSanitizer,
     private util :UtilsService
   ) {}
 
@@ -41,31 +48,59 @@ export class CertificatePlateNumberComponent implements OnInit {
 
   // Método que é chamado ao digitar no campo de entrada
   // Método que é chamado ao clicar no botão de busca
-  search() {
-    console.log(this.numberPlate, "aaaa")
 
-    this.moztiz.numberPlate = this.numberPlate;
 
-    if(this.numberPlate){
-      this.paymentService.generateCertificate(this.moztiz).subscribe(
+  public search(){
+
+    let moztiz = {} as MoztizRequestDTO;
+
+    if(this.docType==null && this.docNumber==null){this.util.warning("Todos os campos são obrigatórios"); return}
+
+    if(this.docType==1){ moztiz.numberPlate = this.docNumber }
+    if(this.docType==2){ moztiz.licenseNumber = this.docNumber }
+
+    console.log(moztiz);
+
+    this.loading = true
+
+      this.paymentService.generateCertificate(moztiz).subscribe(
         file => {
           const report: Blob = new Blob([file], { type: 'application/pdf' });
-          const url = window.URL.createObjectURL(report);
 
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'certificado.pdf';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          window.URL.revokeObjectURL(url);
-        },
-        error => {
-          console.error('Erro ao gerar documento', error);
-        }
-      );
-    }
+          const reader = new FileReader();
+          reader.readAsDataURL(report);
+          let pdf =  new Promise(resolve => {
+            reader.onloadend = () => {
+              resolve(reader.result);
+            };
+          });
+
+        let p
+        pdf.then(value => {
+          console.log(value,"--");
+          let link: string = value+""
+          this.safeUrl = this.sanitizer.bypassSecurityTrustResourceUrl(link);
+
+          if(link.length>35){
+            this.showPdf = true
+            this.loading = false
+          }else{
+            this.showPdf = false
+            this.loading = false
+            this.util.showError("Não encontrado")
+          }
+
+        }).catch(err => {
+          console.log(err);
+        });
+      },
+      (error) => {
+        this.showPdf = false
+        console.log('Erro ao gerar documento', error);
+      }
+    );
   }
+
 
 
 }

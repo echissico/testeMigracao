@@ -79,9 +79,9 @@ export class SignUpComponent implements OnInit {
       this.nuitService.getCitizenNuitDetails(nuit).subscribe(
         (response)=>{
           this.nuitDetails = response;
-          // this.signupForm.controls.name.setValue(this.nuitDetails?.taxpayer?.firstName);
-          // Number(nuit.substring(0,1))>=4? this.signupForm.controls.entityType.setValue('COLECTIVO'):
-          // this.signupForm.controls.entityType.setValue('SINGULAR');
+          this.signupForm.controls.name.setValue(this.nuitDetails?.taxpayer?.firstName);
+          Number(nuit.substring(0,1))>=4? this.signupForm.controls.entityType.setValue('COLECTIVO'):
+          this.signupForm.controls.entityType.setValue('SINGULAR');
         }
       )
     }else{
