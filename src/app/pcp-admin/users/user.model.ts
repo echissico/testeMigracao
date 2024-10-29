@@ -5,6 +5,7 @@ export interface UserModel extends BaseModel {
   username: string;
   email: string;
   phone: string;
+  firstLogin: boolean,
   enabled: boolean;
   validated: boolean;
   role: string;

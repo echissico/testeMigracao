@@ -34,16 +34,28 @@ export class SignUpComponent implements OnInit {
     this.initForm();
   }
 
-  private initForm(){
+  // private initForm(){
+  //   this.signupForm = new FormGroup({
+  //     'username': new FormControl(null, [Validators.required,
+  //       Validators.minLength(9), Validators.maxLength(9)
+  //     ]),
+  //     'name': new FormControl(null, [Validators.required]),
+  //     'phone': new FormControl(null, [Validators.required]),
+  //     'email': new FormControl(null, [Validators.required, Validators.email]),
+  //     'entityType': new FormControl(null) // Adicionado para evitar o erro
+  //   });
+  // }
+
+  private initForm() {
     this.signupForm = new FormGroup({
-      'username': new FormControl(null, [Validators.required,
-        Validators.minLength(9), Validators.maxLength(9)
-      ]),
+      'username': new FormControl(null, [Validators.required, Validators.minLength(9), Validators.maxLength(9)]),
       'name': new FormControl(null, [Validators.required]),
       'phone': new FormControl(null, [Validators.required]),
       'email': new FormControl(null, [Validators.required, Validators.email]),
+      'entityType': new FormControl(null) // Certifique-se de que 'entityType' está presente
     });
   }
+  
 
 
   public allowOnlyNumbers(event) {
@@ -73,21 +85,43 @@ export class SignUpComponent implements OnInit {
     this.agreedWithTerms = event.target['checked'];
   }
 
-  getNuitDetails(){
-    let nuit: string = this.signupForm.get('username').value;
-    if(nuit.length==9){
+  getNuitDetails() {
+    let nuit = this.signupForm.get('username')?.value;
+    if (nuit && nuit.length === 9) {
       this.nuitService.getCitizenNuitDetails(nuit).subscribe(
-        (response)=>{
+        (response) => {
           this.nuitDetails = response;
-          this.signupForm.controls.name.setValue(this.nuitDetails?.taxpayer?.firstName);
-          Number(nuit.substring(0,1))>=4? this.signupForm.controls.entityType.setValue('COLECTIVO'):
-          this.signupForm.controls.entityType.setValue('SINGULAR');
+          this.signupForm.controls['name'].setValue(this.nuitDetails?.taxpayer?.firstName || '');
+  
+          // Verifica o primeiro dígito do NUIT para definir o tipo de entidade
+          const entityType = Number(nuit.charAt(0)) >= 4 ? 'COLECTIVO' : 'SINGULAR';
+          this.signupForm.controls['entityType'].setValue(entityType);
+        },
+        (error) => {
+          console.error("Erro ao obter detalhes do NUIT:", error);
         }
-      )
-    }else{
-
+      );
     }
   }
+  
+
+  // getNuitDetails(){
+  //   let nuit: string = this.signupForm.get('username').value;
+  //   if(nuit.length==9){
+  //     this.nuitService.getCitizenNuitDetails(nuit).subscribe(
+  //       (response)=>{
+  //         this.nuitDetails = response;
+  //         this.signupForm.controls.name.setValue(this.nuitDetails?.taxpayer?.firstName);
+  //         Number(nuit.substring(0,1))>=4? this.signupForm.controls.entityType.setValue('COLECTIVO'):
+  //         this.signupForm.controls.entityType.setValue('SINGULAR');
+  //       }
+  //     )
+  //   }else{
+  //     this.signupRequestPayload.username = this.signupForm.get('').value;
+  //     this.signupRequestPayload.phone = this.signupForm.get('').value;
+  //     this.signupRequestPayload.email = this.signupForm.get('').value;
+  //   }
+  // }
 
 
 
