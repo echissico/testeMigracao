@@ -92,10 +92,12 @@ export class CertificatePlateNumberComponent implements OnInit {
 
         }).catch(err => {
           console.log(err);
+          this.loading = false
         });
       },
       (error) => {
         this.showPdf = false
+        this.loading = false
         console.log('Erro ao gerar documento', error);
       }
     );
