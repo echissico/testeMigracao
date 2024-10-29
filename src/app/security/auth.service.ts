@@ -78,6 +78,10 @@ export class AuthService {
     return this.http.post(`${this.url}/change-password`, signinRequestPayload);
   }
 
+  changeUserPassword(nuit: string, newPassword: string): Observable<any> {
+    return this.http.post(`${this.url}/changePassword/${nuit}`, { newPassword });
+  }
+  
   getPrincipal() {
     this.principal = JSON.parse(sessionStorage.getItem('sespeCli'));
     return this.principal;
