@@ -33,7 +33,7 @@ export class CitizenLayoutComponent implements OnInit {
     }
   }
 
-  
+
 }
 
 
