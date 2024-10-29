@@ -43,7 +43,7 @@ export class AdminSignUpComponent implements OnInit {
         this.utils.showError('Erro ao buscar unidades');
       }
     );
-    /*this.citizenService.getProfiles().subscribe(
+    this.citizenService.getProfiles().subscribe(
       (profiles) => {
         this.profilesList = profiles;
         console.log(this.profilesList);
@@ -51,25 +51,7 @@ export class AdminSignUpComponent implements OnInit {
       (error) => {
         this.utils.showError('Erro ao buscar perfis de acesso');
       }
-    );*/
-    this.profilesList.push(
-      {
-        "code": "AGC",
-        "description": "AGENTE DE CONFORMIDADE"
-      },
-      {
-        "code": "AGL",
-        "description": "AGENTE DE LICENCIAMENTO"
-      },
-      {
-        "code": "AS",
-        "description": "ADMINISTRADOR DE SEGURANÇA"
-      },
-      {
-        "code": "CID",
-        "description": "CIDADAO"
-      },
-    )
+    );
   }
 
   private initForm(){
@@ -116,10 +98,20 @@ export class AdminSignUpComponent implements OnInit {
         this.signupForm.reset();
         this.signupRequestPayload = {} as AdminSignupModel;
       },
+
       error: (error) => {
-        //console.log(error.error['prettyMessage']);
+        const rawMessage = error.error['rawMessage'];
+
+        // Extrai a última parte da mensagem após os últimos dois pontos
+        const lastPart = rawMessage.split(':').pop().trim();
+
         this.utils.showError(error.error['prettyMessage']);
-        },
+        this.utils.showError(lastPart);
+    },
+      // error: (error) => {
+      //   //console.log(error.error['prettyMessage']);
+      //   this.utils.showError(error.error['prettyMessage']);
+      //   },
       });
     }
 

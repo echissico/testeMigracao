@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { ClientService } from 'src/app/security/client.service';
 import { PaymentModel, PaymentRequestModel } from './payment.model';
+import { MoztizRequestDTO } from '../rates/rate.model';
 
 
 @Injectable({
@@ -11,11 +12,32 @@ import { PaymentModel, PaymentRequestModel } from './payment.model';
 export class PaymentService {
 
 
-    private readonly ResourceUrl = '/licensingws/payment';
-    private readonly url: string;
+  private readonly ResourceUrl = '/licensingws/payments';
+  private readonly ResourceUrlNew = '/licensingws/payment';
+  private readonly url: string;
+    private readonly ResourceRate = '/licensingws/rate';
+
 
     constructor(private config: ClientService, private http: HttpClient) {
         this.url = this.config.url(this.ResourceUrl);
+    }
+
+
+    public paymentByMpesa(payment: PaymentRequestModel): Observable<PaymentModel> {
+      return this.http.post<PaymentModel>(this.config.url(
+        `${this.ResourceUrlNew}/pay`), payment);
+    }
+
+    public reportRecipt(licensePlateReport: any){
+      return this.http.post(this.config.url(`${this.ResourceUrl}`) + `/recipt/transactionReference`, licensePlateReport, {responseType: 'arraybuffer'});
+    }
+
+    public generateCertificate(moztizRequestDTO: MoztizRequestDTO): Observable<any> {
+      return this.http.post(
+        `${this.config.url(this.ResourceUrl)}/find-by/numberPlate`,
+        moztizRequestDTO,
+        { responseType: 'arraybuffer' }
+      );
     }
 
 
@@ -23,20 +45,38 @@ export class PaymentService {
       return this.http.get<PaymentModel>(this.config.url(`${this.ResourceUrl}/generate`));
     }
 
+    public generateReport(paymentModel: PaymentModel): Observable<any> {
+      const apiUrl = this.config.url(`${this.ResourceUrl}/payment-report`);
 
-    public paymentByMpesa(payment: PaymentRequestModel): Observable<PaymentModel> {
-      console.log(payment, "Pagando");
-      return this.http.post<PaymentModel>(this.config.url(
-        `${this.ResourceUrl}/pay`), payment);
+      console.log("Dados a serem enviados:", paymentModel);
+      console.log("URL da API:", apiUrl);
+
+      // Realiza a requisição POST com o corpo
+      return this.http.post<any>(apiUrl, paymentModel, { responseType: 'blob' as 'json' });
     }
 
-    public reportRecipt(licensePlateReport: any){
-      return this.http.post(this.config.url(`${this.ResourceUrl}`) + `s/recipt/transactionReference`, licensePlateReport, {responseType: 'arraybuffer'});
+
+    public findAllRates(): Observable<any> {
+      const apiUrl = this.config.url(`${this.ResourceRate}/find-all`);
+
+      return this.http.get<any>(apiUrl);
     }
 
 
-    // findEffectives(): Observable<EffetiveModel[]> {
-    //     return this.http.get<EffetiveModel[]>(`${this.url}/find-effective`);
+
+
+    //  public generateReporit(paymentModel: PaymentModel): Observable<any> {
+    //    const apiUrl = this.config.url(`${this.ResourceUrl}/payment-report`);
+
+    //    const headers = new HttpHeaders({
+    //     'Accept': paymentModel.reportType === 'pdf' ? 'application/pdf' : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    //   });
+    //   console.log("Dados a serem enviados:", paymentModel);
+    //   console.log("URL da API:", apiUrl);
+
+    //   // Realiza a requisição POST com o corpo
+    //   return this.http.post<any>(apiUrl, paymentModel, {headers, responseType: 'blob' as 'json' });
     // }
+
 
 }
