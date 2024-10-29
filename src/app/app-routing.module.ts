@@ -99,6 +99,8 @@ const routes: Routes = [
       { path: 'criar-conta', component: SignUpComponent },
       { path: 'login', component: LoginComponent },
       { path: 'recuperar-senha', component: RecoverPasswordComponent },
+      { path: 'trocar-senha', component: ChangePasswordComponent },
+
 
       { path: 'logout', component: LogoutComponent },
     ],
@@ -149,6 +151,7 @@ const routes: Routes = [
       // { path: 'servicos', component: CitizenServicesListComponent },
       { path: 'proprietario', component: CitizenRegistrationOwnerComponent },
       { path: 'pagamento', component: CitizenPaymentComponent },
+      { path: 'trocar-senha', component: ChangePasswordComponent },
 
 
 

@@ -54,19 +54,33 @@ export class AdminSignUpComponent implements OnInit {
     );
   }
 
-  private initForm(){
+  // private initForm(){
+  //   this.signupForm = new FormGroup({
+  //     'username': new FormControl(null, [Validators.required,
+  //       Validators.minLength(9), Validators.maxLength(9)
+  //     ]),
+  //     'name': new FormControl('Nome de Teste', [Validators.required]),
+  //     'phone': new FormControl(null, [Validators.required]),
+  //     'email': new FormControl(null, [Validators.required, Validators.email]),
+  //     'unitCode': new FormControl(null, /*[Validators.required]*/),
+  //     'accessProfileCode': new FormControl(null, /*[Validators.required]*/),
+  //     'accessLevelCode': new FormControl(null, /*[Validators.required]*/),
+  //   });
+  // }
+
+
+  private initForm() {
     this.signupForm = new FormGroup({
-      'username': new FormControl(null, [Validators.required,
-        Validators.minLength(9), Validators.maxLength(9)
-      ]),
-      'name': new FormControl('Nome de Teste', [Validators.required]),
+      'username': new FormControl(null, [Validators.required, Validators.minLength(9), Validators.maxLength(9)]),
+      'name': new FormControl(null, [Validators.required]),
       'phone': new FormControl(null, [Validators.required]),
       'email': new FormControl(null, [Validators.required, Validators.email]),
-      'unitCode': new FormControl(null, /*[Validators.required]*/),
-      'accessProfileCode': new FormControl(null, /*[Validators.required]*/),
-      'accessLevelCode': new FormControl(null, /*[Validators.required]*/),
+      'accessProfileCode': new FormControl(null), // Certifique-se de que 'entityType' está presente,
+      'accessLevelCode': new FormControl(null) // Certifique-se de que 'entityType' está presente
+
     });
   }
+
 
   onDelegationChange(delegationCode: string) {
     this.selectedDelegationCode = delegationCode;
@@ -119,22 +133,53 @@ export class AdminSignUpComponent implements OnInit {
   public allowOnlyNumbers(event) {
     return (event.charCode >= 48 && event.charCode <= 57)
   }
+  getNuitDetails() {
+    const nuit = this.signupForm.get('username').value;
 
-  getNuitDetails(){
-    let nuit: string = this.signupForm.get('username').value;
-    if(nuit.length==9){
-      this.nuitService.getCitizenNuitDetails(nuit).subscribe(
-        (response)=>{
-          this.nuitDetails = response;
-          this.signupForm.controls.name.setValue(this.nuitDetails?.taxpayer?.firstName);
-          // Number(nuit.substring(0,1))>=4? this.signupForm.controls.entityType.setValue('COLECTIVO'):
-          // this.signupForm.controls.entityType.setValue('SINGULAR');
-        }
-      )
-    }else{
+    if (nuit && nuit.length === 9) {
+        this.nuitService.getCitizenNuitDetails(nuit).subscribe(
+            (response) => {
+                this.nuitDetails = response;
+                this.signupForm.controls.name.setValue(this.nuitDetails?.taxpayer?.firstName);
 
+                // Definir o tipo de entidade
+                if (Number(nuit.substring(0, 1)) >= 4) {
+                    this.signupForm.controls.entityType.setValue('COLECTIVO');
+                } else {
+                    this.signupForm.controls.entityType.setValue('SINGULAR');
+                }
+
+                // Desabilitar o campo NUIT após 9 dígitos
+                this.signupForm.controls.username.disable();
+            },
+            (error) => {
+                console.error('Erro ao obter detalhes do NUIT:', error);
+                this.utils.showError('Erro ao obter detalhes do NUIT');
+            }
+        );
+    } else if (nuit) {
+        // this.utils.showError('O NUIT deve ter exatamente 9 dígitos');
+        return
     }
-  }
+}
+
+
+
+  // getNuitDetails(){
+  //   let nuit: string = this.signupForm.get('username').value;
+  //   if(nuit.length==9){
+  //     this.nuitService.getCitizenNuitDetails(nuit).subscribe(
+  //       (response)=>{
+  //         this.nuitDetails = response;
+  //         this.signupForm.controls.name.setValue(this.nuitDetails?.taxpayer?.firstName);
+  //         Number(nuit.substring(0,1))>=4? this.signupForm.controls.entityType.setValue('COLECTIVO'):
+  //         this.signupForm.controls.entityType.setValue('SINGULAR');
+  //       }
+  //     )
+  //   }else{
+
+  //   }
+  // }
 
   validateFields(): boolean {
     return (

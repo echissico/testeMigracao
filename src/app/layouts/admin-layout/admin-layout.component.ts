@@ -23,10 +23,15 @@ export class AdminLayoutComponent implements OnInit {
     this.principal = this.authService.getPrincipal();
     if (this.principal == null) {
       this.router.navigate(['/login']);
-    }else{
-      if(!this.principal?.organicCode){
+    } else {
+      if (!this.principal?.organicCode) {
         this.authService.logout();
         this.router.navigate(['/login']);
+      }
+
+      // Verifique se é o primeiro acesso
+      if (this.principal.firstLogin) {
+        this.router.navigate(['/trocar-senha']); // Redirecione para a tela de primeiro acesso
       }
     }
 
