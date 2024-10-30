@@ -61,6 +61,7 @@ import { CitizenServicesListComponent } from './citizen-pages/citizen-services-l
 import { AdminSignUpComponent } from './security/admin-sign-up/admin-sign-up.component';
 import { RecoverPasswordComponent } from './security/recover-password/recover-password.component';
 import { PaymentReportComponent } from './report/payment-report/payment-report.component';
+import { RegistrationMatriculaComponent } from './admin/registration/registration-matricula/registration-matricula.component';
 
 const routes: Routes = [
   {
@@ -112,6 +113,7 @@ const routes: Routes = [
     children: [
       { path: '', component: WelcomeComponent },
       { path: 'servicos', component: RegistrationComponent },
+      { path: 'matricula', component: RegistrationMatriculaComponent },
       { path: 'proprietario', component: RegistrationOwnerComponent },
       { path: 'pagamento', component: PaymentComponent },
       { path: 'cadastrar-utilizador', component: AdminSignUpComponent },
