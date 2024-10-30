@@ -92,7 +92,7 @@ export class PaymentComponent implements OnInit {
     this.licensePlate = this.licensePlateService.getRegistrationPlate()
     this.car = this.registrationOwnerService.getRegistrationOwner()
 
-    if(this.sonServicesRate && this.sonServicesRate?.code == ServiceRateEnum.BOOKLET){
+    if(this.sonServicesRate && this.sonServicesRate?.scenario == ServiceRateEnum.BOOKLET_SCENARIO){
       this.filterRate(this.sonServicesRate, null)
     }
 
@@ -108,7 +108,7 @@ export class PaymentComponent implements OnInit {
   }
 
   filterRate(serviceRate: ServiceRateModel, categoryCode: string){
-    if(serviceRate.code==ServiceRateEnum.BOOKLET){
+    if(serviceRate.scenario==ServiceRateEnum.BOOKLET_SCENARIO){
       this.rates = serviceRate?.categories[0]?.rates
       this.totalRate(this.rates)
       return
@@ -134,7 +134,7 @@ export class PaymentComponent implements OnInit {
   setPaymentDetails(){
     this.auth = this.authservice.getPrincipal()
 
-    if(this.sonServicesRate.code==ServiceRateEnum.BOOKLET){
+    if(this.sonServicesRate.scenario==ServiceRateEnum.BOOKLET_SCENARIO){
       this.businessData = this.car
     }else{
       this.businessData = this.licensePlateService.getRegistrationPlate()
@@ -303,6 +303,7 @@ export class PaymentComponent implements OnInit {
 
     let licensePlateReport = {
       "username":"n",
+      "numberPlate":this.car?.numberPlate,
       "currency":"MZN",
       "entityCode":"12351",
       "organicDescription":this.paymentResponse.unitDescription,
@@ -321,8 +322,18 @@ export class PaymentComponent implements OnInit {
       file => {
         const report: Blob = new Blob([file], { type: 'application/pdf' });
         const url = window.URL.createObjectURL(report);
-        window.open(url);
-      });
+
+        // Create a link element
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'recibo.pdf'; // Set the desired file name
+        document.body.appendChild(a); // Append the link to the body
+        a.click(); // Trigger the download
+        document.body.removeChild(a); // Remove the link after triggering the download
+        window.URL.revokeObjectURL(url); // Clean up the URL object
+      }
+    );
+
   }
 
   previuos() {

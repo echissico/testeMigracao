@@ -29,10 +29,12 @@ export class AdminLayoutComponent implements OnInit {
         this.router.navigate(['/login']);
       }
 
+      console.log(this.principal?.firstLogin);
+
       // Verifique se é o primeiro acesso
-      if (this.principal.firstLogin) {
-        this.router.navigate(['/trocar-senha']); // Redirecione para a tela de primeiro acesso
-      }
+      // if (this.principal?.firstLogin) {
+      //   this.router.navigate(['/trocar-senha']); // Redirecione para a tela de primeiro acesso
+      // }
     }
 
     this.menus = [
@@ -55,11 +57,11 @@ export class AdminLayoutComponent implements OnInit {
         "label": "Consultar Processo",
         "routerLink": "",
         "items": [
-          {
-            "code": "fa fa-user",
-            "label": "Estágio do Processo",
-            "routerLink": "/",
-          }
+          // {
+          //   "code": "fa fa-user",
+          //   "label": "Estágio do Processo",
+          //   "routerLink": null,
+          // }
 
         ]
       },
@@ -72,13 +74,19 @@ export class AdminLayoutComponent implements OnInit {
           {
             "code": "fa fa-user",
             "label": "Pagamento de Serviços",
-            "routerLink": "/",
+            "routerLink": "report",
           },
+          // {
+          //   "code": "fa fa-user",
+          //   "label": "Emissão do Certificado de Matricula",
+          //   "routerLink": "",
+          // },
           {
             "code": "fa fa-user",
-            "label": "Emissão do Certificado de Matricula",
-            "routerLink": "/",
-          }
+            "label": "Emissão do Certificado de Matrícula",
+            "routerLink": "certificate",
+          },
+
 
         ]
       },

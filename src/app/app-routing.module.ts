@@ -1,3 +1,4 @@
+import { CertificatePlateNumberComponent } from './report/certificate-plate-number/certificate-plate-number.component';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 
@@ -59,6 +60,7 @@ import { CitizenPaymentComponent } from './citizen-pages/citizen-payment/citizen
 import { CitizenServicesListComponent } from './citizen-pages/citizen-services-list/citizen-services-list.component';
 import { AdminSignUpComponent } from './security/admin-sign-up/admin-sign-up.component';
 import { RecoverPasswordComponent } from './security/recover-password/recover-password.component';
+import { PaymentReportComponent } from './report/payment-report/payment-report.component';
 
 const routes: Routes = [
   {
@@ -113,6 +115,8 @@ const routes: Routes = [
       { path: 'proprietario', component: RegistrationOwnerComponent },
       { path: 'pagamento', component: PaymentComponent },
       { path: 'cadastrar-utilizador', component: AdminSignUpComponent },
+      {path:  'report', component:  PaymentReportComponent},
+      {path:  'certificate', component:  CertificatePlateNumberComponent},
 
 
       { path: 'registar-item', component: RequestItemInclusionComponent},

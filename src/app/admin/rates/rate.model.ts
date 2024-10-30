@@ -15,7 +15,7 @@ export interface ServiceRateModel{
   parentId: number
   select:boolean
   categories: CategoryModel[]
-
+  scenario: string
 }
 
 export interface CategoryModel{
@@ -52,4 +52,10 @@ export interface RateModel{
   amount: number
 }
 
+
+
+export interface MoztizRequestDTO{
+  numberPlate:string;
+  licenseNumber:string;
+}
 

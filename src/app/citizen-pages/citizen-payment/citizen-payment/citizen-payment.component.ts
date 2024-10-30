@@ -91,7 +91,7 @@ export class CitizenPaymentComponent implements OnInit {
     this.licensePlate = this.licensePlateService.getRegistrationPlate()
     this.car = this.registrationOwnerService.getRegistrationOwner()
 
-    if(this.sonServicesRate && this.sonServicesRate?.code == ServiceRateEnum.BOOKLET){
+    if(this.sonServicesRate && this.sonServicesRate?.scenario == ServiceRateEnum.BOOKLET_SCENARIO){
       this.filterRate(this.sonServicesRate, null)
     }
 
@@ -107,7 +107,7 @@ export class CitizenPaymentComponent implements OnInit {
   }
 
   filterRate(serviceRate: ServiceRateModel, categoryCode: string){
-    if(serviceRate.code==ServiceRateEnum.BOOKLET){
+    if(serviceRate.scenario==ServiceRateEnum.BOOKLET_SCENARIO){
       this.rates = serviceRate?.categories[0]?.rates
       this.totalRate(this.rates)
       return
@@ -133,7 +133,7 @@ export class CitizenPaymentComponent implements OnInit {
   setPaymentDetails(){
     this.auth = this.authservice.getPrincipal()
 
-    if(this.sonServicesRate.code==ServiceRateEnum.BOOKLET){
+    if(this.sonServicesRate.scenario==ServiceRateEnum.BOOKLET_SCENARIO){
       this.businessData = this.car
     }else{
       this.businessData = this.licensePlateService.getRegistrationPlate()

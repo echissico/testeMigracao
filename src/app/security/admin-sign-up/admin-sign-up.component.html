@@ -18,7 +18,7 @@
               <div class="form-group ">
                 <label class="form-label" for="username">NUIT*</label>
                 <input type="text" id="username" name="username" class="form-control "
-                  placeholder="Introduz o seu NUIT" formControlName="username" maxlength="9" minlength="9" required (keypress)="allowOnlyNumbers($event)" (keyup)="getNuitDetails()"/>
+                  placeholder="Introduz o seu NUIT" formControlName="username" maxlength="9" minlength="9" required (input)="allowOnlyNumbers($event)" (input)="getNuitDetails()"/>
 
               </div>
                 <div *ngIf="signupForm.get('username').errors?.required && signupForm.get('username').touched" class="alert alert-danger">

@@ -3,7 +3,7 @@
 <div class="p-3 card border border-0 shadow"  >
   <form [formGroup]="form" (ngSubmit)="submitToParent()">
     <div class="d-flex flex-row align-items-center justify-content-center justify-content-lg-start mt-3">
-      <h4 class=" mb-0 me-3 text-muted text-lead">Segunda Via de Livrete</h4>
+      <h4 class=" mb-0 me-3 text-muted text-lead">{{selectedServiceRate?.description}}</h4>
     </div>
     <hr>
 
@@ -50,8 +50,8 @@
 
 
     <div class="text-lg-start mt-4 pt-2">
-      <a type="button" class="btn btn-warning text-white" >Fechar</a>
-      <a type="button" class="btn btn-info text-white mx-1" >Voltar</a>
+      <a type="button" class="btn btn-warning text-white" routerLink="/admin">Fechar</a>
+      <a type="button" class="btn btn-info text-white mx-1" routerLink="/admin">Voltar</a>
       <button  type="submit" data-mdb-button-init data-mdb-ripple-init class="btn btn-success"
         style="padding-left: 2.5rem; padding-right: 2.5rem;" [disabled]="!this.form.valid">Continuar</button>
       <p></p>

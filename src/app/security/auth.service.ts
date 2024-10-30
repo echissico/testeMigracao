@@ -79,7 +79,7 @@ export class AuthService {
   }
 
   changeUserPassword(nuit: string, newPassword: string): Observable<any> {
-    return this.http.post(`${this.url}/users/changePassword/${nuit}`, { newPassword });
+    return this.http.post(`${this.url}/authws/changePassword/${nuit}`, { newPassword });
 }
 
   

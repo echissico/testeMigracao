@@ -15,6 +15,7 @@ export interface CitizenServiceRateModel{
   parentId: number
   select:boolean
   categories: CitizenCategoryModel[]
+  scenario: string
 
 }
 
