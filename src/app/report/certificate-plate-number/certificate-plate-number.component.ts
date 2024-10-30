@@ -24,51 +24,49 @@ export class CertificatePlateNumberComponent implements OnInit {
   numberPlate: string = '';
   results: string[] = [];
 
-  // Simulação de dados para busca
-  private data: string[] = [
-    'Angular',
-    'React',
-    'Vue',
-    'Svelte',
-    'Ember',
-    'Backbone',
-    'jQuery',
-    'Django',
-    'Flask',
-    'Ruby on Rails'
-  ];
+
 
   // Método que é chamado ao digitar no campo de entrada
   // Método que é chamado ao clicar no botão de busca
   search() {
+    const moztiz: any = { numberPlate: this.numberPlate };
 
+    if (this.numberPlate) {
+      this.paymentService.generateCertificate(moztiz).subscribe(
+        (response) => {
 
-    const moztiz: any = {};
-    console.log(this.numberPlate)
-    this.moztiz.numberPlate = this.numberPlate;
-    console.log(this.moz);
-
-    if(this.numberPlate){
-
-      this.paymentService.generateCertificate(this.moztiz).subscribe(
+          console.log(response.byteLength,"RESPOSTA")
 
 
 
-        response => {
-          console.log(response);
-          const report : Blob = new Blob([response], {type: "application/pdf"})
-          const url = window.URL.createObjectURL(report)
-          window.open(url);
 
+
+
+          // Criação do arquivo Blob com o conteúdo do PDF
+          const report: Blob = new Blob([response], { type: 'application/pdf' });
+
+
+
+          // Criação do link de download
+          const downloadLink = document.createElement('a');
+          downloadLink.href = window.URL.createObjectURL(report);
+          downloadLink.download = 'certificado.pdf'; // Nome do arquivo baixado
+          downloadLink.click();
+
+          // Liberação do URL temporário após o download
+          window.URL.revokeObjectURL(downloadLink.href);
         },
-        error => {
+        (error) => {
           console.error('Erro ao gerar recibo', error);
+          this.util.showError('Matrícula não encontrada');
+
         }
       );
     }
+  }
 
-
-
-
+  clear() {
+    this.numberPlate = ''; // Limpa o campo de busca
+    this.results = []; // Opcional: limpa os resultados
   }
 }

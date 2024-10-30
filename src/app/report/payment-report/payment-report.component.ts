@@ -164,6 +164,7 @@ export class PaymentReportComponent implements OnInit {
     document.body.appendChild(iframe);
   }
 
+
   downloadReport() {
     if (this.reportUrl) {
       const link = document.createElement('a');

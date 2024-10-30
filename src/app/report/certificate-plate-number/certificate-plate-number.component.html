@@ -1,16 +1,27 @@
 <div class="search-container">
-  <h2>Busca de Informações</h2>
+  <h2>Buscar Certificado</h2>
+
+  <!-- Campo de Input com ngModel para busca -->
   <input
     type="text"
     [(ngModel)]="numberPlate"
     placeholder="Digite para buscar..."
+    class="search-input"
   />
-  <button (click)="search()">Buscar</button> <!-- Botão de submissão -->
 
-  <div *ngIf="results.length > 0">
+  <!-- Botão para realizar a busca -->
+  <button (click)="search()" class="search-button">Buscar</button>
+
+  <!-- Botão para limpar o campo de busca -->
+  <button (click)="clear()" class="clear-button">Limpar</button>
+
+  <!-- Se houver resultados, exibe a lista -->
+  <div *ngIf="results.length > 0" class="results-container">
     <h3>Resultados:</h3>
     <ul>
       <li *ngFor="let result of results">{{ result }}</li>
     </ul>
+    <!-- Botão para fazer o download dos resultados -->
   </div>
 </div>
+<alert></alert>
