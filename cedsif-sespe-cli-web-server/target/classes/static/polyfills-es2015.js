@@ -7,7 +7,7 @@
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! C:\APPDEV\SESPE-CLI\goOn\cedsif-sespe-front-web\src\polyfills.ts */"hN/g");
+module.exports = __webpack_require__(/*! /home/cipriano/git/INATRO_WEB/cedsif-sespe-front-web/src/polyfills.ts */"hN/g");
 
 
 /***/ }),
