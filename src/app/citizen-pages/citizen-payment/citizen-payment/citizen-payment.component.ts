@@ -9,10 +9,11 @@ import { RegistrationLicensePlateModel } from '../../citizen-registration/citize
 import { RegistrationLicensePlateService } from 'src/app/admin/registration/registration-matricula/model-and-service/registrationLicensePlate.services';
 import { UtilsService } from 'src/app/shared/services/utils.service';
 import { PaymentService } from 'src/app/admin/payment/payment.service';
-import { RateModel, ServiceRateModel } from 'src/app/admin/rates/rate.model';
+import { CategoryModel, RateModel, ServiceRateModel } from 'src/app/admin/rates/rate.model';
 import { ServiceRateEnum } from 'src/app/admin/registration/registration-matricula/model-and-service/registrationLicensePlate.model';
 import { RegistrationOwnerService } from 'src/app/admin/registration/registration-owner/registration-owner-model-service/registration-owner.service';
 import { CarModel } from 'src/app/admin/registration/registration-owner/registration-owner-model-service/commin.model';
+import { PaymentModel, PaymentRequestModel } from 'src/app/admin/payment/payment.model';
 
 @Component({
   selector: 'app-citizen-payment',
@@ -27,14 +28,14 @@ export class CitizenPaymentComponent implements OnInit {
   @Output() showRegistrationMatricula = new EventEmitter<boolean>();
 
 
-  CategoryModel: CitizenCategoryModel
-  rates: CitizenRateModel [] = []
+  CategoryModel: CategoryModel
+  rates: RateModel [] = []
 
   public form: FormGroup;
 
-  public payments: CitizenPaymentModel[];
-  public payment = {} as CitizenPaymentRequestModel;
-  public paymentResponse = {} as CitizenPaymentModel;
+  public payments: PaymentModel[];
+  public payment = {} as PaymentRequestModel;
+  public paymentResponse = {} as PaymentModel;
 
   formRequest: boolean = true;
   formInvoice: boolean = false;
@@ -210,6 +211,7 @@ export class CitizenPaymentComponent implements OnInit {
       },
       (error) => {
         console.log("entrou no sitio errado xs");
+        this.utils.showError("Transacção não ocorreu com sucesso")
         this.formSuccess = false;
         this.formErro = false;
         this.btnClose = true;
@@ -301,6 +303,7 @@ export class CitizenPaymentComponent implements OnInit {
 
     let licensePlateReport = {
       "username":"n",
+      "numberPlate":this.car?.numberPlate,
       "currency":"MZN",
       "entityCode":"12351",
       "organicDescription":this.paymentResponse.unitDescription,
@@ -319,13 +322,24 @@ export class CitizenPaymentComponent implements OnInit {
       file => {
         const report: Blob = new Blob([file], { type: 'application/pdf' });
         const url = window.URL.createObjectURL(report);
-        window.open(url);
-      });
+
+        // Create a link element
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'recibo.pdf'; // Set the desired file name
+        document.body.appendChild(a); // Append the link to the body
+        a.click(); // Trigger the download
+        document.body.removeChild(a); // Remove the link after triggering the download
+        window.URL.revokeObjectURL(url); // Clean up the URL object
+      }
+    );
+
   }
 
   previuos() {
     this.showRegistrationMatricula.emit(true);
   }
+
 
 
 

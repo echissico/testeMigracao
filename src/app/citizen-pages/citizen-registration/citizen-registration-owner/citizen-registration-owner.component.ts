@@ -53,37 +53,41 @@ export class CitizenRegistrationOwnerComponent implements OnInit {
   }
 
   onFindCar() {
-    if (this.form.get('numberPlate')?.value?.length === 8) {
+    if(this.form.get('numberPlate').value.length==8){
       let numberPlate = this.form.value.numberPlate;
       this.registrationOwnerService.getCarByNumberPlate(numberPlate).subscribe({
         next: (data) => {
           this.form.controls['numberPlate'].setValue(data.numberPlate);
-          this.form.controls['chassi'].setValue(data.chassisNumber);
+          this.form.controls['chassisNumber'].setValue(data.chassisNumber);
           this.form.controls['brand'].setValue(data.brand);
-          this.form.controls['vehicleModel'].setValue(data.model);
-          
-          this.obj = this.form.value;
+          this.form.controls['model'].setValue(data.model);
+
+          this.obj = this.form.value
+
           Object.keys(this.form.controls).forEach(field => {
-            if (field !== 'numberPlate') this.form.get(field)?.disable();
+            if(field !== 'numberPlate')
+              this.form.get(field).disable();
           });
           this.carFound = true;
           this.showOwner = false;
         },
-        error: () => {
+        error: (err) => {
           this.carFound = false;
           this.showOwner = true;
-          this.obj = null;
+          this.obj = null
           Object.keys(this.form.controls).forEach(field => {
-            if (field !== 'numberPlate') {
-              this.form.get(field)?.setValue('');
-              this.form.get(field)?.enable();
-            }
+            if(field !== 'numberPlate')
+              this.form.get(field).setValue('');
+              this.form.get(field).enable();
           });
         }
       });
+    }else{
+      // this.form.reset()
     }
-  }
 
+
+  }
   submitToParent() {
     this.registrationOwnerService.removeRegistrationOwner();
     if (this.obj == null) {
