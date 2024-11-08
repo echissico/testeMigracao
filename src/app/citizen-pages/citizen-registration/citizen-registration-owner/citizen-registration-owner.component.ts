@@ -1,5 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { UtilsService } from 'src/app/shared/services/utils.service';
+import { CitizenRegistrationOwnerService } from './citizen-registration-owner-model-service/citizen-registration-owner.service';
+import { ServiceRateModel } from 'src/app/admin/rates/rate.model';
 
 @Component({
   selector: 'app-citizen-registration-owner',
@@ -8,23 +11,96 @@ import { FormGroup, FormControl, Validators } from '@angular/forms';
 })
 export class CitizenRegistrationOwnerComponent implements OnInit {
 
-  show
+  @Output() registrationOwner = new EventEmitter<any>();
+  @Input() selectedServiceRate: ServiceRateModel;
+  showOwner: boolean = false;
+  carFound: boolean = false;
   form: FormGroup;
-843986017
-  constructor() { }
+  obj: any;
+
+  constructor(
+    private registrationOwnerService: CitizenRegistrationOwnerService,
+    private utils: UtilsService,
+  ) { }
 
   ngOnInit(): void {
-    this.form = new FormGroup({
-      owner: new FormControl(null, Validators.required),
-      brand: new FormControl(null, Validators.required),
-      modelIndicator: new FormControl(null, Validators.required),
-      chassi: new FormControl(null, Validators.required),
-      vehicleModel: new FormControl(null, Validators.required),
-    });
+    this.onInitForm();
   }
 
-  onPayment(){
+  onInitForm(){
+    console.log(this.selectedServiceRate);
+
+    if(this.registrationOwnerService.getRegistrationOwner()!=null){
+      let owner = this.registrationOwnerService.getRegistrationOwner()
+      this.form = new FormGroup({
+        numberPlate: new FormControl(owner?.numberPlate, Validators.required),
+        chassisNumber: new FormControl(owner?.chassisNumber, Validators.required),
+        brand: new FormControl(owner?.brand, ),
+        model: new FormControl(owner?.model, ),
+        owner: new FormControl(null, [Validators.pattern('[-_a-zA-Z0-9]*')]),
+      });
+    }else{
+      this.form = new FormGroup({
+        numberPlate: new FormControl(null, Validators.required),
+        chassisNumber: new FormControl(null, Validators.required),
+        brand: new FormControl(null, ),
+        model: new FormControl(null, ),
+        owner: new FormControl(null, [Validators.pattern('[-_a-zA-Z0-9]*')]),
+
+      });
+    }
 
   }
 
+  onFindCar() {
+    if (this.form.get('numberPlate')?.value?.length === 8) {
+      let numberPlate = this.form.value.numberPlate;
+      this.registrationOwnerService.getCarByNumberPlate(numberPlate).subscribe({
+        next: (data) => {
+          this.form.controls['numberPlate'].setValue(data.numberPlate);
+          this.form.controls['chassi'].setValue(data.chassisNumber);
+          this.form.controls['brand'].setValue(data.brand);
+          this.form.controls['vehicleModel'].setValue(data.model);
+          
+          this.obj = this.form.value;
+          Object.keys(this.form.controls).forEach(field => {
+            if (field !== 'numberPlate') this.form.get(field)?.disable();
+          });
+          this.carFound = true;
+          this.showOwner = false;
+        },
+        error: () => {
+          this.carFound = false;
+          this.showOwner = true;
+          this.obj = null;
+          Object.keys(this.form.controls).forEach(field => {
+            if (field !== 'numberPlate') {
+              this.form.get(field)?.setValue('');
+              this.form.get(field)?.enable();
+            }
+          });
+        }
+      });
+    }
+  }
+
+  submitToParent() {
+    this.registrationOwnerService.removeRegistrationOwner();
+    if (this.obj == null) {
+      this.registrationOwnerService.setRegistrationOwner(this.form.value);
+    } else {
+      this.registrationOwnerService.setRegistrationOwner(this.obj);
+    }
+
+    if (this.form.valid) {
+      this.registrationOwner.emit(this.registrationOwnerService.getRegistrationOwner());
+    } else {
+      this.utils.showError("Por favor, preencha devidamente o formulário");
+      console.log(this.form.errors);
+    }
+  }
+
+  onPayment() {
+    // Lógica para pagamento pode ser implementada aqui
+  }
 }
