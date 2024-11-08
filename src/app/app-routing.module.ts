@@ -62,6 +62,7 @@ import { AdminSignUpComponent } from './security/admin-sign-up/admin-sign-up.com
 import { RecoverPasswordComponent } from './security/recover-password/recover-password.component';
 import { PaymentReportComponent } from './report/payment-report/payment-report.component';
 import { RegistrationMatriculaComponent } from './admin/registration/registration-matricula/registration-matricula.component';
+import { ListPaymentComponent } from './admin/payment/list-payment/list-payment.component';
 
 const routes: Routes = [
   {
@@ -119,6 +120,7 @@ const routes: Routes = [
       { path: 'cadastrar-utilizador', component: AdminSignUpComponent },
       {path:  'report', component:  PaymentReportComponent},
       {path:  'certificate', component:  CertificatePlateNumberComponent},
+      {path:  'consular-pagamento', component:  ListPaymentComponent},
 
 
       { path: 'registar-item', component: RequestItemInclusionComponent},

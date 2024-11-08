@@ -47,8 +47,12 @@ export class AdminLayoutComponent implements OnInit {
             "code": "fa fa-user",
             "label": "Serviços",
             "routerLink": "servicos",
+          },
+          {
+            "code": "fa fa-user",
+            "label": "Consultar Pagamento",
+            "routerLink": "consular-pagamento",
           }
-
         ]
       },
 

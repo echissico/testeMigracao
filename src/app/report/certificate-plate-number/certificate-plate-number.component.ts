@@ -57,7 +57,7 @@ export class CertificatePlateNumberComponent implements OnInit {
     if(this.docType==null && this.docNumber==null){this.util.warning("Todos os campos são obrigatórios"); return}
 
     if(this.docType==1){ moztiz.numberPlate = this.docNumber }
-    if(this.docType==2){ moztiz.licenseNumber = this.docNumber }
+    if(this.docType==2){ moztiz.chassi = this.docNumber }
 
     console.log(moztiz);
 
@@ -101,6 +101,11 @@ export class CertificatePlateNumberComponent implements OnInit {
         console.log('Erro ao gerar documento', error);
       }
     );
+  }
+
+
+  onChangeField(){
+    this.showPdf = false
   }
 
 

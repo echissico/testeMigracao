@@ -23,18 +23,27 @@ export class PaymentService {
     }
 
 
+    /** Payment */
+
     public paymentByMpesa(payment: PaymentRequestModel): Observable<PaymentModel> {
       return this.http.post<PaymentModel>(this.config.url(
         `${this.ResourceUrlNew}/pay`), payment);
     }
 
+    public findByChassiAndStatus(chassi: string): Observable<PaymentModel> {
+      return this.http.get<PaymentModel>(this.config.url(
+        `${this.ResourceUrlNew}/Payed/${chassi}`));
+    }
+
+
+    /** Payments */
     public reportRecipt(licensePlateReport: any){
       return this.http.post(this.config.url(`${this.ResourceUrl}`) + `/recipt/transactionReference`, licensePlateReport, {responseType: 'arraybuffer'});
     }
 
     public generateCertificate(moztizRequestDTO: MoztizRequestDTO): Observable<any> {
       return this.http.post(
-        `${this.config.url(this.ResourceUrl)}/find-by/numberPlate`,
+        `${this.config.url(this.ResourceUrl)}/find-by/numberPlateOrChassi`,
         moztizRequestDTO,
         { responseType: 'arraybuffer' }
       );

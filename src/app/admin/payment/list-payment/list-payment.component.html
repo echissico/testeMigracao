@@ -1,0 +1,64 @@
+<div class="p-3 card border border-0 shadow" >
+  <h3 class="text-muted text-center">Buscar pagamentos</h3>
+
+  <div class="row">
+    <div class="col-md-4">
+      <div class="form-group">
+        <label class="form-label" for="categoryCode">Tipo de Documento</label>
+        <select name="role" id="categoryCode"  [(ngModel)]="docType" class="form-control" required (change)="onChangeField()">
+          <option [value]="null"> Selecione</option>
+          <!-- <option [value]="1"> Nº da Matrícula </option> -->
+          <option [value]="2">Nº do Chassi</option>
+        </select>
+      </div>
+    </div>
+    <div class="col-md-6 mr-0">
+      <label class="form-label" for="categoryCode">Nº do Documento</label>
+      <input class="form-control" type="text" [(ngModel)]="docNumber" placeholder="Digite a Matrícula..." (change)="onChangeField()" />
+    </div>
+    <div class="col-md-2 mt-4 ml-0 p-0">
+        <button *ngIf="!loading" type="button" class="btn btn-info mt-2" (click)="search()">Buscar</button>
+        <button *ngIf="loading" type="button" class="btn btn-info mt-2">
+          <span class="spinner-grow spinner-grow-sm" role="status" aria-hidden="true"></span>
+          <span class="sr-only">Buscar...</span>
+        </button>
+    </div>
+  </div>
+
+  <alert></alert>
+
+  <div *ngIf="results.length > 0">
+    <h3>Resultados:</h3>
+    <ul>
+      <li *ngFor="let result of results">{{ result }}</li>
+    </ul>
+  </div>
+</div>
+
+<div *ngIf="showResult" class="row">
+  <div class="col-md-12 mt-5" style="overflow-y:scroll;" >
+    <table class="table table-striped table-sm" >
+        <thead>
+        <tr>
+            <th scope="col">SERVIÇO</th>
+            <th scope="col">VALOR</th>
+            <th scope="col">VER</th>
+            <!-- <th scope="col">VALOR</th> -->
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let p of payments ">
+
+          <td>{{ p.serviceDescription }}</td>
+          <td>{{ p.amount }}</td>
+          <td>
+            <button class="btn btn-warning">
+              <i _ngcontent-uwd-c139="" class="fa fa-envelope"></i>
+            </button>
+          </td>
+          <!-- <td>{{ c.amount }} </td> -->
+        </tr>
+        </tbody>
+    </table>
+  </div>
+</div>

@@ -15,9 +15,10 @@
           {{principal?.username}}
         </p>
       </div>
-      <p class="user-profile">
+      <p class="user-profile ">
         <!-- <strong>Perfil:</strong> Agente de Pagamento -->
-        <strong>Perfil:</strong> {{ principal.accessProfileDescription }}
+        <small><strong>Perfil:</strong> {{ principal?.accessProfileDescription }} </small><br>
+        <small><strong>Delegação:</strong> {{ principal?.organicDescription }} </small><br>
       </p>
     </div>
 
