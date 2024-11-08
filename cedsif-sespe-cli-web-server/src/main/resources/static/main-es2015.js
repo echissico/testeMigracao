@@ -3977,7 +3977,7 @@ class AlertService {
     warn(message, options) {
         this.alert(new _alert_model__WEBPACK_IMPORTED_MODULE_3__["Alert"](Object.assign(Object.assign({}, options), { type: _alert_model__WEBPACK_IMPORTED_MODULE_3__["AlertType"].Warning, message })));
     }
-    // main alert method    
+    // main alert method
     alert(alert) {
         alert.id = alert.id || this.defaultId;
         this.subject.next(alert);
@@ -17427,7 +17427,7 @@ class EnrolmentRequestComponent {
             this.supplierNuit = this.principal.username;
             this.supplierName = this.principal.name;
         }
-        // Miro Mathe Enquadramento de Consultor em Nome Individual & Empresa Colectiva 
+        // Miro Mathe Enquadramento de Consultor em Nome Individual & Empresa Colectiva
         if (this.supplierNuit.startsWith('1') || this.supplierNuit.startsWith('3')) {
             this.personTypes = [
                 {

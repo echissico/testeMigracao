@@ -8149,7 +8149,7 @@
               type: _alert_model__WEBPACK_IMPORTED_MODULE_3__["AlertType"].Warning,
               message: message
             })));
-          } // main alert method    
+          } // main alert method
 
         }, {
           key: "alert",
@@ -34229,7 +34229,7 @@
           } else {
             this.supplierNuit = this.principal.username;
             this.supplierName = this.principal.name;
-          } // Miro Mathe Enquadramento de Consultor em Nome Individual & Empresa Colectiva 
+          } // Miro Mathe Enquadramento de Consultor em Nome Individual & Empresa Colectiva
 
 
           if (this.supplierNuit.startsWith('1') || this.supplierNuit.startsWith('3')) {
