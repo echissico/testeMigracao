@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { ClientService } from 'src/app/security/client.service';
-import { PaymentModel, PaymentRequestModel } from './payment.model';
+import { PaymentModel, PaymentReportModel, PaymentRequestModel } from './payment.model';
 import { MoztizRequestDTO } from '../rates/rate.model';
 
 
@@ -30,8 +30,8 @@ export class PaymentService {
         `${this.ResourceUrlNew}/pay`), payment);
     }
 
-    public findByChassiAndStatus(chassi: string): Observable<PaymentModel> {
-      return this.http.get<PaymentModel>(this.config.url(
+    public findByChassiAndStatus(chassi: string): Observable<PaymentReportModel> {
+      return this.http.get<PaymentReportModel>(this.config.url(
         `${this.ResourceUrlNew}/Payed/${chassi}`));
     }
 

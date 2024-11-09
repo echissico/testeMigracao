@@ -48,3 +48,23 @@ export interface PaymentModel {
     unitCode: string
   }
 
+  export interface PaymentReportModel{
+    status: string
+    amount: number
+    entityCode: number
+    paymentDate: Date
+    customerMSISDN: string
+    serviceCode: string
+    serviceDescription: string
+    transactionReference: string
+    unitDescription: string
+    businessData: string
+    businessDataTemplete: string
+    email: string
+    payerIdentificationType: string
+    payerIdentificationNumber: string
+    paymentMethod: string
+    rates: RateModel[]
+    unitCode: string
+  }
+

@@ -2,8 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { PaymentService } from '../payment.service';
 import { DomSanitizer } from '@angular/platform-browser';
 import { UtilsService } from 'src/app/shared/services/utils.service';
-import { error } from 'console';
-import { PaymentModel } from '../payment.model';
+import { PaymentModel, PaymentReportModel, PaymentRequestModel } from '../payment.model';
+import { RateModel } from '../../rates/rate.model';
 
 @Component({
   selector: 'app-list-payment',
@@ -21,7 +21,8 @@ export class ListPaymentComponent implements OnInit {
   loading: boolean = false
   docType: number = null;
   docNumber: string;
-  payments = {} as PaymentModel;
+  payments = {} as PaymentReportModel;
+  total: number  = 0;
 
   constructor(
     private paymentService: PaymentService,
@@ -32,11 +33,7 @@ export class ListPaymentComponent implements OnInit {
   ngOnInit(): void {
   }
 
-
-
-
   public search(){
-
     this.paymentService.findByChassiAndStatus(this.docNumber).subscribe(
       (response)=>{
         this.showResult = true
@@ -48,13 +45,55 @@ export class ListPaymentComponent implements OnInit {
         this.showResult = false
       }
     )
-
-
-
   }
 
 
   onChangeField(){
+  }
+
+  public reportRecipt(p: PaymentReportModel) {
+
+    let businessData = JSON.parse(p?.businessData)
+    let rates: RateModel [] = JSON.parse(p?.rates+"")
+    console.log(rates, "r and b ", businessData );
+    let rates2 = rates.map(({creationDate, activationDate,updateDate, ...rates2}) => rates2)
+
+    let licensePlateReport = {
+      "username":"n",
+      "numberPlate":businessData?.numberPlate,
+      "currency":"MZN",
+      "entityCode":"12351",
+      "organicDescription":p.unitDescription,
+      "applicant": businessData?.name,
+      "nuit":businessData?.nuit,
+      "paymentPlatform": p?.paymentMethod,
+      "transactionReference":p?.transactionReference,
+      "serviceDescription":p?.serviceDescription,
+      "paymentDate":"",
+      "total":p?.amount,
+      "amount":p?.amount,
+      "rates": rates2
+    }
+
+    console.log(licensePlateReport);
+
+
+    this.paymentService.reportRecipt(licensePlateReport).subscribe(
+      file => {
+        const report: Blob = new Blob([file], { type: 'application/pdf' });
+        const url = window.URL.createObjectURL(report);
+
+        // Create a link element
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'recibo.pdf'; // Set the desired file name
+        document.body.appendChild(a); // Append the link to the body
+        a.click(); // Trigger the download
+        document.body.removeChild(a); // Remove the link after triggering the download
+        window.URL.revokeObjectURL(url); // Clean up the URL object
+      }
+    );
+
   }
 
 
