@@ -140,9 +140,12 @@ export class CitizenPaymentComponent implements OnInit {
       this.businessData = this.licensePlateService.getRegistrationPlate()
     }
 
+    const delegationCode = localStorage.getItem('selectedDelegationCode');
+
+
     this.payment.rates = this.rates
     this.payment.businessData = JSON.stringify(this.businessData)
-    this.payment.unitCode = this.auth?.organicCode
+    this.payment.unitCode = delegationCode || this.auth?.organicCode;  // Usa o delegationCode ou o código orgânico como backup
     this.payment.paymentMethod = "mpesa"
     this.payment.payerIdentificationType = "NUIT"
     this.payment.payerIdentificationNumber = this.businessData?.nuit+""

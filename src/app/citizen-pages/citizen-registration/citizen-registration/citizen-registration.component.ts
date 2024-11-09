@@ -31,6 +31,7 @@ export class CitizenRegistrationComponent implements OnInit {
   selectedServiceRate: CitizenServiceRateModel | ServiceRateModel;
   payment: CitizenPaymentModel | PaymentModel;
   licensePlate: RegistrationLicensePlateModel;
+
   
   inatroDelegations: any[] = [];
   delegationServices: any[] = [];
@@ -120,6 +121,8 @@ export class CitizenRegistrationComponent implements OnInit {
   // Mudança de delegação
   onDelegationChange(delegacaoId: number) {
     this.selectedDelegationCode = this.inatroDelegations.filter(d => d.id == delegacaoId)[0].code;
+    console.log("Código da delegação selecionada:", this.selectedDelegationCode);
+    localStorage.setItem('selectedDelegationCode', this.selectedDelegationCode);
     this.codeEmitterService.changeCode(this.selectedDelegationCode);
   }
 
