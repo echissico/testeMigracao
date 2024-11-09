@@ -49,8 +49,11 @@ export class ChangePasswordComponent implements OnInit {
 
     this.validatePasswords();
 
-    this.signinRequestPayload.username = this.principal.username;
+
+    // this.signinRequestPayload.username = this.principal.username;
     this.signinRequestPayload.password = this.signupForm.get('password').value;
+
+    console.log('Chegou')
 
     console.log(this.signinRequestPayload);
 
