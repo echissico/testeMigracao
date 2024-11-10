@@ -9,7 +9,7 @@ export const environment = {
     apiUrl: 'http://192.168.5.25:8081',
     // apiUrl: 'https://inatro.rsig.gov.mz/api',
     // apiUrl: 'http://172.31.4.173:8086',
-    // apiUrl: 'http://192.168.5.172:8081',
+    apiUrl: 'http://192.168.5.172:8081',
   };
 
 /*

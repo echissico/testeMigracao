@@ -32,9 +32,9 @@ export class AdminLayoutComponent implements OnInit {
       console.log(this.principal?.firstLogin);
 
       // Verifique se é o primeiro acesso
-      // if (this.principal?.firstLogin) {
-      //   this.router.navigate(['/trocar-senha']); // Redirecione para a tela de primeiro acesso
-      // }
+      if (this.principal?.firstLogin) {
+        this.router.navigate(['/trocar-senha']); // Redirecione para a tela de primeiro acesso
+      }
     }
 
     this.menus = [

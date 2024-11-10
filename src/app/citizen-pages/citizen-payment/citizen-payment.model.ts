@@ -47,3 +47,4 @@ export interface CitizenPaymentModel {
     rates: CitizenRateModel[]
     unitCode: string
   }
+  

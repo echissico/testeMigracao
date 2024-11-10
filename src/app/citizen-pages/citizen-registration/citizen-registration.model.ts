@@ -8,6 +8,7 @@ export interface RegistrationLicensePlateModel{
 }
 
 export enum  ServiceRateEnum{
-  LICENSEPLATE = "0001",
+  LICENSEPLATE_SCENARIO = "1",
+  BOOKLET_SCENARIO = "2",
 
 }
