@@ -48,11 +48,7 @@ export class AdminLayoutComponent implements OnInit {
             "label": "Serviços",
             "routerLink": "servicos",
           },
-          {
-            "code": "fa fa-user",
-            "label": "Consultar Pagamento",
-            "routerLink": "consular-pagamento",
-          }
+
         ]
       },
 
@@ -75,11 +71,7 @@ export class AdminLayoutComponent implements OnInit {
         "label": "Relatório",
         "routerLink": "",
         "items": [
-          {
-            "code": "fa fa-user",
-            "label": "Pagamento de Serviços",
-            "routerLink": "report",
-          },
+
           // {
           //   "code": "fa fa-user",
           //   "label": "Emissão do Certificado de Matricula",
@@ -87,8 +79,18 @@ export class AdminLayoutComponent implements OnInit {
           // },
           {
             "code": "fa fa-user",
+            "label": "Emissão da 2ª Via de Recibo de Pagamento",
+            "routerLink": "consular-pagamento",
+          },
+          {
+            "code": "fa fa-user",
             "label": "Emissão do Certificado de Matrícula",
             "routerLink": "certificate",
+          },
+          {
+            "code": "fa fa-user",
+            "label": "Pagamento de Serviços",
+            "routerLink": "report",
           },
 
 
