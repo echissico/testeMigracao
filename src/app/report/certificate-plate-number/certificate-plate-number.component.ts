@@ -108,6 +108,10 @@ export class CertificatePlateNumberComponent implements OnInit {
     this.showPdf = false
   }
 
+  clean(){
+    this.docNumber = null
+    this.docType = null
+  }
 
 
 }

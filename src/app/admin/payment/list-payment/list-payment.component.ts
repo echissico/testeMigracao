@@ -21,7 +21,7 @@ export class ListPaymentComponent implements OnInit {
   loading: boolean = false
   docType: number = null;
   docNumber: string;
-  payments = {} as PaymentReportModel;
+  payments: PaymentReportModel [] = [];
   total: number  = 0;
 
   constructor(
@@ -39,6 +39,10 @@ export class ListPaymentComponent implements OnInit {
         this.showResult = true
         this.payments = response
         console.log(response);
+        if(this.payments.length==0){
+          this.showResult = false
+          this.util.showError("Não foi possivel localizar o processo com número do documento informado!")
+        }
       },
       (error)=>{
         console.log(error);
@@ -49,6 +53,7 @@ export class ListPaymentComponent implements OnInit {
 
 
   onChangeField(){
+    this.showResult = false
   }
 
   public reportRecipt(p: PaymentReportModel) {
@@ -94,6 +99,11 @@ export class ListPaymentComponent implements OnInit {
       }
     );
 
+  }
+
+  clean(){
+    this.docNumber = null
+    this.docType = null
   }
 
 
