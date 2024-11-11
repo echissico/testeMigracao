@@ -3,10 +3,10 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: true,
+  production: false,
     // apiUrl: 'http://172.31.4.197:8081/cedsif-pcp-api',
     // apiUrl: 'https://apipcp.portaldecontratacaopublica.rsig.gov.mz '
-    apiUrl: 'http://192.168.5.25:8081',
+    apiUrl: 'http://192.168.5.220:8081',
     // apiUrl: 'https://inatro.rsig.gov.mz/api',
     // apiUrl: 'http://172.31.4.173:8086',
   };
