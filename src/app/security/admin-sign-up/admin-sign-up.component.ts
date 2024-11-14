@@ -60,9 +60,10 @@ export class AdminSignUpComponent implements OnInit {
       'name': new FormControl(null, [Validators.required]),
       'phone': new FormControl(null, [Validators.required]),
       'email': new FormControl(null, [Validators.required, Validators.email]),
-      'accessProfileCode': new FormControl(null),
-      'accessLevelCode': new FormControl(null),
-      entityType: new FormControl(null, Validators.required)
+      'accessProfileCode': new FormControl(null), // Certifique-se de que 'entityType' está presente,
+      'accessLevelCode': new FormControl(null), // Certifique-se de que 'entityType' está presente
+      entityType: new FormControl(null, Validators.required),
+
     });
   }
 
@@ -144,9 +145,10 @@ export class AdminSignUpComponent implements OnInit {
         return
     }
 }
+
   validateFields(): boolean {
     return (
-      this.signupForm.get('username').valid &&
+      // this.signupForm.get('username').valid &&
       this.signupForm.get('name').valid &&
       this.signupForm.get('email').valid &&
       this.signupForm.get('phone').valid &&
