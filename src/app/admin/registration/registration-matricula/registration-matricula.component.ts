@@ -49,6 +49,8 @@ export class RegistrationMatriculaComponent implements OnInit {
         entityType: new FormControl(l.entityType, Validators.required),
         chassi: new FormControl(l.chassi, Validators.required),
         categoryCode: new FormControl(l.categoryCode, Validators.required),
+        modelApproval: new FormControl(l.modelApproval),
+        markApproval: new FormControl(l.markApproval),
       });
     }else{
       this.form = new FormGroup({
@@ -58,11 +60,22 @@ export class RegistrationMatriculaComponent implements OnInit {
         entityType: new FormControl(null, Validators.required),
         chassi: new FormControl(null, Validators.required),
         categoryCode: new FormControl(null, Validators.required),
+        modelApproval: new FormControl(null),
+        markApproval: new FormControl(null),
       });
     }
   }
 
   submitToParent(){
+
+    let form = {} as RegistrationLicensePlateModel
+    form.address = this.form.get("address").value
+    form.categoryCode = this.form.get("categoryCode").value
+    form.chassi = this.form.get("chassi").value
+    form.name = this.form.get("name").value
+    form.nuit = this.form.get("nuit").value
+    form.entityType = this.form.get("entityType").value
+
     if (this.form.valid) {
       this.licensePlateService.setRegistrationPlate(this.form.value)
       this.registrationMatricula.emit(this.form.value)
