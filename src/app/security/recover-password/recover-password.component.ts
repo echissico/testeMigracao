@@ -27,17 +27,30 @@ export class RecoverPasswordComponent implements OnInit {
       this.recoverForm.get('username').valid
     );
   }
-  recover(){
-
+  recover() {
     let nuit = this.recoverForm.get('username').value;
-
+  
     this.authService.recover(nuit).subscribe(
-      (message) => {
-        this.utils.giveFeedack(message);
+      (response) => {
+        // Caso de sucesso, exibe a mensagem de sucesso
+        this.utils.giveFeedack(response.mensagem);
       },
-      (error)=>this.utils.showError(error)
-    )
-
+      (error) => {
+        // Primeiro, tenta pegar o prettyMessage, se existir
+        if (error && error.prettyMessage && error.prettyMessage !== "{}") {
+          this.utils.showError(error.prettyMessage);
+        } else if (error && error.rawMessage) {
+          // Caso não exista prettyMessage, mostra o rawMessage
+          this.utils.showError(error.rawMessage);
+        } else {
+          // Caso nenhum dos dois exista, exibe um erro genérico
+          this.utils.showError("Ocorreu um erro ao recuperar a senha.");
+        }
+      }
+    );
   }
+  
+  
+  
 
 }

@@ -54,21 +54,6 @@ export class AdminSignUpComponent implements OnInit {
     );
   }
 
-  // private initForm(){
-  //   this.signupForm = new FormGroup({
-  //     'username': new FormControl(null, [Validators.required,
-  //       Validators.minLength(9), Validators.maxLength(9)
-  //     ]),
-  //     'name': new FormControl('Nome de Teste', [Validators.required]),
-  //     'phone': new FormControl(null, [Validators.required]),
-  //     'email': new FormControl(null, [Validators.required, Validators.email]),
-  //     'unitCode': new FormControl(null, /*[Validators.required]*/),
-  //     'accessProfileCode': new FormControl(null, /*[Validators.required]*/),
-  //     'accessLevelCode': new FormControl(null, /*[Validators.required]*/),
-  //   });
-  // }
-
-
   private initForm() {
     this.signupForm = new FormGroup({
       'username': new FormControl(null, [Validators.required, Validators.minLength(9), Validators.maxLength(9)]),
@@ -76,7 +61,8 @@ export class AdminSignUpComponent implements OnInit {
       'phone': new FormControl(null, [Validators.required]),
       'email': new FormControl(null, [Validators.required, Validators.email]),
       'accessProfileCode': new FormControl(null), // Certifique-se de que 'entityType' está presente,
-      'accessLevelCode': new FormControl(null) // Certifique-se de que 'entityType' está presente
+      'accessLevelCode': new FormControl(null), // Certifique-se de que 'entityType' está presente
+      entityType: new FormControl(null, Validators.required),
 
     });
   }
@@ -122,10 +108,7 @@ export class AdminSignUpComponent implements OnInit {
         this.utils.showError(error.error['prettyMessage']);
         this.utils.showError(lastPart);
     },
-      // error: (error) => {
-      //   //console.log(error.error['prettyMessage']);
-      //   this.utils.showError(error.error['prettyMessage']);
-      //   },
+
       });
     }
 
@@ -163,27 +146,9 @@ export class AdminSignUpComponent implements OnInit {
     }
 }
 
-
-
-  // getNuitDetails(){
-  //   let nuit: string = this.signupForm.get('username').value;
-  //   if(nuit.length==9){
-  //     this.nuitService.getCitizenNuitDetails(nuit).subscribe(
-  //       (response)=>{
-  //         this.nuitDetails = response;
-  //         this.signupForm.controls.name.setValue(this.nuitDetails?.taxpayer?.firstName);
-  //         Number(nuit.substring(0,1))>=4? this.signupForm.controls.entityType.setValue('COLECTIVO'):
-  //         this.signupForm.controls.entityType.setValue('SINGULAR');
-  //       }
-  //     )
-  //   }else{
-
-  //   }
-  // }
-
   validateFields(): boolean {
     return (
-      this.signupForm.get('username').valid &&
+      // this.signupForm.get('username').valid &&
       this.signupForm.get('name').valid &&
       this.signupForm.get('email').valid &&
       this.signupForm.get('phone').valid &&
