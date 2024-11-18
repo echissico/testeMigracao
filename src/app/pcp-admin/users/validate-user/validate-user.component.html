@@ -1,0 +1,178 @@
+<alert></alert>
+<div class="row">
+  <div class="col-md-12">
+    <div class="card">
+      <div class="card-header pcp-green">
+        <h1 class="h5 text-gray-800">Validar Utilizador</h1>
+      </div>
+      <div class="card-body">
+        <table class="table table-sm table-bordered mt-2">
+          <thead class="thead-light">
+            <tr>
+              <th class="">NUIT</th>
+              <th class="">Nome</th>
+              <th class="">Email</th>
+              <th class="">Perfil</th>
+              <th class="">Validado</th>
+              <th class="">Documento de Identificação</th>
+              <th class="">Credencial</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>{{ user.username }}</td>
+              <td>{{ user.fullname }}</td>
+              <td>{{ user.email }}</td>
+              <td>{{ user.role | statusToString }}</td>
+              <td>{{ user.validated ? "Sim" : "Não" }}</td>
+              <td>
+                <button
+                  **ngIf="user.identificationDocument"
+                  class="btn"
+                  (click)="
+                    downloadPdf(
+                      user.identificationDocument,
+                      'doc_identificacao'
+                    )
+                  "
+                >
+                  <i class="fa fa-download" aria-hidden="true"></i>
+                  Visualizar
+                </button>
+              </td>
+              <td>
+                <button
+                  *ngIf="user.companyCredentials"
+                  class="btn"
+                  (click)="downloadPdf(user.companyCredentials, 'credencial')"
+                >
+                  <i class="fa fa-download" aria-hidden="true"></i>
+                  Visualizar
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <form [formGroup]="validationForm" (ngSubmit)="validateUser()">
+          <div id="userValidationStepper" class="bs-stepper">
+            <div class="bs-stepper-header">
+              <div class="step" data-target="#test-l-1">
+                <button class="step-trigger">
+                  <span class="bs-stepper-circle">1</span>
+                  <span class="bs-stepper-label">Validação</span>
+                </button>
+              </div>
+              <div class="line"></div>
+              <div class="step" data-target="#test-l-2">
+                <button class="step-trigger">
+                  <span class="bs-stepper-circle">2</span>
+                  <span class="bs-stepper-label">Confirmar</span>
+                </button>
+              </div>
+            </div>
+            <div class="bs-stepper-content">
+              <div id="test-l-1" class="content">
+                <div class="form-group">
+                  <input type="checkbox" formControlName="q1" />
+                  Visualizou o(s) documento(s) associado(s) ao pedido de
+                  credenciamento?
+                </div>
+                <div class="form-group">
+                  <input type="checkbox" formControlName="q2" />
+                  Os documentos carregados correspondem ao solicitado para o
+                  respectivo enquadramento?
+                </div>
+                <div class="form-group">
+                  <input type="checkbox" formControlName="q3" />
+                  O nome do utilizador/representante corresponde ao nome do
+                  documento de identificação?
+                </div>
+                <div class="form-group">
+                  <input type="checkbox" formControlName="q4" />
+                  O número de telefone é válido?
+                </div>
+
+                <div class="form-group mt-3">
+                  <button
+                    type="button"
+                    (click)="next()"
+                    class="btn btn-primary btn-pcp"
+                  >
+                    Próximo
+                  </button>
+                </div>
+              </div>
+              <div id="test-l-2" class="content">
+                <div class="form-group">
+                  <i
+                    class="fa {{
+                      validationForm.get('q1').value
+                        ? 'fa-check pcp-green'
+                        : 'fa-times pcp-red'
+                    }}"
+                    aria-hidden="true"
+                  ></i>
+                  Visualizou o(s) documento(s) associado(s) ao pedido de
+                  credenciamento?
+                </div>
+                <div class="form-group">
+                  <i
+                    class="fa {{
+                      validationForm.get('q2').value
+                        ? 'fa-check pcp-green'
+                        : 'fa-times pcp-red'
+                    }}"
+                    aria-hidden="true"
+                  ></i>
+                  Os documentos carregados correspondem ao solicitado para o
+                  respectivo enquadramento?
+                </div>
+                <div class="form-group">
+                  <i
+                    class="fa {{
+                      validationForm.get('q3').value
+                        ? 'fa-check pcp-green'
+                        : 'fa-times pcp-red'
+                    }}"
+                    aria-hidden="true"
+                  ></i>
+                  O nome do utilizador/representante corresponde ao nome do
+                  documento de identificação?
+                </div>
+                <div class="form-group">
+                  <i
+                    class="fa {{
+                      validationForm.get('q4').value
+                        ? 'fa-check pcp-green'
+                        : 'fa-times pcp-red'
+                    }}"
+                    aria-hidden="true"
+                  ></i>
+                  O número de telefone é válido?
+                </div>
+
+                <div class="form-group">
+                  <button
+                    type="button"
+                    class="btn btn-primary btn-pcp mr-1"
+                    (click)="previous()"
+                  >
+                    Anterior
+                  </button>
+                  <button
+                    type="button"
+                    (click)="validateUser()"
+                    class="btn btn-primary btn-pcp"
+                    [disabled]="user.validated"
+                  >
+                    Validar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

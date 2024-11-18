@@ -1,0 +1,183 @@
+<!-- Page Wrapper -->
+<div id="wrapper">
+  <!-- Sidebar -->
+  <ul style="background-color: rgb(38, 126, 75);"
+    class="navbar-nav sidebar sidebar-dark accordion"
+    id="accordionSidebar"
+  >
+    <!-- Sidebar - Brand -->
+    <div class="sidebar-brand text-white">
+      <div class="user-details clearfix">
+        <i class="fa fa-user"></i>
+        <p>
+          <span class="user-nuit">{{ principal?.userFullName}}</span>
+          <br />
+          {{principal?.username}}
+        </p>
+      </div>
+      <p class="user-profile ">
+        <!-- <strong>Perfil:</strong> Agente de Pagamento -->
+        <small><strong>Perfil:</strong> {{ principal?.accessProfileDescription }} </small><br>
+        <small><strong>Delegação:</strong> {{ principal?.organicDescription }} </small><br>
+      </p>
+    </div>
+
+    <!-- Divider -->
+    <hr class="sidebar-divider my-0 mb-5" />
+
+    <!-- Nav Item - Dashboard -->
+    <li class="nav-item">
+      <a
+        class="nav-link"
+        routerLink="/admin"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        <i class="fas fa-fw fa-tachometer-alt"></i>
+        <span>Página Inicial</span></a
+      >
+    </li>
+    <hr class="sidebar-divider my-0" />
+    <!-- Nav Item - Pages Collapse Menu -->
+    <li class="nav-item" *ngFor="let menu of menus">
+      <a
+        *ngIf="menu.routerLink; else elseBlock"
+        class="nav-link"
+        routerLink="{{ menu.routerLink }}"
+        routerLinkActive="active"
+      >
+        <i class="fa fa-user"></i>
+        <span>{{ menu.label }}</span></a
+      >
+      <ng-template #elseBlock>
+        <a
+          class="nav-link collapsed"
+          data-toggle="collapse"
+          attr.data-target="{{ '#collapse' + menu.code }}"
+          aria-expanded="true"
+          attr.aria-controls="{{ 'collapse' + menu.code }}"
+        >
+          <span>{{ menu.label }}</span>
+        </a>
+        <div
+          id="{{ 'collapse' + menu.code }}"
+          class="collapse"
+          attr.aria-labelledby="{{ 'heading' + menu.code }}"
+          data-parent="#accordionSidebar"
+        >
+          <div class="bg-whitex py-2 collapse-inner">
+            <a
+              class="collapse-item text-wrap"
+              *ngFor="let item of menu.items"
+              routerLink="{{ item.routerLink }}"
+              >{{ item.label }}</a
+            >
+          </div>
+        </div>
+      </ng-template>
+      <hr class="sidebar-divider my-0" />
+    </li>
+    <li class="nav-item">
+      <a
+        class="nav-link"
+        routerLink="/admin/cadastrar-utilizador"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        *ngIf="principal?.accessProfileCode=='AS'"
+      >
+        <i class="fas fa-fw fa-tachometer-alt"></i>
+        <span>Cadastrar Utilizador</span></a
+      >
+    </li>
+    <!-- Nav Item - Charts -->
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/admin/logout"> <span>Sair</span></a>
+      <hr class="sidebar-divider my-0" />
+    </li>
+  </ul>
+  <!-- End of Sidebar -->
+
+  <!-- Content Wrapper -->
+  <div id="content-wrapper" class="d-flex flex-column">
+    <!-- Main Content -->
+    <div id="content">
+      <!-- Topbar -->
+      <nav
+        class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow"
+      >
+        <!-- Sidebar Toggle (Topbar) -->
+        <button
+          id="sidebarToggleTop"
+          class="btn btn-link d-md-none rounded-circle mr-3"
+        >
+          <i class="fa fa-bars"></i>
+        </button>
+        <img
+          src="../../assets/images/inatro-logo.png"
+          alt="INATRO"
+          class="float-left mr-1"
+          height="60"
+        />
+
+        <!-- Topbar Navbar -->
+        <ul class="navbar-nav ml-auto">
+          <div class="topbar-divider d-none d-sm-block"></div>
+
+          <!-- Nav Item - User Information -->
+          <li class="nav-item dropdown no-arrow">
+            <a
+              class="nav-link dropdown-toggle"
+              href="#"
+              id="userDropdown"
+              role="button"
+              data-toggle="dropdown"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >
+              <span class="mr-2 d-none d-lg-inline text-gray-600 small"
+                ><a class="dropdown-item" routerLink="definicoes">
+                  Definições
+                </a></span
+              >
+              <i class="fa fa-cog rounded-circle"></i>
+            </a>
+            <!-- Dropdown - User Information -->
+            <div
+              class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
+              aria-labelledby="userDropdown"
+            >
+              <a class="dropdown-item" routerLink="logout"> Sair </a>
+            </div>
+          </li>
+        </ul>
+      </nav>
+      <!-- End of Topbar -->
+
+      <!-- Begin Page Content -->
+      <div class="container-fluid pcp-admin-content">
+        <router-outlet></router-outlet>
+      </div>
+      <!-- /.container-fluid -->
+    </div>
+    <!-- End of Main Content -->
+
+    <!-- Footer -->
+    <footer class="sticky-footer bg-white mt-4">
+      <div class="container my-auto">
+        <div class="copyright text-center my-auto">
+          <small
+            >Copyright &copy; {{year}} INATRO | Todos os
+            direitos reservados | (Desenvolvido por: CEDSIF <b class="text-success">v.01.01.00</b> )</small>
+        </div>
+      </div>
+    </footer>
+    <!-- End of Footer -->
+  </div>
+  <!-- End of Content Wrapper -->
+</div>
+<!-- End of Page Wrapper -->
+
+<!-- Scroll to Top Button-->
+<a class="scroll-to-top rounded" href="#page-top">
+  <i class="fas fa-angle-up"></i>
+</a>

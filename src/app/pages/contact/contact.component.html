@@ -1,0 +1,37 @@
+<pcp-page-header title="Contacte-nos"></pcp-page-header>
+<pcp-page-content>
+    <form  class="mb-3" ngNativeValidate #form>
+      <div class="form-row">
+        <div class="form-group col-md-7">
+          <div class="form-group">
+            <label for="nombre">Nome</label>
+            <input type="text" class="form-control" id="name" required [(ngModel)]="mail.name" name="name">
+          </div>
+  
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" class="form-control" id="email" required [(ngModel)]="mail.email" name="email">
+          </div>
+  
+          <div class="form-group">
+            <label for="message">Mensagem</label>
+            <textarea rows="8" class="form-control" id="message" required [(ngModel)]="mail.message" name="message"></textarea>
+          </div>
+  
+          <button type="submit" class="btn btn-success" (click)="form.checkValidity()? onSubmit(): null">Enviar</button>
+        </div>
+        <div class="form-group col-md-5">
+          <div class="pt-4 pl-5">
+            <p>
+              <i class="fa fa-map-marker  fa-lg mr-1"></i>Av. 25 de Setembro, 1967 Cidade de Maputo, Maputo, Moçambique.<br />
+              <i class="fa fa-phone-square fa-lg mr-1"></i>(+258) 21 311 179 <br /> 
+              <i class="fa fa-phone-square fa-lg mr-1"></i>(+258) 21 326 567 <br /> 
+              <i class="fa fa-envelope mr-1"></i>inatro.sede@inatro.gov.mz
+            </p>
+          </div>
+          
+        </div>
+      </div>
+      </form>
+      <alert></alert>
+</pcp-page-content>
