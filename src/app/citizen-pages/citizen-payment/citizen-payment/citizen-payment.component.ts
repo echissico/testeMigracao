@@ -114,12 +114,19 @@ export class CitizenPaymentComponent implements OnInit {
       return
     }
 
-    serviceRate.categories.forEach(element => {
-      element.code==categoryCode?this.rates=element.rates:null;
-    })
-
-    this.totalRate(this.rates)
-    console.log(this.rates);
+    if(serviceRate.scenario==ServiceRateEnum.LICENSEPLATE_SCENARIO){
+      serviceRate.categories.forEach(element => {
+        element.code==categoryCode?this.rates=element.rates:null;
+      })
+      if(this.sonLicensePlate?.modelApproval==null || this.sonLicensePlate?.modelApproval!=true){
+        this.rates = this.rates.filter(r=>r.description!="Aprovação de modelo")
+      }
+      if(this.sonLicensePlate?.markApproval==null || this.sonLicensePlate?.markApproval!=true){
+        this.rates = this.rates.filter(r=>r.description!="Aprovação de marca")
+      }
+      this.totalRate(this.rates)
+      return
+    }
 
   }
 

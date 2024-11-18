@@ -5,6 +5,8 @@ export interface RegistrationLicensePlateModel{
   entityType: string
   chassi: string
   categoryCode: string
+  markApproval: boolean
+  modelApproval: boolean
 }
 
 export enum  ServiceRateEnum{
