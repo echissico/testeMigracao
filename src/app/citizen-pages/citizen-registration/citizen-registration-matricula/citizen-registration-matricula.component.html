@@ -57,10 +57,22 @@
       </div>
     </div>
 
+
+    <div class="form-check form-check-inline">
+      <input class="form-check-input" type="checkbox" id="modelApproval" value="true" name="modelApproval" formControlName="modelApproval">
+      <label class="form-check-label" for="modelApproval">Aprovação do Modelo</label>
+    </div>
+
+    <div class="form-check form-check-inline">
+      <input class="form-check-input" type="checkbox" id="markApproval" value="true" name="markApproval" formControlName="markApproval">
+      <label class="form-check-label" for="markApproval">Aprovação da Marca</label>
+    </div>
+
+
     <div class="text-lg-start mt-4 pt-2">
       <a type="button" class="btn btn-warning text-white" routerLink="/cidadao">Fechar</a>
       <a type="button" class="btn btn-info text-white mx-1" routerLink="/cidadao">Voltar</a>
-      <button  type="submit" class="btn btn-success">Continuar</button>
+      <button  type="submit" class="btn btn-success" [disabled]="!this.form.valid" >Continuar</button>
       <p></p>
     </div>
 
