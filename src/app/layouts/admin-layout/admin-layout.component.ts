@@ -11,6 +11,7 @@ import { AuthenticationResponse, Menu } from 'src/app/security/security.model';
 export class AdminLayoutComponent implements OnInit {
   principal: any;
   menus: Menu[];
+  year = new Date().getFullYear()
 
   constructor(private authService: AuthService, private router: Router) {
     // this.authService.getPrincipal().subscribe((response) => {
