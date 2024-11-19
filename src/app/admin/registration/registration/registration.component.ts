@@ -7,6 +7,8 @@ import { ServiceRateModel } from '../../rates/rate.model';
 import { RateService } from '../../rates/rates.service';
 import { RegistrationLicensePlateService } from '../registration-matricula/model-and-service/registrationLicensePlate.services';
 import { RegistrationOwnerService } from '../registration-owner/registration-owner-model-service/registration-owner.service';
+import { RegistrationEmissionService } from '../registration-emission/model-and-service-registration-emission/registrationEmission.service';
+import { RegistrationEmissionModel } from '../registration-emission/model-and-service-registration-emission/registrationEmission.model';
 
 @Component({
   selector: 'app-registration',
@@ -20,8 +22,10 @@ export class RegistrationComponent implements OnInit {
   form: FormGroup;
   showRegistrationMatricula: boolean = false
   showRegistrationOwner:  boolean = false
+  showRegistrationEmission:  boolean = false
   payment: PaymentModel;
   licensePlate: RegistrationLicensePlateModel;
+  driver: RegistrationEmissionModel;
   showPayment: boolean;
   servicesRate: ServiceRateModel
 
@@ -30,12 +34,14 @@ export class RegistrationComponent implements OnInit {
     private rateService: RateService,
     private licensePlateService: RegistrationLicensePlateService,
     private registrationOwnerService: RegistrationOwnerService,
+    private registrationEmissionService: RegistrationEmissionService,
   ) { }
 
   ngOnInit(): void {
     this.rateService.removeRate()
     this.licensePlateService.removeRegistrationPlate()
     this.registrationOwnerService.removeRegistrationOwner()
+    this.registrationEmissionService.removeDriverData()
   }
 
   rateResult($event: ServiceRateModel){
@@ -50,6 +56,15 @@ export class RegistrationComponent implements OnInit {
   licensePlateResult($event: any){
     this.licensePlate = $event
     this.showPayment = true
+    this.showRegistrationEmission = false
+    this.showRegistrationMatricula = false
+    this.showRegistrationOwner = false
+  }
+
+  driverResult($event: any){
+    this.driver = $event
+    this.showPayment = true
+    this.showRegistrationEmission = false
     this.showRegistrationMatricula = false
     this.showRegistrationOwner = false
   }
@@ -73,8 +88,16 @@ export class RegistrationComponent implements OnInit {
       this.showRate=false
     }
     if(this.selectedServiceRate.scenario == ServiceRateEnum.BOOKLET_SCENARIO){
+      this.showRegistrationEmission=false
       this.showRegistrationMatricula=false
       this.showRegistrationOwner=true
+      this.showPayment=false
+      this.showRate=false
+    }
+    if(this.selectedServiceRate.scenario == ServiceRateEnum.EMISSION_SCENARIO){
+      this.showRegistrationEmission=true
+      this.showRegistrationMatricula=false
+      this.showRegistrationOwner=false
       this.showPayment=false
       this.showRate=false
     }

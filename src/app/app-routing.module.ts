@@ -63,6 +63,7 @@ import { RecoverPasswordComponent } from './security/recover-password/recover-pa
 import { PaymentReportComponent } from './report/payment-report/payment-report.component';
 import { RegistrationMatriculaComponent } from './admin/registration/registration-matricula/registration-matricula.component';
 import { ListPaymentComponent } from './admin/payment/list-payment/list-payment.component';
+import { RegistrationEmissionComponent } from './admin/registration/registration-emission/registration-emission.component';
 
 const routes: Routes = [
   {
@@ -121,6 +122,7 @@ const routes: Routes = [
       {path:  'report', component:  PaymentReportComponent},
       {path:  'certificate', component:  CertificatePlateNumberComponent},
       {path:  'consular-pagamento', component:  ListPaymentComponent},
+      {path:  'emissao', component:  RegistrationEmissionComponent},
 
 
       { path: 'registar-item', component: RequestItemInclusionComponent},
