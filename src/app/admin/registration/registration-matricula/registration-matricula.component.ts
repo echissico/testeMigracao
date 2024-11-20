@@ -40,8 +40,8 @@ export class RegistrationMatriculaComponent implements OnInit {
   }
 
   OnInitForm(data: RegistrationLicensePlateModel){
-    if(this.licensePlateService.getRegistrationPlate()!=null){
-      let l = this.licensePlateService.getRegistrationPlate()
+    if(data!=null){
+      let l = data
       this.form = new FormGroup({
         nuit: new FormControl(l.nuit, Validators.required),
         name: new FormControl(l.name, Validators.required),
@@ -109,10 +109,8 @@ export class RegistrationMatriculaComponent implements OnInit {
      }
   }
 
-
   goBack(){
     this.showRate.emit(true)
   }
-
 
 }
