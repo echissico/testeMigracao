@@ -13,7 +13,9 @@ import { ServiceRateModel } from '../../rates/rate.model';
 export class RegistrationEmissionComponent implements OnInit {
 
   @Output() registrationEmission = new EventEmitter<any>();
+  @Output() showRate = new EventEmitter<boolean>();
   @Input() selectedServiceRate: ServiceRateModel
+
   showData: boolean = false
   form: FormGroup;
   driver = {}  as RegistrationEmissionModel;
@@ -33,32 +35,28 @@ export class RegistrationEmissionComponent implements OnInit {
   onInitForm(){
     if(this.registrationEmissionService.getDriverData()!=null){
       let e = this.registrationEmissionService.getDriverData()
+      this.showData = true
       this.form = new FormGroup({
         licenseNumber: new FormControl(e?.licenseNumber, Validators.required),
-        birthday: new FormControl(e?.birthday, Validators.required),
         name: new FormControl(e?.name, Validators.required),
-        issueDate: new FormControl(e?.issueDate),
       });
     }else{
       this.form = new FormGroup({
         licenseNumber: new FormControl(null, Validators.required),
-        birthday: new FormControl(null, Validators.required),
         name: new FormControl(null, Validators.required),
-        issueDate: new FormControl(null),
       });
     }
   }
 
   onFindDrivingLicensing(){
 
-    if(!this.form.get('licenseNumber').value || !this.form.get('birthday').value){
-      return this.alert.warning("O campo Número da Carta e Data de Nascimento são de preenchimento obrigatório!")
+    if(!this.form.get('licenseNumber').value){
+      return this.alert.warning("O campo Número da Carta é de preenchimento obrigatório!")
     }
 
-    let date = this.convertDate(this.form.get('birthday').value);
     this.showSearching = true
 
-    this.registrationEmissionService.findDriverData(this.form.get('licenseNumber').value, date).subscribe(
+    this.registrationEmissionService.findDriverData(this.form.get('licenseNumber').value).subscribe(
       (response)=>{
         console.log(response);
         this.driver = response
@@ -80,9 +78,12 @@ export class RegistrationEmissionComponent implements OnInit {
   submitToParent(){
     let form = {} as RegistrationEmissionModel
     form.licenseNumber = this.form.get("licenseNumber").value
-    form.birthday = this.form.get("birthday").value
+    form.birthday = this.driver.birthday
     form.name = this.form.get("name").value
-    form.issueDate = this.driver.issueDate
+    form.address = this.driver.address
+    form.expirationDate = this.driver.expirationDate
+    form.phone = this.driver.phone
+    form.emissionNumber = this.driver.emissionNumber
 
     this.registrationEmissionService.setDriverData(form)
     this.registrationEmission.emit(this.form.value)
@@ -91,7 +92,7 @@ export class RegistrationEmissionComponent implements OnInit {
   convertDate(dateInput: Date): string{
     const date = new Date(dateInput);
     const day = date.getDate().toString().padStart(2, '0');
-    const month = date.toLocaleString('default', { month: 'short' }).toUpperCase().substring(0,3);
+    const month = date.toLocaleString('en-US', { month: 'short' }).toUpperCase().substring(0,3);
     const year = date.getFullYear().toString().slice(-2); // Pega os dois últimos dígitos do ano
     return `${day}-${month}-${year}`;
   }
@@ -100,5 +101,10 @@ export class RegistrationEmissionComponent implements OnInit {
     this.showData = false
     this.form.reset()
   }
+
+  goBack(){
+    this.showRate.emit(true)
+  }
+
 
 }

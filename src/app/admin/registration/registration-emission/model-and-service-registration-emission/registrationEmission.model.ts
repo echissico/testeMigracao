@@ -4,5 +4,6 @@ export interface RegistrationEmissionModel{
   licenseNumber: string
   phone: number
   birthday: Date
-  issueDate: Date
+  expirationDate: Date
+  emissionNumber: number
 }

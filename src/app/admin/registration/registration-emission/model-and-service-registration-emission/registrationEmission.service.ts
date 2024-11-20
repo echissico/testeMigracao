@@ -21,9 +21,9 @@ export class RegistrationEmissionService {
     }
 
 
-    public findDriverData(licenseNumber: string, birthday: string): Observable<RegistrationEmissionModel> {
+    public findDriverData(licenseNumber: string): Observable<RegistrationEmissionModel> {
       return this.http.get<RegistrationEmissionModel>(this.config.
-        url(`${this.ResourceUrl}/driver/find-by-license-number/${licenseNumber}/birthday/${birthday}`));
+        url(`${this.ResourceUrl}/driver/find-by-license-number/${licenseNumber}`));
     }
 
 

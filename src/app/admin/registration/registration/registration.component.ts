@@ -64,8 +64,8 @@ export class RegistrationComponent implements OnInit {
   driverResult($event: any){
     this.driver = $event
     this.showPayment = true
-    this.showRegistrationEmission = false
     this.showRegistrationMatricula = false
+    this.showRegistrationEmission = false
     this.showRegistrationOwner = false
   }
 
@@ -73,6 +73,7 @@ export class RegistrationComponent implements OnInit {
     this.showRate = true
     this.showPayment = false
     this.showRegistrationMatricula = false
+    this.showRegistrationEmission = false
     this.showRegistrationOwner = false
   }
 

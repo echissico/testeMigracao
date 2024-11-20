@@ -109,10 +109,8 @@ export class RegistrationMatriculaComponent implements OnInit {
      }
   }
 
-
   goBack(){
     this.showRate.emit(true)
   }
-
 
 }
