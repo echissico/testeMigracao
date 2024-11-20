@@ -39,7 +39,7 @@ export class RegistrationOwnerComponent implements OnInit {
         chassisNumber: new FormControl(owner?.chassisNumber, Validators.required),
         brand: new FormControl(owner?.brand, ),
         model: new FormControl(owner?.model, ),
-        owner: new FormControl(null, [Validators.pattern('[-_a-zA-Z0-9]*')]),
+        owner: new FormControl(null),
       });
     }else{
       this.form = new FormGroup({
@@ -47,7 +47,7 @@ export class RegistrationOwnerComponent implements OnInit {
         chassisNumber: new FormControl(null, Validators.required),
         brand: new FormControl(null, ),
         model: new FormControl(null, ),
-        owner: new FormControl(null, [Validators.pattern('[-_a-zA-Z0-9]*')]),
+        owner: new FormControl(null),
 
       });
     }

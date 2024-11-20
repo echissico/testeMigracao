@@ -58,12 +58,15 @@ export class RegistrationEmissionComponent implements OnInit {
 
     this.registrationEmissionService.findDriverData(this.form.get('licenseNumber').value).subscribe(
       (response)=>{
-        console.log(response);
-        this.driver = response
-        this.form.controls.name.setValue(response.name)
-        this.alert.giveFeedack("Carta de condução encontrada!")
-        this.showData = true
-        this.showSearching = false
+        if(response?.name){
+          this.driver = response
+          this.form.controls.name.setValue(response.name)
+          this.alert.giveFeedack("O número da carta não encontrada!")
+          this.showData = true
+          this.showSearching = false
+        }else{
+          this.alert.showError("O número da carta não encontrada!")
+        }
       },
       (error)=>{
         this.showData = false
@@ -97,6 +100,10 @@ export class RegistrationEmissionComponent implements OnInit {
     return `${day}-${month}-${year}`;
   }
 
+  onChange(){
+    this.showData = false
+  }
+
   onClean(){
     this.showData = false
     this.form.reset()
@@ -105,6 +112,5 @@ export class RegistrationEmissionComponent implements OnInit {
   goBack(){
     this.showRate.emit(true)
   }
-
 
 }
