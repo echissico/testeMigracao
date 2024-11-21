@@ -9,6 +9,7 @@ import { RegistrationLicensePlateService } from '../registration-matricula/model
 import { RegistrationOwnerService } from '../registration-owner/registration-owner-model-service/registration-owner.service';
 import { RegistrationEmissionService } from '../registration-emission/model-and-service-registration-emission/registrationEmission.service';
 import { RegistrationEmissionModel } from '../registration-emission/model-and-service-registration-emission/registrationEmission.model';
+import { Scenario4Service } from '../scenario4/model-and-service-scenario4/scenario4.services';
 
 @Component({
   selector: 'app-registration',
@@ -23,6 +24,7 @@ export class RegistrationComponent implements OnInit {
   showRegistrationMatricula: boolean = false
   showRegistrationOwner:  boolean = false
   showRegistrationEmission:  boolean = false
+  showScenario4:  boolean = false
   payment: PaymentModel;
   licensePlate: RegistrationLicensePlateModel;
   driver: RegistrationEmissionModel;
@@ -35,6 +37,7 @@ export class RegistrationComponent implements OnInit {
     private licensePlateService: RegistrationLicensePlateService,
     private registrationOwnerService: RegistrationOwnerService,
     private registrationEmissionService: RegistrationEmissionService,
+    private scenario4Service: Scenario4Service,
   ) { }
 
   ngOnInit(): void {
@@ -42,6 +45,7 @@ export class RegistrationComponent implements OnInit {
     this.licensePlateService.removeRegistrationPlate()
     this.registrationOwnerService.removeRegistrationOwner()
     this.registrationEmissionService.removeDriverData()
+    this.scenario4Service.removeScenario4()
   }
 
   rateResult($event: ServiceRateModel){
@@ -53,7 +57,7 @@ export class RegistrationComponent implements OnInit {
     this.payment = $event
   }
 
-  licensePlateResult($event: any){
+  onGoToPayment($event: any){
     this.licensePlate = $event
     this.showPayment = true
     this.showRegistrationEmission = false
@@ -82,13 +86,17 @@ export class RegistrationComponent implements OnInit {
   }
 
   checkTemplateForm(){
+
     if(this.selectedServiceRate.scenario == ServiceRateEnum.LICENSEPLATE_SCENARIO){
+      this.showScenario4=false
+      this.showRegistrationEmission=false
       this.showRegistrationMatricula=true
       this.showRegistrationOwner=false
       this.showPayment=false
       this.showRate=false
     }
     if(this.selectedServiceRate.scenario == ServiceRateEnum.BOOKLET_SCENARIO){
+      this.showScenario4=false
       this.showRegistrationEmission=false
       this.showRegistrationMatricula=false
       this.showRegistrationOwner=true
@@ -96,7 +104,16 @@ export class RegistrationComponent implements OnInit {
       this.showRate=false
     }
     if(this.selectedServiceRate.scenario == ServiceRateEnum.EMISSION_SCENARIO){
+      this.showScenario4=false
       this.showRegistrationEmission=true
+      this.showRegistrationMatricula=false
+      this.showRegistrationOwner=false
+      this.showPayment=false
+      this.showRate=false
+    }
+    if(this.selectedServiceRate.scenario == ServiceRateEnum.SCENARIO_4){
+      this.showScenario4=true
+      this.showRegistrationEmission=false
       this.showRegistrationMatricula=false
       this.showRegistrationOwner=false
       this.showPayment=false

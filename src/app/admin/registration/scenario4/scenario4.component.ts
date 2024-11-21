@@ -1,4 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { UtilsService } from 'src/app/shared/services/utils.service';
+import { NuitService } from '../../commom/nuit.service';
+import { Scenario4Service } from './model-and-service-scenario4/scenario4.services';
+import { NuitDetails } from '../../commom/commom.model';
+import { Scenario4Model } from './model-and-service-scenario4/scenario4.model';
+import { ServiceRateModel } from '../../rates/rate.model';
 
 @Component({
   selector: 'app-scenario4',
@@ -7,9 +14,119 @@ import { Component, OnInit } from '@angular/core';
 })
 export class Scenario4Component implements OnInit {
 
-  constructor() { }
+  displacementTypeList = [
+    {
+      "value": 1000,
+      "description": "Deslocação do Técnico – distancia até 10 Km",
+    },
+    {
+      "value": 1000,
+      "description": "Deslocação do Técnico - distancia acima de 10 Km",
+    }
+  ]
+
+
+
+  @Output() scenario4 = new EventEmitter<any>();
+  @Output() showRate = new EventEmitter<boolean>();
+  @Input() selectedServiceRate: ServiceRateModel
+
+  form: FormGroup
+  showPayment: boolean = false
+  hideForm: boolean = true
+  nuitDetails = {} as NuitDetails;
+
+  constructor(
+    private nuitService: NuitService,
+    private utils: UtilsService,
+    private scenario4Service: Scenario4Service,
+  ) { }
 
   ngOnInit(): void {
+    this.OnInitForm(this.scenario4Service.getScenario4())
+  }
+
+  OnInitForm(data: Scenario4Model){
+    if(data!=null){
+      this.form = new FormGroup({
+        nuit: new FormControl(data.nuit, Validators.required),
+        name: new FormControl(data.name, Validators.required),
+        address: new FormControl(data.address, Validators.required),
+        entityType: new FormControl(data.entityType, Validators.required),
+        displacementType: new FormControl(data.displacementType, Validators.required),
+        days: new FormControl(data.days, Validators.required),
+        technicianNumber: new FormControl(data.technicianNumber),
+        amount: new FormControl(data.technicianNumber),
+      });
+    }else{
+      this.form = new FormGroup({
+        nuit: new FormControl(null, Validators.required),
+        name: new FormControl(null, Validators.required),
+        address: new FormControl(null, Validators.required),
+        entityType: new FormControl(null, Validators.required),
+        displacementType: new FormControl(null, Validators.required),
+        days: new FormControl(null, Validators.required),
+        technicianNumber: new FormControl(null, Validators.required),
+        amount: new FormControl(null, Validators.required),
+      });
+    }
+  }
+
+  submitToParent(){
+
+    let form = {} as Scenario4Model
+    form.address = this.form.get("address").value
+    form.displacementType = this.form.get("displacementType").value
+    form.days = this.form.get("days").value
+    form.technicianNumber = this.form.get("technicianNumber").value
+    form.name = this.form.get("name").value
+    form.nuit = this.form.get("nuit").value
+    form.entityType = this.form.get("entityType").value
+
+    if (this.form.valid) {
+      this.scenario4Service.setScenario4(this.form.value)
+      this.scenario4.emit(this.form.value)
+    } else {
+      this.utils.showError("Por favor, Preencha devidamente o formulário")
+      console.log(this.form.errors);
+    }
+  }
+
+  getNuitDetails(){
+
+    let nuit: string = this.form.get('nuit').value
+    console.log("aaa",nuit);
+
+    if(nuit.length==9){
+      this.nuitService.getNuitDetails(nuit).subscribe(
+        (response)=>{
+          this.nuitDetails = response;
+          if(Number(nuit.substring(0,1))>=4){
+              this.form.controls.entityType.setValue('COLECTIVO');
+              this.form.controls.name.setValue(this.nuitDetails?.taxpayer?.taxpayerNames);
+          }else{
+            this.form.controls.entityType.setValue('SINGULAR');
+            this.form.controls.name.setValue(this.nuitDetails?.taxpayer?.firstName+" "+this.nuitDetails?.taxpayer?.surname);
+          }
+        },
+        (error)=>{
+          this.utils.showError(`Dados do NUIT ${nuit} não encontrado`)
+        }
+      )
+    }else{
+      this.form.controls.name.setValue(null);
+      this.form.controls.entityType.setValue(null);
+     }
+  }
+
+  payable(){
+    this.form.controls.amount.setValue(
+      this.form.get('displacementType').value * this.form.get('technicianNumber').value * this.form.get('days').value
+    );
+  }
+
+  goBack(){
+    this.showRate.emit(true)
   }
 
 }

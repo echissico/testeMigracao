@@ -22,13 +22,16 @@
 <app-rate *ngIf="showRate" (selectedRateResult)="rateResult($event)"></app-rate>
 
 <app-registration-matricula *ngIf="showRegistrationMatricula" [selectedServiceRate]="selectedServiceRate"
-  (registrationMatricula)="licensePlateResult($event)"  (showRate)="backToRate()"></app-registration-matricula>
+  (registrationMatricula)="onGoToPayment($event)"  (showRate)="backToRate()"></app-registration-matricula>
 
 <app-registration-owner *ngIf="showRegistrationOwner" [selectedServiceRate]="selectedServiceRate"
-(registrationOwner)="licensePlateResult($event)" (showRate)="backToRate()"></app-registration-owner>
+(registrationOwner)="onGoToPayment($event)" (showRate)="backToRate()"></app-registration-owner>
 
 <app-registration-emission *ngIf="showRegistrationEmission" [selectedServiceRate]="selectedServiceRate"
-(registrationEmission)="licensePlateResult($event)" (showRate)="backToRate()"></app-registration-emission>
+(registrationEmission)="onGoToPayment($event)" (showRate)="backToRate()"></app-registration-emission>
+
+<app-scenario4 *ngIf="showScenario4" [selectedServiceRate]="selectedServiceRate"
+(scenario4)="onGoToPayment($event)" (showRate)="backToRate()"></app-scenario4>
 
 <app-payment *ngIf="showPayment" [sonServicesRate]="selectedServiceRate"  [sonLicensePlate]="licensePlate"
  (payment)="paymentResult($event)" (showRegistrationMatricula)="previous()"></app-payment>
