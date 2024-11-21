@@ -64,6 +64,7 @@ import { PaymentReportComponent } from './report/payment-report/payment-report.c
 import { RegistrationMatriculaComponent } from './admin/registration/registration-matricula/registration-matricula.component';
 import { ListPaymentComponent } from './admin/payment/list-payment/list-payment.component';
 import { RegistrationEmissionComponent } from './admin/registration/registration-emission/registration-emission.component';
+import { Scenario4Component } from './admin/registration/scenario4/scenario4.component';
 
 const routes: Routes = [
   {
@@ -123,7 +124,7 @@ const routes: Routes = [
       {path:  'certificate', component:  CertificatePlateNumberComponent},
       {path:  'consular-pagamento', component:  ListPaymentComponent},
       {path:  'emissao', component:  RegistrationEmissionComponent},
-
+      {path:  'cenario4', component:  Scenario4Component},
 
       { path: 'registar-item', component: RequestItemInclusionComponent},
       { path: 'registar-preco-de-mercado', component: RegisterPriceComponent},
