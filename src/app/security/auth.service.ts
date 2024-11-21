@@ -1,4 +1,4 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { JwtHelperService } from '@auth0/angular-jwt';
@@ -44,9 +44,19 @@ export class AuthService {
     return this.http.post(`${this.url}/signup`, signupRequestPayload);
   }
 
+  // recover(nuit: string): Observable<any> {
+  //   return this.http.get(`${this.url}/users/recoverPassword/${nuit}`);
+  // }
+
+
   recover(nuit: string): Observable<any> {
-    return this.http.get(`${this.url}/users/recoverPassword/${nuit}`);
+    const headers = new HttpHeaders().set('Skip-Interceptor', 'true');
+    return this.http.get(`${this.url}/users/recoverPassword/${nuit}`, { headers });
   }
+  
+
+
+
   citizenSignup(signupRequestPayload: SignupModel): Observable<any> {
     //return this.http.post(`${this.url}/users/create-external`, payload);
     return this.http.post(`${this.url}/users/create-external`, signupRequestPayload);
