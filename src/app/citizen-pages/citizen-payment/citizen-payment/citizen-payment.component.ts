@@ -164,6 +164,9 @@ export class CitizenPaymentComponent implements OnInit {
 
     this.setPaymentDetails()
 
+    let rates = this.payment.rates.map(r => ({ ...r, creationDate: null, activatedBy: null, updateDate: null, activationDate: null }));
+    this.payment.rates = rates
+
     this.paymentService.paymentByMpesa(this.payment).subscribe(
       (response) => {
         this.paymentResponse = response;

@@ -14,7 +14,7 @@
     </div>
     <div class="col-md-6 mr-0">
       <label class="form-label" for="categoryCode">Nº do Documento</label>
-      <input class="form-control" type="text" [(ngModel)]="docNumber" placeholder="Digite a Matrícula..." (change)="onChangeField()" />
+      <input class="form-control" type="text" [(ngModel)]="docNumber" placeholder="Digite..." (change)="onChangeField()" />
     </div>
     <div class="col-md-3 mt-4 ml-0 p-0">
         <button *ngIf="!loading" type="button" class="btn btn-info mt-2 mr-1" (click)="search()" [disabled]="!docNumber || !docType">Pesquisar</button>
