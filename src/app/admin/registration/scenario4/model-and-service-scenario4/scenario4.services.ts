@@ -21,15 +21,15 @@ export class Scenario4Service {
     }
 
     setScenario4(rate: Scenario4Model){
-      sessionStorage.setItem('licensePlate', JSON.stringify(rate));
+      sessionStorage.setItem('scenario4', JSON.stringify(rate));
     }
 
     getScenario4(): Scenario4Model{
-      return JSON.parse(sessionStorage.getItem('licensePlate'));
+      return JSON.parse(sessionStorage.getItem('scenario4'));
     }
 
     removeScenario4(){
-      sessionStorage.removeItem('licensePlate');
+      sessionStorage.removeItem('scenario4');
     }
 
 

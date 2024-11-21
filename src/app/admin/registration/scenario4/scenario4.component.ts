@@ -20,7 +20,7 @@ export class Scenario4Component implements OnInit {
       "description": "Deslocação do Técnico – distancia até 10 Km",
     },
     {
-      "value": 1000,
+      "value": 1444,
       "description": "Deslocação do Técnico - distancia acima de 10 Km",
     }
   ]
@@ -56,7 +56,7 @@ export class Scenario4Component implements OnInit {
         displacementType: new FormControl(data.displacementType, Validators.required),
         days: new FormControl(data.days, Validators.required),
         technicianNumber: new FormControl(data.technicianNumber),
-        amount: new FormControl(data.technicianNumber),
+        amount: new FormControl(data.amount),
       });
     }else{
       this.form = new FormGroup({
@@ -120,9 +120,10 @@ export class Scenario4Component implements OnInit {
   }
 
   payable(){
-    this.form.controls.amount.setValue(
-      this.form.get('displacementType').value * this.form.get('technicianNumber').value * this.form.get('days').value
-    );
+    let displacementType =   this.form.get('displacementType').value? this.form.get('displacementType').value:1
+    let technicianNumber = this.form.get('technicianNumber').value?this.form.get('technicianNumber').value:1
+    let days = this.form.get('days').value?this.form.get('days').value:1
+    this.form.controls.amount.setValue(displacementType * technicianNumber * days);
   }
 
   goBack(){

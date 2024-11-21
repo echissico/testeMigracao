@@ -60,6 +60,7 @@ export class RegistrationComponent implements OnInit {
   onGoToPayment($event: any){
     this.licensePlate = $event
     this.showPayment = true
+    this.showScenario4 = false
     this.showRegistrationEmission = false
     this.showRegistrationMatricula = false
     this.showRegistrationOwner = false

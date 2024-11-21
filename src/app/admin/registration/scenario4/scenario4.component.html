@@ -54,14 +54,14 @@
         <div class="form-group">
           <label class="form-label" for="days">Número de Dias</label>
           <input type="number" id="days" class="form-control"  name="days" formControlName="days" (change)="payable()"
-            placeholder="Introduz o Nº de Dias" />
+            placeholder="Introduz o Nº de Dias" min="0"/>
         </div>
       </div>
       <div class="col-md-4">
         <div class="form-group">
           <label class="form-label" for="technicianNumber">Número de Técnicos</label>
           <input type="number" id="technicianNumber" class="form-control"  name="technicianNumber"  (change)="payable()"
-          formControlName="technicianNumber" placeholder="Introduz o Nº de Técnicos" />
+          formControlName="technicianNumber" placeholder="Introduz o Nº de Técnicos" min="0"/>
         </div>
       </div>
 
