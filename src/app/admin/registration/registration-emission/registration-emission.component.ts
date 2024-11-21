@@ -61,7 +61,7 @@ export class RegistrationEmissionComponent implements OnInit {
         if(response?.name){
           this.driver = response
           this.form.controls.name.setValue(response.name)
-          this.alert.giveFeedack("O número da carta encontrada!")
+          this.alert.giveFeedack("O número da carta foi  encontrada com sucesso!")
           this.showData = true
           this.showSearching = false
         }else{
