@@ -14,6 +14,7 @@ import { PaymentService } from 'src/app/admin/payment/payment.service';
 import { RateService } from 'src/app/admin/rates/rates.service';
 import { RegistrationLicensePlateService } from 'src/app/admin/registration/registration-matricula/model-and-service/registrationLicensePlate.services';
 import { RegistrationOwnerService } from 'src/app/admin/registration/registration-owner/registration-owner-model-service/registration-owner.service';
+import { RegistrationEmissionModel } from 'src/app/admin/registration/registration-emission/model-and-service-registration-emission/registrationEmission.model';
 
 @Component({
   selector: 'app-citizen-registration',
@@ -31,8 +32,10 @@ export class CitizenRegistrationComponent implements OnInit {
   selectedServiceRate: CitizenServiceRateModel | ServiceRateModel;
   payment: CitizenPaymentModel | PaymentModel;
   licensePlate: RegistrationLicensePlateModel;
+  driver: RegistrationEmissionModel;
+  servicesRate: ServiceRateModel;
+  showRegistrationEmission:  boolean = false;
 
-  
   inatroDelegations: any[] = [];
   delegationServices: any[] = [];
   selectedDelegationCode: string = '';
@@ -43,8 +46,9 @@ export class CitizenRegistrationComponent implements OnInit {
   constructor(
     private paymentService: CitizenPaymentService,
     private delegationsService: CitizenService,
-    private rateService: CitizenRateService,
+    // private rateService: CitizenRateService,
     private utils: UtilsService,
+    private rateService: RateService,
     private codeEmitterService: CodeEmitterService,
     private paymentServiceAdmin: PaymentService,
     private rateServiceAdmin: RateService,
@@ -87,8 +91,17 @@ export class CitizenRegistrationComponent implements OnInit {
   licensePlateResult($event: RegistrationLicensePlateModel) {
     this.licensePlate = $event;
     this.showPayment = true;
+    this.showRegistrationEmission = false
     this.showRegistrationMatricula = false;
     this.showRegistrationOwner = false;
+  }
+
+  driverResult($event: any){
+    this.driver = $event
+    this.showPayment = true
+    this.showRegistrationMatricula = false
+    this.showRegistrationEmission = false
+    this.showRegistrationOwner = false
   }
 
   // Navegação
@@ -96,6 +109,7 @@ export class CitizenRegistrationComponent implements OnInit {
     this.showRate = true;
     this.showPayment = false;
     this.showRegistrationMatricula = false;
+    this.showRegistrationEmission = false
     this.showRegistrationOwner = false;
   }
 
@@ -104,17 +118,27 @@ export class CitizenRegistrationComponent implements OnInit {
     this.checkTemplateForm();
   }
 
-  checkTemplateForm() {
-    if (this.selectedServiceRate.scenario === ServiceRateEnum.LICENSEPLATE_SCENARIO) {
-      this.showRegistrationMatricula = true;
-      this.showRegistrationOwner = false;
-      this.showPayment = false;
-      this.showRate = false;
-    } else if (this.selectedServiceRate.scenario === ServiceRateEnum.BOOKLET_SCENARIO) {
-      this.showRegistrationMatricula = false;
-      this.showRegistrationOwner = true;
-      this.showPayment = false;
-      this.showRate = false;
+
+  checkTemplateForm(){
+    if(this.selectedServiceRate.scenario == ServiceRateEnum.LICENSEPLATE_SCENARIO){
+      this.showRegistrationMatricula=true
+      this.showRegistrationOwner=false
+      this.showPayment=false
+      this.showRate=false
+    }
+    if(this.selectedServiceRate.scenario == ServiceRateEnum.BOOKLET_SCENARIO){
+      this.showRegistrationEmission=false
+      this.showRegistrationMatricula=false
+      this.showRegistrationOwner=true
+      this.showPayment=false
+      this.showRate=false
+    }
+    if(this.selectedServiceRate.scenario == ServiceRateEnum.EMISSION_SCENARIO){
+      this.showRegistrationEmission=true
+      this.showRegistrationMatricula=false
+      this.showRegistrationOwner=false
+      this.showPayment=false
+      this.showRate=false
     }
   }
 

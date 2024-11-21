@@ -40,6 +40,9 @@
 <app-citizen-registration-owner  *ngIf="showRegistrationOwner" [selectedServiceRate]="selectedServiceRate"
 (registrationOwner)="licensePlateResult($event)"></app-citizen-registration-owner>
 
+<app-citizen-registration-emission *ngIf="showRegistrationEmission" [selectedServiceRate]="selectedServiceRate"
+(registrationEmission)="licensePlateResult($event)" (showRate)="backToRate()"></app-citizen-registration-emission>
+
 <app-citizen-payment *ngIf="showPayment" [sonServicesRate]="selectedServiceRate"  [sonLicensePlate]="licensePlate"
  (payment)="paymentResult($event)" (showRegistrationMatricula)="previous()"></app-citizen-payment>
 

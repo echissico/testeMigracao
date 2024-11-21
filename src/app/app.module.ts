@@ -49,6 +49,7 @@ import { PaymentReportComponent } from './report/payment-report/payment-report.c
 import { CertificatePlateNumberComponent } from './report/certificate-plate-number/certificate-plate-number.component';
 import { ListPaymentComponent } from './admin/payment/list-payment/list-payment.component';
 import { RegistrationEmissionComponent } from './admin/registration/registration-emission/registration-emission.component';
+import { CitizenRegistrationEmissionComponent } from './citizen-pages/citizen-registration/citizen-registration-emission/citizen-registration-emission.component';
 
 
 @NgModule({
@@ -74,6 +75,7 @@ import { RegistrationEmissionComponent } from './admin/registration/registration
     FilterPipe,
     ListPaymentComponent,
     RegistrationEmissionComponent,
+    CitizenRegistrationEmissionComponent,
   ],
   exports: [
     RateComponent,

@@ -18,6 +18,7 @@ export class CitizenRegistrationMatriculaComponent implements OnInit {
 
   @Output() registrationMatricula = new EventEmitter<any>();
   @Input() selectedServiceRate: CitizenServiceRateModel
+  @Output() showRate = new EventEmitter<boolean>();
 
   form: FormGroup;
   showPayment: boolean = false
@@ -58,7 +59,7 @@ export class CitizenRegistrationMatriculaComponent implements OnInit {
         entityType: new FormControl(null, Validators.required),
         chassi: new FormControl(null, Validators.required),
         categoryCode: new FormControl(null, Validators.required),
-        modelApproval: new FormControl(null),
+        modelApproval: new FormControl(true),
         markApproval: new FormControl(null),
       });
     }
@@ -144,8 +145,7 @@ export class CitizenRegistrationMatriculaComponent implements OnInit {
 
 
   goBack(){
-    this.location.back()
+    this.showRate.emit(true)
   }
-
 
 }
