@@ -40,8 +40,8 @@ export class RegistrationMatriculaComponent implements OnInit {
   }
 
   OnInitForm(data: RegistrationLicensePlateModel){
-    if(this.licensePlateService.getRegistrationPlate()!=null){
-      let l = this.licensePlateService.getRegistrationPlate()
+    if(data!=null){
+      let l = data
       this.form = new FormGroup({
         nuit: new FormControl(l.nuit, Validators.required),
         name: new FormControl(l.name, Validators.required),
@@ -60,7 +60,7 @@ export class RegistrationMatriculaComponent implements OnInit {
         entityType: new FormControl(null, Validators.required),
         chassi: new FormControl(null, Validators.required),
         categoryCode: new FormControl(null, Validators.required),
-        modelApproval: new FormControl(null),
+        modelApproval: new FormControl(true),
         markApproval: new FormControl(null),
       });
     }
@@ -109,10 +109,8 @@ export class RegistrationMatriculaComponent implements OnInit {
      }
   }
 
-
   goBack(){
     this.showRate.emit(true)
   }
-
 
 }

@@ -12,7 +12,9 @@ import { ServiceRateModel } from '../../rates/rate.model';
 export class RegistrationOwnerComponent implements OnInit {
 
   @Output() registrationOwner= new EventEmitter<any>();
+  @Output() showRate = new EventEmitter<boolean>();
   @Input() selectedServiceRate: ServiceRateModel
+
   showOwner: boolean = false;
   carFound: boolean = false;
   form: FormGroup;
@@ -37,7 +39,7 @@ export class RegistrationOwnerComponent implements OnInit {
         chassisNumber: new FormControl(owner?.chassisNumber, Validators.required),
         brand: new FormControl(owner?.brand, ),
         model: new FormControl(owner?.model, ),
-        owner: new FormControl(null, [Validators.pattern('[-_a-zA-Z0-9]*')]),
+        owner: new FormControl(null),
       });
     }else{
       this.form = new FormGroup({
@@ -45,7 +47,7 @@ export class RegistrationOwnerComponent implements OnInit {
         chassisNumber: new FormControl(null, Validators.required),
         brand: new FormControl(null, ),
         model: new FormControl(null, ),
-        owner: new FormControl(null, [Validators.pattern('[-_a-zA-Z0-9]*')]),
+        owner: new FormControl(null),
 
       });
     }
@@ -110,6 +112,10 @@ export class RegistrationOwnerComponent implements OnInit {
       this.utils.showError("Por favor, Preencha devidamente o formulário")
       console.log(this.form.errors);
     }
+  }
+
+  goBack(){
+    this.showRate.emit(true)
   }
 
 }
