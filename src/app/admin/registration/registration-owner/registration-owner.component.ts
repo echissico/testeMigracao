@@ -11,7 +11,7 @@ import { ServiceRateModel } from '../../rates/rate.model';
 })
 export class RegistrationOwnerComponent implements OnInit {
 
-  @Output() scenario4= new EventEmitter<any>();
+  @Output() registrationOwner = new EventEmitter<any>();
   @Output() showRate = new EventEmitter<boolean>();
   @Input() selectedServiceRate: ServiceRateModel
 
@@ -107,7 +107,7 @@ export class RegistrationOwnerComponent implements OnInit {
     // }
 
     if (this.form.valid) {
-      this.scenario4.emit(this.registrationOwnerService.getRegistrationOwner())
+      this.registrationOwner.emit(this.registrationOwnerService.getRegistrationOwner())
     } else {
       this.utils.showError("Por favor, Preencha devidamente o formulário")
       console.log(this.form.errors);

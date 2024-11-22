@@ -5,7 +5,7 @@ import { NuitService } from '../../commom/nuit.service';
 import { Scenario4Service } from './model-and-service-scenario4/scenario4.services';
 import { NuitDetails } from '../../commom/commom.model';
 import { Scenario4Model } from './model-and-service-scenario4/scenario4.model';
-import { ServiceRateModel } from '../../rates/rate.model';
+import { RateModel, ServiceRateModel } from '../../rates/rate.model';
 
 @Component({
   selector: 'app-scenario4',
@@ -14,18 +14,7 @@ import { ServiceRateModel } from '../../rates/rate.model';
 })
 export class Scenario4Component implements OnInit {
 
-  displacementTypeList = [
-    {
-      "value": 1000,
-      "description": "Deslocação do Técnico – distancia até 10 Km",
-    },
-    {
-      "value": 1444,
-      "description": "Deslocação do Técnico - distancia acima de 10 Km",
-    }
-  ]
-
-
+  displacementTypeList: RateModel [] = []
 
   @Output() scenario4 = new EventEmitter<any>();
   @Output() showRate = new EventEmitter<boolean>();
@@ -43,6 +32,7 @@ export class Scenario4Component implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    this.displacementTypeList =  this.selectedServiceRate?.categories[0]?.rates
     this.OnInitForm(this.scenario4Service.getScenario4())
   }
 
@@ -64,7 +54,7 @@ export class Scenario4Component implements OnInit {
         name: new FormControl(null, Validators.required),
         address: new FormControl(null, Validators.required),
         entityType: new FormControl(null, Validators.required),
-        displacementType: new FormControl(null, Validators.required),
+        displacementType: new FormControl(0, Validators.required),
         days: new FormControl(null, Validators.required),
         technicianNumber: new FormControl(null, Validators.required),
         amount: new FormControl(null, Validators.required),
@@ -74,6 +64,11 @@ export class Scenario4Component implements OnInit {
 
   submitToParent(){
 
+    if( this.form.get("displacementType").value==0){
+      this.utils.warning("O campo 'Tipo de Deslocação' deve ser preenchido")
+      return
+    }
+
     let form = {} as Scenario4Model
     form.address = this.form.get("address").value
     form.displacementType = this.form.get("displacementType").value
@@ -82,10 +77,11 @@ export class Scenario4Component implements OnInit {
     form.name = this.form.get("name").value
     form.nuit = this.form.get("nuit").value
     form.entityType = this.form.get("entityType").value
+    form.amount = this.form.get("amount").value
 
     if (this.form.valid) {
-      this.scenario4Service.setScenario4(this.form.value)
-      this.scenario4.emit(this.form.value)
+      this.scenario4Service.setScenario4(form)
+      this.scenario4.emit(form)
     } else {
       this.utils.showError("Por favor, Preencha devidamente o formulário")
       console.log(this.form.errors);

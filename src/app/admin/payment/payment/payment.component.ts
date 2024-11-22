@@ -129,9 +129,12 @@ export class PaymentComponent implements OnInit {
     }
 
     if(serviceRate.scenario==ServiceRateEnum.SCENARIO_4){
-      let rate = serviceRate?.categories[0]?.rates[0]
-      this.total  = rate.amount +  this.scenario4.amount
-      this.rates.push(rate)
+      let rate = serviceRate?.categories[0]?.rates.filter(r=>r.amount==Number(this.scenario4?.displacementType))[0]
+      let rateTax = serviceRate?.categories[0]?.rates.filter(r=>r.amount==0)[0]
+      this.total  = rate?.amount *  this.scenario4?.days * this.scenario4?.technicianNumber
+      rateTax.amount = this.total
+      console.log(serviceRate,  this.scenario4?.days , this.scenario4?.technicianNumber, this.scenario4);
+      this.rates.push(rateTax)
       return
     }
 
@@ -167,6 +170,8 @@ export class PaymentComponent implements OnInit {
       this.businessData = this.car
     }else if(this.sonServicesRate.scenario==ServiceRateEnum.EMISSION_SCENARIO){
       this.businessData = this.driver
+    }else if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_4){
+      this.businessData = this.scenario4
     }else{
       this.businessData = this.licensePlateService.getRegistrationPlate()
     }
@@ -335,9 +340,18 @@ export class PaymentComponent implements OnInit {
 
   public reportRecipt() {
 
-    let applicant
-    if(this.licensePlate?.name){ applicant = this.licensePlate?.name}
-    if(this.driver?.name){ applicant = this.driver?.name}
+    let applicant, nuit
+    if(this.licensePlate?.name){
+      applicant = this.licensePlate?.name
+      nuit = this.licensePlate?.nuit
+    }
+    if(this.driver?.name){
+      applicant = this.driver?.name
+    }
+    if(this.scenario4?.name){
+      applicant = this.scenario4?.name
+      nuit = this.scenario4?.nuit
+    }
 
     let licensePlateReport = {
       "username":"n",
@@ -346,7 +360,7 @@ export class PaymentComponent implements OnInit {
       "entityCode":"12351",
       "organicDescription":this.paymentResponse.unitDescription,
       "applicant":applicant,
-      "nuit":this.licensePlate?.nuit?this.licensePlate.nuit:null,
+      "nuit": nuit,
       "paymentPlatform":  this.payment.paymentMethod,
       "transactionReference":this.paymentResponse.transactionReference,
       "serviceDescription":this.sonServicesRate.description,
