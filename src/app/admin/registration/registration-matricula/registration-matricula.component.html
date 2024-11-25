@@ -21,14 +21,14 @@
       <div class="col-md-6">
         <div class="form-group">
           <label class="form-label" for="name">NOME</label>
-          <input type="text" id="name" name="name" formControlName="name" class="form-control " placeholder="Nome" disabled/>
+          <input type="text" id="name" name="name" formControlName="name" class="form-control " placeholder="Nome" [attr.disabled]="true"/>
         </div>
       </div>
       <div class="col-md-3">
         <div class="form-group">
           <label class="form-label" for="entityType">Tipo de Entidade</label>
           <input type="text" id="entityType"  name="entityType" formControlName="entityType" class="form-control "
-            placeholder="Introduz o tipo de entidade" disabled/>
+            placeholder="Introduz o tipo de entidade" [attr.disabled]="true"/>
         </div>
       </div>
       <div class="col-md-4">

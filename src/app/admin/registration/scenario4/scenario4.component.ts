@@ -6,6 +6,7 @@ import { Scenario4Service } from './model-and-service-scenario4/scenario4.servic
 import { NuitDetails } from '../../commom/commom.model';
 import { Scenario4Model } from './model-and-service-scenario4/scenario4.model';
 import { RateModel, ServiceRateModel } from '../../rates/rate.model';
+import { RateService } from '../../rates/rates.service';
 
 @Component({
   selector: 'app-scenario4',
@@ -29,10 +30,11 @@ export class Scenario4Component implements OnInit {
     private nuitService: NuitService,
     private utils: UtilsService,
     private scenario4Service: Scenario4Service,
+    private rateService: RateService,
   ) { }
 
   ngOnInit(): void {
-    this.displacementTypeList =  this.selectedServiceRate?.categories[0]?.rates
+    this.displacementTypeList =  this.rateService?.getRate()?.categories[0]?.rates
     this.OnInitForm(this.scenario4Service.getScenario4())
   }
 
@@ -44,8 +46,8 @@ export class Scenario4Component implements OnInit {
         address: new FormControl(data.address, Validators.required),
         entityType: new FormControl(data.entityType, Validators.required),
         displacementType: new FormControl(data.displacementType, Validators.required),
-        days: new FormControl(data.days, Validators.required),
-        technicianNumber: new FormControl(data.technicianNumber),
+        days: new FormControl(data.days, [Validators.required, Validators.min(1), Validators.pattern(/^[1-9]\d*$/) ]),
+        technicianNumber: new FormControl(data.technicianNumber, [Validators.required, Validators.min(1), Validators.pattern(/^[1-9]\d*$/) ]),
         amount: new FormControl(data.amount),
       });
     }else{
@@ -55,8 +57,8 @@ export class Scenario4Component implements OnInit {
         address: new FormControl(null, Validators.required),
         entityType: new FormControl(null, Validators.required),
         displacementType: new FormControl(0, Validators.required),
-        days: new FormControl(null, Validators.required),
-        technicianNumber: new FormControl(null, Validators.required),
+        days: new FormControl(null,  [Validators.required, Validators.min(1), Validators.pattern(/^[1-9]\d*$/) ]),
+        technicianNumber: new FormControl(null,  [Validators.required, Validators.min(1), Validators.pattern(/^[1-9]\d*$/) ]),
         amount: new FormControl(null, Validators.required),
       });
     }
@@ -89,10 +91,7 @@ export class Scenario4Component implements OnInit {
   }
 
   getNuitDetails(){
-
     let nuit: string = this.form.get('nuit').value
-    console.log("aaa",nuit);
-
     if(nuit.length==9){
       this.nuitService.getNuitDetails(nuit).subscribe(
         (response)=>{

@@ -1,5 +1,5 @@
 import { RegistrationLicensePlateService } from './../../registration/registration-matricula/model-and-service/registrationLicensePlate.services';
-import { CategoryModel, RateModel } from './../../rates/rate.model';
+import { CategoryModel, RateCodeEnum, RateModel } from './../../rates/rate.model';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
@@ -97,6 +97,7 @@ export class PaymentComponent implements OnInit {
 
   ngOnInit(): void {
 
+
     this.scenario4 = this.scenario4Service.getScenario4()
     this.driver = this.registrationEmissionService.getDriverData()
     this.licensePlate = this.licensePlateService.getRegistrationPlate()
@@ -129,11 +130,14 @@ export class PaymentComponent implements OnInit {
     }
 
     if(serviceRate.scenario==ServiceRateEnum.SCENARIO_4){
-      let rate = serviceRate?.categories[0]?.rates.filter(r=>r.amount==Number(this.scenario4?.displacementType))[0]
-      let rateTax = serviceRate?.categories[0]?.rates.filter(r=>r.amount==0)[0]
+      console.log(this.scenario4 , "scebario filho");
+      console.log(serviceRate?.categories[0]?.rates, "taxas filho");
+
+      let rate = serviceRate?.categories[0]?.rates.filter(r=>r.amount==Number(this.scenario4?.displacementType) && r.code!=RateCodeEnum.DISPLACEMENT)[0]
+      let rateTax = serviceRate?.categories[0]?.rates.filter(r=>r.code==RateCodeEnum.DISPLACEMENT)[0]
+      rateTax.amount = 0
       this.total  = rate?.amount *  this.scenario4?.days * this.scenario4?.technicianNumber
       rateTax.amount = this.total
-      console.log(serviceRate,  this.scenario4?.days , this.scenario4?.technicianNumber, this.scenario4);
       this.rates.push(rateTax)
       return
     }
@@ -198,7 +202,6 @@ export class PaymentComponent implements OnInit {
         this.paymentResponse = response;
         if( this.paymentResponse?.status == "PROCESSED"){
           this.utils.giveFeedack("Pagamento efectuado com sucesso")
-          console.log(response)
           this.formRequest = true;
           this.formInvoice = true;
           this.formPayment = false;

@@ -21,13 +21,13 @@
       <div class="col-md-6">
         <div class="form-group">
           <label class="form-label" for="name">NOME </label>
-          <input type="text" id="name" name="name" formControlName="name" class="form-control" placeholder="Nome" disabled/>
+          <input type="text" id="name" name="name" formControlName="name" class="form-control" placeholder="Nome" [attr.disabled]="true"/>
         </div>
       </div>
       <div class="col-md-3">
         <div class="form-group">
           <label class="form-label" for="entityType">Tipo de Entidade</label>
-          <input type="text" id="entityType"  name="entityType" formControlName="entityType" class="form-control"  placeholder="Tipo de Entidade" disabled/>
+          <input type="text" id="entityType"  name="entityType" formControlName="entityType" class="form-control"  placeholder="Tipo de Entidade" [attr.disabled]="true"/>
         </div>
       </div>
       <div class="col-md-6">
@@ -57,21 +57,21 @@
         <div class="form-group">
           <label class="form-label" for="days">Número de Dias <span style="color: red">*</span></label>
           <input type="number" id="days" class="form-control"  name="days" formControlName="days" (change)="payable()"
-            placeholder="Introduz o Nº de Dias" min="0"/>
+            placeholder="Introduz o Nº de Dias" min="1" step="1"/>
         </div>
       </div>
       <div class="col-md-4">
         <div class="form-group">
           <label class="form-label" for="technicianNumber">Número de Técnicos <span style="color: red">*</span></label>
           <input type="number" id="technicianNumber" class="form-control"  name="technicianNumber"  (change)="payable()"
-          formControlName="technicianNumber" placeholder="Introduz o Nº de Técnicos" min="0"/>
+          formControlName="technicianNumber" placeholder="Introduz o Nº de Técnicos" min="1"/>
         </div>
       </div>
 
       <div class="col-md-4">
         <div class="form-group">
           <label class="form-label" for="amount">Valor Total à Pagar</label>
-          <input type="text" id="amount" class="form-control"  name="amount" formControlName="amount" disabled
+          <input type="text" id="amount" class="form-control"  name="amount" formControlName="amount" [attr.disabled]="true"
             placeholder="Valor Total à Pagar" />
         </div>
       </div>

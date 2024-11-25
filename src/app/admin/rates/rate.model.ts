@@ -59,3 +59,9 @@ export interface MoztizRequestDTO{
   chassi:string;
 }
 
+export enum  RateCodeEnum{
+  DISPLACEMENT = "000700010001",
+
+}
+
+
