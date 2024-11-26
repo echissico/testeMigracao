@@ -1,0 +1,96 @@
+<h1 class="h4 mb-4 text-gray-800">Página Inicial</h1>
+<div *ngIf="isEconomicAgent; else elseBlock">
+  <h5>Solicitacões de Inscrição na UFSA</h5>
+  <table class="table table-sm table-bordered mt-2 mb-4">
+    <thead class="thead-light">
+      <tr>
+        <th class="">NUIT</th>
+        <th class="">Enquadramento</th>
+        <th class="">Tipo de Solicitacão</th>
+        <th class="">Estado</th>
+        <th class="">Data</th>
+        <th class="">Observacões</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let en of enrollments">
+        <td>{{ en.supplierNuit }}</td>
+        <td>{{ en.personType | statusToString }}</td>
+        <td>{{ en.requestType | statusToString }}</td>
+        <td>{{ en.requestStatus | statusToString }}</td>
+        <td>{{ en.requestStatusDate | date: "dd/MM/yyyy" }}</td>
+        <td>{{ en.statusRemarks }}</td>
+      </tr>
+      <tr *ngIf="enrollments.length == 0">
+        <td colspan="6">Sem registos</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="row" *ngIf="supplier">
+    <div class="col-xl-12 col-lg-12" *ngIf="supplier.nuit">
+      <pcp-supplier-details
+        [supplier]="supplier"
+        [showDownload]="true"
+      ></pcp-supplier-details>
+      <h5>Documentacão</h5>
+      <table class="table table-sm table-bordered mt-2">
+        <thead class="thead-light">
+          <tr>
+            <th class="">Documento</th>
+            <th class="">Número</th>
+            <th class="">Data de emissão</th>
+            <th class="">Data de validade</th>
+            <th class="">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let doc of documents">
+            <td>{{ doc.documentType }}</td>
+            <td>{{ doc.documentNumber }}</td>
+            <td>{{ doc.issueDate }}</td>
+            <td>{{ doc.expirationDate }}</td>
+          <!--Cor do teste no campo estado Fernando Ngoca-->
+            <td><p [ngStyle]="{'color': doc.enabled ? 'green' : 'red'}">
+              {{ doc.enabled ?  "Em vigor" : "Caducado" }} </p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<ng-template #elseBlock>
+  <table class="table table-sm table-bordered mt-2">
+    <thead class="thead-light">
+      <tr>
+        <th class="">Username/NUIT</th>
+        <th class="">Nome</th>
+        <th class="">Email</th>
+        <th class="">Perfil</th>
+        <th class="">Activo</th>
+        <th class="">Validado</th>
+        <th class=""></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of users">
+        <td>{{ user.username }}</td>
+        <td>{{ user.fullname }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.role | statusToString }}</td>
+        <td>{{ user.enabled ? "Sim" : "Não" }}</td>
+        <td>{{ user.validated ? "Sim" : "Não" }}</td>
+        <td>
+          <a
+            *ngIf="!user.validated"
+            routerLink="/admin/validar-conta/{{ user.username }}"
+            >Validar</a
+          >
+        </td>
+      </tr>
+      <tr *ngIf="users.length == 0">
+        <td colspan="7">Sem registos</td>
+      </tr>
+    </tbody>
+  </table>
+</ng-template>

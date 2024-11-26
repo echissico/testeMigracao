@@ -1,0 +1,48 @@
+<!-- <h1 class="h3 mb-3 text-gray-800">Carregar Documentos</h1>
+<alert></alert>
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <form>
+                    <table class="table table-sm">
+                        <thead>
+                            <th>NUIT</th>
+                            <th>Enquadramento</th>
+                            <th>Tipo de Solicitacao</th>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>{{ enrolRequest.supplierNuit}}</td>
+                            <td>{{ enrolRequest.personType}}</td>
+                            <td>{{ enrolRequest.requestType}}</td>
+                            </tr>
+                            
+                        </tbody>
+                    </table>
+                    <h4 class="mt-5">Documentos</h4>
+                    <table class="table table">
+                            <thead>
+                                <th>Tipo de Doc</th>
+                                <th>Carregado</th>
+                                <th>Nome do ficheiro</th>
+                                <th>Carregar</th>
+                            </thead>
+                            <tbody >
+                                <tr *ngFor="let doc of enrolRequest.documents">
+                                    <td>{{ doc.documentType }}</td>
+                                    <td>{{ doc.uploaded }}</td>
+                                    <td>{{ doc.fileName }}</td>
+                                    <td><input type="file" /></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                
+                    <button type="button" (click)="submitRequest()"  class="btn btn-primary btn-pcp mt-3">Submeter Solicitacao</button>
+              
+                </form>
+                
+            </div>
+        </div>
+    </div>
+</div> -->

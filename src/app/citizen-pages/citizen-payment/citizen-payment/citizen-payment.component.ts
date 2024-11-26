@@ -1,0 +1,359 @@
+import { CitizenCategoryModel, CitizenRateModel } from '../../citizen-rates/citizen-rate.model';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { AuthService } from 'src/app/security/auth.service';
+import { CitizenPaymentModel, CitizenPaymentRequestModel } from '../citizen-payment.model';
+import { CitizenPaymentService } from '../citizen-payment.service';
+import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { CitizenServiceRateModel } from '../../citizen-rates/citizen-rate.model';
+import { RegistrationLicensePlateModel } from '../../citizen-registration/citizen-registration.model';
+import { RegistrationLicensePlateService } from 'src/app/admin/registration/registration-matricula/model-and-service/registrationLicensePlate.services';
+import { UtilsService } from 'src/app/shared/services/utils.service';
+import { PaymentService } from 'src/app/admin/payment/payment.service';
+import { CategoryModel, RateModel, ServiceRateModel } from 'src/app/admin/rates/rate.model';
+import { ServiceRateEnum } from 'src/app/admin/registration/registration-matricula/model-and-service/registrationLicensePlate.model';
+import { RegistrationOwnerService } from 'src/app/admin/registration/registration-owner/registration-owner-model-service/registration-owner.service';
+import { CarModel } from 'src/app/admin/registration/registration-owner/registration-owner-model-service/commin.model';
+import { PaymentModel, PaymentRequestModel } from 'src/app/admin/payment/payment.model';
+
+@Component({
+  selector: 'app-citizen-payment',
+  templateUrl: './citizen-payment.component.html',
+  styleUrls: ['./citizen-payment.component.css']
+})
+export class CitizenPaymentComponent implements OnInit {
+
+  @Input() sonServicesRate: CitizenServiceRateModel;
+  @Input() sonLicensePlate: RegistrationLicensePlateModel;
+  @Output() paymentResult = new EventEmitter<CitizenPaymentModel>();
+  @Output() showRegistrationMatricula = new EventEmitter<boolean>();
+
+
+  CategoryModel: CategoryModel
+  rates: RateModel [] = []
+
+  public form: FormGroup;
+
+  public payments: PaymentModel[];
+  public payment = {} as PaymentRequestModel;
+  public paymentResponse = {} as PaymentModel;
+
+  formRequest: boolean = true;
+  formInvoice: boolean = false;
+  formPayment: boolean = false;
+  formSuccess: boolean = false;
+  formErro: boolean = false;
+  inputMpesa: boolean = false;
+  inputMkesh: boolean = false;
+  inputEmola: boolean = false;
+  inputCard: boolean = false;
+  btnGenerateReference: boolean = false;
+  btnPay: boolean = true;
+  btnInvoice: boolean = true;
+  btnDownload: boolean = false;
+  btnDownl: boolean = false;
+  btnReceipt: boolean = false;
+  btnClose: boolean = false;
+  reprintStatus: boolean = false
+  showInputCard: boolean = false;
+  showPaying: boolean = false;
+
+
+  fileToUpload: File | null = null;
+  fieldMessage: String = 'Escolher ficheiro';
+
+  transactionReference: string;
+  holderNuit: string;
+  holderName: string;
+  processNumber: string;
+  amount: number;
+  currency: string;
+  revenueTypeCode: string;
+  revenueTypeDescription: string;
+  paymentDescription: string;
+  requestId: number;
+  licenseNumber: string;
+  total: number = 0;
+  auth: any;
+  phoneNumber: number
+  businessData: any;
+  licensePlate: RegistrationLicensePlateModel;
+  car: CarModel;
+
+  constructor(
+    private paymentService: PaymentService,
+    private authservice: AuthService,
+    private licensePlateService: RegistrationLicensePlateService,
+    private registrationOwnerService: RegistrationOwnerService,
+    private utils: UtilsService,
+  ) { }
+
+  ngOnInit(): void {
+
+    this.licensePlate = this.licensePlateService.getRegistrationPlate()
+    this.car = this.registrationOwnerService.getRegistrationOwner()
+
+    if(this.sonServicesRate && this.sonServicesRate?.scenario == ServiceRateEnum.BOOKLET_SCENARIO){
+      this.filterRate(this.sonServicesRate, null)
+    }
+
+    if(this.sonServicesRate && this.sonLicensePlate?.categoryCode){
+      this.filterRate(this.sonServicesRate, this.sonLicensePlate?.categoryCode)
+    }
+
+    this.form = new FormGroup({
+      'customerMSISDN': new FormControl(null, [Validators.required, Validators.minLength(9)]),
+      'email': new FormControl(null,   [Validators.required, Validators.email,Validators.pattern('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,4}$')])
+    });
+
+  }
+
+  filterRate(serviceRate: ServiceRateModel, categoryCode: string){
+    if(serviceRate.scenario==ServiceRateEnum.BOOKLET_SCENARIO){
+      this.rates = serviceRate?.categories[0]?.rates
+      this.totalRate(this.rates)
+      return
+    }
+
+    if(serviceRate.scenario==ServiceRateEnum.LICENSEPLATE_SCENARIO){
+      serviceRate.categories.forEach(element => {
+        element.code==categoryCode?this.rates=element.rates:null;
+      })
+      if(this.sonLicensePlate?.modelApproval==null || this.sonLicensePlate?.modelApproval!=true){
+        this.rates = this.rates.filter(r=>r.description!="Aprovação de modelo")
+      }
+      if(this.sonLicensePlate?.markApproval==null || this.sonLicensePlate?.markApproval!=true){
+        this.rates = this.rates.filter(r=>r.description!="Aprovação de marca")
+      }
+      this.totalRate(this.rates)
+      return
+    }
+
+  }
+
+  totalRate(rates: RateModel[]){
+    rates.forEach(e => {
+      if(e?.amount){
+        this.total =  this.total + e.amount
+      }
+    });
+  }
+
+  setPaymentDetails(){
+    this.auth = this.authservice.getPrincipal()
+
+    if(this.sonServicesRate.scenario==ServiceRateEnum.BOOKLET_SCENARIO){
+      this.businessData = this.car
+    }else{
+      this.businessData = this.licensePlateService.getRegistrationPlate()
+    }
+
+    const delegationCode = localStorage.getItem('selectedDelegationCode');
+
+
+    this.payment.rates = this.rates
+    this.payment.businessData = JSON.stringify(this.businessData)
+    this.payment.unitCode = delegationCode || this.auth?.organicCode;  // Usa o delegationCode ou o código orgânico como backup
+    this.payment.paymentMethod = "mpesa"
+    this.payment.payerIdentificationType = "NUIT"
+    this.payment.payerIdentificationNumber = this.businessData?.nuit+""
+    this.payment.customerMSISDN = "258"+this.phoneNumber
+  }
+
+  public paymentByMpesa() {
+    this.showPaying = true
+
+    this.setPaymentDetails()
+
+    let rates = this.payment.rates.map(r => ({ ...r, creationDate: null, activatedBy: null, updateDate: null, activationDate: null }));
+    this.payment.rates = rates
+
+    this.paymentService.paymentByMpesa(this.payment).subscribe(
+      (response) => {
+        this.paymentResponse = response;
+        if( this.paymentResponse?.status == "PROCESSED"){
+          this.utils.giveFeedack("Pagamento efectuado com sucesso")
+          console.log(response)
+          this.formRequest = true;
+          this.formInvoice = true;
+          this.formPayment = false;
+          this.formSuccess = true;
+          this.formErro = false;
+          this.btnGenerateReference = true
+          this.btnInvoice = true
+          this.btnPay = false
+          this.btnDownload = false;
+          this.btnReceipt = true;
+          this.btnClose = true;
+          this.showInputCard = false
+        }
+
+        this.showPaying = false
+
+
+        // if (response.responseCode != "INS-0" || "41"  || "06") {
+        //   this.formSuccess = false;
+        //   this.formErro = true;
+        //   this.formRequest = true;
+        //   this.formInvoice = true;
+        //   this.formPayment = true;
+        //   this.btnDownload = false;
+        //   this.btnReceipt = false;
+        //   this.btnClose = false;
+        // }
+
+        // if (response.responseCode == 'INS-0') {
+
+        //   console.log("entrou no sitio certo" + response.responseCode);
+        //   this.formRequest = true;
+        //   this.formInvoice = true;
+        //   this.formPayment = false;
+        //   this.formSuccess = true;
+        //   this.formErro = false;
+        //   this.btnGenerateReference = true
+        //   this.btnInvoice = true
+        //   this.btnPay = true
+        //   this.btnDownload = false;
+        //   this.btnReceipt = true;
+        //   this.btnClose = true;
+        //   this.showInputCard = false
+        //   // this.spinner.hide();
+        // }
+
+        console.log("gravado com sucesso")
+        // this.spinner.hide();
+      },
+      (error) => {
+        console.log("entrou no sitio errado xs");
+        this.utils.showError("Transacção não ocorreu com sucesso")
+        this.formSuccess = false;
+        this.formErro = false;
+        this.btnClose = true;
+        this.showPaying = false
+        // this.spinner.hide();
+      }
+    );
+
+  }
+
+  public paymentByCard(){
+  }
+
+  public checkPaymentStatus(referenceIdentifier: string){
+  }
+
+  public showFormPayment() {
+    this.formRequest = true;
+    this.formInvoice = true;
+    this.formPayment = true;
+    this.btnInvoice = true;
+    this.btnPay = true;
+  }
+
+  public showFormPaymentInvoice() {
+    this.formRequest = false;
+    this.formInvoice = true;
+    this.formPayment = false;
+    this.btnInvoice = false;
+    this.btnPay = false;
+    this.formErro = false;
+    this.formSuccess = false;
+    this.btnDownload = true;
+  }
+
+  public showFormInvoice() {
+    this.formRequest = false;
+    this.formInvoice = true;
+    this.formPayment = false;
+    this.btnInvoice = false;
+    this.btnPay = false;
+    this.formErro = false;
+    this.formSuccess = false;
+    this.btnDownload = false;
+  }
+
+
+  public showFormRequest() {
+    this.formRequest = true;
+    this.formInvoice = false;
+    this.formPayment = false;
+    this.btnInvoice = false;
+    this.btnPay = false;
+    this.formErro = false;
+    this.formSuccess = false;
+  }
+
+  public showInputMpesa() {
+    this.inputMpesa = true;
+    this.inputMkesh = false;
+    this.inputEmola = false;
+    this.inputCard = false;
+  }
+
+  public showInputMkesh() {
+    this.inputMpesa = false;
+    this.inputMkesh = true;
+    this.inputEmola = false;
+    this.inputCard = false;
+  }
+
+  public showInputEmola() {
+    this.inputMpesa = false;
+    this.inputMkesh = false;
+    this.inputEmola = true;
+    this.inputCard = false;
+  }
+
+  public showInputCardMethod() {
+    this.utils.warning("Servico Indisponível, Selecione outro método de pagamento.")
+    return
+    this.inputMpesa = false;
+    this.inputMkesh = false;
+    this.inputEmola = false;
+    this.inputCard = true;
+  }
+
+  public reportRecipt() {
+
+    let licensePlateReport = {
+      "username":"n",
+      "numberPlate":this.car?.numberPlate,
+      "currency":"MZN",
+      "entityCode":"12351",
+      "organicDescription":this.paymentResponse.unitDescription,
+      "applicant":this.licensePlate?.name?this.licensePlate?.name:null,
+      "nuit":this.licensePlate?.nuit?this.licensePlate.nuit:null,
+      "paymentPlatform":  this.payment.paymentMethod,
+      "transactionReference":this.paymentResponse.transactionReference,
+      "serviceDescription":this.sonServicesRate.description,
+      "paymentDate":this.paymentResponse.paymentDate,
+      "total":this.paymentResponse.amount,
+      "amount":this.paymentResponse.amount,
+      "rates": this.rates
+    }
+
+    this.paymentService.reportRecipt(licensePlateReport).subscribe(
+      file => {
+        const report: Blob = new Blob([file], { type: 'application/pdf' });
+        const url = window.URL.createObjectURL(report);
+
+        // Create a link element
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'recibo.pdf'; // Set the desired file name
+        document.body.appendChild(a); // Append the link to the body
+        a.click(); // Trigger the download
+        document.body.removeChild(a); // Remove the link after triggering the download
+        window.URL.revokeObjectURL(url); // Clean up the URL object
+      }
+    );
+
+  }
+
+  previuos() {
+    this.showRegistrationMatricula.emit(true);
+  }
+
+
+
+
+}

@@ -1,0 +1,229 @@
+<alert></alert>
+<div class="row">
+  <div class="col-md-10">
+    <div class="card">
+      <div class="card-header pcp-green">
+        <h1 class="h5 text-gray-800">Registar Preço de Mercado</h1>
+      </div>
+      <div class="card-body">
+        <div id="marketPriceStepper" class="bs-stepper">
+          <div class="bs-stepper-header">
+            <div class="step" data-target="#test-l-1">
+              <button class="step-trigger">
+                <span class="bs-stepper-circle">1</span>
+                <span class="bs-stepper-label">Preço de Mercado</span>
+              </button>
+            </div>
+            <div class="line"></div>
+            <div class="step" data-target="#test-l-2">
+              <button class="step-trigger">
+                <span class="bs-stepper-circle">2</span>
+                <span class="bs-stepper-label">Confirmar</span>
+              </button>
+            </div>
+          </div>
+          <div class="bs-stepper-content">
+            <form [formGroup]="proposalForm" (ngSubmit)="onSubmit()">
+              <div id="test-l-1" class="content">
+                <div class="card bg-light mb-4">
+                  <div class="card-body">
+                    <div class="row">
+                      <div class="col-md-4">
+                        <div class="form-group">
+                          <label for="searchCode">Código do Item</label>
+                          <input
+                            type="text"
+                            class="form-control"
+                            id="searchCode"
+                            name="searchCode"
+                            formControlName="searchCode"
+                          />
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <div class="form-group">
+                          <label for="searchDesc">Descricao do Item</label>
+                          <input
+                            type="text"
+                            class="form-control"
+                            id="searchDesc"
+                            name="searchDesc"
+                            formControlName="searchDesc"
+                          />
+                        </div>
+                      </div>
+                      <div class="col-md-2">
+                        <div class="form-group" style="padding-top: 2rem">
+                          <button
+                            type="button"
+                            class="btn btn-primary btn-pcp mr-2"
+                            (click)="searchItems()"
+                            title="Após a pesquisa consulte o campo item de referência para ver o resultado"
+                          >
+                            Pesquisar
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="itemCode">Item de Referência</label>
+                  <ng-select
+                    [items]="items"
+                    bindLabel="description"
+                    bindValue="code"
+                    formControlName="itemCode"
+                    (change)="onSelectItem($event)"
+                  >
+                  </ng-select>
+                </div>
+                <div class="form-group">
+                  <label for="acquisitionUnit"
+                    >Unidade de aquisição <span>*</span></label
+                  >
+                  <ng-select
+                    [items]="acquisitionUnits"
+                    bindLabel="acquisitionUnit"
+                    bindValue="acquisitionUnit"
+                    formControlName="acquisitionUnit"
+                  >
+                  </ng-select>
+                </div>
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="provinceCode">Província <span>*</span></label>
+                      <ng-select
+                        [items]="provinces"
+                        bindLabel="name"
+                        bindValue="id"
+                        name="provinceId"
+                        (change)="handleChange($event)"
+                      >
+                      </ng-select>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="districtCode">Distrito <span>*</span></label>
+                      <ng-select
+                        [items]="districts"
+                        bindLabel="name"
+                        bindValue="code"
+                        name="districtCode"
+                        formControlName="districtCode"
+                        (change)="setDistrict($event)"
+                      >
+                      </ng-select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="referencePrice"
+                    >Preço de Mercado <span>*</span></label
+                  >
+                  <input
+                    type="number"
+                    required
+                    class="form-control"
+                    id="referencePrice"
+                    name="referencePrice"
+                    formControlName="referencePrice"
+                  />
+                </div>
+                <div class="form-group mt-3">
+                  <button
+                    type="button"
+                    (click)="next()"
+                    class="btn btn-primary btn-pcp"
+                  >
+                    Próximo
+                  </button>
+                </div>
+              </div>
+              <div id="test-l-2" class="content">
+                <div class="form-group">
+                  <label for="itemCode">Item de Referência</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    value="{{ proposal.itemCode }} - {{
+                      proposal.itemDescription
+                    }}"
+                    disabled
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="acquisitionUnit">Unidade de aquisição</label>
+                  <input
+                    type="text"
+                    required
+                    class="form-control"
+                    value="{{ proposal.acquisitionUnit }}"
+                    disabled
+                  />
+                </div>
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="provinceCode">Província</label>
+                      <input
+                        type="text"
+                        required
+                        class="form-control"
+                        value="{{ selectedProvince.name }}"
+                        disabled
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="districtCode">Distrito</label>
+                      <input
+                        type="text"
+                        required
+                        class="form-control"
+                        value="{{ selectdDistrict.name }}"
+                        disabled
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="referencePrice">Preço de Mercado</label>
+                  <input
+                    type="number"
+                    required
+                    class="form-control"
+                    value="{{ proposal.referencePrice }}"
+                    disabled
+                  />
+                </div>
+                <div class="form-group">
+                  <button
+                    type="button"
+                    class="btn btn-primary btn-pcp mr-1"
+                    (click)="previous()"
+                  >
+                    Anterior
+                  </button>
+                  <button
+                    type="submit"
+                    [disabled]="!proposalForm.valid"
+                    class="btn btn-primary btn-pcp"
+                  >
+                    Submeter
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

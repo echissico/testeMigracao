@@ -1,0 +1,65 @@
+<pcp-page-header title="Preços de Mercado"></pcp-page-header>
+<pcp-page-content>
+  <p>
+    O Estado Moçambicano pretende dispor de uma base de dados de Preços de
+    Mercado do Mercado (PRF) e um dos factores considerados importantes para a
+    aceitabilidade bem como consistência dos dados dos preços, é a
+    diversificação das fontes. Para o efeito, o portal dispõe de um mecanismo
+    que permite a captação de preços de forma sigilosa, com a garantia de que
+    estes não serão publicamente divulgados sendo de uso exclusivo do Estado
+  </p>
+  <p>
+    Como incentivo para aqueles que partilharem os seus preços, o Portal
+    divulgará na página principal o nome da entidade detentora do melhor preço e
+    esta concorrerá automaticamente para a aplicação de margens de preferência
+    em todos os concursos em que alistar a sua participação.
+  </p>
+  <pcp-search-box>
+    <form>
+      <div class="form-row">
+        <div class="form-group col-md-3">
+          <label for="nuit">Código do Item</label>
+          <input
+            type="text"
+            class="form-control"
+            name="code"
+            [(ngModel)]="filter.itemCode"
+          />
+        </div>
+        <div class="form-group col-md-7">
+          <label for="name">Descrição do Item (Exemplo: computador)</label>
+          <input
+            type="text"
+            class="form-control"
+            name="description"
+            [(ngModel)]="filter.itemDescription"
+          />
+        </div>
+        <div class="form-group col-md-2">
+          <button class="btn btn-pcp btn-block" (click)="onSearch()">
+            Pesquisar
+          </button>
+        </div>
+      </div>
+    </form>
+  </pcp-search-box>
+  <pcp-ref-price-details
+    *ngFor="let refPrice of refPrices"
+    [refPrice]="refPrice"
+  ></pcp-ref-price-details>
+  <pagination
+    *ngIf="page.totalPages > 1"
+    [totalItems]="page.totalElements"
+    [itemsPerPage]="page.size"
+    [(ngModel)]="currentPage"
+    [boundaryLinks]="true"
+    firstText="&laquo;"
+    lastText="&raquo;"
+    nextText="&rsaquo;"
+    previousText="&lsaquo;"
+    [rotate]="true"
+    [maxSize]="maxSize"
+    (pageChanged)="onPageChange($event)"
+  >
+  </pagination>
+</pcp-page-content>

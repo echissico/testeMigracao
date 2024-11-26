@@ -1,0 +1,47 @@
+<pcp-page-header title="Beneficiários Efetivos de Contratos"></pcp-page-header>
+<pcp-page-content>
+   
+    <table class="table table-bordered table-sm small">
+        <thead class="thead-light">
+            <tr>
+                <th class="text-center">Nº Ordem</th>
+                <th class="text-center">Entidade Contratante</th>
+                <th class="text-center">Objecto</th>
+                <th class="text-center">Data de Adjudic.</th>
+                <th class="text-center">Data de Assinatura do Contato</th>
+                <th class="text-center">Data do Fim do Contrato</th>
+                <th class="text-center">Valor do Contrato</th>
+                <th class="text-center">Contratada</th>
+                <th class="text-center">País da Contratada</th>
+                <th class="text-center">Nome do Beneficiário Efectivo</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let contract of contracts;  index as i" [attr.data-index]="i">
+                <td class="text-center">{{[i+1]}}</td>
+                <td class="text-center">{{contract.contractNumber}}</td>
+                <td class="text-center">
+                    <table>
+                        <tr *ngFor="let item of contract.items">
+                          <td>{{ item.itemDescription }}</td>
+                        </tr>
+                    </table>
+                </td>
+                <td class="text-center">{{contract.tender.proposalOpeningDate | date: 'dd-MM-yyyy'}}</td>
+                <td class="text-center">{{contract.signatureDate | date: 'dd-MM-yyyy' }}</td>
+                <td class="text-center">{{contract.endingDate | date: 'dd-MM-yyyy'}}</td>
+                <td class="text-center">{{contract.totalValue | number: '2.2-2'}} {{contract.currencyCode}}</td>
+                <td class="text-center">{{contract.supplierNuit}} - {{contract.supplierName}}</td>
+                <td class="text-center">{{contract.supplierNacionality}}</td>
+                <td class="text-center">
+                    <table>
+                        <tr *ngFor="let effective of contract.effectiveBennefeciary">
+                          <td>{{ effective.namePartner }}</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</pcp-page-content>
+

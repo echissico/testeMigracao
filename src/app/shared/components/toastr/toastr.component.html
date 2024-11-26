@@ -1,0 +1,3 @@
+<div id="snackbar" *ngIf="show" @fadeIn @fadeOut (click)="onClose()"
+[ngStyle]="{'background-color': backgroundColor}"
+>{{message}} </div>
