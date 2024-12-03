@@ -50,6 +50,7 @@ import { CertificatePlateNumberComponent } from './report/certificate-plate-numb
 import { ListPaymentComponent } from './admin/payment/list-payment/list-payment.component';
 import { RegistrationEmissionComponent } from './admin/registration/registration-emission/registration-emission.component';
 import { Scenario4Component } from './admin/registration/scenario4/scenario4.component';
+import { Scenario3Component } from './admin/registration/scenario3/scenario3.component';
 
 
 @NgModule({
@@ -76,6 +77,7 @@ import { Scenario4Component } from './admin/registration/scenario4/scenario4.com
     ListPaymentComponent,
     RegistrationEmissionComponent,
     Scenario4Component,
+    Scenario3Component,
   ],
   exports: [
     RateComponent,

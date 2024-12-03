@@ -1,19 +1,20 @@
 
 export interface CarModel {
-  numberPlate: String,
-  brand: String,
-  model: String,
-  origin: String,
-  chassisNumber:String,
-  motorNumber:String,
-  recordDate:String
-  owner:string
+  numberPlate: string,
+  brand: string,
+  model: string,
+  origin: string,
+  chassisNumber:string,
+  motorNumber:string,
+  recordDate:string
+  category: string
 }
 
 export interface DriverModel {
-  ownerName: String,
-  ownerSurname: String,
-  licenseNumber: String,
+  ownerName: string,
+  ownerSurname: string,
+  licenseNumber: string,
+  address: string
 }
 
 export interface DrivingLicenseRecord {

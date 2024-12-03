@@ -130,7 +130,7 @@ export class PaymentComponent implements OnInit {
     }
 
     if(serviceRate.scenario==ServiceRateEnum.SCENARIO_4){
-      console.log(this.scenario4 , "scebario filho");
+      console.log(this.scenario4 , "scenario filho");
       console.log(serviceRate?.categories[0]?.rates, "taxas filho");
 
       let rate = serviceRate?.categories[0]?.rates.filter(r=>r.amount==Number(this.scenario4?.displacementType) && r.code!=RateCodeEnum.DISPLACEMENT)[0]

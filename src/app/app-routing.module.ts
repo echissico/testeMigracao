@@ -1,7 +1,6 @@
 import { CertificatePlateNumberComponent } from './report/certificate-plate-number/certificate-plate-number.component';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-
 import { HomeComponent } from './home/home.component';
 import { ContractingPlanComponent } from './contracting-plan/contracting-plan.component';
 import { TendersComponent } from './tenders/tenders.component';
@@ -52,8 +51,6 @@ import { RateComponent } from './admin/rates/rate/rate.component';
 import { RegistrationComponent } from './admin/registration/registration/registration.component';
 import { RegistrationOwnerComponent } from './admin/registration/registration-owner/registration-owner.component';
 import { PaymentComponent } from './admin/payment/payment/payment.component';
-
-
 import { CitizenRegistrationComponent } from './citizen-pages/citizen-registration/citizen-registration/citizen-registration.component';
 import { CitizenRegistrationOwnerComponent } from './citizen-pages/citizen-registration/citizen-registration-owner/citizen-registration-owner.component';
 import { CitizenPaymentComponent } from './citizen-pages/citizen-payment/citizen-payment/citizen-payment.component';
@@ -65,6 +62,7 @@ import { RegistrationMatriculaComponent } from './admin/registration/registratio
 import { ListPaymentComponent } from './admin/payment/list-payment/list-payment.component';
 import { RegistrationEmissionComponent } from './admin/registration/registration-emission/registration-emission.component';
 import { Scenario4Component } from './admin/registration/scenario4/scenario4.component';
+import { Scenario3Component } from './admin/registration/scenario3/scenario3.component';
 
 const routes: Routes = [
   {
@@ -125,6 +123,7 @@ const routes: Routes = [
       {path:  'consular-pagamento', component:  ListPaymentComponent},
       {path:  'emissao', component:  RegistrationEmissionComponent},
       {path:  'cenario4', component:  Scenario4Component},
+      {path:  'cenario3', component:  Scenario3Component},
 
       { path: 'registar-item', component: RequestItemInclusionComponent},
       { path: 'registar-preco-de-mercado', component: RegisterPriceComponent},
