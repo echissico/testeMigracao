@@ -34,7 +34,6 @@ export class RegistrationOwnerComponent implements OnInit {
 
     if(this.registrationOwnerService.getRegistrationOwner()!=null){
       let owner = this.registrationOwnerService.getRegistrationOwner()
-      console.log(owner);
 
       this.form = new FormGroup({
         numberPlate: new FormControl(owner?.numberPlate, Validators.required),

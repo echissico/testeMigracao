@@ -1,8 +1,8 @@
 export interface Scenario3Model{
-  numberPlate: String,
-  chassisNumber:String,
-  motorNumber:String,
-  recordDate:String
+  numberPlate: string,
+  chassisNumber:string,
+  motorNumber:string,
+  recordDate:string
   owner:string
   category: string
 }

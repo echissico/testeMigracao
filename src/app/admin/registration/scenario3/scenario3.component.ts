@@ -21,6 +21,7 @@ export class Scenario3Component implements OnInit {
   carFound: boolean = false;
   form: FormGroup;
   obj: any
+  chassi: string = ''
 
   constructor(
     private registrationOwnerService: RegistrationOwnerService,
@@ -35,17 +36,19 @@ export class Scenario3Component implements OnInit {
   onInitForm(){
     if(this.scenario3Service.getScenario3()!=null){
       let scenario3 = this.scenario3Service.getScenario3()
+      !scenario3?.category?this.showOwner=true:this.showOwner=false
+      this.chassi = scenario3.chassisNumber
       this.form = new FormGroup({
         numberPlate: new FormControl(scenario3?.numberPlate, Validators.required),
         chassisNumber: new FormControl(scenario3?.chassisNumber, Validators.required),
-        owner: new FormControl(scenario3?.owner, ),
+        owner: new FormControl(scenario3?.owner, Validators.required),
         category: new FormControl(scenario3?.category, ),
       });
     }else{
       this.form = new FormGroup({
         numberPlate: new FormControl(null, Validators.required),
         chassisNumber: new FormControl(null, Validators.required),
-        owner: new FormControl(null, ),
+        owner: new FormControl(null, Validators.required),
         category: new FormControl(null, ),
       });
     }
@@ -93,11 +96,13 @@ export class Scenario3Component implements OnInit {
 
   submitToParent(){
 
+
     let form = {} as Scenario3Model
     form.numberPlate = this.form.get("numberPlate").value
     form.category = this.form.get("category").value
     form.chassisNumber = this.form.get("chassisNumber").value
     form.owner = this.form.get("owner").value
+    this.form.controls['chassisNumber'].setValue(  form?.chassisNumber);
 
     if (this.form.valid) {
       this.scenario3Service.setScenario3(form)
@@ -110,6 +115,10 @@ export class Scenario3Component implements OnInit {
 
   goBack(){
     this.showRate.emit(true)
+  }
+
+  getChassiNumber(){
+    this.chassi = this.form.get("chassisNumber").value
   }
 
 }

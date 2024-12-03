@@ -20,8 +20,8 @@
       <div class="col-md-4">
         <div class="form-group">
           <label class="form-label" for="chassisNumber">Nº do Chassi</label>
-          <input type="text" id="chassisNumber" name="chassisNumber" formControlName="chassisNumber" class="form-control " placeholder="Nº do Chassi"
-           [attr.disabled]="true" required/>
+          <input type="text" id="chassisNumber" name="chassisNumber" formControlName="chassisNumber" class="form-control "
+          placeholder="Nº do Chassi" [attr.disabled]="true" required (change)="getChassiNumber()"/>
         </div>
       </div>
       <div class="col-md-4" >
@@ -31,7 +31,7 @@
             placeholder="Proprietário" [attr.disabled]="true"/>
         </div>
       </div>
-      <div class="col-md-6" >
+      <div class="col-md-6" *ngIf="!showOwner">
         <div class="form-group">
           <label class="form-label" for="category">Tipo de viatura</label>
           <input type="email" id="category" name="category" formControlName="category"  class="form-control"
@@ -46,8 +46,13 @@
     <div class="text-lg-start mt-4 pt-2">
       <a type="button" class="btn btn-warning text-white" routerLink="/admin">Fechar</a>
       <a type="button" class="btn btn-info text-white mx-1" (click)="goBack()">Voltar</a>
+
+
+      <button  type="submit" data-mdb-button-init data-mdb-ripple-init class="btn btn-success" *ngIf="!showOwner"
+      style="padding-left: 2.5rem; padding-right: 2.5rem;" [disabled]="!this.form.valid">Continuar</button>
+
       <button  type="button" data-mdb-button-init data-mdb-ripple-init class="btn btn-success" data-toggle="modal" data-target="#exampleModal"
-        style="padding-left: 2.5rem; padding-right: 2.5rem;" [disabled]="!this.form.valid">Continuar</button>
+       *ngIf="showOwner"  style="padding-left: 2.5rem; padding-right: 2.5rem;" [disabled]="!this.form.valid">Continuar</button>
       <p></p>
     </div>
 
@@ -62,15 +67,7 @@
             </button>
           </div>
           <div class="modal-body">
-
-            <div class="col-md-12">
-              <div class="form-group">
-                <label class="form-label" for="chassisNumber">Nº do Chassi</label>
-                <input type="text" id="chassisNumber" name="chassisNumber" formControlName="chassisNumber" class="form-control " placeholder="Nº do Chassi"
-                 required/>
-              </div>
-            </div>
-
+            <h2>{{chassi}}</h2>
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
