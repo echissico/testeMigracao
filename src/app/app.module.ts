@@ -51,6 +51,7 @@ import { ListPaymentComponent } from './admin/payment/list-payment/list-payment.
 import { RegistrationEmissionComponent } from './admin/registration/registration-emission/registration-emission.component';
 import { Scenario4Component } from './admin/registration/scenario4/scenario4.component';
 import { Scenario3Component } from './admin/registration/scenario3/scenario3.component';
+import { Scenario5Component } from './admin/registration/scenario5/scenario5.component';
 
 
 @NgModule({
@@ -78,6 +79,7 @@ import { Scenario3Component } from './admin/registration/scenario3/scenario3.com
     RegistrationEmissionComponent,
     Scenario4Component,
     Scenario3Component,
+    Scenario5Component,
   ],
   exports: [
     RateComponent,

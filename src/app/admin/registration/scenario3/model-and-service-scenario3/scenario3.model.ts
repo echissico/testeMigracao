@@ -4,7 +4,5 @@ export interface Scenario3Model{
   motorNumber:string,
   recordDate:string
   owner:string
-  category: string
+  vehicleType: string
 }
-
-

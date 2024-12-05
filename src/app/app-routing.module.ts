@@ -63,6 +63,7 @@ import { ListPaymentComponent } from './admin/payment/list-payment/list-payment.
 import { RegistrationEmissionComponent } from './admin/registration/registration-emission/registration-emission.component';
 import { Scenario4Component } from './admin/registration/scenario4/scenario4.component';
 import { Scenario3Component } from './admin/registration/scenario3/scenario3.component';
+import { Scenario5Component } from './admin/registration/scenario5/scenario5.component';
 
 const routes: Routes = [
   {
@@ -122,6 +123,7 @@ const routes: Routes = [
       {path:  'certificate', component:  CertificatePlateNumberComponent},
       {path:  'consular-pagamento', component:  ListPaymentComponent},
       {path:  'emissao', component:  RegistrationEmissionComponent},
+      {path:  'cenario5', component:  Scenario5Component},
       {path:  'cenario4', component:  Scenario4Component},
       {path:  'cenario3', component:  Scenario3Component},
 

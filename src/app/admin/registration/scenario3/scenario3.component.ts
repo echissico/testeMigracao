@@ -17,6 +17,7 @@ export class Scenario3Component implements OnInit {
   @Output() showRate = new EventEmitter<boolean>();
   @Input() selectedServiceRate: ServiceRateModel
 
+
   showOwner: boolean = false;
   carFound: boolean = false;
   form: FormGroup;
@@ -36,20 +37,19 @@ export class Scenario3Component implements OnInit {
   onInitForm(){
     if(this.scenario3Service.getScenario3()!=null){
       let scenario3 = this.scenario3Service.getScenario3()
-      !scenario3?.category?this.showOwner=true:this.showOwner=false
       this.chassi = scenario3.chassisNumber
       this.form = new FormGroup({
         numberPlate: new FormControl(scenario3?.numberPlate, Validators.required),
         chassisNumber: new FormControl(scenario3?.chassisNumber, Validators.required),
         owner: new FormControl(scenario3?.owner, Validators.required),
-        category: new FormControl(scenario3?.category, ),
+        vehicleType: new FormControl(scenario3?.vehicleType, ),
       });
     }else{
       this.form = new FormGroup({
         numberPlate: new FormControl(null, Validators.required),
         chassisNumber: new FormControl(null, Validators.required),
         owner: new FormControl(null, Validators.required),
-        category: new FormControl(null, ),
+        vehicleType: new FormControl(null, ),
       });
     }
 
@@ -64,24 +64,24 @@ export class Scenario3Component implements OnInit {
           this.form.controls['numberPlate'].setValue(data?.car?.numberPlate);
           this.form.controls['chassisNumber'].setValue(data?.car?.chassisNumber);
           this.form.controls['owner'].setValue(data?.owner?.ownerName + " "+ data?.owner?.ownerSurname);
-          this.form.controls['category'].setValue(data?.car?.category);
 
           this.obj = this.form.value
 
-          Object.keys(this.form.controls).forEach(field => {
-            if(field !== 'numberPlate')
-              this.form.get(field).disable();
-          });
+          // Object.keys(this.form.controls).forEach(field => {
+          //   if(field !== 'numberPlate')
+          //     this.form.get(field).disable();
+          // });
           this.carFound = true;
           this.showOwner = false;
         },
         error: (err) => {
+          this.utils.showError("Dados da matrícula não encontrados")
           this.carFound = false;
           this.showOwner = true;
           this.obj = null
           Object.keys(this.form.controls).forEach(field => {
             if(field !== 'numberPlate')
-              this.form.get(field).setValue('');
+              this.form.get(field).setValue(null);
               this.form.get(field).enable();
           });
         }
@@ -96,10 +96,9 @@ export class Scenario3Component implements OnInit {
 
   submitToParent(){
 
-
     let form = {} as Scenario3Model
     form.numberPlate = this.form.get("numberPlate").value
-    form.category = this.form.get("category").value
+    form.vehicleType = this.form.get("vehicleType").value
     form.chassisNumber = this.form.get("chassisNumber").value
     form.owner = this.form.get("owner").value
     this.form.controls['chassisNumber'].setValue(  form?.chassisNumber);
