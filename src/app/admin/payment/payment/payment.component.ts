@@ -390,7 +390,6 @@ export class PaymentComponent implements OnInit {
     }
     if(this.scenario3?.owner){
       applicant = this.scenario3?.owner
-      nuit = this.scenario3?.numberPlate
     }
     if(this.scenario4?.name ){
       applicant = this.scenario4?.name
