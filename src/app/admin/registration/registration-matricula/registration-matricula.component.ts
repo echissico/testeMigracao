@@ -1,9 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
-import { RateService } from '../../rates/rates.service';
 import { NuitService } from '../../commom/nuit.service';
 import { NuitDetails } from '../../commom/commom.model';
-import { Location } from '@angular/common';
 import { ServiceRateModel } from '../../rates/rate.model';
 import { UtilsService } from 'src/app/shared/services/utils.service';
 import { RegistrationLicensePlateService } from './model-and-service/registrationLicensePlate.services';
@@ -30,7 +28,6 @@ export class RegistrationMatriculaComponent implements OnInit {
     private nuitService: NuitService,
     private utils: UtilsService,
     private licensePlateService: RegistrationLicensePlateService,
-    private location: Location
 
   ) { }
 

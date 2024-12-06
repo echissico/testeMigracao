@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ClientService } from 'src/app/security/client.service';
-import { CarModel,  DetailedDriverModel, DriverModel } from './commin.model';
+import { CarModel,  DetailedDriverModel, DriverModel, DrivingLicenseRecord } from './commin.model';
 
 @Injectable({
   providedIn: 'root'
@@ -17,9 +17,9 @@ export class RegistrationOwnerService {
     private config: ClientService,
   ) { }
 
-  public getCarByNumberPlate(numberPlate: string): Observable<CarModel> {
+  public getCarByNumberPlate(numberPlate: string): Observable<DrivingLicenseRecord> {
     this.url = this.config.url(`${this.moztiztUrl}/car/find-by-number-plate/${numberPlate}`);
-    return this.http.get<CarModel>(this.url);
+    return this.http.get<DrivingLicenseRecord>(this.url);
   }
 
   //use it without authentication

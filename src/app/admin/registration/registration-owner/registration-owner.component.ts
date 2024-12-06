@@ -34,6 +34,7 @@ export class RegistrationOwnerComponent implements OnInit {
 
     if(this.registrationOwnerService.getRegistrationOwner()!=null){
       let owner = this.registrationOwnerService.getRegistrationOwner()
+
       this.form = new FormGroup({
         numberPlate: new FormControl(owner?.numberPlate, Validators.required),
         chassisNumber: new FormControl(owner?.chassisNumber, Validators.required),
@@ -60,10 +61,10 @@ export class RegistrationOwnerComponent implements OnInit {
       let numberPlate = this.form.value.numberPlate;
       this.registrationOwnerService.getCarByNumberPlate(numberPlate).subscribe({
         next: (data) => {
-          this.form.controls['numberPlate'].setValue(data.numberPlate);
-          this.form.controls['chassisNumber'].setValue(data.chassisNumber);
-          this.form.controls['brand'].setValue(data.brand);
-          this.form.controls['model'].setValue(data.model);
+          this.form.controls['numberPlate'].setValue(data?.car?.numberPlate);
+          this.form.controls['chassisNumber'].setValue(data.car?.chassisNumber);
+          this.form.controls['brand'].setValue(data?.car?.brand);
+          this.form.controls['model'].setValue(data?.car?.model);
 
           this.obj = this.form.value
 
