@@ -63,7 +63,9 @@ export class Scenario3Component implements OnInit {
         next: (data) => {
           this.form.controls['numberPlate'].setValue(data?.car?.numberPlate);
           this.form.controls['chassisNumber'].setValue(data?.car?.chassisNumber);
-          this.form.controls['owner'].setValue(data?.owner?.ownerName + " "+ data?.owner?.ownerSurname);
+          let name = data?.owner?.ownerName
+          let surname = data?.owner?.ownerSurname?data?.owner?.ownerSurname:''
+          this.form.controls['owner'].setValue(name + " "+ surname);
 
           this.obj = this.form.value
 
