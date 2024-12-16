@@ -25,6 +25,13 @@ export class PaymentService {
 
     /** Payment */
 
+
+    public requestReference(payment: PaymentRequestModel): Observable<PaymentModel> {
+      return this.http.post<PaymentModel>(this.config.url(
+        `${this.ResourceUrlNew}/reference`), payment);
+    }
+
+
     public paymentByMpesa(payment: PaymentRequestModel): Observable<PaymentModel> {
       return this.http.post<PaymentModel>(this.config.url(
         `${this.ResourceUrlNew}/pay`), payment);

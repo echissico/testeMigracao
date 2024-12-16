@@ -64,6 +64,7 @@ export class PaymentComponent implements OnInit {
   reprintStatus: boolean = false
   showInputCard: boolean = false;
   showPaying: boolean = false;
+  showReference: boolean = false;
 
 
   fileToUpload: File | null = null;
@@ -200,6 +201,40 @@ export class PaymentComponent implements OnInit {
     });
   }
 
+  generateReference(){
+    this.showPaying = true
+
+    this.setPaymentDetails()
+
+    let rates = this.payment.rates.map(r => ({ ...r, creationDate: null, activatedBy: null, updateDate: null, activationDate: null }));
+    this.payment.rates = rates
+
+    this.paymentService.requestReference(this.payment).subscribe(
+      (response) => {
+        this.paymentResponse = response;
+        if( this.paymentResponse != null){
+          this.showReference = true
+        }
+
+        this.showPaying = false
+
+        console.log("gravado com sucesso")
+        // this.spinner.hide();
+      },
+      (error) => {
+        console.log("entrou no sitio errado xs");
+        this.utils.showError("Transacção não ocorreu com sucesso")
+        this.formSuccess = false;
+        this.formErro = false;
+        this.btnClose = true;
+        this.showPaying = false
+        this.showReference = false
+        // this.spinner.hide();
+      }
+    );
+
+  }
+
   setPaymentDetails(){
     this.auth = this.authservice.getPrincipal()
 
@@ -226,7 +261,7 @@ export class PaymentComponent implements OnInit {
     this.payment.customerMSISDN = "258"+this.phoneNumber
   }
 
-  public paymentByMpesa() {
+  paymentByMpesa() {
     this.showPaying = true
 
     this.setPaymentDetails()
@@ -255,36 +290,6 @@ export class PaymentComponent implements OnInit {
 
         this.showPaying = false
 
-
-        // if (response.responseCode != "INS-0" || "41"  || "06") {
-        //   this.formSuccess = false;
-        //   this.formErro = true;
-        //   this.formRequest = true;
-        //   this.formInvoice = true;
-        //   this.formPayment = true;
-        //   this.btnDownload = false;
-        //   this.btnReceipt = false;
-        //   this.btnClose = false;
-        // }
-
-        // if (response.responseCode == 'INS-0') {
-
-        //   console.log("entrou no sitio certo" + response.responseCode);
-        //   this.formRequest = true;
-        //   this.formInvoice = true;
-        //   this.formPayment = false;
-        //   this.formSuccess = true;
-        //   this.formErro = false;
-        //   this.btnGenerateReference = true
-        //   this.btnInvoice = true
-        //   this.btnPay = true
-        //   this.btnDownload = false;
-        //   this.btnReceipt = true;
-        //   this.btnClose = true;
-        //   this.showInputCard = false
-        //   // this.spinner.hide();
-        // }
-
         console.log("gravado com sucesso")
         // this.spinner.hide();
       },
@@ -301,13 +306,13 @@ export class PaymentComponent implements OnInit {
 
   }
 
-  public paymentByCard(){
+  paymentByCard(){
   }
 
-  public checkPaymentStatus(referenceIdentifier: string){
+  checkPaymentStatus(referenceIdentifier: string){
   }
 
-  public showFormPayment() {
+  showFormPayment() {
     this.formRequest = true;
     this.formInvoice = true;
     this.formPayment = true;
@@ -315,7 +320,7 @@ export class PaymentComponent implements OnInit {
     this.btnPay = true;
   }
 
-  public showFormPaymentInvoice() {
+  showFormPaymentInvoice() {
     this.formRequest = false;
     this.formInvoice = true;
     this.formPayment = false;
@@ -326,7 +331,7 @@ export class PaymentComponent implements OnInit {
     this.btnDownload = true;
   }
 
-  public showFormInvoice() {
+  showFormInvoice() {
     this.formRequest = false;
     this.formInvoice = true;
     this.formPayment = false;
@@ -338,7 +343,7 @@ export class PaymentComponent implements OnInit {
   }
 
 
-  public showFormRequest() {
+  showFormRequest() {
     this.formRequest = true;
     this.formInvoice = false;
     this.formPayment = false;
@@ -348,28 +353,28 @@ export class PaymentComponent implements OnInit {
     this.formSuccess = false;
   }
 
-  public showInputMpesa() {
+  showInputMpesa() {
     this.inputMpesa = true;
     this.inputMkesh = false;
     this.inputEmola = false;
     this.inputCard = false;
   }
 
-  public showInputMkesh() {
+  showInputMkesh() {
     this.inputMpesa = false;
     this.inputMkesh = true;
     this.inputEmola = false;
     this.inputCard = false;
   }
 
-  public showInputEmola() {
+  showInputEmola() {
     this.inputMpesa = false;
     this.inputMkesh = false;
     this.inputEmola = true;
     this.inputCard = false;
   }
 
-  public showInputCardMethod() {
+  showInputCardMethod() {
     this.utils.warning("Servico Indisponível, Selecione outro método de pagamento.")
     return
     this.inputMpesa = false;
@@ -378,7 +383,11 @@ export class PaymentComponent implements OnInit {
     this.inputCard = true;
   }
 
-  public reportRecipt() {
+  reportInv(){
+
+  }
+
+  reportRecipt() {
 
     let applicant, nuit
     if(this.licensePlate?.name){
