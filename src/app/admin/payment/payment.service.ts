@@ -34,7 +34,7 @@ export class PaymentService {
 
     public paymentByMpesa(payment: PaymentRequestModel): Observable<PaymentModel> {
       return this.http.post<PaymentModel>(this.config.url(
-        `${this.ResourceUrlNew}/pay`), payment);
+        `${this.ResourceUrlNew}/instantPayment`), payment);
     }
 
     public findByChassiAndStatus(chassi: string): Observable<PaymentReportModel[]> {
@@ -44,8 +44,13 @@ export class PaymentService {
 
 
     /** Payments */
+    public reportInvoice(licensePlateReport: any){
+      return this.http.post(this.config.url(`${this.ResourceUrl}`) + `/invoice`, licensePlateReport, {responseType: 'arraybuffer'});
+    }
+
+
     public reportRecipt(licensePlateReport: any){
-      return this.http.post(this.config.url(`${this.ResourceUrl}`) + `/recipt/transactionReference`, licensePlateReport, {responseType: 'arraybuffer'});
+      return this.http.post(this.config.url(`${this.ResourceUrl}`) + `/receipt`, licensePlateReport, {responseType: 'arraybuffer'});
     }
 
     public generateCertificate(moztizRequestDTO: MoztizRequestDTO): Observable<any> {

@@ -1,27 +1,25 @@
-import { RegistrationLicensePlateService } from './../../registration/registration-matricula/model-and-service/registrationLicensePlate.services';
 import { CategoryModel, RateCodeEnum, RateModel } from './../../rates/rate.model';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
 import { AuthService } from 'src/app/security/auth.service';
-import { NuitService } from '../../commom/nuit.service';
 import { PaymentModel, PaymentRequestModel } from '../payment.model';
 import { PaymentService } from '../payment.service';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { StringUtils } from 'turbocommons-ts';
 import { ServiceRateModel } from '../../rates/rate.model';
-import { RegistrationLicensePlateModel, ServiceRateEnum } from '../../registration/registration-matricula/model-and-service/registrationLicensePlate.model';
 import { UtilsService } from 'src/app/shared/services/utils.service';
-import { CarModel } from '../../registration/registration-owner/registration-owner-model-service/commin.model';
-import { RegistrationOwnerService } from '../../registration/registration-owner/registration-owner-model-service/registration-owner.service';
-import { RegistrationEmissionModel } from '../../registration/registration-emission/model-and-service-registration-emission/registrationEmission.model';
-import { RegistrationEmissionService } from '../../registration/registration-emission/model-and-service-registration-emission/registrationEmission.service';
 import { Scenario4Model } from '../../registration/scenario4/model-and-service-scenario4/scenario4.model';
 import { Scenario4Service } from '../../registration/scenario4/model-and-service-scenario4/scenario4.services';
 import { Scenario3Service } from '../../registration/scenario3/model-and-service-scenario3/scenario3.services';
 import { Scenario3Model } from '../../registration/scenario3/model-and-service-scenario3/scenario3.model';
 import { Scenario5Service } from '../../registration/scenario5/model-and-service-scenario5/scenario5.services';
 import { Scenario5Model } from '../../registration/scenario5/model-and-service-scenario5/scenario5.model';
+import { RegistrationLicensePlateService } from '../../registration/scenario1/model-and-service/registrationLicensePlate.services';
+import { CarModel } from '../../registration/scenario2/registration-owner-model-service/commin.model';
+import { RegistrationOwnerService } from '../../registration/scenario2/registration-owner-model-service/registration-owner.service';
+import { RegistrationEmissionModel } from '../../registration/scenario6/model-and-service-registration-emission/registrationEmission.model';
+import { RegistrationEmissionService } from '../../registration/scenario6/model-and-service-registration-emission/registrationEmission.service';
+import { RegistrationLicensePlateModel, ServiceRateEnum } from '../../registration/scenario1/model-and-service/registrationLicensePlate.model';
+import { Scenario7Service } from '../../registration/scenario7/model-and-service-scenario7/scenario7.service';
 
 @Component({
   selector: 'app-payment',
@@ -91,6 +89,7 @@ export class PaymentComponent implements OnInit {
   car: CarModel;
   scenario3: Scenario3Model;
   scenario5: Scenario5Model;
+  scenario7: RegistrationEmissionModel;
 
   constructor(
     private paymentService: PaymentService,
@@ -101,6 +100,7 @@ export class PaymentComponent implements OnInit {
     private scenario4Service: Scenario4Service,
     private scenario3Service: Scenario3Service,
     private scenario5Service: Scenario5Service,
+    private scenario7Service: Scenario7Service,
     private utils: UtilsService,
   ) { }
 
@@ -108,6 +108,7 @@ export class PaymentComponent implements OnInit {
     this.scenario3 = this.scenario3Service.getScenario3()
     this.scenario4 = this.scenario4Service.getScenario4()
     this.scenario5 = this.scenario5Service.getScenario5()
+    this.scenario7 = this.scenario7Service.getScenario7()
     this.driver = this.registrationEmissionService.getDriverData()
     this.licensePlate = this.licensePlateService.getRegistrationPlate()
     this.car = this.registrationOwnerService.getRegistrationOwner()
@@ -116,7 +117,8 @@ export class PaymentComponent implements OnInit {
       this.sonServicesRate?.scenario == ServiceRateEnum.EMISSION_SCENARIO ||
       this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_4 ||
       this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_3 ||
-      this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_5
+      this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_5 ||
+      this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_7
     )){
       this.filterRate(this.sonServicesRate, null)
     }
@@ -134,7 +136,9 @@ export class PaymentComponent implements OnInit {
 
   filterRate(serviceRate: ServiceRateModel, categoryCode: string){
 
-    if(serviceRate.scenario==ServiceRateEnum.BOOKLET_SCENARIO || serviceRate.scenario==ServiceRateEnum.EMISSION_SCENARIO){
+    if(serviceRate.scenario==ServiceRateEnum.BOOKLET_SCENARIO || serviceRate.scenario==ServiceRateEnum.EMISSION_SCENARIO
+      || serviceRate.scenario==ServiceRateEnum.SCENARIO_7
+    ){
       this.rates = serviceRate?.categories[0]?.rates
       this.totalRate(this.rates)
       return
@@ -248,6 +252,8 @@ export class PaymentComponent implements OnInit {
       this.businessData = this.scenario4
     }else if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_5){
       this.businessData = this.scenario5
+    }else if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_7){
+      this.businessData = this.scenario7
     }else{
       this.businessData = this.licensePlateService.getRegistrationPlate()
     }
@@ -385,6 +391,59 @@ export class PaymentComponent implements OnInit {
 
   reportInv(){
 
+    let applicant, nuit
+    if(this.licensePlate?.name){
+      applicant = this.licensePlate?.name
+      nuit = this.licensePlate?.nuit
+    }
+    if(this.driver?.name){
+      applicant = this.driver?.name
+    }
+    if(this.scenario3?.owner){
+      applicant = this.scenario3?.owner
+    }
+    if(this.scenario4?.name ){
+      applicant = this.scenario4?.name
+    }
+    if(this.scenario5?.name){
+      applicant = this.scenario5?.name
+      nuit = this.scenario5?.nuit
+    }
+
+
+
+    let licensePlateReport = {
+      "username":"n",
+      "numberPlate":this.car?.numberPlate,
+      "currency":"MZN",
+      "entityCode":"12351",
+      "organicDescription":this.paymentResponse.unitDescription,
+      "applicant":applicant,
+      "nuit": nuit,
+      "paymentPlatform":  this.payment.paymentMethod,
+      "transactionReference":this.paymentResponse.transactionReference,
+      "serviceDescription":this.sonServicesRate.description,
+      "paymentDate":this.paymentResponse.paymentDate,
+      "total":this.paymentResponse.amount,
+      "amount":this.paymentResponse.amount,
+      "rates": this.rates
+    }
+
+    this.paymentService.reportInvoice(licensePlateReport).subscribe(
+      file => {
+        const report: Blob = new Blob([file], { type: 'application/pdf' });
+        const url = window.URL.createObjectURL(report);
+
+        // Create a link element
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'recibo.pdf'; // Set the desired file name
+        document.body.appendChild(a); // Append the link to the body
+        a.click(); // Trigger the download
+        document.body.removeChild(a); // Remove the link after triggering the download
+        window.URL.revokeObjectURL(url); // Clean up the URL object
+      }
+    );
   }
 
   reportRecipt() {
@@ -406,6 +465,9 @@ export class PaymentComponent implements OnInit {
     if(this.scenario5?.name){
       applicant = this.scenario5?.name
       nuit = this.scenario5?.nuit
+    }
+    if(this.scenario7?.name){
+      applicant = this.scenario7?.name
     }
 
 

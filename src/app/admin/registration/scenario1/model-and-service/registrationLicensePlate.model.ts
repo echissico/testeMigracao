@@ -16,5 +16,7 @@ export enum  ServiceRateEnum{
   SCENARIO_3 = "3",
   SCENARIO_4 = "4",
   SCENARIO_5 = "5",
+  SCENARIO_7 = "7",
+  SCENARIO_8 = "8",
 
 }

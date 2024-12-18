@@ -86,10 +86,10 @@
       <pre></pre>
 
       <div>
-        <button type="button" class="btn btn-primary mr-1" (click)="generateReference()"
-        [disabled]="showReference">Gerar Dados de Pagamento</button>
+        <button type="button" class="btn btn-primary mr-1" (click)="generateReference()"  *ngIf="!btnReceipt && !showPaying"
+        [disabled]="showReference">Pagar a Posterior</button>
         <button class="btn btn-danger mr-1" type="button" (click)="showFormPayment()" *ngIf="!btnReceipt && !showPaying"
-             [disabled]="!  showReference"> Pagar Agora</button>
+          > Pagar Agora</button>
         <button type="button" class="btn btn-secondary mr-1" *ngIf="btnReceipt" (click)="reportRecipt()">Gerar Recibo</button>
         <button type="button" class="btn btn-secondary" (click)="previuos()" *ngIf="!btnReceipt">Voltar</button>
         <button type="button" class="btn btn-link btn-lg float-right bg-light" *ngIf="btnClose" routerLink="/admin" > Fechar</button>

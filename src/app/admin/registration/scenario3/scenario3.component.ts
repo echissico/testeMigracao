@@ -2,9 +2,9 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { UtilsService } from 'src/app/shared/services/utils.service';
 import { ServiceRateModel } from '../../rates/rate.model';
-import { RegistrationOwnerService } from '../registration-owner/registration-owner-model-service/registration-owner.service';
 import { Scenario3Service } from './model-and-service-scenario3/scenario3.services';
 import { Scenario3Model } from './model-and-service-scenario3/scenario3.model';
+import { RegistrationOwnerService } from '../scenario2/registration-owner-model-service/registration-owner.service';
 
 @Component({
   selector: 'app-scenario3',

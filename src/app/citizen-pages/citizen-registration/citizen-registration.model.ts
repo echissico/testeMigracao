@@ -12,5 +12,9 @@ export interface RegistrationLicensePlateModel{
 export enum  ServiceRateEnum{
   LICENSEPLATE_SCENARIO = "1",
   BOOKLET_SCENARIO = "2",
+  EMISSION_SCENARIO = "6",
+  SCENARIO_3 = "3",
+  SCENARIO_4 = "4",
+  SCENARIO_5 = "5",
 
 }

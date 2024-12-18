@@ -6,7 +6,7 @@ import { RegistrationEmissionModel } from './model-and-service-registration-emis
 import { ServiceRateModel } from '../../rates/rate.model';
 
 @Component({
-  selector: 'app-registration-emission',
+  selector: 'app-scenario6',
   templateUrl: './registration-emission.component.html',
   styleUrls: ['./registration-emission.component.css']
 })
@@ -56,7 +56,7 @@ export class RegistrationEmissionComponent implements OnInit {
     this.showSearching = true
       this.driver = {}  as RegistrationEmissionModel;
 
-    this.registrationEmissionService.findDriverData(this.form.get('licenseNumber').value).subscribe(
+    this.registrationEmissionService.findDriverData(this.form.get('licenseNumber').value, true).subscribe(
       (response)=>{
         if(response?.name){
           this.driver = response

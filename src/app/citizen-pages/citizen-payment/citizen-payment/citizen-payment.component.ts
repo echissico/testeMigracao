@@ -5,15 +5,14 @@ import { CitizenPaymentModel, CitizenPaymentRequestModel } from '../citizen-paym
 import { CitizenPaymentService } from '../citizen-payment.service';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { CitizenServiceRateModel } from '../../citizen-rates/citizen-rate.model';
-import { RegistrationLicensePlateModel } from '../../citizen-registration/citizen-registration.model';
-import { RegistrationLicensePlateService } from 'src/app/admin/registration/registration-matricula/model-and-service/registrationLicensePlate.services';
+import { RegistrationLicensePlateModel, ServiceRateEnum } from '../../citizen-registration/citizen-registration.model';
 import { UtilsService } from 'src/app/shared/services/utils.service';
 import { PaymentService } from 'src/app/admin/payment/payment.service';
 import { CategoryModel, RateModel, ServiceRateModel } from 'src/app/admin/rates/rate.model';
-import { ServiceRateEnum } from 'src/app/admin/registration/registration-matricula/model-and-service/registrationLicensePlate.model';
-import { RegistrationOwnerService } from 'src/app/admin/registration/registration-owner/registration-owner-model-service/registration-owner.service';
-import { CarModel } from 'src/app/admin/registration/registration-owner/registration-owner-model-service/commin.model';
 import { PaymentModel, PaymentRequestModel } from 'src/app/admin/payment/payment.model';
+import { RegistrationLicensePlateService } from 'src/app/admin/registration/scenario1/model-and-service/registrationLicensePlate.services';
+import { RegistrationOwnerService } from 'src/app/admin/registration/scenario2/registration-owner-model-service/registration-owner.service';
+import { CarModel } from 'src/app/admin/registration/scenario2/registration-owner-model-service/commin.model';
 
 @Component({
   selector: 'app-citizen-payment',
