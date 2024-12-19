@@ -20,6 +20,7 @@ import { RegistrationEmissionModel } from '../../registration/scenario6/model-an
 import { RegistrationEmissionService } from '../../registration/scenario6/model-and-service-registration-emission/registrationEmission.service';
 import { RegistrationLicensePlateModel, ServiceRateEnum } from '../../registration/scenario1/model-and-service/registrationLicensePlate.model';
 import { Scenario7Service } from '../../registration/scenario7/model-and-service-scenario7/scenario7.service';
+import { Scenario8Service } from '../../registration/scenario8/model-and-service-scenario8/scenario8.service';
 
 @Component({
   selector: 'app-payment',
@@ -64,7 +65,6 @@ export class PaymentComponent implements OnInit {
   showPaying: boolean = false;
   showReference: boolean = false;
 
-
   fileToUpload: File | null = null;
   fieldMessage: String = 'Escolher ficheiro';
 
@@ -90,6 +90,7 @@ export class PaymentComponent implements OnInit {
   scenario3: Scenario3Model;
   scenario5: Scenario5Model;
   scenario7: RegistrationEmissionModel;
+  scenario8: any;
 
   constructor(
     private paymentService: PaymentService,
@@ -101,6 +102,7 @@ export class PaymentComponent implements OnInit {
     private scenario3Service: Scenario3Service,
     private scenario5Service: Scenario5Service,
     private scenario7Service: Scenario7Service,
+    private scenario8Service: Scenario8Service,
     private utils: UtilsService,
   ) { }
 
@@ -109,6 +111,9 @@ export class PaymentComponent implements OnInit {
     this.scenario4 = this.scenario4Service.getScenario4()
     this.scenario5 = this.scenario5Service.getScenario5()
     this.scenario7 = this.scenario7Service.getScenario7()
+    this.scenario7Service.getScenario7()?this.scenario8 = this.scenario7Service.getScenario7():null
+    this.registrationOwnerService.getRegistrationOwner()?this.scenario8 = this.registrationOwnerService.getRegistrationOwner():null
+
     this.driver = this.registrationEmissionService.getDriverData()
     this.licensePlate = this.licensePlateService.getRegistrationPlate()
     this.car = this.registrationOwnerService.getRegistrationOwner()
@@ -118,7 +123,8 @@ export class PaymentComponent implements OnInit {
       this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_4 ||
       this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_3 ||
       this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_5 ||
-      this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_7
+      this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_7 ||
+      this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_8
     )){
       this.filterRate(this.sonServicesRate, null)
     }
@@ -137,7 +143,7 @@ export class PaymentComponent implements OnInit {
   filterRate(serviceRate: ServiceRateModel, categoryCode: string){
 
     if(serviceRate.scenario==ServiceRateEnum.BOOKLET_SCENARIO || serviceRate.scenario==ServiceRateEnum.EMISSION_SCENARIO
-      || serviceRate.scenario==ServiceRateEnum.SCENARIO_7
+      || serviceRate.scenario==ServiceRateEnum.SCENARIO_7 || serviceRate.scenario==ServiceRateEnum.SCENARIO_8
     ){
       this.rates = serviceRate?.categories[0]?.rates
       this.totalRate(this.rates)
@@ -221,9 +227,7 @@ export class PaymentComponent implements OnInit {
         }
 
         this.showPaying = false
-
         console.log("gravado com sucesso")
-        // this.spinner.hide();
       },
       (error) => {
         console.log("entrou no sitio errado xs");
@@ -233,7 +237,6 @@ export class PaymentComponent implements OnInit {
         this.btnClose = true;
         this.showPaying = false
         this.showReference = false
-        // this.spinner.hide();
       }
     );
 
@@ -254,6 +257,8 @@ export class PaymentComponent implements OnInit {
       this.businessData = this.scenario5
     }else if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_7){
       this.businessData = this.scenario7
+    }else if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_8){
+      this.businessData = this.scenario8
     }else{
       this.businessData = this.licensePlateService.getRegistrationPlate()
     }
@@ -391,16 +396,18 @@ export class PaymentComponent implements OnInit {
 
   reportInv(){
 
-    let applicant, nuit
+    let applicant, nuit, chassi
     if(this.licensePlate?.name){
       applicant = this.licensePlate?.name
       nuit = this.licensePlate?.nuit
+      chassi = this.licensePlate?.chassi
     }
     if(this.driver?.name){
       applicant = this.driver?.name
     }
     if(this.scenario3?.owner){
       applicant = this.scenario3?.owner
+      chassi = this.scenario3?.chassisNumber
     }
     if(this.scenario4?.name ){
       applicant = this.scenario4?.name
@@ -409,17 +416,19 @@ export class PaymentComponent implements OnInit {
       applicant = this.scenario5?.name
       nuit = this.scenario5?.nuit
     }
-
-
+    if(this.scenario7?.name){
+      applicant = this.scenario7?.name
+    }
 
     let licensePlateReport = {
-      "username":"n",
+      "username":"",
       "numberPlate":this.car?.numberPlate,
       "currency":"MZN",
       "entityCode":"12351",
       "organicDescription":this.paymentResponse.unitDescription,
       "applicant":applicant,
       "nuit": nuit,
+      "chassi": chassi,
       "paymentPlatform":  this.payment.paymentMethod,
       "transactionReference":this.paymentResponse.transactionReference,
       "serviceDescription":this.sonServicesRate.description,
@@ -437,7 +446,7 @@ export class PaymentComponent implements OnInit {
         // Create a link element
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'recibo.pdf'; // Set the desired file name
+        a.download = 'avisodePagamento.pdf'; // Set the desired file name
         document.body.appendChild(a); // Append the link to the body
         a.click(); // Trigger the download
         document.body.removeChild(a); // Remove the link after triggering the download
@@ -448,16 +457,18 @@ export class PaymentComponent implements OnInit {
 
   reportRecipt() {
 
-    let applicant, nuit
+    let applicant, nuit, chassi
     if(this.licensePlate?.name){
       applicant = this.licensePlate?.name
       nuit = this.licensePlate?.nuit
+      chassi = this.licensePlate?.chassi
     }
     if(this.driver?.name){
       applicant = this.driver?.name
     }
     if(this.scenario3?.owner){
       applicant = this.scenario3?.owner
+      chassi = this.scenario3?.chassisNumber
     }
     if(this.scenario4?.name ){
       applicant = this.scenario4?.name
@@ -471,15 +482,15 @@ export class PaymentComponent implements OnInit {
     }
 
 
-
     let licensePlateReport = {
-      "username":"n",
+      "username":"",
       "numberPlate":this.car?.numberPlate,
       "currency":"MZN",
       "entityCode":"12351",
       "organicDescription":this.paymentResponse.unitDescription,
-      "applicant":applicant,
+      "applicant": applicant,
       "nuit": nuit,
+      "chassi": chassi,
       "paymentPlatform":  this.payment.paymentMethod,
       "transactionReference":this.paymentResponse.transactionReference,
       "serviceDescription":this.sonServicesRate.description,

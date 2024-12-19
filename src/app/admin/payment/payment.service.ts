@@ -48,7 +48,6 @@ export class PaymentService {
       return this.http.post(this.config.url(`${this.ResourceUrl}`) + `/invoice`, licensePlateReport, {responseType: 'arraybuffer'});
     }
 
-
     public reportRecipt(licensePlateReport: any){
       return this.http.post(this.config.url(`${this.ResourceUrl}`) + `/receipt`, licensePlateReport, {responseType: 'arraybuffer'});
     }

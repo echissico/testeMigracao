@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { ServiceRateModel } from '../../rates/rate.model';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { Scenario8Service } from './model-and-service-scenario8/scenario8.service';
 
 @Component({
   selector: 'app-scenario8',
@@ -9,6 +10,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 })
 export class Scenario8Component implements OnInit {
 
+  @Output() scenario8 = new EventEmitter<any>();
   @Output() showRate = new EventEmitter<boolean>();
   @Input() selectedServiceRate: ServiceRateModel
 
@@ -16,12 +18,11 @@ export class Scenario8Component implements OnInit {
   driverForm: boolean = false;
   carForm: boolean = false;
 
-  constructor() { }
+  constructor(
+    private scenario8Service: Scenario8Service
+  ) { }
 
   ngOnInit(): void {
-
-    console.log(this.selectedServiceRate);
-
     this.form = new FormGroup({
       typeForm: new FormControl(null, Validators.required),
     });
@@ -37,15 +38,18 @@ export class Scenario8Component implements OnInit {
           this.driverForm = true;
           this.carForm = false;
         break;
-
       case "carForm":
         this.driverForm = false;
         this.carForm = true;
         break;
-
       default:
         break;
     }
+  }
+
+  submitToParent(){
+    this.scenario8Service.setScenario8(this.form.value)
+    this.scenario8.emit(this.form.value)
   }
 
   onClean(){

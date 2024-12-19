@@ -13,6 +13,7 @@ import { RegistrationOwnerService } from '../scenario2/registration-owner-model-
 import { RegistrationEmissionModel } from '../scenario6/model-and-service-registration-emission/registrationEmission.model';
 import { RegistrationEmissionService } from '../scenario6/model-and-service-registration-emission/registrationEmission.service';
 import { Scenario7Service } from '../scenario7/model-and-service-scenario7/scenario7.service';
+import { Scenario8Service } from '../scenario8/model-and-service-scenario8/scenario8.service';
 
 @Component({
   selector: 'app-registration',
@@ -48,6 +49,7 @@ export class RegistrationComponent implements OnInit {
     private scenario4Service: Scenario4Service,
     private scenario5Service: Scenario5Service,
     private scenario7Service: Scenario7Service,
+    private scenario8Service: Scenario8Service,
 
   ) { }
 
@@ -64,6 +66,7 @@ export class RegistrationComponent implements OnInit {
     this.scenario3Service.removeScenario3()
     this.scenario5Service.removeScenario5()
     this.scenario7Service.removeScenario7()
+    this.scenario8Service.removeScenario8()
   }
 
   removeDataScenario(scenario: string){
@@ -92,6 +95,8 @@ export class RegistrationComponent implements OnInit {
     }
     if(scenario!= ServiceRateEnum.SCENARIO_8){
       this.scenario7Service.removeScenario7()
+      this.scenario8Service.removeScenario8()
+      this.registrationOwnerService.removeRegistrationOwner()
     }
   }
 
@@ -111,9 +116,26 @@ export class RegistrationComponent implements OnInit {
     this.showScenario4 = false
     this.showScenario5 = false
     this.showScenario7 = false
+    this.showScenario8 = false
     this.showRegistrationEmission = false
     this.showRegistrationMatricula = false
     this.showRegistrationOwner = false
+  }
+
+  selectTypeOfScenario($event: any){
+   let selectedScenario = $event
+    switch (selectedScenario?.typeForm) {
+      case "driverForm":
+          this.showScenario7 = true
+          this.showScenario8 = false
+        break;
+      case "carForm":
+          this.showRegistrationOwner = true
+          this.showScenario8 = false
+        break;
+      default:
+        break;
+    }
   }
 
 
@@ -123,6 +145,7 @@ export class RegistrationComponent implements OnInit {
     this.showRegistrationMatricula = false
     this.showRegistrationEmission = false
     this.showRegistrationOwner = false
+    this.showScenario8 = false
     this.showScenario7 = false
     this.showScenario5 = false
     this.showScenario4 = false
