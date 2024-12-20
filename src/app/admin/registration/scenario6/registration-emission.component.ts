@@ -6,7 +6,7 @@ import { RegistrationEmissionModel } from './model-and-service-registration-emis
 import { ServiceRateModel } from '../../rates/rate.model';
 
 @Component({
-  selector: 'app-registration-emission',
+  selector: 'app-scenario6',
   templateUrl: './registration-emission.component.html',
   styleUrls: ['./registration-emission.component.css']
 })
@@ -34,11 +34,10 @@ export class RegistrationEmissionComponent implements OnInit {
 
   onInitForm(){
     if(this.registrationEmissionService.getDriverData()!=null){
-      let e = this.registrationEmissionService.getDriverData()
       this.showData = true
       this.form = new FormGroup({
-        licenseNumber: new FormControl(e?.licenseNumber, Validators.required),
-        name: new FormControl(e?.name, Validators.required),
+        licenseNumber: new FormControl(this.registrationEmissionService.getDriverData()?.licenseNumber, Validators.required),
+        name: new FormControl(this.registrationEmissionService.getDriverData()?.name, Validators.required),
       });
     }else{
       this.form = new FormGroup({
@@ -55,8 +54,9 @@ export class RegistrationEmissionComponent implements OnInit {
     }
 
     this.showSearching = true
+      this.driver = {}  as RegistrationEmissionModel;
 
-    this.registrationEmissionService.findDriverData(this.form.get('licenseNumber').value).subscribe(
+    this.registrationEmissionService.findDriverData(this.form.get('licenseNumber').value, true).subscribe(
       (response)=>{
         if(response?.name){
           this.driver = response
@@ -72,7 +72,7 @@ export class RegistrationEmissionComponent implements OnInit {
         this.showData = false
         this.showSearching = false
         this.alert.showError("O número da carta não encontrada!")
-        // this.alert.showError(error?.error?.rawMessage)
+        this.alert.showError(error?.error?.rawMessage)
         // console.log(error?.error?.rawMessage);
       }
     )
@@ -80,14 +80,20 @@ export class RegistrationEmissionComponent implements OnInit {
   }
 
   submitToParent(){
+    console.log("===", this.driver);
+
+    if(this.driver==null || this.driver?.name==null){
+      this.alert.warning("número da carta de condução não encontrada!")
+    }
+
     let form = {} as RegistrationEmissionModel
     form.licenseNumber = this.form.get("licenseNumber").value
-    form.birthday = this.driver.birthday
+    form.birthday = this.driver?.birthday
     form.name = this.form.get("name").value
-    form.address = this.driver.address
-    form.expirationDate = this.driver.expirationDate
-    form.phone = this.driver.phone
-    form.emissionNumber = this.driver.emissionNumber
+    form.address = this.driver?.address
+    form.expirationDate = this.driver?.expirationDate
+    form.phone = this.driver?.phone
+    form.emissionNumber = this.driver?.emissionNumber
 
     this.registrationEmissionService.setDriverData(form)
     this.registrationEmission.emit(this.form.value)

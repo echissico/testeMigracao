@@ -20,19 +20,12 @@ import { RequestItemInclusionComponent } from './catalog/request-item-inclusion/
 import { PreventedSuppliersComponent } from './suppliers/prevented-suppliers/prevented-suppliers.component';
 import { SignUpComponent } from './security/sign-up/sign-up.component';
 import { DirectAwardComponent } from './tenders/direct-award/direct-award.component';
-import { PcpAdminComponent } from './pcp-admin/pcp-admin.component';
 import { UsersComponent } from './pcp-admin/users/users.component';
 import { AddUserComponent } from './pcp-admin/users/add-user/add-user.component';
-import { SupplierDashboardComponent } from './pcp-admin/supplier-dashboard/supplier-dashboard.component';
 import { ChangePasswordComponent } from './pcp-admin/users/change-password/change-password.component';
-import { AuthGuard } from './security/auth.guard';
 import { LogoutComponent } from './security/logout/logout.component';
 import { PublicLayoutComponent } from './layouts/public-layout/public-layout.component';
 import { AdminLayoutComponent } from './layouts/admin-layout/admin-layout.component';
-import { RequestItemUpdateComponent } from './catalog/request-item-update/request-item-update.component';
-import { EnrolmentRequestComponent } from './suppliers/enrolment-request/enrolment-request.component';
-import { EnrolmentUpdateRequestComponent } from './suppliers/enrolment-update-request/enrolment-update-request.component';
-import { UploadDocumentsComponent } from './suppliers/upload-documents/upload-documents.component';
 import { ValidateUserComponent } from './pcp-admin/users/validate-user/validate-user.component';
 import { RegisterPriceComponent } from './reference-prices/register-price/register-price.component';
 import { EditUserComponent } from './pcp-admin/users/edit-user/edit-user.component';
@@ -47,23 +40,21 @@ import { BeneficiaryReportComponent } from './effective/beneficiary-report/benef
 import { CitizenLayoutComponent } from './layouts/citizen-layout/citizen-layout.component';
 import { CitizenServicesPageComponent } from './citizen-pages/citizen-services-page/citizen-services-page.component';
 import { WelcomeComponent } from './admin/welcome/welcome.component';
-import { RateComponent } from './admin/rates/rate/rate.component';
 import { RegistrationComponent } from './admin/registration/registration/registration.component';
-import { RegistrationOwnerComponent } from './admin/registration/registration-owner/registration-owner.component';
 import { PaymentComponent } from './admin/payment/payment/payment.component';
 import { CitizenRegistrationComponent } from './citizen-pages/citizen-registration/citizen-registration/citizen-registration.component';
 import { CitizenRegistrationOwnerComponent } from './citizen-pages/citizen-registration/citizen-registration-owner/citizen-registration-owner.component';
 import { CitizenPaymentComponent } from './citizen-pages/citizen-payment/citizen-payment/citizen-payment.component';
-import { CitizenServicesListComponent } from './citizen-pages/citizen-services-list/citizen-services-list.component';
 import { AdminSignUpComponent } from './security/admin-sign-up/admin-sign-up.component';
 import { RecoverPasswordComponent } from './security/recover-password/recover-password.component';
 import { PaymentReportComponent } from './report/payment-report/payment-report.component';
-import { RegistrationMatriculaComponent } from './admin/registration/registration-matricula/registration-matricula.component';
 import { ListPaymentComponent } from './admin/payment/list-payment/list-payment.component';
-import { RegistrationEmissionComponent } from './admin/registration/registration-emission/registration-emission.component';
 import { Scenario4Component } from './admin/registration/scenario4/scenario4.component';
 import { Scenario3Component } from './admin/registration/scenario3/scenario3.component';
 import { Scenario5Component } from './admin/registration/scenario5/scenario5.component';
+import { RegistrationMatriculaComponent } from './admin/registration/scenario1/registration-matricula.component';
+import { RegistrationOwnerComponent } from './admin/registration/scenario2/registration-owner.component';
+import { RegistrationEmissionComponent } from './admin/registration/scenario6/registration-emission.component';
 
 const routes: Routes = [
   {
@@ -115,14 +106,14 @@ const routes: Routes = [
     children: [
       { path: '', component: WelcomeComponent },
       { path: 'servicos', component: RegistrationComponent },
-      { path: 'matricula', component: RegistrationMatriculaComponent },
+      { path: 'cenario1', component: RegistrationMatriculaComponent },
       { path: 'proprietario', component: RegistrationOwnerComponent },
       { path: 'pagamento', component: PaymentComponent },
       { path: 'cadastrar-utilizador', component: AdminSignUpComponent },
       {path:  'report', component:  PaymentReportComponent},
       {path:  'certificate', component:  CertificatePlateNumberComponent},
       {path:  'consular-pagamento', component:  ListPaymentComponent},
-      {path:  'emissao', component:  RegistrationEmissionComponent},
+      {path:  'cenario2', component:  RegistrationEmissionComponent},
       {path:  'cenario5', component:  Scenario5Component},
       {path:  'cenario4', component:  Scenario4Component},
       {path:  'cenario3', component:  Scenario3Component},

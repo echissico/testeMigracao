@@ -1,13 +1,12 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
-import { CitizenRateService } from '../../citizen-rates/citizen-rates.service';
 import { NuitService } from 'src/app/admin/commom/nuit.service';
 import { NuitDetails } from 'src/app/admin/commom/commom.model';
 import { Location } from '@angular/common';
 import {CitizenServiceRateModel } from '../../citizen-rates/citizen-rate.model';
 import { UtilsService } from 'src/app/shared/services/utils.service';
-import { RegistrationLicensePlateModel } from 'src/app/admin/registration/registration-matricula/model-and-service/registrationLicensePlate.model';
-import { RegistrationLicensePlateService } from 'src/app/admin/registration/registration-matricula/model-and-service/registrationLicensePlate.services';
+import { RegistrationLicensePlateService } from 'src/app/admin/registration/scenario1/model-and-service/registrationLicensePlate.services';
+import { RegistrationLicensePlateModel } from '../citizen-registration.model';
 
 @Component({
   selector: 'app-citizen-registration-matricula',
@@ -29,7 +28,7 @@ export class CitizenRegistrationMatriculaComponent implements OnInit {
     private location: Location,
     private utils: UtilsService,
     private licensePlateService: RegistrationLicensePlateService,
-    
+
   ) { }
 
   ngOnInit(): void {

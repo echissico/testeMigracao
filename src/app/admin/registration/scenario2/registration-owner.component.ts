@@ -5,7 +5,7 @@ import { UtilsService } from 'src/app/shared/services/utils.service';
 import { ServiceRateModel } from '../../rates/rate.model';
 
 @Component({
-  selector: 'app-registration-owner',
+  selector: 'app-scenario2',
   templateUrl: './registration-owner.component.html',
   styleUrls: ['./registration-owner.component.css']
 })

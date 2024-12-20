@@ -21,11 +21,10 @@ export class RegistrationEmissionService {
     }
 
 
-    public findDriverData(licenseNumber: string): Observable<RegistrationEmissionModel> {
+    public findDriverData(licenseNumber: string, validateExpiration: boolean): Observable<RegistrationEmissionModel> {
       return this.http.get<RegistrationEmissionModel>(this.config.
-        url(`${this.ResourceUrl}/driver/find-by-license-number/${licenseNumber}`));
+        url(`${this.ResourceUrl}/driver/find-by-license-number/${licenseNumber}/validateExpiration/${validateExpiration}`));
     }
-
 
     setDriverData(rate: RegistrationEmissionModel){
       sessionStorage.setItem('driver', JSON.stringify(rate));

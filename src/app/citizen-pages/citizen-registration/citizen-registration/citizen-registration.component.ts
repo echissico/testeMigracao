@@ -12,8 +12,8 @@ import { ServiceRateModel } from 'src/app/admin/rates/rate.model';
 import { PaymentModel } from 'src/app/admin/payment/payment.model';
 import { PaymentService } from 'src/app/admin/payment/payment.service';
 import { RateService } from 'src/app/admin/rates/rates.service';
-import { RegistrationLicensePlateService } from 'src/app/admin/registration/registration-matricula/model-and-service/registrationLicensePlate.services';
-import { RegistrationOwnerService } from 'src/app/admin/registration/registration-owner/registration-owner-model-service/registration-owner.service';
+import { RegistrationOwnerService } from 'src/app/admin/registration/scenario2/registration-owner-model-service/registration-owner.service';
+import { RegistrationLicensePlateService } from 'src/app/admin/registration/scenario1/model-and-service/registrationLicensePlate.services';
 
 @Component({
   selector: 'app-citizen-registration',
@@ -27,17 +27,17 @@ export class CitizenRegistrationComponent implements OnInit {
   showRegistrationMatricula: boolean = false;
   showRegistrationOwner: boolean = false;
   showPayment: boolean = false;
-  
+
   selectedServiceRate: CitizenServiceRateModel | ServiceRateModel;
   payment: CitizenPaymentModel | PaymentModel;
   licensePlate: RegistrationLicensePlateModel;
 
-  
+
   inatroDelegations: any[] = [];
   delegationServices: any[] = [];
   selectedDelegationCode: string = '';
   hideDelegationSelect: boolean;
-  
+
   form: FormGroup;
 
   constructor(
