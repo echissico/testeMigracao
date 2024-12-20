@@ -94,9 +94,14 @@ export class RegistrationComponent implements OnInit {
       this.scenario7Service.removeScenario7()
     }
     if(scenario!= ServiceRateEnum.SCENARIO_8){
-      this.scenario7Service.removeScenario7()
-      this.scenario8Service.removeScenario8()
+
+      if(this.registrationOwnerService.getRegistrationOwner()){
+        this.scenario7Service.removeScenario7()
+        this.scenario8Service.removeScenario8()
+      }
+
       this.registrationOwnerService.removeRegistrationOwner()
+
     }
   }
 
