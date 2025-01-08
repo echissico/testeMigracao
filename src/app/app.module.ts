@@ -52,6 +52,8 @@ import { RegistrationOwnerComponent } from './admin/registration/scenario2/regis
 import { RegistrationEmissionComponent } from './admin/registration/scenario6/registration-emission.component';
 import { Scenario7Component } from './admin/registration/scenario7/scenario7.component';
 import { Scenario8Component } from './admin/registration/scenario8/scenario8.component';
+import { SortArrayPipe } from './shared/pipes/sort-array.pipe';
+import { Scenario9Component } from './admin/registration/scenario9/scenario9.component';
 
 
 @NgModule({
@@ -75,6 +77,7 @@ import { Scenario8Component } from './admin/registration/scenario8/scenario8.com
     CertificatePlateNumberComponent,
     PaymentReportComponent,
     FilterPipe,
+    SortArrayPipe,
     ListPaymentComponent,
     RegistrationEmissionComponent,
     Scenario4Component,
@@ -82,6 +85,7 @@ import { Scenario8Component } from './admin/registration/scenario8/scenario8.com
     Scenario5Component,
     Scenario7Component,
     Scenario8Component,
+    Scenario9Component,
   ],
   exports: [
     RateComponent,

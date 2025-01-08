@@ -142,7 +142,7 @@ export class PaymentComponent implements OnInit {
 
   filterRate(serviceRate: ServiceRateModel, categoryCode: string){
 
-    if(serviceRate.scenario==ServiceRateEnum.BOOKLET_SCENARIO || serviceRate.scenario==ServiceRateEnum.EMISSION_SCENARIO
+    if((serviceRate.scenario==ServiceRateEnum.BOOKLET_SCENARIO && serviceRate.code!=="0013") || serviceRate.scenario==ServiceRateEnum.EMISSION_SCENARIO
       || serviceRate.scenario==ServiceRateEnum.SCENARIO_7 || serviceRate.scenario==ServiceRateEnum.SCENARIO_8
     ){
       this.rates = serviceRate?.categories[0]?.rates
@@ -186,16 +186,23 @@ export class PaymentComponent implements OnInit {
     }
 
 
-    if(serviceRate.scenario==ServiceRateEnum.LICENSEPLATE_SCENARIO){
+    if(serviceRate.scenario==ServiceRateEnum.LICENSEPLATE_SCENARIO ||
+      (serviceRate.scenario==ServiceRateEnum.BOOKLET_SCENARIO && serviceRate.code==="0013")
+    ){
+
       serviceRate.categories.forEach(element => {
         element.code==categoryCode?this.rates=element.rates:null;
       })
-      if(this.sonLicensePlate?.modelApproval==null || this.sonLicensePlate?.modelApproval!=true){
-        this.rates = this.rates.filter(r=>r.description!="Aprovação de modelo")
+
+      if(serviceRate.code!=="0013"){
+        if(this.sonLicensePlate?.modelApproval==null || this.sonLicensePlate?.modelApproval!=true){
+          this.rates = this.rates.filter(r=>r.description!="Aprovação de modelo")
+        }
+        if(this.sonLicensePlate?.markApproval==null || this.sonLicensePlate?.markApproval!=true){
+          this.rates = this.rates.filter(r=>r.description!="Aprovação de marca")
+        }
       }
-      if(this.sonLicensePlate?.markApproval==null || this.sonLicensePlate?.markApproval!=true){
-        this.rates = this.rates.filter(r=>r.description!="Aprovação de marca")
-      }
+
       this.totalRate(this.rates)
       return
     }

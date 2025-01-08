@@ -14,6 +14,7 @@ import { RegistrationEmissionModel } from '../scenario6/model-and-service-regist
 import { RegistrationEmissionService } from '../scenario6/model-and-service-registration-emission/registrationEmission.service';
 import { Scenario7Service } from '../scenario7/model-and-service-scenario7/scenario7.service';
 import { Scenario8Service } from '../scenario8/model-and-service-scenario8/scenario8.service';
+import { Scenario9Service } from '../scenario9/model-and-service-scenario9/scenario9.service';
 
 @Component({
   selector: 'app-registration',
@@ -38,6 +39,7 @@ export class RegistrationComponent implements OnInit {
   showScenario5: boolean = false;
   showScenario7: boolean = false;
   showScenario8: boolean = false;
+  showScenario9: boolean = false;
 
   constructor(
     private paymentService: PaymentService,
@@ -50,6 +52,7 @@ export class RegistrationComponent implements OnInit {
     private scenario5Service: Scenario5Service,
     private scenario7Service: Scenario7Service,
     private scenario8Service: Scenario8Service,
+    private scenario9Service: Scenario9Service,
 
   ) { }
 
@@ -67,6 +70,7 @@ export class RegistrationComponent implements OnInit {
     this.scenario5Service.removeScenario5()
     this.scenario7Service.removeScenario7()
     this.scenario8Service.removeScenario8()
+    this.scenario9Service.removeScenario9()
   }
 
   removeDataScenario(scenario: string){
@@ -102,6 +106,8 @@ export class RegistrationComponent implements OnInit {
 
       this.registrationOwnerService.removeRegistrationOwner()
 
+    } if(scenario!= ServiceRateEnum.SCENARIO_9){
+      this.scenario9Service.removeScenario9()
     }
   }
 
@@ -122,6 +128,7 @@ export class RegistrationComponent implements OnInit {
     this.showScenario5 = false
     this.showScenario7 = false
     this.showScenario8 = false
+    this.showScenario9 = false
     this.showRegistrationEmission = false
     this.showRegistrationMatricula = false
     this.showRegistrationOwner = false
@@ -150,6 +157,7 @@ export class RegistrationComponent implements OnInit {
     this.showRegistrationMatricula = false
     this.showRegistrationEmission = false
     this.showRegistrationOwner = false
+    this.showScenario9 = false
     this.showScenario8 = false
     this.showScenario7 = false
     this.showScenario5 = false
@@ -170,6 +178,7 @@ export class RegistrationComponent implements OnInit {
       this.showScenario5=false
       this.showScenario7=false
       this.showScenario8=false
+      this.showScenario9=false
       this.showRegistrationEmission=false
       this.showRegistrationMatricula=true
       this.showRegistrationOwner=false
@@ -183,6 +192,7 @@ export class RegistrationComponent implements OnInit {
       this.showScenario5=false
       this.showScenario7=false
       this.showScenario8=false
+      this.showScenario9=false
       this.showRegistrationEmission=false
       this.showRegistrationMatricula=false
       this.showRegistrationOwner=true
@@ -196,6 +206,7 @@ export class RegistrationComponent implements OnInit {
       this.showScenario5=false
       this.showScenario7=false
       this.showScenario8=false
+      this.showScenario9=false
       this.showRegistrationEmission=true
       this.showRegistrationMatricula=false
       this.showRegistrationOwner=false
@@ -209,6 +220,7 @@ export class RegistrationComponent implements OnInit {
       this.showScenario5=false
       this.showScenario7=false
       this.showScenario8=false
+      this.showScenario9=false
       this.showRegistrationEmission=false
       this.showRegistrationMatricula=false
       this.showRegistrationOwner=false
@@ -222,6 +234,7 @@ export class RegistrationComponent implements OnInit {
       this.showScenario5=false
       this.showScenario7=false
       this.showScenario8=false
+      this.showScenario9=false
       this.showRegistrationEmission=false
       this.showRegistrationMatricula=false
       this.showRegistrationOwner=false
@@ -235,6 +248,7 @@ export class RegistrationComponent implements OnInit {
       this.showScenario5=true
       this.showScenario7=false
       this.showScenario8=false
+      this.showScenario9=false
       this.showRegistrationEmission=false
       this.showRegistrationMatricula=false
       this.showRegistrationOwner=false
@@ -249,6 +263,7 @@ export class RegistrationComponent implements OnInit {
      this.showScenario5=false
      this.showScenario7=true
      this.showScenario8=false
+     this.showScenario9=false
      this.showRegistrationEmission=false
      this.showRegistrationMatricula=false
      this.showRegistrationOwner=false
@@ -263,12 +278,28 @@ export class RegistrationComponent implements OnInit {
     this.showScenario5=false
     this.showScenario7=false
     this.showScenario8=true
+    this.showScenario9=false
     this.showRegistrationEmission=false
     this.showRegistrationMatricula=false
     this.showRegistrationOwner=false
     this.showPayment=false
     this.showRate=false
     }
+
+    if(this.selectedServiceRate.scenario == ServiceRateEnum.SCENARIO_9){
+      this.removeDataScenario(ServiceRateEnum.SCENARIO_8)
+      this.showScenario3=false
+      this.showScenario4=false
+      this.showScenario5=false
+      this.showScenario7=false
+      this.showScenario8=false
+      this.showScenario9=true
+      this.showRegistrationEmission=false
+      this.showRegistrationMatricula=false
+      this.showRegistrationOwner=false
+      this.showPayment=false
+      this.showRate=false
+      }
   }
 
 

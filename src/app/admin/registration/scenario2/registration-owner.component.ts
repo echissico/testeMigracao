@@ -41,6 +41,8 @@ export class RegistrationOwnerComponent implements OnInit {
         brand: new FormControl(owner?.brand, ),
         model: new FormControl(owner?.model, ),
         owner: new FormControl(null),
+        categoryCode: new FormControl(null),
+
       });
     }else{
       this.form = new FormGroup({
@@ -49,6 +51,7 @@ export class RegistrationOwnerComponent implements OnInit {
         brand: new FormControl(null, ),
         model: new FormControl(null, ),
         owner: new FormControl(null),
+        categoryCode: new FormControl(null),
 
       });
     }
@@ -67,11 +70,8 @@ export class RegistrationOwnerComponent implements OnInit {
           this.form.controls['model'].setValue(data?.car?.model);
 
           this.obj = this.form.value
+          this.disableFielad()
 
-          Object.keys(this.form.controls).forEach(field => {
-            if(field !== 'numberPlate')
-              this.form.get(field).disable();
-          });
           this.carFound = true;
           this.showOwner = false;
         },
@@ -96,12 +96,16 @@ export class RegistrationOwnerComponent implements OnInit {
 
   submitToParent(){
 
+    this.form.enable()
+
     this.registrationOwnerService.removeRegistrationOwner()
     if(this.obj==null){
       this.registrationOwnerService.setRegistrationOwner(this.form.value)
     }else{
-      this.registrationOwnerService.setRegistrationOwner(this.obj)
+      this.registrationOwnerService.setRegistrationOwner(this.form.value)
     }
+
+    this.disableFielad()
 
     // if(this.showOwner = true){
     //   this.form.get('numberPlate').value
@@ -117,6 +121,13 @@ export class RegistrationOwnerComponent implements OnInit {
 
   goBack(){
     this.showRate.emit(true)
+  }
+
+  disableFielad(){
+    Object.keys(this.form.controls).forEach(field => {
+      if(field !== 'numberPlate' && field !== 'categoryCode')
+        this.form.get(field).disable();
+    });
   }
 
 }
