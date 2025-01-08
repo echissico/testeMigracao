@@ -31,8 +31,23 @@ export class Scenario9Component implements OnInit {
   }
 
 
+  onInitForm(){
+    if(this.scenario9Service.getScenario9()!=null){
+      this.form = new FormGroup({
+        licenseNumber: new FormControl(this.scenario9Service.getScenario9()?.licenseNumber, Validators.required),
+        name: new FormControl(this.scenario9Service.getScenario9()?.name, Validators.required),
+      });
+    }else{
+      this.form = new FormGroup({
+        name: new FormControl(null, Validators.required),
+        licenseNumber: new FormControl(null, Validators.required),
+      });
+    }
+  }
+
+
   submitToParent(){
-    this.scenario9Service.setScenario8(this.form.value)
+    this.scenario9Service.setScenario9(this.form.value)
     this.scenario9.emit(this.form.value)
   }
 

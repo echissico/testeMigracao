@@ -7,3 +7,9 @@ export interface RegistrationEmissionModel{
   expirationDate: Date
   emissionNumber: number
 }
+
+export interface Scenario9Model{
+  name: string
+  licenseNumber: string
+}
+
