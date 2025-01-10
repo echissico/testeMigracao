@@ -23,11 +23,7 @@ export class Scenario9Component implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.form = new FormGroup({
-      name: new FormControl(null, Validators.required),
-      licenseNumber: new FormControl(null, Validators.required),
-    });
-
+    this.onInitForm()
   }
 
 

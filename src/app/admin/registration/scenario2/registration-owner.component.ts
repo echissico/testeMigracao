@@ -30,10 +30,21 @@ export class RegistrationOwnerComponent implements OnInit {
   }
 
   onInitForm(){
-    console.log(this.selectedServiceRate);
+    console.log(this.registrationOwnerService.getRegistrationOwner());
+
 
     if(this.registrationOwnerService.getRegistrationOwner()!=null){
       let owner = this.registrationOwnerService.getRegistrationOwner()
+
+      if(owner?.brand){
+        this.disableFielad()
+      }else{
+        Object.keys(this.form.controls).forEach(field => {
+          if(field !== 'numberPlate' && field !== 'categoryCode' && field !== 'owner' && field !== 'chassisNumber')
+            this.form.get(field).disable();
+        });
+      }
+
 
       this.form = new FormGroup({
         numberPlate: new FormControl(owner?.numberPlate, Validators.required),
@@ -41,7 +52,7 @@ export class RegistrationOwnerComponent implements OnInit {
         brand: new FormControl(owner?.brand, ),
         model: new FormControl(owner?.model, ),
         owner: new FormControl(null),
-        categoryCode: new FormControl(null),
+        categoryCode: new FormControl(owner?.category),
 
       });
     }else{

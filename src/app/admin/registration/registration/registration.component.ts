@@ -74,7 +74,6 @@ export class RegistrationComponent implements OnInit {
   }
 
   removeDataScenario(scenario: string){
-    console.log(scenario, "scenario");
 
     if(scenario!=ServiceRateEnum.LICENSEPLATE_SCENARIO){
       this.licensePlateService.removeRegistrationPlate()
@@ -102,9 +101,10 @@ export class RegistrationComponent implements OnInit {
       if(this.registrationOwnerService.getRegistrationOwner()){
         this.scenario7Service.removeScenario7()
         this.scenario8Service.removeScenario8()
+      }else{
+        this.registrationOwnerService.removeRegistrationOwner()
       }
 
-      this.registrationOwnerService.removeRegistrationOwner()
 
     } if(scenario!= ServiceRateEnum.SCENARIO_9){
       this.scenario9Service.removeScenario9()
@@ -287,7 +287,9 @@ export class RegistrationComponent implements OnInit {
     }
 
     if(this.selectedServiceRate.scenario == ServiceRateEnum.SCENARIO_9){
-      this.removeDataScenario(ServiceRateEnum.SCENARIO_8)
+      console.log("over here",this.selectedServiceRate);
+
+      this.removeDataScenario(ServiceRateEnum.SCENARIO_9)
       this.showScenario3=false
       this.showScenario4=false
       this.showScenario5=false

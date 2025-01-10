@@ -497,6 +497,9 @@ export class PaymentComponent implements OnInit {
     if(this.scenario7?.name){
       applicant = this.scenario7?.name
     }
+    if(this.scenario9?.name){
+      applicant = this.scenario9?.name
+    }
 
 
     let licensePlateReport = {

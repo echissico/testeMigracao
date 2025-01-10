@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { RegistrationEmissionModel } from '../../scenario6/model-and-service-registration-emission/registrationEmission.model';
+import { RegistrationEmissionModel, Scenario9Model } from '../../scenario6/model-and-service-registration-emission/registrationEmission.model';
 
 
 @Injectable({
@@ -13,11 +13,11 @@ export class Scenario9Service {
     ) {
     }
 
-    setScenario9(rate: RegistrationEmissionModel){
+    setScenario9(rate: Scenario9Model){
       sessionStorage.setItem('scenario9', JSON.stringify(rate));
     }
 
-    getScenario9(): RegistrationEmissionModel{
+    getScenario9(): Scenario9Model{
       return JSON.parse(sessionStorage.getItem('scenario9'));
     }
 
