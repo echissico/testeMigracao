@@ -37,9 +37,9 @@ export class PaymentService {
         `${this.ResourceUrlNew}/instantPayment`), payment);
     }
 
-    public findByChassiAndStatus(chassi: string): Observable<PaymentReportModel[]> {
+    public findByChassiAndStatus(docNumber: string, type: number): Observable<PaymentReportModel[]> {
       return this.http.get<PaymentReportModel[]>(this.config.url(
-        `${this.ResourceUrlNew}/Payed/${chassi}`));
+        `${this.ResourceUrlNew}/payed/${docNumber}/type/${type}`));
     }
 
 

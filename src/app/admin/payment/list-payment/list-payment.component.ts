@@ -34,11 +34,13 @@ export class ListPaymentComponent implements OnInit {
   }
 
   public search(){
-    this.paymentService.findByChassiAndStatus(this.docNumber).subscribe(
+    this.loading = true
+    this.paymentService.findByChassiAndStatus(this.docNumber, this.docType).subscribe(
       (response)=>{
         this.showResult = true
         this.payments = response
         console.log(response);
+        this.loading = false
         if(this.payments.length==0){
           this.showResult = false
           this.util.showError("Não foi possivel localizar o processo com número do documento informado!")
@@ -47,6 +49,7 @@ export class ListPaymentComponent implements OnInit {
       (error)=>{
         console.log(error);
         this.showResult = false
+      this.loading = false
       }
     )
   }
@@ -104,6 +107,7 @@ export class ListPaymentComponent implements OnInit {
   clean(){
     this.docNumber = null
     this.docType = null
+    this.loading = false
   }
 
 

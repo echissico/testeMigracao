@@ -7,8 +7,10 @@
         <label class="form-label" for="categoryCode">Tipo de Documento</label>
         <select name="role" id="categoryCode"  [(ngModel)]="docType" class="form-control" required (change)="onChangeField()">
           <option [value]="null"> Selecione</option>
-          <!-- <option [value]="1"> Nº da Matrícula </option> -->
-          <option [value]="2">Nº do Chassi</option>
+          <option [value]="4"> NUIT</option>
+          <option [value]="3"> Nº da Carta </option>
+          <option [value]="2"> Nº da Matrícula </option>
+          <option [value]="1">Nº do Chassi</option>
         </select>
       </div>
     </div>
@@ -25,7 +27,7 @@
           <span class="spinner-grow spinner-grow-sm" role="status" aria-hidden="true"></span>
           <span class="sr-only">Buscar...</span>
         </button>
-      <button *ngIf="!loading" type="button" class="btn btn-warning mt-2" (click)="clean()">Limpar</button>
+      <button type="button" class="btn btn-warning mt-2" (click)="clean()">Limpar</button>
     </div>
   </div>
 
