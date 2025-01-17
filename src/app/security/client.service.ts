@@ -28,5 +28,10 @@ export class ClientService {
       return this.url(`/licensingws${context}`);
     }
 
+    public authUrl(context: string): string {
+      return this.url(`/authws${context}`);
+    }
+
+
 
 }

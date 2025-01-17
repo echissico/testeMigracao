@@ -18,6 +18,7 @@ export class ListPaymentComponent implements OnInit {
   public safeUrl: any;
   showResult: boolean = false;
   showPreview: boolean = false;
+  showDownload: boolean = false;
   loading: boolean = false
   docType: number = null;
   docNumber: string;
@@ -77,7 +78,7 @@ export class ListPaymentComponent implements OnInit {
       "paymentPlatform": p?.paymentMethod,
       "transactionReference":p?.transactionReference,
       "serviceDescription":p?.serviceDescription,
-      "paymentDate":"",
+      "paymentDate":p?.paymentDate,
       "total":p?.amount,
       "amount":p?.amount,
       "rates": rates2
@@ -85,7 +86,7 @@ export class ListPaymentComponent implements OnInit {
 
     console.log(licensePlateReport);
 
-
+    this.showDownload = true
     this.paymentService.reportRecipt(licensePlateReport).subscribe(
       file => {
         const report: Blob = new Blob([file], { type: 'application/pdf' });
@@ -99,6 +100,7 @@ export class ListPaymentComponent implements OnInit {
         a.click(); // Trigger the download
         document.body.removeChild(a); // Remove the link after triggering the download
         window.URL.revokeObjectURL(url); // Clean up the URL object
+        this.showDownload = false
       }
     );
 
@@ -108,6 +110,7 @@ export class ListPaymentComponent implements OnInit {
     this.docNumber = null
     this.docType = null
     this.loading = false
+    this.showDownload = false
   }
 
 

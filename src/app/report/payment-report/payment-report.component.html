@@ -19,10 +19,12 @@
           <tr>
             <!-- Campo 1 - Seleciona Província -->
             <td>
-              <label>Seleciona Província </label>
+              <label>Seleciona Delegação </label>
               <select name="province" class="form-control" formControlName="province" placeholder="Selecione">
-                <option *ngFor="let provincia of provincias" [value]="provincia.id">
-                  {{ provincia.code }} - {{ provincia.description }}
+                <option [value]="null">Selecione</option>
+                <option [value]="null">TODAS</option>
+                <option *ngFor="let o of organics" [value]="o.code">
+                  {{ o.code }}-{{ o.description }}
                 </option>
               </select>
               <span *ngIf="!form.get('province')?.valid && form.get('province')?.touched" class="help-block text-danger">
@@ -34,8 +36,10 @@
             <td>
               <label>Seleciona o tipo de serviço</label>
               <select name="code" class="form-control" formControlName="code" placeholder="Selecione">
+                <option [value]="null">Selecione</option>
+                <option [value]="null">TODAS</option>
                 <option *ngFor="let service of tiposServico" [value]="service.code">
-                  {{ service.code }} - {{ service.description }}
+                  {{ service.description | uppercase}}
                 </option>
               </select>
               <span *ngIf="!form.get('code')?.valid && form.get('code')?.touched" class="help-block text-danger">
@@ -47,8 +51,8 @@
             <td>
               <label>Estado de Pagamento </label>
               <select name="status" class="form-control" formControlName="status" placeholder="Selecione">
-                <option *ngFor="let state of estadosPagamento" [value]="state.description">
-                  <!-- {{ state.code }} - {{ state.description }} -->
+                <option [value]="null">Selecione</option>
+                <option *ngFor="let state of estadosPagamento" [value]="state.code">
                   {{ state.description }}
                 </option>
               </select>
