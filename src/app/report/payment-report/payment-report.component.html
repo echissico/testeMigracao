@@ -20,14 +20,14 @@
             <!-- Campo 1 - Seleciona Província -->
             <td>
               <label>Seleciona Delegação </label>
-              <select name="province" class="form-control" formControlName="province" placeholder="Selecione">
+              <select name="organizationCode" class="form-control" formControlName="organizationCode" placeholder="Selecione">
                 <option [value]="null">Selecione</option>
-                <option [value]="null">TODAS</option>
+                <option [value]="'none'">TODAS</option>
                 <option *ngFor="let o of organics" [value]="o.code">
                   {{ o.code }}-{{ o.description }}
                 </option>
               </select>
-              <span *ngIf="!form.get('province')?.valid && form.get('province')?.touched" class="help-block text-danger">
+              <span *ngIf="!form.get('organizationCode')?.valid && form.get('organizationCode')?.touched" class="help-block text-danger">
                 Selecione a Província!
               </span>
             </td>
@@ -35,14 +35,14 @@
             <!-- Campo 2 - Seleciona o Tipo de Serviço -->
             <td>
               <label>Seleciona o tipo de serviço</label>
-              <select name="code" class="form-control" formControlName="code" placeholder="Selecione">
+              <select name="serviceCode" class="form-control" formControlName="serviceCode" placeholder="Selecione">
                 <option [value]="null">Selecione</option>
-                <option [value]="null">TODAS</option>
+                <option [value]="'none'">TODOS</option>
                 <option *ngFor="let service of tiposServico" [value]="service.code">
                   {{ service.description | uppercase}}
                 </option>
               </select>
-              <span *ngIf="!form.get('code')?.valid && form.get('code')?.touched" class="help-block text-danger">
+              <span *ngIf="!form.get('serviceCode')?.valid && form.get('serviceCode')?.touched" class="help-block text-danger">
                 Selecione um tipo de serviço válido!
               </span>
             </td>
@@ -50,13 +50,13 @@
             <!-- Campo 3 - Estado de Pagamento -->
             <td>
               <label>Estado de Pagamento </label>
-              <select name="status" class="form-control" formControlName="status" placeholder="Selecione">
+              <select name="paymentStatus" class="form-control" formControlName="paymentStatus" placeholder="Selecione">
                 <option [value]="null">Selecione</option>
-                <option *ngFor="let state of estadosPagamento" [value]="state.code">
+                <option *ngFor="let state of paymentsStatus" [value]="state.code">
                   {{ state.description }}
                 </option>
               </select>
-              <span *ngIf="!form.get('status')?.valid && form.get('status')?.touched" class="help-block text-danger">
+              <span *ngIf="!form.get('paymentStatus')?.valid && form.get('paymentStatus')?.touched" class="help-block text-danger">
                 Selecione um estado de pagamento!
               </span>
             </td>
@@ -93,12 +93,12 @@
       <label>Selecione o Formato a Baixar:</label>
       <div id="radio">
         <label class="radio-option">
-          <input type="radio" name="selectedDownloadMethod" value="pdf" formControlName="selectedDownloadMethod" required />
+          <input type="radio" name="reportType" value="pdf" formControlName="reportType" required />
           <img src="assets/images/pdf-icon.png" alt="PDF" width="24" height="24" style="margin-left: 5px;" />
           PDF
         </label>
         <label class="radio-option">
-          <input type="radio" name="selectedDownloadMethod" value="xls" formControlName="selectedDownloadMethod" required />
+          <input type="radio" name="reportType" value="xls" formControlName="reportType" required />
           <img src="assets/images/xls-icon.png" alt="XLS" width="24" height="24" style="margin-left: 5px;" />
           XLS
         </label>

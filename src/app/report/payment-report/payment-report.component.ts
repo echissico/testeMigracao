@@ -18,7 +18,7 @@ import { error } from 'console';
   styleUrls: ['./payment-report.component.css']
 })
 export class PaymentReportComponent implements OnInit {
-  estadosPagamento = [
+  paymentsStatus = [
     {
       "code": "PENDING",
       "description": "PENDENTE",
@@ -53,12 +53,12 @@ export class PaymentReportComponent implements OnInit {
   ngOnInit(): void {
 
     this.form = this.formBuilder.group({
-      province: [null, Validators.required],
-      code: [null, Validators.required],
-      status: [null, Validators.required],
+      paymentStatus: [null, Validators.required],
       startDate: [null, Validators.required],
       endDate: [null, Validators.required],
-      selectedDownloadMethod: ['', Validators.required],
+      organizationCode: [null, Validators.required],
+      serviceCode: [null, Validators.required],
+      reportType: ['', Validators.required],
     });
 
     this.form.valueChanges.subscribe(() => {

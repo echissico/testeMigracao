@@ -68,3 +68,13 @@ export interface PaymentModel {
     unitCode: string
   }
 
+
+export interface InputPaymentReportModel {
+  paymentStatus: string
+	startDate: Date
+  endDate: Date
+  organizationCode: string
+  serviceCode: string
+  reportType: string
+
+}

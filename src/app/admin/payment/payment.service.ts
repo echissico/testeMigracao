@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { ClientService } from 'src/app/security/client.service';
-import { PaymentModel, PaymentReportModel, PaymentRequestModel } from './payment.model';
+import { InputPaymentReportModel, PaymentModel, PaymentReportModel, PaymentRequestModel } from './payment.model';
 import { MoztizRequestDTO } from '../rates/rate.model';
 
 
@@ -65,7 +65,7 @@ export class PaymentService {
       return this.http.get<PaymentModel>(this.config.url(`${this.ResourceUrl}/generate`));
     }
 
-    public generateReport(paymentModel: PaymentModel): Observable<any> {
+    public generateReport(paymentModel: InputPaymentReportModel): Observable<any> {
       const apiUrl = this.config.url(`${this.ResourceUrl}/payment-report`);
 
       console.log("Dados a serem enviados:", paymentModel);
