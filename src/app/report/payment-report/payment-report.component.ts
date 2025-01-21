@@ -3,13 +3,11 @@ import { PaymentService } from './../../admin/payment/payment.service';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { PaymentReportService } from 'src/app/reportService/payment-report.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { RateModel, ServiceRateModel } from 'src/app/admin/rates/rate.model';
-import { AlertService } from 'src/app/shared/components/alert';
+import { ServiceRateModel } from 'src/app/admin/rates/rate.model';
 import { UtilsService } from 'src/app/shared/services/utils.service';
 import { RateService } from 'src/app/admin/rates/rates.service';
 import { AuthService } from 'src/app/security/auth.service';
 import { OrganizationUnitService } from 'src/app/admin/commom/organization_unit/organization-unit.service';
-import { error } from 'console';
 
 
 @Component({
@@ -38,6 +36,7 @@ export class PaymentReportComponent implements OnInit {
   form: FormGroup;
   reportUrl: string | null = null; // URL do relatório
   tiposServico: ServiceRateModel[];
+  showRequestReport: boolean = false
 
   constructor(
     private dataService: PaymentReportService,
@@ -124,9 +123,11 @@ export class PaymentReportComponent implements OnInit {
       const reportData = this.form.value;
       //reportData.reportType = this.selectedDownloadMethod; // Adiciona o tipo de relatório ao modelo
 
+      this.showRequestReport = true
       console.log(this.selectedDownloadMethod)
       this.paymentService.generateReport(reportData).subscribe(
         (response: Blob) => {
+          this.showRequestReport = false
 
           if(response.size==0){
             this.util.showError('Erro ao gerar o relatório Verifique os parametros introduzidos:');
@@ -142,14 +143,17 @@ export class PaymentReportComponent implements OnInit {
           link.href = url;
           link.download = `relatorio.${this.selectedDownloadMethod}`; // Define a extensão correta
           link.click(); // Simula o clique para iniciar o download
+          this.util.checkFilter('Relatório gerado com sucesso!')
         },
         (error) => {
           console.error('Erro ao gerar o relatório:', error);
-          this.util.giveFeedack('Erro ao gerar o relatório:')
+          this.util.showError('Erro ao gerar o relatório:')
+          this.showRequestReport = false
         }
       );
     } else {
       console.error('O formulário não é válido.');
+      this.showRequestReport = false
     }
   }
 

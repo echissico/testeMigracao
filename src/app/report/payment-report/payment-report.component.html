@@ -115,8 +115,13 @@
         <!-- A classe gap-2 adiciona espaço entre os botões -->
         <button type="button" class="btn btn-info btn-sm text-white btn-fixed-size mx-1" routerLink="/admin">Voltar</button>
         <button type="button" class="btn btn-secondary btn-sm static-button btn-fixed-size" (click)="clearFilters()">Limpar Filtros</button>
-        <button type="submit" class="btn btn-primary btn-sm static-button btn-fixed-size" [disabled]="!isFormValid || !selectedDownloadMethod">
-          Gerar Relatório
+        <button type="submit" *ngIf="!showRequestReport" class="btn btn-primary btn-sm static-button btn-fixed-size"
+          [disabled]="!isFormValid || !selectedDownloadMethod"> Gerar Relatório
+        </button>
+
+        <button *ngIf="showRequestReport" type="button" class="btn btn-primary btn-sm static-button btn-fixed-size" disabled>
+          <span class="spinner-grow spinner-grow-sm" role="status" aria-hidden="true"></span>
+          Gerando...
         </button>
 
         <!-- Botão para Download -->
