@@ -1,5 +1,6 @@
 
 export interface CarModel {
+  [x: string]: any
   numberPlate: string,
   brand: string,
   model: string,

@@ -7,8 +7,11 @@
         <label class="form-label" for="categoryCode">Tipo de Documento</label>
         <select name="role" id="categoryCode"  [(ngModel)]="docType" class="form-control" required (change)="onChangeField()">
           <option [value]="null"> Selecione</option>
-          <!-- <option [value]="1"> Nº da Matrícula </option> -->
-          <option [value]="2">Nº do Chassi</option>
+          <option [value]="4"> NUIT</option>
+          <option [value]="3"> Nº da Carta </option>
+          <option [value]="2"> Nº da Matrícula </option>
+          <option [value]="1">Nº do Chassi</option>
+          <option [value]="5">Referência do Pagamento</option>
         </select>
       </div>
     </div>
@@ -24,8 +27,8 @@
       <button *ngIf="loading" type="button" class="btn btn-info mt-2 mr-1">
           <span class="spinner-grow spinner-grow-sm" role="status" aria-hidden="true"></span>
           <span class="sr-only">Buscar...</span>
-        </button>
-      <button *ngIf="!loading" type="button" class="btn btn-warning mt-2" (click)="clean()">Limpar</button>
+      </button>
+      <button type="button" class="btn btn-warning mt-2" (click)="clean()">Limpar</button>
     </div>
   </div>
 
@@ -45,7 +48,7 @@
           <thead>
           <tr>
               <th scope="col">SERVIÇO</th>
-              <th scope="col">DATA</th>
+              <th scope="col">DATA DO PAGAMENTO</th>
               <th scope="col">VALOR</th>
               <th scope="col">BAIXAR</th>
               <!-- <th scope="col">VALOR</th> -->
@@ -62,6 +65,13 @@
                 <i _ngcontent-uwd-c139="" class="fa fa-download"></i>
               </button>
             </td>
+            <!-- <td *ngIf="showDownload">
+              <button  type="button" class="btn btn-secondary mt-2 mr-1">
+                <span class="spinner-grow spinner-grow-sm" role="status" aria-hidden="true"></span>
+                <span class="sr-only">Baixando...</span>
+              </button>
+            </td> -->
+
             <!-- <td>{{ c.amount }} </td> -->
           </tr>
           </tbody>

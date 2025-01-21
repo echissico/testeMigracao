@@ -1,12 +1,13 @@
+import { OrganizationUnitModel } from './../../admin/commom/organization_unit/organization_unit.model';
 import { PaymentService } from './../../admin/payment/payment.service';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
-import { EstadoPagamento, PaymentReportService, Provincia, TipoServico } from 'src/app/reportService/payment-report.service';
+import { PaymentReportService } from 'src/app/reportService/payment-report.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { RateModel } from 'src/app/admin/rates/rate.model';
-import { AlertService } from 'src/app/shared/components/alert';
+import { ServiceRateModel } from 'src/app/admin/rates/rate.model';
 import { UtilsService } from 'src/app/shared/services/utils.service';
 import { RateService } from 'src/app/admin/rates/rates.service';
 import { AuthService } from 'src/app/security/auth.service';
+import { OrganizationUnitService } from 'src/app/admin/commom/organization_unit/organization-unit.service';
 
 
 @Component({
@@ -15,14 +16,27 @@ import { AuthService } from 'src/app/security/auth.service';
   styleUrls: ['./payment-report.component.css']
 })
 export class PaymentReportComponent implements OnInit {
+  paymentsStatus = [
+    {
+      "code": "PENDING",
+      "description": "PENDENTE",
+    },
+    {
+      "code": "PROCESSED",
+      "description": "PAGO",
+    }
+  ];
+
+
   selectedDownloadMethod: string = 'pdf'; // PDF como padrão
   isFormValid: boolean = false;
-  provincias: Provincia[] = [];
-  tiposServico: TipoServico[] = [];
-  estadosPagamento: EstadoPagamento[] = [];
+  organics: OrganizationUnitModel[] = [];
+
   Rates: any[] = [];
   form: FormGroup;
   reportUrl: string | null = null; // URL do relatório
+  tiposServico: ServiceRateModel[];
+  showRequestReport: boolean = false
 
   constructor(
     private dataService: PaymentReportService,
@@ -32,47 +46,48 @@ export class PaymentReportComponent implements OnInit {
     private util :UtilsService,
     private rateService : RateService,
     private authservice: AuthService,
+    private orgazationUnitService: OrganizationUnitService,
   ) {}
 
   ngOnInit(): void {
-   // console.log('ngOnInit chamado');
 
-   //this.getRates();
     this.form = this.formBuilder.group({
-      province: ['', Validators.required],
-      //tipoServico: ['', Validators.required],
-      code: ['', Validators.required],
-      status: ['', Validators.required],
-      startDate: ['', Validators.required],
-      endDate: ['', Validators.required],
-      selectedDownloadMethod: ['', Validators.required],
+      paymentStatus: [null, Validators.required],
+      startDate: [null, Validators.required],
+      endDate: [null, Validators.required],
+      organizationCode: [null, Validators.required],
+      serviceCode: [null, Validators.required],
+      reportType: ['', Validators.required],
     });
-    this.form.valueChanges.subscribe(() => {
 
+    this.form.valueChanges.subscribe(() => {
       this.validateForm(); // Chame a validação sempre que o valor do formulário mudar
     });
 
-    this.loadProvincas();
-
     this.loadTiposServico();
-    this.loadEstadosPagamento();
+    this.loadOrganics();
+
   }
 
-  loadProvincas(): void {
-    this.dataService.getProvincas().subscribe(data => {
-      console.log('Províncias:', data);
-      this.provincias = data;
-      if (this.provincias.length > 0) {
-        this.form.get('province')?.setValue(this.provincias[0].id);
-      }
+
+  loadOrganics(): void {
+    this.orgazationUnitService.getOrganizationUnit().subscribe(
+      response => {
+      this.organics = response;
       this.changes.detectChanges();
-    });
+      },
+      error => {
+        console.log(error);
+
+      }
+    );
   }
 
   loadTiposServico(): void {
     this.rateService.getRateServices(this.authservice.getPrincipal()?.organicCode).subscribe(
-      (data)=>{
-        this.tiposServico = data;
+      (response)=>{
+        this.tiposServico = response;
+        console.log('Organicas:', response);
 
         if (this.tiposServico.length > 0) {
           this.form.get('tipoServico')?.setValue(this.tiposServico[0].id);
@@ -82,16 +97,6 @@ export class PaymentReportComponent implements OnInit {
     )
   }
 
-  loadEstadosPagamento(): void {
-    this.dataService.getEstadosPagamento().subscribe(data => {
-      console.log('Estados de Pagamento:', data);
-      this.estadosPagamento = data;
-      if (this.estadosPagamento.length > 0) {
-        this.form.get('state')?.setValue(this.estadosPagamento[0].id);
-      }
-      this.changes.detectChanges();
-    });
-  }
 
   validateForm(): void {
     this.isFormValid = this.form.valid && this.selectedDownloadMethod !== null; // Adiciona a validação do método de download
@@ -111,6 +116,7 @@ export class PaymentReportComponent implements OnInit {
     this.selectedDownloadMethod = 'pdf'; // Reinicia o método de download para o padrão
     this.validateForm(); // Valida após limpar
     this.reportUrl = null; // Limpa a URL do relatório
+    this.showRequestReport = false
   }
 
   generateReport() {
@@ -118,9 +124,11 @@ export class PaymentReportComponent implements OnInit {
       const reportData = this.form.value;
       //reportData.reportType = this.selectedDownloadMethod; // Adiciona o tipo de relatório ao modelo
 
+      this.showRequestReport = true
       console.log(this.selectedDownloadMethod)
       this.paymentService.generateReport(reportData).subscribe(
         (response: Blob) => {
+          this.showRequestReport = false
 
           if(response.size==0){
             this.util.showError('Erro ao gerar o relatório Verifique os parametros introduzidos:');
@@ -136,14 +144,17 @@ export class PaymentReportComponent implements OnInit {
           link.href = url;
           link.download = `relatorio.${this.selectedDownloadMethod}`; // Define a extensão correta
           link.click(); // Simula o clique para iniciar o download
+          this.util.checkFilter('Relatório gerado com sucesso!')
         },
         (error) => {
           console.error('Erro ao gerar o relatório:', error);
-          this.util.giveFeedack('Erro ao gerar o relatório:')
+          this.util.showError('Erro ao gerar o relatório:')
+          this.showRequestReport = false
         }
       );
     } else {
       console.error('O formulário não é válido.');
+      this.showRequestReport = false
     }
   }
 
