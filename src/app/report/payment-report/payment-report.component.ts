@@ -116,6 +116,7 @@ export class PaymentReportComponent implements OnInit {
     this.selectedDownloadMethod = 'pdf'; // Reinicia o método de download para o padrão
     this.validateForm(); // Valida após limpar
     this.reportUrl = null; // Limpa a URL do relatório
+    this.showRequestReport = false
   }
 
   generateReport() {
