@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { ClientService } from 'src/app/security/client.service';
 import { CitizenRateModel, CitizenServiceRateModel } from './citizen-rate.model';
+import { RateModel } from 'src/app/admin/rates/rate.model';
 
 
 @Injectable({
@@ -29,7 +30,7 @@ export class CitizenRateService {
       sessionStorage.setItem('serviceRate', JSON.stringify(rate));
     }
 
-    getRate(): CitizenServiceRateModel{
+    getRate(): RateModel{
       return JSON.parse(sessionStorage.getItem('serviceRate'));
     }
 

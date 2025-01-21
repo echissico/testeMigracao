@@ -1,4 +1,4 @@
-import { CitizenCategoryModel, CitizenRateModel } from '../../citizen-rates/citizen-rate.model';
+import { CitizenCategoryModel,RateCodeEnum, CitizenRateModel } from '../../citizen-rates/citizen-rate.model';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { AuthService } from 'src/app/security/auth.service';
 import { CitizenPaymentModel, CitizenPaymentRequestModel } from '../citizen-payment.model';
@@ -13,6 +13,16 @@ import { PaymentModel, PaymentRequestModel } from 'src/app/admin/payment/payment
 import { RegistrationLicensePlateService } from 'src/app/admin/registration/scenario1/model-and-service/registrationLicensePlate.services';
 import { RegistrationOwnerService } from 'src/app/admin/registration/scenario2/registration-owner-model-service/registration-owner.service';
 import { CarModel } from 'src/app/admin/registration/scenario2/registration-owner-model-service/commin.model';
+import { RegistrationEmissionModel } from 'src/app/admin/registration/scenario6/model-and-service-registration-emission/registrationEmission.model';
+import { CitizenScenario4Model } from '../../citizen-registration/citizen-scenario4/citizen-model-and-service-scenario4/citizen-scenario4.model';
+import { CitizenScenario3Model } from '../../citizen-registration/citizen-scenario3/citizen-model-and-service-scenario3/citizen-scenario3.model';
+import { Scenario3Service } from 'src/app/admin/registration/scenario3/model-and-service-scenario3/scenario3.services';
+import { Scenario5Service } from 'src/app/admin/registration/scenario5/model-and-service-scenario5/scenario5.services';
+import { RegistrationEmissionService } from 'src/app/admin/registration/scenario6/model-and-service-registration-emission/registrationEmission.service';
+import { Scenario7Service } from 'src/app/admin/registration/scenario7/model-and-service-scenario7/scenario7.service';
+import { Scenario8Service } from 'src/app/admin/registration/scenario8/model-and-service-scenario8/scenario8.service';
+import { Scenario9Service } from 'src/app/admin/registration/scenario9/model-and-service-scenario9/scenario9.service';
+import { Scenario4Service } from '../../citizen-registration/citizen-scenario4/citizen-model-and-service-scenario4/citizen-scenario4.services';
 
 @Component({
   selector: 'app-citizen-payment',
@@ -55,6 +65,7 @@ export class CitizenPaymentComponent implements OnInit {
   reprintStatus: boolean = false
   showInputCard: boolean = false;
   showPaying: boolean = false;
+  showReference: boolean = false;
 
 
   fileToUpload: File | null = null;
@@ -76,22 +87,56 @@ export class CitizenPaymentComponent implements OnInit {
   phoneNumber: number
   businessData: any;
   licensePlate: RegistrationLicensePlateModel;
+  driver: RegistrationEmissionModel;
+  scenario4: CitizenScenario4Model;
   car: CarModel;
+  scenario3: CitizenScenario3Model;
+  // scenario5: CitizenScenario5Model;
+  scenario7: RegistrationEmissionModel;
+  scenario8: any;
+  // scenario9: CitizenScenario9Model
 
   constructor(
     private paymentService: PaymentService,
     private authservice: AuthService,
     private licensePlateService: RegistrationLicensePlateService,
     private registrationOwnerService: RegistrationOwnerService,
+    private registrationEmissionService: RegistrationEmissionService,
+    private scenario4Service: Scenario4Service,
+    private scenario3Service: Scenario3Service,
+    private scenario5Service: Scenario5Service,
+    private scenario7Service: Scenario7Service,
+    private scenario8Service: Scenario8Service,
+    private scenario9Service: Scenario9Service,
+    
     private utils: UtilsService,
   ) { }
 
   ngOnInit(): void {
 
+    this.scenario3 = this.scenario3Service.getScenario3()
+    this.scenario4 = this.scenario4Service.getScenario4()
+    // this.scenario5 = this.scenario5Service.getScenario5()
+    this.scenario7 = this.scenario7Service.getScenario7()
+    this.scenario7Service.getScenario7()?this.scenario8 = this.scenario7Service.getScenario7():null
+    this.registrationOwnerService.getRegistrationOwner()?this.scenario8 = this.registrationOwnerService.getRegistrationOwner():null
+
+    this.driver = this.registrationEmissionService.getDriverData()
+    this.licensePlate = this.licensePlateService.getRegistrationPlate()
+   
+
     this.licensePlate = this.licensePlateService.getRegistrationPlate()
     this.car = this.registrationOwnerService.getRegistrationOwner()
 
-    if(this.sonServicesRate && this.sonServicesRate?.scenario == ServiceRateEnum.BOOKLET_SCENARIO){
+    if(this.sonServicesRate && (this.sonServicesRate?.scenario == ServiceRateEnum.BOOKLET_SCENARIO ||
+      this.sonServicesRate?.scenario == ServiceRateEnum.EMISSION_SCENARIO ||
+      this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_4 ||
+      this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_3 ||
+      this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_5 ||
+      this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_7 ||
+      this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_8 ||
+      this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_9
+    )){
       this.filterRate(this.sonServicesRate, null)
     }
 
@@ -107,22 +152,71 @@ export class CitizenPaymentComponent implements OnInit {
   }
 
   filterRate(serviceRate: ServiceRateModel, categoryCode: string){
-    if(serviceRate.scenario==ServiceRateEnum.BOOKLET_SCENARIO){
+    if((serviceRate.scenario==ServiceRateEnum.BOOKLET_SCENARIO && serviceRate.code!=="0013") ||
+      serviceRate.scenario==ServiceRateEnum.EMISSION_SCENARIO ||
+      serviceRate.scenario==ServiceRateEnum.SCENARIO_7 ||
+      serviceRate.scenario==ServiceRateEnum.SCENARIO_8 ||
+      serviceRate.scenario==ServiceRateEnum.SCENARIO_9
+    ){
       this.rates = serviceRate?.categories[0]?.rates
       this.totalRate(this.rates)
       return
     }
 
-    if(serviceRate.scenario==ServiceRateEnum.LICENSEPLATE_SCENARIO){
+    if(serviceRate.scenario==ServiceRateEnum.SCENARIO_3){
+      serviceRate.categories.forEach(element => {
+        element.code==this.scenario3.vehicleType?this.rates=element.rates:null;
+      })
+      this.totalRate(this.rates)
+      return
+    }
+
+    if(serviceRate.scenario==ServiceRateEnum.SCENARIO_4){
+      let rate = serviceRate?.categories[0]?.rates.filter(r=>r.amount==Number(this.scenario4?.displacementType) && r.code!=RateCodeEnum.DISPLACEMENT)[0]
+      let rateTax = serviceRate?.categories[0]?.rates.filter(r=>r.code==RateCodeEnum.DISPLACEMENT)[0]
+      rateTax.amount = 0
+      this.total  = rate?.amount *  this.scenario4?.days * this.scenario4?.technicianNumber
+      rateTax.amount = this.total
+      this.rates.push(rateTax)
+      return
+    }
+
+
+    if(serviceRate.scenario==ServiceRateEnum.SCENARIO_5){
+      this.rates = serviceRate?.categories[0]?.rates
+
+      // if(this.scenario5?.alvaraIssuanceRate==null || this.scenario5?.alvaraIssuanceRate!=true){
+      //   this.rates = this.rates.filter(r=>r.code!="000900010001")
+      // }
+      // if(this.scenario5?.installationInspectionRate==null || this.scenario5?.installationInspectionRate!=true){
+      //   this.rates = this.rates.filter(r=>r.code!="000900010002")
+      // }
+      // if(this.scenario5?.equippingRate==null || this.scenario5?.equippingRate!=true){
+      //   this.rates = this.rates.filter(r=>r.code!="000900010003")
+      // }
+      this.totalRate(this.rates)
+      return
+    }
+
+
+
+   if(serviceRate.scenario==ServiceRateEnum.LICENSEPLATE_SCENARIO ||
+      (serviceRate.scenario==ServiceRateEnum.BOOKLET_SCENARIO && serviceRate.code==="0013")
+    ){
+
       serviceRate.categories.forEach(element => {
         element.code==categoryCode?this.rates=element.rates:null;
       })
-      if(this.sonLicensePlate?.modelApproval==null || this.sonLicensePlate?.modelApproval!=true){
-        this.rates = this.rates.filter(r=>r.description!="Aprovação de modelo")
+
+      if(serviceRate.code!=="0013"){
+        if(this.sonLicensePlate?.modelApproval==null || this.sonLicensePlate?.modelApproval!=true){
+          this.rates = this.rates.filter(r=>r.description!="Aprovação de modelo")
+        }
+        if(this.sonLicensePlate?.markApproval==null || this.sonLicensePlate?.markApproval!=true){
+          this.rates = this.rates.filter(r=>r.description!="Aprovação de marca")
+        }
       }
-      if(this.sonLicensePlate?.markApproval==null || this.sonLicensePlate?.markApproval!=true){
-        this.rates = this.rates.filter(r=>r.description!="Aprovação de marca")
-      }
+
       this.totalRate(this.rates)
       return
     }
@@ -142,6 +236,20 @@ export class CitizenPaymentComponent implements OnInit {
 
     if(this.sonServicesRate.scenario==ServiceRateEnum.BOOKLET_SCENARIO){
       this.businessData = this.car
+    }else if(this.sonServicesRate.scenario==ServiceRateEnum.EMISSION_SCENARIO){
+      this.businessData = this.driver
+    }else if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_3){
+      this.businessData = this.scenario3
+    }else if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_4){
+      this.businessData = this.scenario4
+    }else if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_5){
+      // this.businessData = this.scenario5
+    }else if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_7){
+      this.businessData = this.scenario7
+    }else if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_8){
+      this.businessData = this.scenario8
+    }else if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_9){
+      // this.businessData = this.scenario9
     }else{
       this.businessData = this.licensePlateService.getRegistrationPlate()
     }
@@ -310,17 +418,107 @@ export class CitizenPaymentComponent implements OnInit {
     this.inputEmola = false;
     this.inputCard = true;
   }
+  
+  reportInv(){
 
-  public reportRecipt() {
+    let applicant, nuit, chassi
+    if(this.licensePlate?.name){
+      applicant = this.licensePlate?.name
+      nuit = this.licensePlate?.nuit
+      chassi = this.licensePlate?.chassi
+    }
+    if(this.driver?.name){
+      applicant = this.driver?.name
+    }
+    if(this.scenario3?.owner){
+      applicant = this.scenario3?.owner
+      chassi = this.scenario3?.chassisNumber
+    }
+    if(this.scenario4?.name ){
+      applicant = this.scenario4?.name
+    }
+    // if(this.scenario5?.name){
+    //   applicant = this.scenario5?.name
+    //   nuit = this.scenario5?.nuit
+    // }
+    if(this.scenario7?.name){
+      applicant = this.scenario7?.name
+    }
 
     let licensePlateReport = {
-      "username":"n",
+      "username":"",
       "numberPlate":this.car?.numberPlate,
       "currency":"MZN",
       "entityCode":"12351",
       "organicDescription":this.paymentResponse.unitDescription,
-      "applicant":this.licensePlate?.name?this.licensePlate?.name:null,
-      "nuit":this.licensePlate?.nuit?this.licensePlate.nuit:null,
+      "applicant":applicant,
+      "nuit": nuit,
+      "chassi": chassi,
+      "paymentPlatform":  this.payment.paymentMethod,
+      "transactionReference":this.paymentResponse.transactionReference,
+      "serviceDescription":this.sonServicesRate.description,
+      "paymentDate":this.paymentResponse.paymentDate,
+      "total":this.paymentResponse.amount,
+      "amount":this.paymentResponse.amount,
+      "rates": this.rates
+    }
+
+    this.paymentService.reportInvoice(licensePlateReport).subscribe(
+      file => {
+        const report: Blob = new Blob([file], { type: 'application/pdf' });
+        const url = window.URL.createObjectURL(report);
+
+        // Create a link element
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'avisodePagamento.pdf'; // Set the desired file name
+        document.body.appendChild(a); // Append the link to the body
+        a.click(); // Trigger the download
+        document.body.removeChild(a); // Remove the link after triggering the download
+        window.URL.revokeObjectURL(url); // Clean up the URL object
+      }
+    );
+  }
+
+  reportRecipt() {
+
+    let applicant, nuit, chassi
+    if(this.licensePlate?.name){
+      applicant = this.licensePlate?.name
+      nuit = this.licensePlate?.nuit
+      chassi = this.licensePlate?.chassi
+    }
+    if(this.driver?.name){
+      applicant = this.driver?.name
+    }
+    if(this.scenario3?.owner){
+      applicant = this.scenario3?.owner
+      chassi = this.scenario3?.chassisNumber
+    }
+    if(this.scenario4?.name ){
+      applicant = this.scenario4?.name
+    }
+    // if(this.scenario5?.name){
+    //   applicant = this.scenario5?.name
+    //   nuit = this.scenario5?.nuit
+    // }
+    if(this.scenario7?.name){
+      applicant = this.scenario7?.name
+    }
+    // if(this.scenario9?.name){
+    //   applicant = this.scenario9?.name
+    // }
+
+
+    let licensePlateReport = {
+      "username":"",
+      "numberPlate":this.car?.numberPlate,
+      "currency":"MZN",
+      "entityCode":"12351",
+      "organicDescription":this.paymentResponse.unitDescription,
+      "applicant": applicant,
+      "nuit": nuit,
+      "chassi": chassi,
       "paymentPlatform":  this.payment.paymentMethod,
       "transactionReference":this.paymentResponse.transactionReference,
       "serviceDescription":this.sonServicesRate.description,
@@ -351,8 +549,5 @@ export class CitizenPaymentComponent implements OnInit {
   previuos() {
     this.showRegistrationMatricula.emit(true);
   }
-
-
-
 
 }

@@ -43,6 +43,12 @@
 <app-citizen-payment *ngIf="showPayment" [sonServicesRate]="selectedServiceRate"  [sonLicensePlate]="licensePlate"
  (payment)="paymentResult($event)" (showRegistrationMatricula)="previous()"></app-citizen-payment>
 
+ <app-citizen-scenario3 *ngIf="showScenario3" [selectedServiceRate]="selectedServiceRate"
+(scenario3)="onGoToPayment($event)" (showRate)="backToRate()"></app-citizen-scenario3>
+
+ <app-citizen-scenario4 *ngIf="showScenario4" [selectedServiceRate]="selectedServiceRate"
+ (scenario4)="onGoToPayment($event)" (showRate)="backToRate()"></app-citizen-scenario4>
+ 
 
  <p>
   &nbsp;

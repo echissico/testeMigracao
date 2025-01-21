@@ -35,6 +35,8 @@ export class Scenario4Component implements OnInit {
 
   ngOnInit(): void {
     this.displacementTypeList =  this.rateService?.getRate()?.categories[0]?.rates
+    console.log('Displacement Type List:', this.displacementTypeList);
+
     this.OnInitForm(this.scenario4Service.getScenario4())
   }
 
