@@ -30,7 +30,7 @@ export class CitizenRateService {
       sessionStorage.setItem('serviceRate', JSON.stringify(rate));
     }
 
-    getRate(): RateModel{
+    getRate(): CitizenServiceRateModel{
       return JSON.parse(sessionStorage.getItem('serviceRate'));
     }
 
