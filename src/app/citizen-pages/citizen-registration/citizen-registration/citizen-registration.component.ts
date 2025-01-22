@@ -41,6 +41,7 @@ export class CitizenRegistrationComponent implements OnInit {
   inatroDelegations: any[] = [];
   delegationServices: any[] = [];
   selectedDelegationCode: string = '';
+  selectedDelegationDescription: string = '';
   hideDelegationSelect: boolean;
   servicesRate: ServiceRateModel
   showScenario3:  boolean = false
@@ -360,8 +361,12 @@ export class CitizenRegistrationComponent implements OnInit {
   // Mudança de delegação
   onDelegationChange(delegacaoId: number) {
     this.selectedDelegationCode = this.inatroDelegations.filter(d => d.id == delegacaoId)[0].code;
-    console.log("Código da delegação selecionada:", this.selectedDelegationCode);
+    
+    this.selectedDelegationDescription = this.inatroDelegations.filter(d => d.id == delegacaoId)[0].description;
+
+    console.log("Código da delegação selecionada:", this.selectedDelegationDescription);
     localStorage.setItem('selectedDelegationCode', this.selectedDelegationCode);
+    localStorage.setItem('selectedDelegationDescription', this.selectedDelegationDescription);
     this.codeEmitterService.changeCode(this.selectedDelegationCode);
   }
 

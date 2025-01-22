@@ -78,7 +78,6 @@ export class CitizenRateComponent implements OnInit {
   }
 
   rateResult() {
-    console.log(this.rateSelected);
     this.rate = this.rateSelected[0]
     this.codeEmitterService.changeHideDelegationOption(true);
     this.selectedRateResult.emit(this.rate);
