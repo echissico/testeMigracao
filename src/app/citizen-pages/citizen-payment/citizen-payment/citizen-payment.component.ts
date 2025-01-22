@@ -547,7 +547,7 @@ export class CitizenPaymentComponent implements OnInit {
   }
 
   previuos() {
-    this.showRegistrationMatricula.emit(true);
+    this.showRegistrationMatricula.emit(false);
   }
 
 }

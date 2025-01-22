@@ -56,6 +56,11 @@ import { SortArrayPipe } from './shared/pipes/sort-array.pipe';
 import { Scenario9Component } from './admin/registration/scenario9/scenario9.component';
 import { CitizenScenario4Component } from './citizen-pages/citizen-registration/citizen-scenario4/citizen-scenario4.component';
 import { CitizenScenario3Component } from './citizen-pages/citizen-registration/citizen-scenario3/citizen-scenario3.component';
+import { CitizenScenario5Component } from './citizen-pages/citizen-registration/citizen-scenario5/citizen-scenario5.component';
+import { CitizenScenario7Component } from './citizen-pages/citizen-registration/citizen-scenario7/citizen-scenario7.component';
+import { CitizenScenario8Component } from './citizen-pages/citizen-registration/citizen-scenario8/citizen-scenario8.component';
+import { CitizenScenario9Component } from './citizen-pages/citizen-registration/citizen-scenario9/citizen-scenario9.component';
+import { CitizenRegistrationEmissionComponent } from './citizen-pages/citizen-registration/citizen-scenario6/citizen-registration-emission.component';
 
 
 @NgModule({
@@ -89,7 +94,12 @@ import { CitizenScenario3Component } from './citizen-pages/citizen-registration/
     Scenario8Component,
     Scenario9Component,
     CitizenScenario4Component,
-    CitizenScenario3Component
+    CitizenScenario3Component,
+    CitizenScenario5Component,
+    CitizenScenario7Component,
+    CitizenScenario8Component,
+    CitizenScenario9Component,
+    CitizenRegistrationEmissionComponent
   ],
   exports: [
     RateComponent,
