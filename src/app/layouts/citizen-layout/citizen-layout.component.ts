@@ -10,10 +10,12 @@ import { AuthenticationResponse } from 'src/app/security/security.model';
 })
 export class CitizenLayoutComponent implements OnInit {
   principal: any;
+  year = new Date().getFullYear()
 
   constructor(
     private authService: AuthService,
     private router: Router
+
   ) { }
 
   ngOnInit(): void {
