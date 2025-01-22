@@ -31,29 +31,61 @@
               <td >
                 <p class="text-muted mb-0">{{r.description}}</p>
               </td>
-              <td class="text-muted mb-0">{{r.amount}}.00 MZN</td>
+              <td class="text-muted mb-0">{{r.amount | number:'1.0-0'}}.00 MZN</td>
             </tr>
             <tr>
               <td >
                 <p class="text-muted mb-0 font-weight-bold"> Total:</p>
               </td>
-              <td class="text-muted mb-0 font-weight-bold">{{total}}.00 MZN</td>
+              <td class="text-muted mb-0 font-weight-bold">{{total | number:'1.0-0'}}.00 MZN</td>
             </tr>
           </tbody>
         </table>
+
       </fieldset>
+
+      <fieldset class="text-uppercase mt-4" *ngIf="showReference">
+        <legend class="w-auto text-muted mb-0 " style="font-size: large;">DETALHES DE AVISO DE PAGAMENTO</legend>
+        <hr class="mt-0 shadow">
+        <pre></pre>
+        <div>
+          <div class="row gutters m-1">
+
+          </div>
+          <table class="table">
+            <thead>
+              <tr class="bg-light">
+                <th scope="col">REFERÊNCIA</th>
+                <th scope="col">CÓDIGO DE ENTIDADE</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>{{paymentResponse.transactionReference}}</td>
+                <td>12351</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </fieldset>
+
+
 
       <pre></pre>
 
       <div>
-        <button class="btn btn-danger mr-1" type="button" (click)="showFormPayment()" *ngIf="!btnReceipt && !showPaying"> Pagar Agora</button>
+        <button type="button" class="btn btn-primary mr-1" (click)="generateReference()"  *ngIf="!btnReceipt && !showPaying"
+        [disabled]="showReference">Pagar a Posterior</button>
+        <button class="btn btn-danger mr-1" type="button" (click)="showFormPayment()" *ngIf="!btnReceipt && !showPaying && !showReference"
+          > Pagar Agora</button>
+        <button class="btn btn-info mr-1" (click)="reportInv()" *ngIf="showReference">Emitir Aviso de Pagamento</button>
         <button type="button" class="btn btn-secondary mr-1" *ngIf="btnReceipt" (click)="reportRecipt()">Gerar Recibo</button>
         <button type="button" class="btn btn-secondary" (click)="previuos()" *ngIf="!btnReceipt">Voltar</button>
-        <button type="button" class="btn btn-link btn-lg float-right bg-light" *ngIf="btnClose" routerLink="/admin" > Fechar</button>
+        <button type="button" class="btn btn-link btn-lg float-right bg-light" routerLink="/admin" > Fechar</button>
       </div>
 
 
-      <fieldset class="font-weight-bold shadow m-3"  *ngIf="formPayment" >
+      <fieldset class="font-weight-bold shadow m-3"  *ngIf="formPayment && !showReference" >
         <legend class="w-auto text-muted m-3" style="font-size: large; ">MODO DE PAGAMENTO</legend>
         <label class="ml-2 text-muted ">Selecione o método de pagamento</label>
 

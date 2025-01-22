@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CitizenRegistrationMatriculaComponent } from './citizen-registration-matricula.component';
 
-describe('RegistrationMatriculaComponent', () => {
+describe('CitizenRegistrationMatriculaComponent', () => {
   let component: CitizenRegistrationMatriculaComponent;
   let fixture: ComponentFixture<CitizenRegistrationMatriculaComponent>;
 

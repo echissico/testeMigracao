@@ -23,6 +23,7 @@ import { Scenario7Service } from 'src/app/admin/registration/scenario7/model-and
 import { Scenario8Service } from 'src/app/admin/registration/scenario8/model-and-service-scenario8/scenario8.service';
 import { Scenario9Service } from 'src/app/admin/registration/scenario9/model-and-service-scenario9/scenario9.service';
 import { Scenario4Service } from '../../citizen-registration/citizen-scenario4/citizen-model-and-service-scenario4/citizen-scenario4.services';
+import { CitizenScenario5Model } from '../../citizen-registration/citizen-scenario5/citizen-model-and-service-scenario5/citizen-scenario5.model';
 
 @Component({
   selector: 'app-citizen-payment',
@@ -91,7 +92,7 @@ export class CitizenPaymentComponent implements OnInit {
   scenario4: CitizenScenario4Model;
   car: CarModel;
   scenario3: CitizenScenario3Model;
-  // scenario5: CitizenScenario5Model;
+  scenario5: CitizenScenario5Model;
   scenario7: RegistrationEmissionModel;
   scenario8: any;
   // scenario9: CitizenScenario9Model
@@ -116,7 +117,7 @@ export class CitizenPaymentComponent implements OnInit {
 
     this.scenario3 = this.scenario3Service.getScenario3()
     this.scenario4 = this.scenario4Service.getScenario4()
-    // this.scenario5 = this.scenario5Service.getScenario5()
+    this.scenario5 = this.scenario5Service.getScenario5()
     this.scenario7 = this.scenario7Service.getScenario7()
     this.scenario7Service.getScenario7()?this.scenario8 = this.scenario7Service.getScenario7():null
     this.registrationOwnerService.getRegistrationOwner()?this.scenario8 = this.registrationOwnerService.getRegistrationOwner():null
@@ -185,15 +186,15 @@ export class CitizenPaymentComponent implements OnInit {
     if(serviceRate.scenario==ServiceRateEnum.SCENARIO_5){
       this.rates = serviceRate?.categories[0]?.rates
 
-      // if(this.scenario5?.alvaraIssuanceRate==null || this.scenario5?.alvaraIssuanceRate!=true){
-      //   this.rates = this.rates.filter(r=>r.code!="000900010001")
-      // }
-      // if(this.scenario5?.installationInspectionRate==null || this.scenario5?.installationInspectionRate!=true){
-      //   this.rates = this.rates.filter(r=>r.code!="000900010002")
-      // }
-      // if(this.scenario5?.equippingRate==null || this.scenario5?.equippingRate!=true){
-      //   this.rates = this.rates.filter(r=>r.code!="000900010003")
-      // }
+      if(this.scenario5?.alvaraIssuanceRate==null || this.scenario5?.alvaraIssuanceRate!=true){
+        this.rates = this.rates.filter(r=>r.code!="000900010001")
+      }
+      if(this.scenario5?.installationInspectionRate==null || this.scenario5?.installationInspectionRate!=true){
+        this.rates = this.rates.filter(r=>r.code!="000900010002")
+      }
+      if(this.scenario5?.equippingRate==null || this.scenario5?.equippingRate!=true){
+        this.rates = this.rates.filter(r=>r.code!="000900010003")
+      }
       this.totalRate(this.rates)
       return
     }
@@ -243,7 +244,7 @@ export class CitizenPaymentComponent implements OnInit {
     }else if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_4){
       this.businessData = this.scenario4
     }else if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_5){
-      // this.businessData = this.scenario5
+      this.businessData = this.scenario5
     }else if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_7){
       this.businessData = this.scenario7
     }else if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_8){
@@ -498,10 +499,10 @@ export class CitizenPaymentComponent implements OnInit {
     if(this.scenario4?.name ){
       applicant = this.scenario4?.name
     }
-    // if(this.scenario5?.name){
-    //   applicant = this.scenario5?.name
-    //   nuit = this.scenario5?.nuit
-    // }
+    if(this.scenario5?.name){
+      applicant = this.scenario5?.name
+      nuit = this.scenario5?.nuit
+    }
     if(this.scenario7?.name){
       applicant = this.scenario7?.name
     }
@@ -546,8 +547,38 @@ export class CitizenPaymentComponent implements OnInit {
 
   }
 
-  previuos() {
-    this.showRegistrationMatricula.emit(false);
+  generateReference(){
+    this.showPaying = true
+
+    this.setPaymentDetails()
+
+    let rates = this.payment.rates.map(r => ({ ...r, creationDate: null, activatedBy: null, updateDate: null, activationDate: null }));
+    this.payment.rates = rates
+
+    this.paymentService.requestReference(this.payment).subscribe(
+      (response) => {
+        this.paymentResponse = response;
+        if( this.paymentResponse != null){
+          this.showReference = true
+        }
+
+        this.showPaying = false
+        console.log("gravado com sucesso")
+      },
+      (error) => {
+        console.log("entrou no sitio errado xs");
+        this.utils.showError("Transacção não ocorreu com sucesso")
+        this.formSuccess = false;
+        this.formErro = false;
+        this.btnClose = true;
+        this.showPaying = false
+        this.showReference = false
+      }
+    );
+
   }
 
+  previuos() {
+    this.showRegistrationMatricula.emit(true);
+  }
 }

@@ -356,32 +356,6 @@ export class CitizenRegistrationComponent implements OnInit {
     this.showRegistrationOwner = false;
   }
 
-  // Navegação
-  // backToRate() {
-  //   this.showRate = true;
-  //   this.showPayment = false;
-  //   this.showRegistrationMatricula = false;
-  //   this.showRegistrationOwner = false;
-  // }
-
-  // previous() {
-  //   console.log('Selecionado')
-  //   this.checkTemplateForm();
-  // }
-
-  // checkTemplateForm() {
-  //   if (this.selectedServiceRate.scenario === ServiceRateEnum.LICENSEPLATE_SCENARIO) {
-  //     this.showRegistrationMatricula = true;
-  //     this.showRegistrationOwner = false;
-  //     this.showPayment = false;
-  //     this.showRate = false;
-  //   } else if (this.selectedServiceRate.scenario === ServiceRateEnum.BOOKLET_SCENARIO) {
-  //     this.showRegistrationMatricula = false;
-  //     this.showRegistrationOwner = true;
-  //     this.showPayment = false;
-  //     this.showRate = false;
-  //   }
-  // }
 
   // Mudança de delegação
   onDelegationChange(delegacaoId: number) {
