@@ -12,7 +12,7 @@
           <label class="form-label" for="nuit">NUIT <span style="color: red">*</span></label>
           <input type="text" id="nuit" class="form-control"  name="nuit" formControlName="nuit" maxlength="9" required
           oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');"
-            placeholder="Introduz o seu NUIT" (keyup)="getNuitDetails()" />
+            placeholder="Introduz o seu NUIT" (input)="getNuitDetails()" />
             <!-- <div *ngIf="name.invalid && (name.dirty || name.touched)" class="alert alert-danger"> -->
         </div>
       </div>
