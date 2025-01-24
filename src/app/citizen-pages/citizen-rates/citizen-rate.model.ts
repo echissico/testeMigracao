@@ -16,7 +16,6 @@ export interface CitizenServiceRateModel{
   select:boolean
   categories: CitizenCategoryModel[]
   scenario: string
-
 }
 
 export interface CitizenCategoryModel{
@@ -53,5 +52,13 @@ export interface CitizenRateModel{
   amount: number
 
 }
+export interface MoztizRequestDTO{
+  numberPlate:string;
+  chassi:string;
+}
 
+export enum  RateCodeEnum{
+  DISPLACEMENT = "000700010001",
+
+}
 

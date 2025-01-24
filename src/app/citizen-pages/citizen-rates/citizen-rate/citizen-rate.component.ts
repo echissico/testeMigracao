@@ -3,7 +3,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { CitizenRateService } from '../citizen-rates.service';
 import { PagerService } from 'src/app/shared/pager/pager.service';
 import { Router } from '@angular/router';
-import { CitizenRateModel } from '../citizen-rate.model';
+import { CitizenRateModel, CitizenServiceRateModel } from '../citizen-rate.model';
 import { UtilsService } from 'src/app/shared/services/utils.service';
 import { ToastrService } from 'src/app/shared/components/toastr/toastr.service';
 import { AuthService } from 'src/app/security/auth.service';
@@ -40,12 +40,12 @@ export class CitizenRateComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    
+
     this.codeEmitterService.changeHideDelegationOption(false);
     this.codeEmitterService.currentCode.subscribe(
       code => {
         this.delegationCode = code;
-        
+
         console.log(this.delegationCode);
         if(this.delegationCode.length > 0){
           this.rateService.getRateServices(this.delegationCode).subscribe(
@@ -62,7 +62,7 @@ export class CitizenRateComponent implements OnInit {
         }
       }
     );
-    
+
   }
 
   onSelectRate($event: any){
@@ -80,6 +80,12 @@ export class CitizenRateComponent implements OnInit {
   rateResult() {
     this.rate = this.rateSelected[0]
     this.codeEmitterService.changeHideDelegationOption(true);
+
+    //for Tipo de Deslocação on scenario 4
+    let rateScenario4 = {} as CitizenServiceRateModel
+    Object.assign(rateScenario4, this.rate);
+    this.rateService.setRate(rateScenario4);
+
     this.selectedRateResult.emit(this.rate);
   }
 

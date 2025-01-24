@@ -16,6 +16,7 @@ import { RegistrationLicensePlateModel } from '../citizen-registration.model';
 export class CitizenRegistrationMatriculaComponent implements OnInit {
 
   @Output() registrationMatricula = new EventEmitter<any>();
+  @Output() showRate = new EventEmitter<boolean>();
   @Input() selectedServiceRate: CitizenServiceRateModel
 
   form: FormGroup;
@@ -141,10 +142,12 @@ export class CitizenRegistrationMatriculaComponent implements OnInit {
   //   }
   // }
 
-
   goBack(){
-    this.location.back()
+    this.showRate.emit(true)
   }
 
 
+  // goBack(){
+  //   this.showRate.emit(true)
+  // }
 }

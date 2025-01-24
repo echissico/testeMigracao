@@ -12,7 +12,7 @@
     <div *ngIf="principal != null" class="user-details">
       <span><b>Utilizador: </b>{{ principal.username }}</span><br>
       <span><b>Nome completo: </b>{{ principal.userFullName }}</span><br>
-      <span><b>Código do orgânico: </b>{{ principal.organicCode }}</span>
+      <span *ngIf="principal?.organicCode" ><b>Código do orgânico: </b>{{ principal?.organicCode }}</span>
     </div>
     <button
       class="navbar-toggler"
