@@ -1,0 +1,63 @@
+<alert></alert>
+
+<div class="p-3 card border border-0 shadow"  >
+  <form [formGroup]="form" (ngSubmit)="submitToParent()">
+    <div class="d-flex flex-row align-items-center justify-content-center justify-content-lg-start mt-3">
+      <h4 class=" mb-0 me-3 text-muted text-lead">{{selectedServiceRate?.description}}</h4>
+    </div>
+    <hr>
+
+    <div class="row">
+      <div class="col-md-2">
+        <div class="form-group">
+          <label class="form-label" for="nuit">NUIT <span style="color: red">*</span></label>
+          <input type="text" id="nuit" class="form-control"  name="nuit" formControlName="nuit" maxlength="9" required
+          oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');"
+            placeholder="NUIT" (input)="getNuitDetails()" />
+        </div>
+      </div>
+      <div class="col-md-10">
+        <div class="form-group">
+          <label class="form-label" for="name">Nome da Escola de Condução <span style="color: red">*</span> </label>
+          <input type="text" id="name" name="name" formControlName="name" class="form-control" placeholder="Nome da Escola de Condução"
+          disabled/>
+        </div>
+      </div>
+      <div class="col-md-12">
+        <div class="form-group">
+          <label class="form-label" for="address">Endereço <span style="color: red">*</span></label>
+          <input type="email" id="address" name="address" formControlName="address"  class="form-control"
+            placeholder="Introduz o Endereço"/>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="form-check form-check-inline">
+      <input class="form-check-input" type="checkbox" id="alvaraIssuanceRate" value="true" name="alvaraIssuanceRate" formControlName="alvaraIssuanceRate">
+      <label class="form-check-label" for="alvaraIssuanceRate">Taxa de Emissão de alvará da escola de condução</label>
+    </div>
+    <br>
+
+    <div class="form-check form-check-inline">
+      <input class="form-check-input" type="checkbox" id="installationInspectionRate" value="true" name="installationInspectionRate" formControlName="installationInspectionRate">
+      <label class="form-check-label" for="installationInspectionRate">Taxa de vistoria de instalações escola de condução</label>
+    </div>
+    <br>
+
+    <div class="form-check form-check-inline">
+      <input class="form-check-input" type="checkbox" id="equippingRate" value="true" name="equippingRate" formControlName="equippingRate">
+      <label class="form-check-label" for="equippingRate">Taxa de apetrechamento escola de condução</label>
+    </div>
+
+
+    <div class="text-lg-start mt-4 pt-2">
+      <a type="button" class="btn btn-warning text-white" routerLink="/admin">Fechar</a>
+      <a type="button" class="btn btn-info text-white mx-1" (click)="goBack()">Voltar</a>
+      <button  type="submit" class="btn btn-success" [disabled]="!this.form.valid" >Continuar</button>
+      <!-- <button  type="submit" class="btn btn-success" [disabled]="!this.form.valid" >Confirmar</button> -->
+      <p></p>
+    </div>
+
+  </form>
+</div>

@@ -1,0 +1,90 @@
+<alert></alert>
+
+<div class="p-3 card border border-0 shadow"  >
+  <form [formGroup]="form" (ngSubmit)="submitToParent()">
+    <div class="d-flex flex-row align-items-center justify-content-center justify-content-lg-start mt-3">
+      <h4 class=" mb-0 me-3 text-muted text-lead">{{selectedServiceRate?.description}}</h4>
+    </div>
+    <hr>
+
+    <div class="row">
+      <div class="col-md-3">
+        <!-- Email input -->
+        <div class="form-group">
+          <label class="form-label" for="nuit">NUIT <span style="color: red">*</span></label>
+          <input type="text" id="nuit" class="form-control"  name="nuit" formControlName="nuit" maxlength="9" required
+          oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');"
+            placeholder="Introduz o NUIT" (input)="getNuitDetails()" />
+            <!-- <div *ngIf="name.invalid && (name.dirty || name.touched)" class="alert alert-danger"> -->
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="form-group">
+          <label class="form-label" for="name">NOME </label>
+          <input type="text" id="name" name="name" formControlName="name" class="form-control" placeholder="Nome" [attr.disabled]="true"/>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="form-group">
+          <label class="form-label" for="entityType">Tipo de Entidade</label>
+          <input type="text" id="entityType"  name="entityType" formControlName="entityType" class="form-control"  placeholder="Tipo de Entidade" [attr.disabled]="true"/>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="form-group">
+          <label class="form-label" for="address">Endereço</label>
+          <input type="email" id="address" name="address" formControlName="address"  class="form-control"
+            placeholder="Introduz o Endereço"/>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="form-group">
+          <label class="form-label" for="displacementType">Tipo de Deslocação <span style="color: red">*</span></label>
+          <select type="number" name="role" id="displacementType" formControlName="displacementType" class="form-control" (change)="payable()" required>
+            <option [value]="0"> Selecione</option>
+            <ng-container *ngFor="let d of displacementTypeList">
+              <option *ngIf="d.amount > 0" [value]="d.amount">
+                {{ d.description }}
+              </option>
+            </ng-container>
+
+          </select>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="form-group">
+          <label class="form-label" for="days">Número de Dias <span style="color: red">*</span></label>
+          <input type="number" id="days" class="form-control"  name="days" formControlName="days" (change)="payable()"
+            placeholder="Introduz o Nº de Dias" min="1" step="1"/>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="form-group">
+          <label class="form-label" for="technicianNumber">Número de Técnicos <span style="color: red">*</span></label>
+          <input type="number" id="technicianNumber" class="form-control"  name="technicianNumber"  (change)="payable()"
+          formControlName="technicianNumber" placeholder="Introduz o Nº de Técnicos" min="1"/>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="form-group">
+          <label class="form-label" for="amount">Valor Total à Pagar</label>
+          <input type="text" id="amount" class="form-control"  name="amount" formControlName="amount" [attr.disabled]="true"
+            placeholder="Valor Total à Pagar" />
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-lg-start mt-4 pt-2">
+      <a type="button" class="btn btn-warning text-white" routerLink="/cidadao">Fechar</a>
+      <a type="button" class="btn btn-info text-white mx-1" (click)="goBack()">Voltar</a>
+      <button  type="submit" class="btn btn-success" [disabled]="!this.form.valid" >Continuar</button>
+      <!-- <button  type="submit" class="btn btn-success" [disabled]="!this.form.valid" >Confirmar</button> -->
+      <p></p>
+    </div>
+
+  </form>
+</div>

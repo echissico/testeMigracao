@@ -20,21 +20,22 @@
       <div class="col-md-4">
         <div class="form-group">
           <label class="form-label" for="name">Nº do Chassi</label>
-          <input type="text" id="chassisNumber" name="chassisNumber" formControlName="chassisNumber" class="form-control " placeholder="Nº do Chassi" disabled required/>
+          <input type="text" id="chassisNumber" name="chassisNumber" formControlName="chassisNumber" class="form-control " placeholder="Nº do Chassi"
+           [attr.disabled]="true" required/>
         </div>
       </div>
       <div class="col-md-4" *ngIf="!showOwner">
         <div class="form-group">
           <label class="form-label" for="entityType">Marca</label>
           <input type="email" id="brand"  name="brand" formControlName="brand" class="form-control "
-            placeholder="Marca" disabled/>
+            placeholder="Marca" [attr.disabled]="true"/>
         </div>
       </div>
       <div class="col-md-4" *ngIf="!showOwner">
         <div class="form-group">
           <label class="form-label" for="address">Modelo de viatura</label>
           <input type="email" id="model" name="model" formControlName="model"  class="form-control"
-            placeholder="Introduz o Modelo da viatura" disabled/>
+            placeholder="Introduz o Modelo da viatura" [attr.disabled]="true"/>
         </div>
       </div>
 
@@ -46,12 +47,24 @@
         </div>
       </div>
 
+      <div class="col-md-5" *ngIf="selectedServiceRate?.code==0013">
+        <div class="form-group">
+          <label class="form-label" for="categoryCode">Categoria</label>
+          <select name="role" id="categoryCode" formControlName="categoryCode" class="form-control" required >
+            <option [value]="null"> Selecione</option>
+            <option *ngFor="let c of selectedServiceRate?.categories | sortArray:'description'" [value]="c.code">
+              {{ c.description }}
+            </option>
+          </select>
+        </div>
+      </div>
+
     </div>
 
 
     <div class="text-lg-start mt-4 pt-2">
       <a type="button" class="btn btn-warning text-white" routerLink="/cidadao">Fechar</a>
-      <a type="button" class="btn btn-info text-white mx-1" routerLink="/cidadao">Voltar</a>
+      <a type="button" class="btn btn-info text-white mx-1" (click)="goBack()">Voltar</a>
       <button  type="submit" data-mdb-button-init data-mdb-ripple-init class="btn btn-success"
         style="padding-left: 2.5rem; padding-right: 2.5rem;" [disabled]="!this.form.valid">Continuar</button>
       <p></p>

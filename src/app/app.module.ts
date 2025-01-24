@@ -31,24 +31,36 @@ import { CitizenLayoutComponent } from './layouts/citizen-layout/citizen-layout.
 import { CitizenServicesPageComponent } from './citizen-pages/citizen-services-page/citizen-services-page.component';
 import { RateComponent } from './admin/rates/rate/rate.component';
 import { RegistrationComponent } from './admin/registration/registration/registration.component';
-import { RegistrationMatriculaComponent } from './admin/registration/registration-matricula/registration-matricula.component';
 import { NuitComponent } from './admin/commom/nuit/nuit.component';
 import { FilterPipe } from './shared/pipes/Filter.pipe';
 import { PaymentComponent } from './admin/payment/payment/payment.component';
 import { AlertModule } from "./shared/components/alert/alert.module";
 import { ToastrComponent } from './shared/components/toastr/toastr.component';
 import { CitizenPaymentComponent } from './citizen-pages/citizen-payment/citizen-payment/citizen-payment.component';
-
-
 import { CitizenRateComponent } from './citizen-pages/citizen-rates/citizen-rate/citizen-rate.component';
 import { CitizenRegistrationComponent } from './citizen-pages/citizen-registration/citizen-registration/citizen-registration.component';
 import { CitizenRegistrationMatriculaComponent } from './citizen-pages/citizen-registration/citizen-registration-matricula/citizen-registration-matricula.component';
 import { CitizenRegistrationOwnerComponent } from './citizen-pages/citizen-registration/citizen-registration-owner/citizen-registration-owner.component';
-import { RegistrationOwnerComponent } from './admin/registration/registration-owner/registration-owner.component';
 import { PaymentReportComponent } from './report/payment-report/payment-report.component';
 import { CertificatePlateNumberComponent } from './report/certificate-plate-number/certificate-plate-number.component';
 import { ListPaymentComponent } from './admin/payment/list-payment/list-payment.component';
-import { RegistrationEmissionComponent } from './admin/registration/registration-emission/registration-emission.component';
+import { Scenario4Component } from './admin/registration/scenario4/scenario4.component';
+import { Scenario3Component } from './admin/registration/scenario3/scenario3.component';
+import { Scenario5Component } from './admin/registration/scenario5/scenario5.component';
+import { RegistrationMatriculaComponent } from './admin/registration/scenario1/registration-matricula.component';
+import { RegistrationOwnerComponent } from './admin/registration/scenario2/registration-owner.component';
+import { RegistrationEmissionComponent } from './admin/registration/scenario6/registration-emission.component';
+import { Scenario7Component } from './admin/registration/scenario7/scenario7.component';
+import { Scenario8Component } from './admin/registration/scenario8/scenario8.component';
+import { SortArrayPipe } from './shared/pipes/sort-array.pipe';
+import { Scenario9Component } from './admin/registration/scenario9/scenario9.component';
+import { CitizenScenario4Component } from './citizen-pages/citizen-registration/citizen-scenario4/citizen-scenario4.component';
+import { CitizenScenario3Component } from './citizen-pages/citizen-registration/citizen-scenario3/citizen-scenario3.component';
+import { CitizenScenario5Component } from './citizen-pages/citizen-registration/citizen-scenario5/citizen-scenario5.component';
+import { CitizenScenario7Component } from './citizen-pages/citizen-registration/citizen-scenario7/citizen-scenario7.component';
+import { CitizenScenario8Component } from './citizen-pages/citizen-registration/citizen-scenario8/citizen-scenario8.component';
+import { CitizenScenario9Component } from './citizen-pages/citizen-registration/citizen-scenario9/citizen-scenario9.component';
+import { CitizenRegistrationEmissionComponent } from './citizen-pages/citizen-registration/citizen-scenario6/citizen-registration-emission.component';
 
 
 @NgModule({
@@ -72,8 +84,22 @@ import { RegistrationEmissionComponent } from './admin/registration/registration
     CertificatePlateNumberComponent,
     PaymentReportComponent,
     FilterPipe,
+    SortArrayPipe,
     ListPaymentComponent,
     RegistrationEmissionComponent,
+    Scenario4Component,
+    Scenario3Component,
+    Scenario5Component,
+    Scenario7Component,
+    Scenario8Component,
+    Scenario9Component,
+    CitizenScenario4Component,
+    CitizenScenario3Component,
+    CitizenScenario5Component,
+    CitizenScenario7Component,
+    CitizenScenario8Component,
+    CitizenScenario9Component,
+    CitizenRegistrationEmissionComponent
   ],
   exports: [
     RateComponent,

@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { ClientService } from 'src/app/security/client.service';
-import { PaymentModel, PaymentReportModel, PaymentRequestModel } from './payment.model';
+import { InputPaymentReportModel, PaymentModel, PaymentReportModel, PaymentRequestModel } from './payment.model';
 import { MoztizRequestDTO } from '../rates/rate.model';
 
 
@@ -25,20 +25,31 @@ export class PaymentService {
 
     /** Payment */
 
-    public paymentByMpesa(payment: PaymentRequestModel): Observable<PaymentModel> {
+
+    public requestReference(payment: PaymentRequestModel): Observable<PaymentModel> {
       return this.http.post<PaymentModel>(this.config.url(
-        `${this.ResourceUrlNew}/pay`), payment);
+        `${this.ResourceUrlNew}/reference`), payment);
     }
 
-    public findByChassiAndStatus(chassi: string): Observable<PaymentReportModel[]> {
+
+    public paymentByMpesa(payment: PaymentRequestModel): Observable<PaymentModel> {
+      return this.http.post<PaymentModel>(this.config.url(
+        `${this.ResourceUrlNew}/instantPayment`), payment);
+    }
+
+    public findByChassiAndStatus(docNumber: string, type: number): Observable<PaymentReportModel[]> {
       return this.http.get<PaymentReportModel[]>(this.config.url(
-        `${this.ResourceUrlNew}/Payed/${chassi}`));
+        `${this.ResourceUrlNew}/payed/${docNumber}/type/${type}`));
     }
 
 
     /** Payments */
+    public reportInvoice(licensePlateReport: any){
+      return this.http.post(this.config.url(`${this.ResourceUrl}`) + `/invoice`, licensePlateReport, {responseType: 'arraybuffer'});
+    }
+
     public reportRecipt(licensePlateReport: any){
-      return this.http.post(this.config.url(`${this.ResourceUrl}`) + `/recipt/transactionReference`, licensePlateReport, {responseType: 'arraybuffer'});
+      return this.http.post(this.config.url(`${this.ResourceUrl}`) + `/receipt`, licensePlateReport, {responseType: 'arraybuffer'});
     }
 
     public generateCertificate(moztizRequestDTO: MoztizRequestDTO): Observable<any> {
@@ -54,7 +65,7 @@ export class PaymentService {
       return this.http.get<PaymentModel>(this.config.url(`${this.ResourceUrl}/generate`));
     }
 
-    public generateReport(paymentModel: PaymentModel): Observable<any> {
+    public generateReport(paymentModel: InputPaymentReportModel): Observable<any> {
       const apiUrl = this.config.url(`${this.ResourceUrl}/payment-report`);
 
       console.log("Dados a serem enviados:", paymentModel);

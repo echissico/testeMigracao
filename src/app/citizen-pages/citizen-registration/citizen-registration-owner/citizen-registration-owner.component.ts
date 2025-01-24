@@ -12,6 +12,7 @@ import { ServiceRateModel } from 'src/app/admin/rates/rate.model';
 export class CitizenRegistrationOwnerComponent implements OnInit {
 
   @Output() registrationOwner = new EventEmitter<any>();
+  @Output() showRate = new EventEmitter<boolean>();
   @Input() selectedServiceRate: ServiceRateModel;
   showOwner: boolean = false;
   carFound: boolean = false;
@@ -28,7 +29,7 @@ export class CitizenRegistrationOwnerComponent implements OnInit {
   }
 
   onInitForm(){
-    console.log(this.selectedServiceRate);
+    console.log(this.registrationOwnerService.getRegistrationOwner());
 
     if(this.registrationOwnerService.getRegistrationOwner()!=null){
       let owner = this.registrationOwnerService.getRegistrationOwner()
@@ -37,7 +38,9 @@ export class CitizenRegistrationOwnerComponent implements OnInit {
         chassisNumber: new FormControl(owner?.chassisNumber, Validators.required),
         brand: new FormControl(owner?.brand, ),
         model: new FormControl(owner?.model, ),
-        owner: new FormControl(null, [Validators.pattern('[-_a-zA-Z0-9]*')]),
+        owner: new FormControl(null),
+        categoryCode: new FormControl(this.registrationOwnerService.getRegistrationOwner()?.categoryCode),
+
       });
     }else{
       this.form = new FormGroup({
@@ -45,8 +48,8 @@ export class CitizenRegistrationOwnerComponent implements OnInit {
         chassisNumber: new FormControl(null, Validators.required),
         brand: new FormControl(null, ),
         model: new FormControl(null, ),
-        owner: new FormControl(null, [Validators.pattern('[-_a-zA-Z0-9]*')]),
-
+        owner: new FormControl(null),
+        categoryCode: new FormControl(null),
       });
     }
 
@@ -57,19 +60,18 @@ export class CitizenRegistrationOwnerComponent implements OnInit {
       let numberPlate = this.form.value.numberPlate;
       this.registrationOwnerService.getCarByNumberPlate(numberPlate).subscribe({
         next: (data) => {
-          this.form.controls['numberPlate'].setValue(data.numberPlate);
-          this.form.controls['chassisNumber'].setValue(data.chassisNumber);
-          this.form.controls['brand'].setValue(data.brand);
-          this.form.controls['model'].setValue(data.model);
+          this.form.controls['numberPlate'].setValue(data?.car?.numberPlate);
+          this.form.controls['chassisNumber'].setValue(data.car?.chassisNumber);
+          this.form.controls['brand'].setValue(data?.car?.brand);
+          this.form.controls['model'].setValue(data?.car?.model);
+
 
           this.obj = this.form.value
+          this.disableFielad()
 
-          Object.keys(this.form.controls).forEach(field => {
-            if(field !== 'numberPlate')
-              this.form.get(field).disable();
-          });
           this.carFound = true;
           this.showOwner = false;
+
         },
         error: (err) => {
           this.carFound = false;
@@ -89,22 +91,39 @@ export class CitizenRegistrationOwnerComponent implements OnInit {
 
   }
   submitToParent() {
-    this.registrationOwnerService.removeRegistrationOwner();
-    if (this.obj == null) {
-      this.registrationOwnerService.setRegistrationOwner(this.form.value);
-    } else {
-      this.registrationOwnerService.setRegistrationOwner(this.obj);
+    this.form.enable()
+
+    this.registrationOwnerService.removeRegistrationOwner()
+    if(this.obj==null){
+      this.registrationOwnerService.setRegistrationOwner(this.form.value)
+    }else{
+      this.registrationOwnerService.setRegistrationOwner(this.form.value)
     }
 
+    this.disableFielad()
+
     if (this.form.valid) {
-      this.registrationOwner.emit(this.registrationOwnerService.getRegistrationOwner());
+      this.registrationOwner.emit(this.registrationOwnerService.getRegistrationOwner())
     } else {
-      this.utils.showError("Por favor, preencha devidamente o formulário");
+      this.utils.showError("Por favor, Preencha devidamente o formulário")
       console.log(this.form.errors);
     }
   }
 
-  onPayment() {
-    // Lógica para pagamento pode ser implementada aqui
+  // onPayment() {
+  //   // Lógica para pagamento pode ser implementada aqui
+  // }
+
+  goBack(){
+    this.showRate.emit(true)
   }
+
+
+  disableFielad(){
+    Object.keys(this.form.controls).forEach(field => {
+      if(field !== 'numberPlate' && field !== 'categoryCode')
+        this.form.get(field).disable();
+    });
+  }
+
 }

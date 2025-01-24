@@ -1,3 +1,5 @@
+<alert></alert>
+
 <div class="p-3 card border border-0 shadow"  >
   <form [formGroup]="form" (ngSubmit)="submitToParent()">
     <div class="d-flex flex-row align-items-center justify-content-center justify-content-lg-start mt-3">
@@ -12,7 +14,7 @@
           <label class="form-label" for="nuit">NUIT <span style="color: red">*</span></label>
           <input type="text" id="nuit" class="form-control"  name="nuit" formControlName="nuit" maxlength="9" required
           oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');"
-            placeholder="Introduz o seu NUIT" (keyup)="getNuitDetails()" />
+            placeholder="Introduz o seu NUIT" (input)="getNuitDetails()" />
             <!-- <div *ngIf="name.invalid && (name.dirty || name.touched)" class="alert alert-danger"> -->
         </div>
       </div>
@@ -71,7 +73,7 @@
 
     <div class="text-lg-start mt-4 pt-2">
       <a type="button" class="btn btn-warning text-white" routerLink="/cidadao">Fechar</a>
-      <a type="button" class="btn btn-info text-white mx-1" routerLink="/cidadao">Voltar</a>
+      <a type="button" class="btn btn-info text-white mx-1" (click)="goBack()">Voltar</a>
       <button  type="submit" class="btn btn-success" [disabled]="!this.form.valid" >Continuar</button>
       <p></p>
     </div>

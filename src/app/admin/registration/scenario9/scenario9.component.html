@@ -1,0 +1,37 @@
+<alert></alert>
+
+<div class="p-3 card border border-0 shadow"  >
+  <form [formGroup]="form" (ngSubmit)="submitToParent()">
+    <div class="d-flex flex-row align-items-center justify-content-center justify-content-lg-start mt-3">
+      <h4 class=" mb-0 me-3 text-muted text-lead">{{selectedServiceRate?.description}}</h4>
+    </div>
+    <hr>
+
+    <div class="row">
+
+      <div class="col-md-6">
+        <div class="form-group">
+          <label class="form-label" for="name">Nome Completo</label>
+          <input type="text" id="name" name="name" formControlName="name" class="form-control " placeholder="Nome Completo" />
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="form-group">
+          <label class="form-label" for="licenseNumber">Número da Licença</label>
+          <input type="text" id="licenseNumber"  name="licenseNumber" formControlName="licenseNumber" class="form-control "
+            placeholder="Número da licença" />
+        </div>
+      </div>
+
+    </div>
+
+      <div class="text-lg-start mt-4 pt-2">
+        <a type="button" class="btn btn-warning text-white" routerLink="/admin">Fechar</a>
+        <a type="button" class="btn btn-info text-white mx-1" (click)="goBack()">Voltar</a>
+        <button type="submit" data-mdb-button-init data-mdb-ripple-init class="btn btn-success"
+          style="padding-left: 2.5rem; padding-right: 2.5rem;" [disabled]="!this.form.valid" >Continuar
+        </button>
+      </div>
+
+  </form>
+</div>

@@ -1,0 +1,23 @@
+export interface RegistrationLicensePlateModel{
+  nuit: number
+  name: string
+  address: string
+  entityType: string
+  chassi: string
+  categoryCode: string
+  markApproval: boolean
+  modelApproval: boolean
+}
+
+export enum  ServiceRateEnum{
+  LICENSEPLATE_SCENARIO = "1",
+  BOOKLET_SCENARIO = "2",
+  EMISSION_SCENARIO = "6",
+  SCENARIO_3 = "3",
+  SCENARIO_4 = "4",
+  SCENARIO_5 = "5",
+  SCENARIO_7 = "7",
+  SCENARIO_8 = "8",
+  SCENARIO_9 = "9",
+
+}

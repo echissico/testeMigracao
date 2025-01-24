@@ -1,0 +1,81 @@
+<alert></alert>
+
+<div class="p-3 card border border-0 shadow"  >
+  <form [formGroup]="form" (ngSubmit)="submitToParent()">
+    <div class="d-flex flex-row align-items-center justify-content-center justify-content-lg-start mt-3">
+      <h4 class=" mb-0 me-3 text-muted text-lead">{{selectedServiceRate?.description}}</h4>
+    </div>
+    <hr>
+
+    <div class="row">
+      <div class="col-md-3">
+        <!-- Email input -->
+        <div class="form-group">
+          <label class="form-label" for="nuit">NUIT <span style="color: red">*</span></label>
+          <input type="text" id="nuit" class="form-control"  name="nuit" formControlName="nuit" maxlength="9" required
+          oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');"
+            placeholder="Introduz o NUIT" (input)="getNuitDetails()" />
+            <!-- <div *ngIf="name.invalid && (name.dirty || name.touched)" class="alert alert-danger"> -->
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="form-group">
+          <label class="form-label" for="name">Nome</label>
+          <input type="text" id="name" name="name" formControlName="name" class="form-control " placeholder="Nome" [attr.disabled]="true"/>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="form-group">
+          <label class="form-label" for="entityType">Tipo de Entidade</label>
+          <input type="text" id="entityType"  name="entityType" formControlName="entityType" class="form-control "
+            placeholder="Introduz o tipo de entidade" [attr.disabled]="true"/>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="form-group">
+          <label class="form-label" for="address">Endereço</label>
+          <input type="text" id="address" name="address" formControlName="address"  class="form-control"
+            placeholder="Introduz o endereço"/>
+        </div>
+      </div>
+
+      <div class="col-md-5">
+        <div class="form-group">
+          <label class="form-label" for="categoryCode">Classe do Veículo</label>
+          <select name="role" id="categoryCode" formControlName="categoryCode" class="form-control" required >
+            <option [value]="null"> Selecione</option>
+            <option *ngFor="let c of selectedServiceRate?.categories" [value]="c.code">
+              {{ c.description }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="form-group">
+          <label class="form-label" for="chassi">Nº do Chassi</label>
+          <input type="text" id="chassi" class="form-control"  name="chassi" formControlName="chassi"
+            placeholder="Introduz o Nº do Chassis" />
+        </div>
+      </div>
+    </div>
+
+    <div class="form-check form-check-inline">
+      <input class="form-check-input" type="checkbox" id="modelApproval" value="true" name="modelApproval" formControlName="modelApproval">
+      <label class="form-check-label" for="modelApproval">Aprovação do Modelo</label>
+    </div>
+
+    <div class="form-check form-check-inline">
+      <input class="form-check-input" type="checkbox" id="markApproval" value="true" name="markApproval" formControlName="markApproval">
+      <label class="form-check-label" for="markApproval">Aprovação da Marca</label>
+    </div>
+
+    <div class="text-lg-start mt-4 pt-2">
+      <a type="button" class="btn btn-warning text-white" routerLink="/admin">Fechar</a>
+      <a type="button" class="btn btn-info text-white mx-1" (click)="goBack()">Voltar</a>
+      <button  type="submit" class="btn btn-success" [disabled]="!this.form.valid" >Continuar</button>
+      <!-- <button  type="submit" class="btn btn-success" [disabled]="!this.form.valid" >Confirmar</button> -->
+      <p></p>
+    </div>
+
+  </form>
+</div>
