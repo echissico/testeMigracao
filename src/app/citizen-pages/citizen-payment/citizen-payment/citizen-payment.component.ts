@@ -109,7 +109,7 @@ export class CitizenPaymentComponent implements OnInit {
     private scenario7Service: Scenario7Service,
     private scenario8Service: Scenario8Service,
     private scenario9Service: Scenario9Service,
-    
+
     private utils: UtilsService,
   ) { }
 
@@ -124,7 +124,7 @@ export class CitizenPaymentComponent implements OnInit {
 
     this.driver = this.registrationEmissionService.getDriverData()
     this.licensePlate = this.licensePlateService.getRegistrationPlate()
-   
+
 
     this.licensePlate = this.licensePlateService.getRegistrationPlate()
     this.car = this.registrationOwnerService.getRegistrationOwner()
@@ -419,7 +419,7 @@ export class CitizenPaymentComponent implements OnInit {
     this.inputEmola = false;
     this.inputCard = true;
   }
-  
+
   reportInv(){
 
     let applicant, nuit, chassi
