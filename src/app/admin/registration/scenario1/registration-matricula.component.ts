@@ -46,6 +46,7 @@ export class RegistrationMatriculaComponent implements OnInit {
         entityType: new FormControl(l.entityType, Validators.required),
         chassi: new FormControl(l.chassi, Validators.required),
         categoryCode: new FormControl(l.categoryCode, Validators.required),
+        applicant: new FormControl(l.applicant, Validators.required),
         modelApproval: new FormControl(l.modelApproval),
         markApproval: new FormControl(l.markApproval),
       });
@@ -57,6 +58,7 @@ export class RegistrationMatriculaComponent implements OnInit {
         entityType: new FormControl(null, Validators.required),
         chassi: new FormControl(null, Validators.required),
         categoryCode: new FormControl(null, Validators.required),
+        applicant: new FormControl(null, Validators.required),
         modelApproval: new FormControl(true),
         markApproval: new FormControl(null),
       });
