@@ -50,7 +50,7 @@ export class CitizenRateComponent implements OnInit {
         if(this.delegationCode.length > 0){
           this.rateService.getRateServices(this.delegationCode).subscribe(
             (response)=>{
-              this.rates = response;
+              this.rates = response.sort((a, b) => (a.description > b.description ? 1 : -1))
               this.codeEmitterService.changeCode('');
               this.utils.checkResponse(response,"")
             },

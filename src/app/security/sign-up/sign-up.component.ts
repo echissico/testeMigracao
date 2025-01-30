@@ -55,7 +55,7 @@ export class SignUpComponent implements OnInit {
       'entityType': new FormControl(null) // Certifique-se de que 'entityType' está presente
     });
   }
-  
+
 
 
   public allowOnlyNumbers(event) {
@@ -91,8 +91,8 @@ export class SignUpComponent implements OnInit {
       this.nuitService.getCitizenNuitDetails(nuit).subscribe(
         (response) => {
           this.nuitDetails = response;
-          this.signupForm.controls['name'].setValue(this.nuitDetails?.taxpayer?.firstName || '');
-  
+          this.signupForm.controls['name'].setValue(this.nuitDetails?.taxpayer?.firstName || this.nuitDetails?.taxpayer?.comercialName ||'' );
+
           // Verifica o primeiro dígito do NUIT para definir o tipo de entidade
           const entityType = Number(nuit.charAt(0)) >= 4 ? 'COLECTIVO' : 'SINGULAR';
           this.signupForm.controls['entityType'].setValue(entityType);
@@ -103,7 +103,7 @@ export class SignUpComponent implements OnInit {
       );
     }
   }
-  
+
 
   // getNuitDetails(){
   //   let nuit: string = this.signupForm.get('username').value;
