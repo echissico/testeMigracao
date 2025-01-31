@@ -39,7 +39,7 @@
         </div>
       </div>
 
-      <div class="col-md-5" *ngIf="selectedServiceRate?.code!='0017'">
+      <div class="col-md-5" *ngIf="selectedServiceRate?.code!='0017' && selectedServiceRate?.code!='0016' ">
         <div class="form-group">
           <label class="form-label" for="categoryCode">Classe do Veículo</label>
           <select name="role" id="categoryCode" formControlName="categoryCode" class="form-control" required >

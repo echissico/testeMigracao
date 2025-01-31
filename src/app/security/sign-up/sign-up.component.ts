@@ -86,12 +86,19 @@ export class SignUpComponent implements OnInit {
   }
 
   getNuitDetails() {
+    this.signupForm.controls['name'].setValue(''  );
+
     let nuit = this.signupForm.get('username')?.value;
     if (nuit && nuit.length === 9) {
       this.nuitService.getCitizenNuitDetails(nuit).subscribe(
         (response) => {
           this.nuitDetails = response;
-          this.signupForm.controls['name'].setValue(this.nuitDetails?.taxpayer?.firstName || this.nuitDetails?.taxpayer?.comercialName ||'' );
+          let name
+          !!this.nuitDetails?.taxpayer?.firstName?name = this.nuitDetails?.taxpayer?.firstName:
+          !!this.nuitDetails?.taxpayer?.commercialName?name = this.nuitDetails?.taxpayer?.commercialName:
+          !!this.nuitDetails?.taxpayer?.taxpayerNames?name = this.nuitDetails?.taxpayer?.taxpayerNames: null;
+
+          this.signupForm.controls['name'].setValue(name || '' );
 
           // Verifica o primeiro dígito do NUIT para definir o tipo de entidade
           const entityType = Number(nuit.charAt(0)) >= 4 ? 'COLECTIVO' : 'SINGULAR';

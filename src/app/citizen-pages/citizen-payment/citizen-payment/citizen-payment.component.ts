@@ -431,6 +431,8 @@ export class CitizenPaymentComponent implements OnInit {
   }
 
   public showInputCardMethod() {
+    this.utils.warning("Servico Indisponível, Selecione outro método de pagamento.")
+    return
     this.inputMpesa = false;
     this.inputMkesh = false;
     this.inputEmola = false;

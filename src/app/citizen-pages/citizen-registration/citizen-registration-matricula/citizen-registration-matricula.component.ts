@@ -38,8 +38,8 @@ export class CitizenRegistrationMatriculaComponent implements OnInit {
   }
 
   OnInitForm(data: RegistrationLicensePlateModel){
-    if(this.licensePlateService.getRegistrationPlate()!=null){
-      let l = this.licensePlateService.getRegistrationPlate()
+    if(data!=null){
+      let l = data
       this.form = new FormGroup({
         nuit: new FormControl(l.nuit, Validators.required),
         name: new FormControl(l.name, Validators.required),
@@ -47,6 +47,7 @@ export class CitizenRegistrationMatriculaComponent implements OnInit {
         entityType: new FormControl(l.entityType, Validators.required),
         chassi: new FormControl(l.chassi, Validators.required),
         categoryCode: new FormControl(l.categoryCode, Validators.required),
+        applicant: new FormControl(l.applicant),
         modelApproval: new FormControl(l.modelApproval),
         markApproval: new FormControl(l.markApproval),
       });
@@ -58,10 +59,14 @@ export class CitizenRegistrationMatriculaComponent implements OnInit {
         entityType: new FormControl(null, Validators.required),
         chassi: new FormControl(null, Validators.required),
         categoryCode: new FormControl(null, Validators.required),
-        modelApproval: new FormControl(null),
+        applicant: new FormControl(null),
+        modelApproval: new FormControl(true),
         markApproval: new FormControl(null),
       });
     }
+
+    this.selectedServiceRate?.code=='0016'?
+      this.form.controls.categoryCode.setValue(this.selectedServiceRate?.categories[0].code):null;
   }
 
 
