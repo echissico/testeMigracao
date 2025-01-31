@@ -168,7 +168,7 @@
           <strong *ngIf="showInputCard==false">Pagamento Efectuado com Sucesso! <i class="fa fa-check"></i></strong>
           <!-- <strong *ngIf="showInputCard==true && payment?.paymentStateDescription=='NAO PAGO'">O Link do pagamento foi Solicitado com Sucesso! <i class="fa fa-check"></i></strong> <br> -->
         </div>
-        <p *ngIf="showInputCard==true && paymentResponse?.paymentStateDescription=='NAO PAGO'"> Link: <a [href]="paymentResponse?.paymentUrl" target="_blank"> {{paymentResponse?.paymentUrl}}</a></p>
+        <p *ngIf="showInputCard==true && paymentResponse?.paymentStateDescription=='NAO PAGO'"> Link: <a [href]="paymentResponse?.url" target="_blank"> {{paymentResponse?.url}}</a></p>
         <p *ngIf="showInputCard==true && paymentResponse?.paymentStateDescription=='NAO PAGO'"> Estado do Pagamento:  <strong class="text-danger">NÃO PAGO</strong></p>
         <p *ngIf="showInputCard==true && paymentResponse?.paymentStateDescription=='PAGO'"> Estado do Pagamento:  <strong class="text-success">PAGO</strong></p>
       </div>

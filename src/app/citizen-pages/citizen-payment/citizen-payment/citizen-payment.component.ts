@@ -24,6 +24,7 @@ import { Scenario8Service } from 'src/app/admin/registration/scenario8/model-and
 import { Scenario9Service } from 'src/app/admin/registration/scenario9/model-and-service-scenario9/scenario9.service';
 import { Scenario4Service } from '../../citizen-registration/citizen-scenario4/citizen-model-and-service-scenario4/citizen-scenario4.services';
 import { CitizenScenario5Model } from '../../citizen-registration/citizen-scenario5/citizen-model-and-service-scenario5/citizen-scenario5.model';
+import { StringUtils } from 'turbocommons-ts/utils/StringUtils';
 
 @Component({
   selector: 'app-citizen-payment',
@@ -86,6 +87,7 @@ export class CitizenPaymentComponent implements OnInit {
   total: number = 0;
   auth: any;
   phoneNumber: number
+  email: string
   businessData: any;
   licensePlate: RegistrationLicensePlateModel;
   driver: RegistrationEmissionModel;
@@ -237,7 +239,7 @@ export class CitizenPaymentComponent implements OnInit {
     this.auth = this.authservice.getPrincipal()
 
     if(this.sonServicesRate.scenario==ServiceRateEnum.BOOKLET_SCENARIO){
-      this.businessData = this.car
+      this
     }else if(this.sonServicesRate.scenario==ServiceRateEnum.EMISSION_SCENARIO){
       this.businessData = this.driver
     }else if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_3){
@@ -262,10 +264,12 @@ export class CitizenPaymentComponent implements OnInit {
     this.payment.rates = this.rates
     this.payment.businessData = JSON.stringify(this.businessData)
     this.payment.unitCode = delegationCode || this.auth?.organicCode;  // Usa o delegationCode ou o código orgânico como backup
-    this.payment.paymentMethod = "mpesa"
     this.payment.payerIdentificationType = "NUIT"
     this.payment.payerIdentificationNumber = this.businessData?.nuit+""
-    this.payment.customerMSISDN = "258"+this.phoneNumber
+    this.phoneNumber?this.payment.paymentMethod = "mpesa":null
+    this.email?this.payment.paymentMethod = "card":null
+    this.phoneNumber?this.payment.customerMSISDN = "258"+this.phoneNumber:null
+    this.email?this.payment.email = this.email:null
   }
 
   public paymentByMpesa() {
@@ -298,36 +302,6 @@ export class CitizenPaymentComponent implements OnInit {
 
         this.showPaying = false
 
-
-        // if (response.responseCode != "INS-0" || "41"  || "06") {
-        //   this.formSuccess = false;
-        //   this.formErro = true;
-        //   this.formRequest = true;
-        //   this.formInvoice = true;
-        //   this.formPayment = true;
-        //   this.btnDownload = false;
-        //   this.btnReceipt = false;
-        //   this.btnClose = false;
-        // }
-
-        // if (response.responseCode == 'INS-0') {
-
-        //   console.log("entrou no sitio certo" + response.responseCode);
-        //   this.formRequest = true;
-        //   this.formInvoice = true;
-        //   this.formPayment = false;
-        //   this.formSuccess = true;
-        //   this.formErro = false;
-        //   this.btnGenerateReference = true
-        //   this.btnInvoice = true
-        //   this.btnPay = true
-        //   this.btnDownload = false;
-        //   this.btnReceipt = true;
-        //   this.btnClose = true;
-        //   this.showInputCard = false
-        //   // this.spinner.hide();
-        // }
-
         console.log("gravado com sucesso")
         // this.spinner.hide();
       },
@@ -345,6 +319,49 @@ export class CitizenPaymentComponent implements OnInit {
   }
 
   public paymentByCard(){
+
+    this.showPaying = true
+
+    this.setPaymentDetails()
+
+    let rates = this.payment.rates.map(r => ({ ...r, creationDate: null, activatedBy: null, updateDate: null, activationDate: null }));
+    this.payment.rates = rates
+
+    this.paymentService.paymentByCard(this.payment).subscribe(
+      (response) => {
+        this.paymentResponse = response;
+
+        console.log(this.paymentResponse);
+
+
+        if (StringUtils.isUrl(response?.url)) {
+          window.open(response.url, '_blank');
+          this.utils.giveFeedack("Pagamento efectuado com sucesso")
+          console.log(response)
+          this.formRequest = true;
+          this.formInvoice = true;
+          this.formPayment = false;
+          this.formSuccess = true;
+          this.formErro = false;
+          this.btnGenerateReference = true
+          this.btnInvoice = true
+          this.btnPay = false
+          this.btnDownload = false;
+          this.btnReceipt = true;
+          this.btnClose = true;
+          this.showInputCard = false
+        }
+
+      },
+      (error) => {
+        this.utils.showError("Transacção não ocorreu com sucesso")
+        this.formSuccess = false;
+        this.formErro = false;
+        this.btnClose = true;
+        this.showPaying = false
+      }
+    );
+
   }
 
   public checkPaymentStatus(referenceIdentifier: string){
@@ -396,6 +413,7 @@ export class CitizenPaymentComponent implements OnInit {
     this.inputMkesh = false;
     this.inputEmola = false;
     this.inputCard = false;
+    this.email = null
   }
 
   public showInputMkesh() {
@@ -419,6 +437,7 @@ export class CitizenPaymentComponent implements OnInit {
     this.inputMkesh = false;
     this.inputEmola = false;
     this.inputCard = true;
+    this.phoneNumber = null
   }
 
   reportInv(){

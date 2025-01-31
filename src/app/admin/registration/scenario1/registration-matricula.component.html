@@ -39,7 +39,7 @@
         </div>
       </div>
 
-      <div class="col-md-5">
+      <div class="col-md-5" *ngIf="selectedServiceRate?.code!='0017' && selectedServiceRate?.code!='0016' ">
         <div class="form-group">
           <label class="form-label" for="categoryCode">Classe do Veículo</label>
           <select name="role" id="categoryCode" formControlName="categoryCode" class="form-control" required >
@@ -50,6 +50,19 @@
           </select>
         </div>
       </div>
+
+      <div class="col-md-5" *ngIf="selectedServiceRate?.code=='0017'">
+        <div class="form-group">
+          <label class="form-label" for="categoryCode">Requerente</label>
+          <select name="role" id="categoryCode" formControlName="categoryCode" class="form-control" required >
+            <option [value]="null"> Selecione</option>
+            <option *ngFor="let c of selectedServiceRate?.categories" [value]="c.code">
+              {{ c.description }}
+            </option>
+          </select>
+        </div>
+      </div>
+
       <div class="col-md-3">
         <div class="form-group">
           <label class="form-label" for="chassi">Nº do Chassi</label>
@@ -59,12 +72,12 @@
       </div>
     </div>
 
-    <div class="form-check form-check-inline">
+    <div class="form-check form-check-inline" *ngIf="selectedServiceRate?.code=='0001'">
       <input class="form-check-input" type="checkbox" id="modelApproval" value="true" name="modelApproval" formControlName="modelApproval">
       <label class="form-check-label" for="modelApproval">Aprovação do Modelo</label>
     </div>
 
-    <div class="form-check form-check-inline">
+    <div class="form-check form-check-inline" *ngIf="selectedServiceRate?.code=='0001'">
       <input class="form-check-input" type="checkbox" id="markApproval" value="true" name="markApproval" formControlName="markApproval">
       <label class="form-check-label" for="markApproval">Aprovação da Marca</label>
     </div>

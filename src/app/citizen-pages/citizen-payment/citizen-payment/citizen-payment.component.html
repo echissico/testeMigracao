@@ -132,7 +132,7 @@
               <div class="input-group-prepend">
                 <span class="input-group-text" id="basic-addon1">@</span>
               </div>
-              <input type="email" class="form-control" formControlName="email" placeholder="email@example.com">
+              <input type="email" class="form-control"  [(ngModel)]="email" placeholder="email@example.com">
             </div>
           </div>
         </div>
@@ -145,13 +145,17 @@
               Efectuando Pagamento...
           </button>
 
-
           <button type="button" class="btn btn-secondary" (click)="showFormRequest()">Fechar</button>
         </div>
 
         <div class="col-md-12 mb-2" *ngIf="inputCard">
-          <button type="button" class="btn btn-danger" (click)="paymentByCard()"
-            [disabled]="!form.get('email').valid">Prosseguir</button>
+          <button *ngIf="!showPaying" type="button" class="btn btn-danger mr-1" (click)="paymentByCard()"
+            >Efectuar Pagamento</button>
+            <button *ngIf="showPaying" type="button" class="btn btn-danger mr-1" disabled>
+              <span class="spinner-grow spinner-grow-sm" role="status" aria-hidden="true"></span>
+              Efectuando Pagamento...
+          </button>
+
           <button type="button" class="btn btn-secondary" (click)="showFormRequest()">Fechar</button>
         </div>
 
@@ -168,7 +172,7 @@
           <strong *ngIf="showInputCard==false">Pagamento Efectuado com Sucesso! <i class="fa fa-check"></i></strong>
           <!-- <strong *ngIf="showInputCard==true && payment?.paymentStateDescription=='NAO PAGO'">O Link do pagamento foi Solicitado com Sucesso! <i class="fa fa-check"></i></strong> <br> -->
         </div>
-        <p *ngIf="showInputCard==true && paymentResponse?.paymentStateDescription=='NAO PAGO'"> Link: <a [href]="paymentResponse?.paymentUrl" target="_blank"> {{paymentResponse?.paymentUrl}}</a></p>
+        <p *ngIf="showInputCard==true && paymentResponse?.paymentStateDescription=='NAO PAGO'"> Link: <a [href]="paymentResponse?.url" target="_blank"> {{paymentResponse?.url}}</a></p>
         <p *ngIf="showInputCard==true && paymentResponse?.paymentStateDescription=='NAO PAGO'"> Estado do Pagamento:  <strong class="text-danger">NÃO PAGO</strong></p>
         <p *ngIf="showInputCard==true && paymentResponse?.paymentStateDescription=='PAGO'"> Estado do Pagamento:  <strong class="text-success">PAGO</strong></p>
       </div>
