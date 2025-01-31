@@ -8,8 +8,8 @@ export const environment = {
     // apiUrl: 'https://apipcp.portaldecontratacaopublica.rsig.gov.mz '
     // apiUrl: 'http://192.168.5.172:8081',
     // apiUrl: 'http://localhost:8081',
-    apiUrl: 'https://inatro.rsig.gov.mz/api',
-    // apiUrl: 'http://172.31.4.173:8087',
+    // apiUrl: 'https://inatro.rsig.gov.mz/api',
+    apiUrl: 'http://172.31.4.173:8087',
   };
 
 /*
