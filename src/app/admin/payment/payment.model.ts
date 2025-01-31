@@ -30,7 +30,7 @@ export interface PaymentModel {
 	payerIdentificationNumber: string
 	referenceIdentifier: string
 	email: string
-	paymentUrl: string
+	url: string
 	paymentMethod: string
 	applicationId: string
   }

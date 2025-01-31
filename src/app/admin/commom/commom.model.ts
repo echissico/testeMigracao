@@ -51,6 +51,7 @@ export interface PersonDetails {
   birthDate: Date,
   fiscalAreaOffice: string,
   fiscalAreaOfficeDesc: string,
+  commercialName: string
 }
 export interface BrDetails {
   brNumber: string,

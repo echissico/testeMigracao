@@ -7,6 +7,7 @@ export interface RegistrationLicensePlateModel{
   categoryCode: string
   markApproval: boolean
   modelApproval: boolean
+  applicant: string
 }
 
 export enum  ServiceRateEnum{
