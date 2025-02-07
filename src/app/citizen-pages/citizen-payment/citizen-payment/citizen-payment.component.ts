@@ -52,6 +52,7 @@ export class CitizenPaymentComponent implements OnInit {
   formInvoice: boolean = false;
   formPayment: boolean = false;
   formSuccess: boolean = false;
+  formSuccessUrl: boolean = false;
   formErro: boolean = false;
   inputMpesa: boolean = false;
   inputMkesh: boolean = false;
@@ -330,32 +331,29 @@ export class CitizenPaymentComponent implements OnInit {
     this.paymentService.paymentByCard(this.payment).subscribe(
       (response) => {
         this.paymentResponse = response;
-
         console.log(this.paymentResponse);
 
 
         if (StringUtils.isUrl(response?.url)) {
           window.open(response.url, '_blank');
-          this.utils.giveFeedack("Pagamento efectuado com sucesso")
           console.log(response)
           this.formRequest = true;
           this.formInvoice = true;
           this.formPayment = false;
-          this.formSuccess = true;
           this.formErro = false;
-          this.btnGenerateReference = true
-          this.btnInvoice = true
           this.btnPay = false
           this.btnDownload = false;
-          this.btnReceipt = true;
           this.btnClose = true;
-          this.showInputCard = false
+          this.formSuccessUrl = true
         }
+
+        this.showPaying = false
 
       },
       (error) => {
         this.utils.showError("Transacção não ocorreu com sucesso")
         this.formSuccess = false;
+        this.formSuccessUrl = false;
         this.formErro = false;
         this.btnClose = true;
         this.showPaying = false
@@ -431,8 +429,6 @@ export class CitizenPaymentComponent implements OnInit {
   }
 
   public showInputCardMethod() {
-    this.utils.warning("Servico Indisponível, Selecione outro método de pagamento.")
-    return
     this.inputMpesa = false;
     this.inputMkesh = false;
     this.inputEmola = false;

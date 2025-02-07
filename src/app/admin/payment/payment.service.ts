@@ -39,7 +39,7 @@ export class PaymentService {
 
     public paymentByCard(payment: PaymentRequestModel): Observable<PaymentModel> {
       return this.http.post<PaymentModel>(this.config.url(
-        `${this.ResourceUrlNew}/instantPaymentCard`), payment);
+        `${this.ResourceUrlNew}/instantPayment`), payment);
     }
 
     public findByChassiAndStatus(docNumber: string, type: number): Observable<PaymentReportModel[]> {
