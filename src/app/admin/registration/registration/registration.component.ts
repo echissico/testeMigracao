@@ -165,13 +165,14 @@ export class RegistrationComponent implements OnInit {
     this.showRegistrationMatricula = false
     this.showRegistrationEmission = false
     this.showRegistrationOwner = false
-    this.showScenario10 = false
-    this.showScenario9 = false
-    this.showScenario8 = false
-    this.showScenario7 = false
-    this.showScenario5 = false
-    this.showScenario4 = false
     this.showScenario3=false
+    this.showScenario4 = false
+    this.showScenario5 = false
+    this.showScenario7 = false
+    this.showScenario8 = false
+    this.showScenario9 = false
+    this.showScenario10 = false
+    this.showScenario11 = false
   }
 
   previous(){

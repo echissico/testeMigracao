@@ -15,7 +15,7 @@ import { Scenario10Service } from '../scenario10/model-and-service-scenario10/sc
 export class Scenario11Component implements OnInit {
 
 
-      @Output() scenario10 = new EventEmitter<any>();
+      @Output() scenario11 = new EventEmitter<any>();
       @Output() showRate = new EventEmitter<boolean>();
       @Input() selectedServiceRate: ServiceRateModel
 
