@@ -43,6 +43,7 @@ export class RegistrationComponent implements OnInit {
   showScenario9: boolean = false;
   showScenario10: boolean = false;
   showScenario11: boolean = false;
+  showScenario12: boolean = false;
 
   constructor(
     private rateService: RateService,
@@ -229,6 +230,10 @@ export class RegistrationComponent implements OnInit {
     if(this.selectedServiceRate.scenario == ServiceRateEnum.SCENARIO_11){
       this.removeDataScenario(ServiceRateEnum.SCENARIO_11)
       this.showScenario11=true
+    }
+    if(this.selectedServiceRate.scenario == ServiceRateEnum.SCENARIO_12){
+      this.removeDataScenario(ServiceRateEnum.SCENARIO_12)
+      this.showScenario12=true
     }
   }
 

@@ -34,8 +34,8 @@ export class Scenario11Component implements OnInit {
       ) { }
 
       ngOnInit(): void {
+        console.log(this.scenario10Service.getScenario10());
         this.OnInitForm(this.scenario10Service.getScenario10())
-        this.scenario10Service.getScenario10().amount?this.showInputMoney=true:this.showInputMoney=false
       }
 
       OnInitForm(data: RegistrationLicensePlateModel){
@@ -57,6 +57,7 @@ export class Scenario11Component implements OnInit {
             amount: new FormControl(null,[Validators.required, Validators.pattern(/^\d+(\.\d{1,2})?$/)]),
           });
         }
+
       }
 
       submitToParent(){
@@ -68,8 +69,8 @@ export class Scenario11Component implements OnInit {
         form.amount = this.form.get("amount").value
 
         if (this.form.valid) {
-          this.scenario10Service.setScenario10(this.form.value)
-          this.scenario10.emit(this.form.value)
+          this.scenario10Service.setScenario10(form)
+          this.scenario11.emit(this.form.value)
         } else {
           this.utils.showError("Por favor, Preencha devidamente o formulário")
           console.log(this.form.errors);

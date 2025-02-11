@@ -176,9 +176,7 @@ export class PaymentComponent implements OnInit {
       })
 
       for (let i = 0; i < this.rates.length; i++) {
-        if(this.rates[i].amount<=0){
           this.rates[i].amount = this.scenario10.amount
-        }
       }
 
       this.totalRate(this.rates)

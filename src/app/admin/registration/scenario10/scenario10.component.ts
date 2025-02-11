@@ -34,8 +34,9 @@ export class Scenario10Component implements OnInit {
     ) { }
 
     ngOnInit(): void {
+      console.log(this.scenario10Service.getScenario10());
+
       this.OnInitForm(this.scenario10Service.getScenario10())
-      this.scenario10Service.getScenario10().amount?this.showInputMoney=true:this.showInputMoney=false
     }
 
     OnInitForm(data: RegistrationLicensePlateModel){
@@ -47,8 +48,9 @@ export class Scenario10Component implements OnInit {
           address: new FormControl(l.address, Validators.required),
           entityType: new FormControl(l.entityType, Validators.required),
           categoryCode: new FormControl(l.categoryCode, Validators.required),
-          amount: new FormControl(l.amount, [Validators.required, Validators.pattern(/^\d+(\.\d{1,2})?$/)]),
+          amount: new FormControl(l.amount, [ Validators.pattern(/^\d+(\.\d{1,2})?$/)]),
         });
+        this.scenario10Service.getScenario10().amount?this.showInputMoney=true:this.showInputMoney=false
       }else{
         this.form = new FormGroup({
           nuit: new FormControl(null, Validators.required),
@@ -56,7 +58,7 @@ export class Scenario10Component implements OnInit {
           address: new FormControl(null, Validators.required),
           entityType: new FormControl(null, Validators.required),
           categoryCode: new FormControl(null, Validators.required),
-          amount: new FormControl(null,[Validators.required, Validators.pattern(/^\d+(\.\d{1,2})?$/)]),
+          amount: new FormControl(null,[ Validators.pattern(/^\d+(\.\d{1,2})?$/)]),
         });
       }
     }

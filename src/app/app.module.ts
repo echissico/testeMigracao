@@ -64,6 +64,7 @@ import { CitizenRegistrationEmissionComponent } from './citizen-pages/citizen-re
 import { SafePipe } from './shared/pipes/safe.pipe';
 import { Scenario10Component } from './admin/registration/scenario10/scenario10.component';
 import { Scenario11Component } from './admin/registration/scenario11/scenario11.component';
+import { Scenario12Component } from './admin/registration/scenario12/scenario12.component';
 
 
 @NgModule({
@@ -105,7 +106,8 @@ import { Scenario11Component } from './admin/registration/scenario11/scenario11.
     CitizenScenario9Component,
     CitizenRegistrationEmissionComponent,
     Scenario10Component,
-    Scenario11Component
+    Scenario11Component,
+    Scenario12Component
   ],
   exports: [
     RateComponent,

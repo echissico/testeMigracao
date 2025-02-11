@@ -54,6 +54,9 @@
 <app-scenario11 *ngIf="showScenario11" [selectedServiceRate]="selectedServiceRate"
 (scenario11)="onGoToPayment($event)" (showRate)="backToRate()"></app-scenario11>
 
+<app-scenario12 *ngIf="showScenario12" [selectedServiceRate]="selectedServiceRate"
+(scenario11)="onGoToPayment($event)" (showRate)="backToRate()"></app-scenario12>
+
 <app-payment *ngIf="showPayment" [sonServicesRate]="selectedServiceRate"  [sonLicensePlate]="licensePlate"
  (payment)="paymentResult($event)" (showRegistrationMatricula)="previous()"></app-payment>
 

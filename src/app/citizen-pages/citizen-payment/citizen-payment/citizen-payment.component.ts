@@ -131,8 +131,6 @@ export class CitizenPaymentComponent implements OnInit {
     this.car = this.registrationOwnerService.getRegistrationOwner()
     this.scenario9 = this.scenario9Service.getScenario9()
 
-
-
     if(this.sonServicesRate && (this.sonServicesRate?.scenario == ServiceRateEnum.BOOKLET_SCENARIO ||
       this.sonServicesRate?.scenario == ServiceRateEnum.EMISSION_SCENARIO ||
       this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_4 ||
@@ -332,7 +330,6 @@ export class CitizenPaymentComponent implements OnInit {
       (response) => {
         this.paymentResponse = response;
         console.log(this.paymentResponse);
-
 
         if (StringUtils.isUrl(response?.url)) {
           window.open(response.url, '_blank');
