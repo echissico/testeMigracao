@@ -47,6 +47,11 @@ export class PaymentService {
         `${this.ResourceUrlNew}/payed/${docNumber}/type/${type}`));
     }
 
+    public checkPaymentStatus(referenceIdentifier: String): Observable<PaymentModel>{
+      return this.http.get<PaymentModel>(this.config.url(`${this.ResourceUrlNew}/checkPaymentStatus/referenceIdentifier/${referenceIdentifier}`));
+    }
+
+
 
     /** Payments */
     public reportInvoice(licensePlateReport: any){

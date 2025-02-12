@@ -2,6 +2,8 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { ServiceRateModel } from '../../rates/rate.model';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { UtilsService } from 'src/app/shared/services/utils.service';
+import { Scenario12Service } from './model-and-service/scenario12.service';
+import { RegistrationLicensePlateService } from '../scenario1/model-and-service/registrationLicensePlate.services';
 import { RegistrationOwnerService } from '../scenario2/registration-owner-model-service/registration-owner.service';
 
 @Component({
@@ -11,8 +13,7 @@ import { RegistrationOwnerService } from '../scenario2/registration-owner-model-
 })
 export class Scenario12Component implements OnInit {
 
-
-    @Output() registrationOwner = new EventEmitter<any>();
+    @Output() scenario12 = new EventEmitter<any>();
     @Output() showRate = new EventEmitter<boolean>();
     @Input() selectedServiceRate: ServiceRateModel
 
@@ -22,6 +23,7 @@ export class Scenario12Component implements OnInit {
     obj: any
 
     constructor(
+      private scenario12Service: Scenario12Service,
       private registrationOwnerService: RegistrationOwnerService,
       private utils: UtilsService,
     ) { }
@@ -31,19 +33,16 @@ export class Scenario12Component implements OnInit {
     }
 
     onInitForm(){
-      console.log(this.registrationOwnerService.getRegistrationOwner());
-
-      if(this.registrationOwnerService.getRegistrationOwner()!=null){
-        let owner = this.registrationOwnerService.getRegistrationOwner()
+      if(this.scenario12Service.getScenario12()!=null){
+        let owner = this.scenario12Service.getScenario12()
 
         this.form = new FormGroup({
           numberPlate: new FormControl(owner?.numberPlate, Validators.required),
           chassisNumber: new FormControl(owner?.chassisNumber, Validators.required),
-          owner: new FormControl(null,Validators.required),
-          categoryCode: new FormControl(this.registrationOwnerService.getRegistrationOwner()?.categoryCode),
-
-
-
+          owner: new FormControl(this.scenario12Service.getScenario12()?.owner,Validators.required),
+          categoryCode: new FormControl(this.scenario12Service.getScenario12()?.categoryCode),
+          vehicleCategoryRate: new FormControl(this.scenario12Service.getScenario12()?.vehicleCategoryRate),
+          bookletIssuanceRate: new FormControl(this.scenario12Service.getScenario12()?.bookletIssuanceRate),
         });
       }else{
         this.form = new FormGroup({
@@ -51,12 +50,12 @@ export class Scenario12Component implements OnInit {
           chassisNumber: new FormControl(null, Validators.required),
           owner: new FormControl(null,Validators.required),
           categoryCode: new FormControl(null),
-
+          vehicleCategoryRate: new FormControl(null),
+          bookletIssuanceRate: new FormControl(null),
         });
       }
 
     }
-
 
     onFindCar() {
       if(this.form.get('numberPlate').value.length==8){
@@ -85,28 +84,31 @@ export class Scenario12Component implements OnInit {
           }
         });
       }else{
-        // this.form.reset()
       }
-
-
     }
 
 
     submitToParent(){
+      console.log(this.form.get("categoryCode").value);
+
+      if((!this.form.get("categoryCode").value || this.form.get("categoryCode").value=='null') && this.form.get("vehicleCategoryRate").value){
+        this.utils.warning("o campo 'Categoria' deve ser preenchido após a seleção ")
+        return
+      }
 
       this.form.enable()
 
-      this.registrationOwnerService.removeRegistrationOwner()
+      this.scenario12Service.removeScenario12()
       if(this.obj==null){
-        this.registrationOwnerService.setRegistrationOwner(this.form.value)
+        this.scenario12Service.setScenario12(this.form.value)
       }else{
-        this.registrationOwnerService.setRegistrationOwner(this.form.value)
+        this.scenario12Service.setScenario12(this.form.value)
       }
 
       this.disableFielad()
 
       if (this.form.valid) {
-        this.registrationOwner.emit(this.registrationOwnerService.getRegistrationOwner())
+        this.scenario12.emit(this.scenario12Service.getScenario12())
       } else {
         this.utils.showError("Por favor, Preencha devidamente o formulário")
         console.log(this.form.errors);
@@ -119,7 +121,9 @@ export class Scenario12Component implements OnInit {
 
     disableFielad(){
       Object.keys(this.form.controls).forEach(field => {
-        if(field !== 'numberPlate' && field !== 'categoryCode')
+        if(field !== 'numberPlate' && field !== 'categoryCode'
+          && field !== 'bookletIssuanceRate' && field !== 'vehicleCategoryRate'
+        )
           this.form.get(field).disable();
       });
     }

@@ -16,6 +16,7 @@ import { Scenario7Service } from '../scenario7/model-and-service-scenario7/scena
 import { Scenario8Service } from '../scenario8/model-and-service-scenario8/scenario8.service';
 import { Scenario9Service } from '../scenario9/model-and-service-scenario9/scenario9.service';
 import { Scenario10Service } from '../scenario10/model-and-service-scenario10/scenario10.service';
+import { Scenario12Service } from '../scenario12/model-and-service/scenario12.service';
 
 @Component({
   selector: 'app-registration',
@@ -57,6 +58,7 @@ export class RegistrationComponent implements OnInit {
     private scenario8Service: Scenario8Service,
     private scenario9Service: Scenario9Service,
     private scenario10Service: Scenario10Service,
+    private scenario12Service: Scenario12Service,
 
   ) { }
 
@@ -76,6 +78,7 @@ export class RegistrationComponent implements OnInit {
     this.scenario8Service.removeScenario8()
     this.scenario9Service.removeScenario9()
     this.scenario10Service.removeScenario10()
+    this.scenario12Service.removeScenario12()
   }
 
   removeDataScenario(scenario: string){
@@ -116,6 +119,9 @@ export class RegistrationComponent implements OnInit {
     if(scenario!= ServiceRateEnum.SCENARIO_10){
       this.scenario10Service.removeScenario10()
     }
+    if(scenario!= ServiceRateEnum.SCENARIO_12){
+      this.scenario10Service.removeScenario10()
+    }
   }
 
   rateResult($event: ServiceRateModel){
@@ -138,6 +144,7 @@ export class RegistrationComponent implements OnInit {
     this.showScenario9 = false
     this.showScenario10 = false
     this.showScenario11 = false
+    this.showScenario12 = false
     this.showRegistrationEmission = false
     this.showRegistrationMatricula = false
     this.showRegistrationOwner = false
@@ -174,6 +181,7 @@ export class RegistrationComponent implements OnInit {
     this.showScenario9 = false
     this.showScenario10 = false
     this.showScenario11 = false
+    this.showScenario12 = false
   }
 
   previous(){

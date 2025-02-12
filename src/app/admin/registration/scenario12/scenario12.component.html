@@ -33,10 +33,10 @@
         </div>
       </div>
 
-      <div class="col-md-5" *ngIf="selectedServiceRate?.code==0013">
+      <div class="col-md-5" *ngIf="form.get('vehicleCategoryRate')?.value">
         <div class="form-group">
           <label class="form-label" for="categoryCode">Categoria</label>
-          <select name="role" id="categoryCode" formControlName="categoryCode" class="form-control" required >
+          <select name="role" id="categoryCode" formControlName="categoryCode" class="form-control">
             <option [value]="null"> Selecione</option>
             <option *ngFor="let c of selectedServiceRate?.categories | sortArray:'description'" [value]="c.code">
               {{ c.description }}
@@ -44,9 +44,19 @@
           </select>
         </div>
       </div>
-
     </div>
 
+    <div class="form-check form-check-inline">
+      <input class="form-check-input" type="checkbox" id="bookletIssuanceRate" value="true" name="bookletIssuanceRate"
+      formControlName="bookletIssuanceRate">
+      <label class="form-check-label" for="bookletIssuanceRate">Taxa Referente a Emissão de Livrete</label>
+    </div>
+
+    <div class="form-check form-check-inline">
+      <input class="form-check-input" type="checkbox" id="vehicleCategoryRate" value="true" name="vehicleCategoryRate"
+      formControlName="vehicleCategoryRate">
+      <label class="form-check-label" for="vehicleCategoryRate">Taxa pela Categoria do Veículo</label>
+    </div>
 
     <div class="text-lg-start mt-4 pt-2">
       <a type="button" class="btn btn-warning text-white" routerLink="/admin">Fechar</a>

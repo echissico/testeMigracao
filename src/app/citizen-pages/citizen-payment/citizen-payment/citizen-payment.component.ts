@@ -302,7 +302,6 @@ export class CitizenPaymentComponent implements OnInit {
         this.showPaying = false
 
         console.log("gravado com sucesso")
-        // this.spinner.hide();
       },
       (error) => {
         console.log("entrou no sitio errado xs");
@@ -320,7 +319,6 @@ export class CitizenPaymentComponent implements OnInit {
   public paymentByCard(){
 
     this.showPaying = true
-
     this.setPaymentDetails()
 
     let rates = this.payment.rates.map(r => ({ ...r, creationDate: null, activatedBy: null, updateDate: null, activationDate: null }));
@@ -360,6 +358,40 @@ export class CitizenPaymentComponent implements OnInit {
   }
 
   public checkPaymentStatus(referenceIdentifier: string){
+    this.paymentService.checkPaymentStatus(referenceIdentifier).subscribe(
+      (response) => {
+        this.paymentResponse = response;
+        if( this.paymentResponse?.status == "PROCESSED"){
+          this.utils.giveFeedack("Pagamento efectuado com sucesso")
+          console.log(response)
+          this.formRequest = true;
+          this.formInvoice = true;
+          this.formPayment = false;
+          this.formSuccess = true;
+          this.formSuccessUrl = false;
+          this.formErro = false;
+          this.btnGenerateReference = true
+          this.btnInvoice = true
+          this.btnPay = false
+          this.btnDownload = false;
+          this.btnReceipt = true;
+          this.btnClose = true;
+          this.showInputCard = false
+        }
+
+        this.showPaying = false
+
+        console.log("gravado com sucesso")
+      },
+      (error) => {
+        console.log("entrou no sitio errado xs");
+        this.utils.showError("Transacção não ocorreu com sucesso")
+        this.formSuccess = false;
+        this.formErro = false;
+        this.btnClose = true;
+        this.showPaying = false
+      }
+    );
   }
 
   public showFormPayment() {
