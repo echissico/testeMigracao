@@ -5,7 +5,7 @@ import { NuitDetails } from '../../commom/commom.model';
 import { NuitService } from '../../commom/nuit.service';
 import { ServiceRateModel } from '../../rates/rate.model';
 import { RegistrationLicensePlateModel } from '../scenario1/model-and-service/registrationLicensePlate.model';
-import { Scenario10Service } from '../scenario10/model-and-service-scenario10/scenario10.service';
+import { Scenario11Service } from '../scenario11/model-and-service-scenario11/scenario11.service';
 
 @Component({
   selector: 'app-scenario11',
@@ -29,13 +29,13 @@ export class Scenario11Component implements OnInit {
       constructor(
         private nuitService: NuitService,
         private utils: UtilsService,
-        private scenario10Service: Scenario10Service,
+        private scenario11Service: Scenario11Service,
 
       ) { }
 
       ngOnInit(): void {
-        console.log(this.scenario10Service.getScenario10());
-        this.OnInitForm(this.scenario10Service.getScenario10())
+        console.log(this.scenario11Service.getScenario11());
+        this.OnInitForm(this.scenario11Service.getScenario11())
       }
 
       OnInitForm(data: RegistrationLicensePlateModel){
@@ -69,7 +69,7 @@ export class Scenario11Component implements OnInit {
         form.amount = this.form.get("amount").value
 
         if (this.form.valid) {
-          this.scenario10Service.setScenario10(form)
+          this.scenario11Service.setScenario11(form)
           this.scenario11.emit(this.form.value)
         } else {
           this.utils.showError("Por favor, Preencha devidamente o formulário")

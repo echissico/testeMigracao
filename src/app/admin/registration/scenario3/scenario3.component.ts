@@ -98,6 +98,11 @@ export class Scenario3Component implements OnInit {
 
   submitToParent(){
 
+    if(!this.form.get("vehicleType").value || this.form.get("vehicleType").value=="null"){
+      this.utils.warning("O campo 'Tipo de viatura' deve ser preenchido!")
+      return
+
+    }
     let form = {} as Scenario3Model
     form.numberPlate = this.form.get("numberPlate").value
     form.vehicleType = this.form.get("vehicleType").value

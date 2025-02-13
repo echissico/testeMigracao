@@ -3,6 +3,6 @@ export interface Scenario12Model{
   chassisNumber: string
   owner: string
   categoryCode: string
-  vehicleCategoryRate: string
-  bookletIssuanceRate: string
+  vehicleCategoryRate: boolean
+  bookletIssuanceRate: boolean
 }

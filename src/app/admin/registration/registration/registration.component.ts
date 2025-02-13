@@ -17,6 +17,7 @@ import { Scenario8Service } from '../scenario8/model-and-service-scenario8/scena
 import { Scenario9Service } from '../scenario9/model-and-service-scenario9/scenario9.service';
 import { Scenario10Service } from '../scenario10/model-and-service-scenario10/scenario10.service';
 import { Scenario12Service } from '../scenario12/model-and-service/scenario12.service';
+import { Scenario11Service } from '../scenario11/model-and-service-scenario11/scenario11.service';
 
 @Component({
   selector: 'app-registration',
@@ -58,6 +59,7 @@ export class RegistrationComponent implements OnInit {
     private scenario8Service: Scenario8Service,
     private scenario9Service: Scenario9Service,
     private scenario10Service: Scenario10Service,
+    private scenario11Service: Scenario11Service,
     private scenario12Service: Scenario12Service,
 
   ) { }
@@ -78,6 +80,7 @@ export class RegistrationComponent implements OnInit {
     this.scenario8Service.removeScenario8()
     this.scenario9Service.removeScenario9()
     this.scenario10Service.removeScenario10()
+    this.scenario11Service.removeScenario11()
     this.scenario12Service.removeScenario12()
   }
 
@@ -119,8 +122,11 @@ export class RegistrationComponent implements OnInit {
     if(scenario!= ServiceRateEnum.SCENARIO_10){
       this.scenario10Service.removeScenario10()
     }
+    if(scenario!= ServiceRateEnum.SCENARIO_11){
+      this.scenario11Service.removeScenario11()
+    }
     if(scenario!= ServiceRateEnum.SCENARIO_12){
-      this.scenario10Service.removeScenario10()
+      this.scenario12Service.removeScenario12()
     }
   }
 
@@ -188,7 +194,7 @@ export class RegistrationComponent implements OnInit {
     this.checkTemplateForm()
   }
 
-  checkTemplateForm(){
+    checkTemplateForm(){
 
     this.showScenario3=this.showScenario4=this.showScenario5=this.showScenario7=
     this.showScenario8=this.showScenario9=this.showScenario10=this.showRegistrationEmission=

@@ -128,5 +128,10 @@ export class Scenario12Component implements OnInit {
       });
     }
 
+    onChangeVehicleCategory(){
+      !this.form.get("vehicleCategoryRate").value?
+          this.form.controls['categoryCode'].setValue(null):null;
+    }
+
 
 }
