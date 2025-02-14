@@ -15,6 +15,9 @@ import { RegistrationEmissionService } from '../scenario6/model-and-service-regi
 import { Scenario7Service } from '../scenario7/model-and-service-scenario7/scenario7.service';
 import { Scenario8Service } from '../scenario8/model-and-service-scenario8/scenario8.service';
 import { Scenario9Service } from '../scenario9/model-and-service-scenario9/scenario9.service';
+import { Scenario10Service } from '../scenario10/model-and-service-scenario10/scenario10.service';
+import { Scenario12Service } from '../scenario12/model-and-service/scenario12.service';
+import { Scenario11Service } from '../scenario11/model-and-service-scenario11/scenario11.service';
 
 @Component({
   selector: 'app-registration',
@@ -40,9 +43,11 @@ export class RegistrationComponent implements OnInit {
   showScenario7: boolean = false;
   showScenario8: boolean = false;
   showScenario9: boolean = false;
+  showScenario10: boolean = false;
+  showScenario11: boolean = false;
+  showScenario12: boolean = false;
 
   constructor(
-    private paymentService: PaymentService,
     private rateService: RateService,
     private licensePlateService: RegistrationLicensePlateService,
     private registrationOwnerService: RegistrationOwnerService,
@@ -53,6 +58,9 @@ export class RegistrationComponent implements OnInit {
     private scenario7Service: Scenario7Service,
     private scenario8Service: Scenario8Service,
     private scenario9Service: Scenario9Service,
+    private scenario10Service: Scenario10Service,
+    private scenario11Service: Scenario11Service,
+    private scenario12Service: Scenario12Service,
 
   ) { }
 
@@ -71,6 +79,9 @@ export class RegistrationComponent implements OnInit {
     this.scenario7Service.removeScenario7()
     this.scenario8Service.removeScenario8()
     this.scenario9Service.removeScenario9()
+    this.scenario10Service.removeScenario10()
+    this.scenario11Service.removeScenario11()
+    this.scenario12Service.removeScenario12()
   }
 
   removeDataScenario(scenario: string){
@@ -105,9 +116,17 @@ export class RegistrationComponent implements OnInit {
         this.registrationOwnerService.removeRegistrationOwner()
       }
 
-
     } if(scenario!= ServiceRateEnum.SCENARIO_9){
       this.scenario9Service.removeScenario9()
+    }
+    if(scenario!= ServiceRateEnum.SCENARIO_10){
+      this.scenario10Service.removeScenario10()
+    }
+    if(scenario!= ServiceRateEnum.SCENARIO_11){
+      this.scenario11Service.removeScenario11()
+    }
+    if(scenario!= ServiceRateEnum.SCENARIO_12){
+      this.scenario12Service.removeScenario12()
     }
   }
 
@@ -129,6 +148,9 @@ export class RegistrationComponent implements OnInit {
     this.showScenario7 = false
     this.showScenario8 = false
     this.showScenario9 = false
+    this.showScenario10 = false
+    this.showScenario11 = false
+    this.showScenario12 = false
     this.showRegistrationEmission = false
     this.showRegistrationMatricula = false
     this.showRegistrationOwner = false
@@ -157,151 +179,76 @@ export class RegistrationComponent implements OnInit {
     this.showRegistrationMatricula = false
     this.showRegistrationEmission = false
     this.showRegistrationOwner = false
-    this.showScenario9 = false
-    this.showScenario8 = false
-    this.showScenario7 = false
-    this.showScenario5 = false
-    this.showScenario4 = false
     this.showScenario3=false
+    this.showScenario4 = false
+    this.showScenario5 = false
+    this.showScenario7 = false
+    this.showScenario8 = false
+    this.showScenario9 = false
+    this.showScenario10 = false
+    this.showScenario11 = false
+    this.showScenario12 = false
   }
 
   previous(){
     this.checkTemplateForm()
   }
 
-  checkTemplateForm(){
+    checkTemplateForm(){
+
+    this.showScenario3=this.showScenario4=this.showScenario5=this.showScenario7=
+    this.showScenario8=this.showScenario9=this.showScenario10=this.showRegistrationEmission=
+    this.showRegistrationMatricula=this.showRegistrationOwner= this.showPayment=
+    this.showRate=false;
 
     if(this.selectedServiceRate.scenario == ServiceRateEnum.LICENSEPLATE_SCENARIO){
       this.removeDataScenario(ServiceRateEnum.LICENSEPLATE_SCENARIO)
-      this.showScenario3=false
-      this.showScenario4=false
-      this.showScenario5=false
-      this.showScenario7=false
-      this.showScenario8=false
-      this.showScenario9=false
-      this.showRegistrationEmission=false
       this.showRegistrationMatricula=true
-      this.showRegistrationOwner=false
-      this.showPayment=false
-      this.showRate=false
     }
     if(this.selectedServiceRate.scenario == ServiceRateEnum.BOOKLET_SCENARIO){
       this.removeDataScenario(ServiceRateEnum.BOOKLET_SCENARIO)
-      this.showScenario3=false
-      this.showScenario4=false
-      this.showScenario5=false
-      this.showScenario7=false
-      this.showScenario8=false
-      this.showScenario9=false
-      this.showRegistrationEmission=false
-      this.showRegistrationMatricula=false
       this.showRegistrationOwner=true
-      this.showPayment=false
-      this.showRate=false
     }
     if(this.selectedServiceRate.scenario == ServiceRateEnum.EMISSION_SCENARIO){
       this.removeDataScenario(ServiceRateEnum.EMISSION_SCENARIO)
-      this.showScenario3=false
-      this.showScenario4=false
-      this.showScenario5=false
-      this.showScenario7=false
-      this.showScenario8=false
-      this.showScenario9=false
       this.showRegistrationEmission=true
-      this.showRegistrationMatricula=false
-      this.showRegistrationOwner=false
-      this.showPayment=false
-      this.showRate=false
     }
     if(this.selectedServiceRate.scenario == ServiceRateEnum.SCENARIO_3){
       this.removeDataScenario(ServiceRateEnum.SCENARIO_3)
       this.showScenario3=true
-      this.showScenario4=false
-      this.showScenario5=false
-      this.showScenario7=false
-      this.showScenario8=false
-      this.showScenario9=false
-      this.showRegistrationEmission=false
-      this.showRegistrationMatricula=false
-      this.showRegistrationOwner=false
-      this.showPayment=false
-      this.showRate=false
     }
     if(this.selectedServiceRate.scenario == ServiceRateEnum.SCENARIO_4){
        this.removeDataScenario(ServiceRateEnum.SCENARIO_4)
-      this.showScenario3=false
       this.showScenario4=true
-      this.showScenario5=false
-      this.showScenario7=false
-      this.showScenario8=false
-      this.showScenario9=false
-      this.showRegistrationEmission=false
-      this.showRegistrationMatricula=false
-      this.showRegistrationOwner=false
-      this.showPayment=false
-      this.showRate=false
     }
     if(this.selectedServiceRate.scenario == ServiceRateEnum.SCENARIO_5){
        this.removeDataScenario(ServiceRateEnum.SCENARIO_5)
-      this.showScenario3=false
-      this.showScenario4=false
       this.showScenario5=true
-      this.showScenario7=false
-      this.showScenario8=false
-      this.showScenario9=false
-      this.showRegistrationEmission=false
-      this.showRegistrationMatricula=false
-      this.showRegistrationOwner=false
-      this.showPayment=false
-      this.showRate=false
     }
-
     if(this.selectedServiceRate.scenario == ServiceRateEnum.SCENARIO_7){
       this.removeDataScenario(ServiceRateEnum.SCENARIO_7)
-     this.showScenario3=false
-     this.showScenario4=false
-     this.showScenario5=false
      this.showScenario7=true
-     this.showScenario8=false
-     this.showScenario9=false
-     this.showRegistrationEmission=false
-     this.showRegistrationMatricula=false
-     this.showRegistrationOwner=false
-     this.showPayment=false
-     this.showRate=false
-   }
-
+    }
    if(this.selectedServiceRate.scenario == ServiceRateEnum.SCENARIO_8){
     this.removeDataScenario(ServiceRateEnum.SCENARIO_8)
-    this.showScenario3=false
-    this.showScenario4=false
-    this.showScenario5=false
-    this.showScenario7=false
     this.showScenario8=true
-    this.showScenario9=false
-    this.showRegistrationEmission=false
-    this.showRegistrationMatricula=false
-    this.showRegistrationOwner=false
-    this.showPayment=false
-    this.showRate=false
     }
-
     if(this.selectedServiceRate.scenario == ServiceRateEnum.SCENARIO_9){
-      console.log("over here",this.selectedServiceRate);
-
       this.removeDataScenario(ServiceRateEnum.SCENARIO_9)
-      this.showScenario3=false
-      this.showScenario4=false
-      this.showScenario5=false
-      this.showScenario7=false
-      this.showScenario8=false
       this.showScenario9=true
-      this.showRegistrationEmission=false
-      this.showRegistrationMatricula=false
-      this.showRegistrationOwner=false
-      this.showPayment=false
-      this.showRate=false
-      }
+    }
+    if(this.selectedServiceRate.scenario == ServiceRateEnum.SCENARIO_10){
+      this.removeDataScenario(ServiceRateEnum.SCENARIO_10)
+      this.showScenario10=true
+    }
+    if(this.selectedServiceRate.scenario == ServiceRateEnum.SCENARIO_11){
+      this.removeDataScenario(ServiceRateEnum.SCENARIO_11)
+      this.showScenario11=true
+    }
+    if(this.selectedServiceRate.scenario == ServiceRateEnum.SCENARIO_12){
+      this.removeDataScenario(ServiceRateEnum.SCENARIO_12)
+      this.showScenario12=true
+    }
   }
 
 

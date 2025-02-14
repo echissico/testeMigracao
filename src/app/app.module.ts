@@ -61,6 +61,10 @@ import { CitizenScenario7Component } from './citizen-pages/citizen-registration/
 import { CitizenScenario8Component } from './citizen-pages/citizen-registration/citizen-scenario8/citizen-scenario8.component';
 import { CitizenScenario9Component } from './citizen-pages/citizen-registration/citizen-scenario9/citizen-scenario9.component';
 import { CitizenRegistrationEmissionComponent } from './citizen-pages/citizen-registration/citizen-scenario6/citizen-registration-emission.component';
+import { SafePipe } from './shared/pipes/safe.pipe';
+import { Scenario10Component } from './admin/registration/scenario10/scenario10.component';
+import { Scenario11Component } from './admin/registration/scenario11/scenario11.component';
+import { Scenario12Component } from './admin/registration/scenario12/scenario12.component';
 
 
 @NgModule({
@@ -85,6 +89,7 @@ import { CitizenRegistrationEmissionComponent } from './citizen-pages/citizen-re
     PaymentReportComponent,
     FilterPipe,
     SortArrayPipe,
+    SafePipe,
     ListPaymentComponent,
     RegistrationEmissionComponent,
     Scenario4Component,
@@ -99,7 +104,10 @@ import { CitizenRegistrationEmissionComponent } from './citizen-pages/citizen-re
     CitizenScenario7Component,
     CitizenScenario8Component,
     CitizenScenario9Component,
-    CitizenRegistrationEmissionComponent
+    CitizenRegistrationEmissionComponent,
+    Scenario10Component,
+    Scenario11Component,
+    Scenario12Component
   ],
   exports: [
     RateComponent,

@@ -73,7 +73,7 @@
 
       <pre></pre>
 
-      <div>
+      <div *ngIf="!formSuccessUrl">
         <button type="button" class="btn btn-primary mr-1" (click)="generateReference()"  *ngIf="!btnReceipt && !showPaying"
         [disabled]="showReference">Pagar a Posterior</button>
         <button class="btn btn-danger mr-1" type="button" (click)="showFormPayment()" *ngIf="!btnReceipt && !showPaying && !showReference"
@@ -164,25 +164,28 @@
       <!-- *ngIf="formSuccess" -->
       <pre></pre>
       <pre></pre>
-      <div class="alert alert-light alert-dismissible fade show shadow text-secondary" *ngIf="formSuccess" role="alert">
-        <div class="text-success" style="font-size: x-large;">
+      <div class="alert alert-light alert-dismissible fade show shadow text-secondary" *ngIf="formSuccessUrl" role="alert">
+        <div class="text-secondary" style="font-size: x-large;">
           <button type="button" class="close text-dark" data-dismiss="alert" aria-label="Close">
             <span aria-hidden="true">&times;</span>
           </button>
-          <strong *ngIf="showInputCard==false">Pagamento Efectuado com Sucesso! <i class="fa fa-check"></i></strong>
-          <!-- <strong *ngIf="showInputCard==true && payment?.paymentStateDescription=='NAO PAGO'">O Link do pagamento foi Solicitado com Sucesso! <i class="fa fa-check"></i></strong> <br> -->
+          <strong>Dados de Pagemento a Cartão:</strong>
+          <button type="button" class="btn btn-link btn-lg float-right bg-light" routerLink="/cidadao" > Fechar</button>
         </div>
-        <p *ngIf="showInputCard==true && paymentResponse?.paymentStateDescription=='NAO PAGO'"> Link: <a [href]="paymentResponse?.url" target="_blank"> {{paymentResponse?.url}}</a></p>
-        <p *ngIf="showInputCard==true && paymentResponse?.paymentStateDescription=='NAO PAGO'"> Estado do Pagamento:  <strong class="text-danger">NÃO PAGO</strong></p>
-        <p *ngIf="showInputCard==true && paymentResponse?.paymentStateDescription=='PAGO'"> Estado do Pagamento:  <strong class="text-success">PAGO</strong></p>
+        <p class="m-0"> Link: <a [href]="paymentResponse?.url" target="_blank" class="text-info"> {{paymentResponse?.url}}</a></p>
+        <p> Estado do Pagamento:  <strong class="text-danger">NÃO PAGO</strong></p>
+        <button type="button" class="btn btn-info" data-toggle="modal" data-target="#exampleModalLong"
+         (click)="checkPaymentStatus(paymentResponse?.referenceIdentifier)">
+          Actualizar o Estado do Pagamento
+        </button>
+
+        <br>
       </div>
 
       <div class="alert alert-light alert-dismissible fade show shadow" *ngIf="formErro" role="alert">
-
         <button type="button" class="close text-dark" data-dismiss="alert" aria-label="Close">
           <span aria-hidden="true">&times;</span>
         </button>
-
         <div style="font-size: x-large;">
           <p class="mb-0"><span class="text-danger ">Erro: </span><span class="text-secondary"> Pagamento Não
               Efectuado!</span></p>
