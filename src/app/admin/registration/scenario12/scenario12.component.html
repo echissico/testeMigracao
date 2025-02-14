@@ -38,9 +38,11 @@
           <label class="form-label" for="categoryCode">Categoria</label>
           <select name="role" id="categoryCode" formControlName="categoryCode" class="form-control">
             <option [value]="null"> Selecione</option>
-            <option *ngFor="let c of selectedServiceRate?.categories | sortArray:'description'" [value]="c.code">
-              {{ c.description }}
-            </option>
+            <ng-container *ngFor="let c of selectedServiceRate?.categories  | sortArray:'description'">
+              <option *ngIf="c.code!='00200006' && c.code!='00200007'" [value]="c.code">
+                {{ c.description }}
+              </option>
+            </ng-container>
           </select>
         </div>
       </div>

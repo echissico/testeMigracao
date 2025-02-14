@@ -204,11 +204,11 @@ export class PaymentComponent implements OnInit {
 
     if(serviceRate.scenario==ServiceRateEnum.SCENARIO_12){
       this.rates = []
-      let c = serviceRate?.categories.filter(c=>c.code=="00200007")
+      let c = serviceRate?.categories.filter(c=>c.code=="00200006")
       this.rates.push(c[0].rates[0])
 
       if(this.scenario12.bookletIssuanceRate==true){
-        let c2 = serviceRate?.categories.filter(c=>c.code=="00200008")
+        let c2 = serviceRate?.categories.filter(c=>c.code=="00200007")
         this.rates.push(c2[0].rates[0])
       }
 
