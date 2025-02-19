@@ -1,0 +1,6 @@
+body, .sidebar, .ps, .card, .main-panel{
+  background-image: url("assets/images/env/env-uat.png") !important;
+  background-size: 200px;
+  background-repeat: repeat;
+}
+
