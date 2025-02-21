@@ -77,6 +77,18 @@
       </div>
 
 
+      <div class="col-md-5" *ngIf="selectedServiceRate.code=='0024'">
+        <div class="form-group">
+          <label class="form-label" for="categoryCode">Categoria</label>
+          <select name="role" id="categoryCode" formControlName="categoryCode" class="form-control" (change)="calMoney($event)">
+            <option [value]="null"> Selecione</option>
+            <option [value]="'INSPECTORES'"> Inspetores</option>
+            <option [value]="'INSTRUTORES'"> Instrutores</option>
+
+          </select>
+        </div>
+      </div>
+
     </div>
 
     <div class="text-lg-start mt-4 pt-2">

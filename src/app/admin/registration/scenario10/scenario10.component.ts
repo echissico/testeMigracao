@@ -77,7 +77,7 @@ export class Scenario10Component implements OnInit {
           return
       }
 
-      if(this.selectedServiceRate.code=="0018" && (this.form.get("categoryCode").value==null || this.form.get("categoryCode").value=='null')){
+      if((this.selectedServiceRate.code=="0018" || "0024" ) && (this.form.get("categoryCode").value==null || this.form.get("categoryCode").value=='null')){
         this.utils.warning("Campo 'Categoria' é obrigatório")
         return
       }
