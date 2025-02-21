@@ -8,6 +8,9 @@ export interface RegistrationLicensePlateModel{
   markApproval: boolean
   modelApproval: boolean
   applicant: string
+  amount: number
+  salaryQuantity: number
+  wageMinimum: number
 }
 
 export enum  ServiceRateEnum{
@@ -20,5 +23,8 @@ export enum  ServiceRateEnum{
   SCENARIO_7 = "7",
   SCENARIO_8 = "8",
   SCENARIO_9 = "9",
+  SCENARIO_10 = "10",
+  SCENARIO_11 = "11",
+  SCENARIO_12 = "12",
 
 }

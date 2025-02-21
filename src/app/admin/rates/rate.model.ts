@@ -1,4 +1,5 @@
-import { Timestamp } from "rxjs/internal/operators/timestamp"
+import { Timestamp } from "rxjs/internal/operators/timestamp";
+import Big from 'big.js';
 
 export interface ServiceRateModel{
   id: number
@@ -49,7 +50,7 @@ export interface RateModel{
   parentId: number
   serviceRateCategoryCode: string
   serviceRateCategoryId: number
-  amount: number
+  amount: Big
 }
 
 

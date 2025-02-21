@@ -52,6 +52,7 @@ export class CitizenPaymentComponent implements OnInit {
   formInvoice: boolean = false;
   formPayment: boolean = false;
   formSuccess: boolean = false;
+  formSuccessUrl: boolean = false;
   formErro: boolean = false;
   inputMpesa: boolean = false;
   inputMkesh: boolean = false;
@@ -129,8 +130,6 @@ export class CitizenPaymentComponent implements OnInit {
     this.licensePlate = this.licensePlateService.getRegistrationPlate()
     this.car = this.registrationOwnerService.getRegistrationOwner()
     this.scenario9 = this.scenario9Service.getScenario9()
-
-
 
     if(this.sonServicesRate && (this.sonServicesRate?.scenario == ServiceRateEnum.BOOKLET_SCENARIO ||
       this.sonServicesRate?.scenario == ServiceRateEnum.EMISSION_SCENARIO ||
@@ -303,7 +302,6 @@ export class CitizenPaymentComponent implements OnInit {
         this.showPaying = false
 
         console.log("gravado com sucesso")
-        // this.spinner.hide();
       },
       (error) => {
         console.log("entrou no sitio errado xs");
@@ -321,7 +319,6 @@ export class CitizenPaymentComponent implements OnInit {
   public paymentByCard(){
 
     this.showPaying = true
-
     this.setPaymentDetails()
 
     let rates = this.payment.rates.map(r => ({ ...r, creationDate: null, activatedBy: null, updateDate: null, activationDate: null }));
@@ -330,18 +327,48 @@ export class CitizenPaymentComponent implements OnInit {
     this.paymentService.paymentByCard(this.payment).subscribe(
       (response) => {
         this.paymentResponse = response;
-
         console.log(this.paymentResponse);
-
 
         if (StringUtils.isUrl(response?.url)) {
           window.open(response.url, '_blank');
+          console.log(response)
+          this.formRequest = true;
+          this.formInvoice = true;
+          this.formPayment = false;
+          this.formErro = false;
+          this.btnPay = false
+          this.btnDownload = false;
+          this.btnClose = true;
+          this.formSuccessUrl = true
+        }
+
+        this.showPaying = false
+
+      },
+      (error) => {
+        this.utils.showError("Transacção não ocorreu com sucesso")
+        this.formSuccess = false;
+        this.formSuccessUrl = false;
+        this.formErro = false;
+        this.btnClose = true;
+        this.showPaying = false
+      }
+    );
+
+  }
+
+  public checkPaymentStatus(referenceIdentifier: string){
+    this.paymentService.checkPaymentStatus(referenceIdentifier).subscribe(
+      (response) => {
+        this.paymentResponse = response;
+        if( this.paymentResponse?.status == "PROCESSED"){
           this.utils.giveFeedack("Pagamento efectuado com sucesso")
           console.log(response)
           this.formRequest = true;
           this.formInvoice = true;
           this.formPayment = false;
           this.formSuccess = true;
+          this.formSuccessUrl = false;
           this.formErro = false;
           this.btnGenerateReference = true
           this.btnInvoice = true
@@ -352,8 +379,12 @@ export class CitizenPaymentComponent implements OnInit {
           this.showInputCard = false
         }
 
+        this.showPaying = false
+
+        console.log("gravado com sucesso")
       },
       (error) => {
+        console.log("entrou no sitio errado xs");
         this.utils.showError("Transacção não ocorreu com sucesso")
         this.formSuccess = false;
         this.formErro = false;
@@ -361,10 +392,6 @@ export class CitizenPaymentComponent implements OnInit {
         this.showPaying = false
       }
     );
-
-  }
-
-  public checkPaymentStatus(referenceIdentifier: string){
   }
 
   public showFormPayment() {
@@ -431,8 +458,6 @@ export class CitizenPaymentComponent implements OnInit {
   }
 
   public showInputCardMethod() {
-    this.utils.warning("Servico Indisponível, Selecione outro método de pagamento.")
-    return
     this.inputMpesa = false;
     this.inputMkesh = false;
     this.inputEmola = false;

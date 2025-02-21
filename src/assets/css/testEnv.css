@@ -1,0 +1,7 @@
+
+body, .wrapper, .navbar, .navbar-nav, .sidebar-divider,
+.sidebar-brand, .site-footer, .d-flex, .flex-column, .sidebar, .sidebar-brand, .card{
+  background-image: url("../images/env/env-test.png") !important;
+  background-size: 200px;
+  background-repeat: repeat;
+}

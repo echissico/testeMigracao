@@ -1,0 +1,102 @@
+<alert></alert>
+
+<div class="p-3 card border border-0 shadow"  >
+  <form [formGroup]="form" (ngSubmit)="submitToParent()">
+    <div class="d-flex flex-row align-items-center justify-content-center justify-content-lg-start mt-3">
+      <h4 class=" mb-0 me-3 text-muted text-lead">{{selectedServiceRate?.description}}</h4>
+    </div>
+    <hr>
+
+    <div class="row">
+      <div class="col-md-3">
+        <!-- Email input -->
+        <div class="form-group">
+          <label class="form-label" for="nuit">NUIT <span style="color: red">*</span></label>
+          <input type="text" id="nuit" class="form-control"  name="nuit" formControlName="nuit" maxlength="9" required
+          oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');"
+            placeholder="Introduz o NUIT" (input)="getNuitDetails()" />
+            <!-- <div *ngIf="name.invalid && (name.dirty || name.touched)" class="alert alert-danger"> -->
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="form-group">
+          <label class="form-label" for="name">Nome do Fornecedor</label>
+          <input type="text" id="name" name="name" formControlName="name" class="form-control " placeholder="Nome do Fornecedor" [attr.disabled]="true"/>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="form-group">
+          <label class="form-label" for="entityType">Tipo de Entidade</label>
+          <input type="text" id="entityType"  name="entityType" formControlName="entityType" class="form-control "
+            placeholder="Introduz o tipo de entidade" [attr.disabled]="true"/>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="form-group">
+          <label class="form-label" for="address">Endereço</label>
+          <input type="text" id="address" name="address" formControlName="address"  class="form-control"
+            placeholder="Introduz o endereço"/>
+        </div>
+      </div>
+
+      <div class="col-md-5" *ngIf="selectedServiceRate.code=='0018'">
+        <div class="form-group">
+          <label class="form-label" for="categoryCode">Categoria</label>
+          <select name="role" id="categoryCode" formControlName="categoryCode" class="form-control" (change)="calMoney($event)">
+            <option [value]="null"> Selecione</option>
+            <option *ngFor="let c of selectedServiceRate?.categories" [value]="c.code">
+              {{ c.description }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="col-md-3" *ngIf="showInputMoney && selectedServiceRate.code=='0018'">
+        <div class="form-group">
+          <label class="form-label" for="name">Valor</label>
+          <input type="number" id="amount" name="amount" formControlName="amount"
+            class="form-control"/>
+        </div>
+      </div>
+
+      <div class="col-md-3" *ngIf="selectedServiceRate.code=='0022'">
+        <div class="form-group">
+          <label class="form-label" for="wageMinimum">Salário Mínimo</label>
+          <input type="number" id="wageMinimum" name="wageMinimum" formControlName="wageMinimum" disabled=""
+            class="form-control"/>
+        </div>
+      </div>
+
+
+      <div class="col-md-3" *ngIf="selectedServiceRate.code=='0022'">
+        <div class="form-group">
+          <label class="form-label" for="salaryQuantity">Quantidade de Salários Mínimos</label>
+          <input type="number" id="salaryQuantity" name="salaryQuantity" formControlName="salaryQuantity"
+            class="form-control"/>
+        </div>
+      </div>
+
+
+      <div class="col-md-5" *ngIf="selectedServiceRate.code=='0024'">
+        <div class="form-group">
+          <label class="form-label" for="categoryCode">Categoria</label>
+          <select name="role" id="categoryCode" formControlName="categoryCode" class="form-control" (change)="calMoney($event)">
+            <option [value]="null"> Selecione</option>
+            <option [value]="'INSPECTORES'"> Inspetores</option>
+            <option [value]="'INSTRUTORES'"> Instrutores</option>
+
+          </select>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-lg-start mt-4 pt-2">
+      <a type="button" class="btn btn-warning text-white" routerLink="/admin">Fechar</a>
+      <a type="button" class="btn btn-info text-white mx-1" (click)="goBack()">Voltar</a>
+      <button  type="submit" class="btn btn-success" [disabled]="!this.form.valid" >Continuar</button>
+      <p></p>
+    </div>
+
+  </form>
+</div>
