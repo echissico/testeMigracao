@@ -47,8 +47,11 @@ export class Scenario10Component implements OnInit {
           name: new FormControl(l.name, Validators.required),
           address: new FormControl(l.address, Validators.required),
           entityType: new FormControl(l.entityType, Validators.required),
-          categoryCode: new FormControl(l.categoryCode, Validators.required),
+          categoryCode: new FormControl(l.categoryCode),
           amount: new FormControl(l.amount, [ Validators.pattern(/^\d+(\.\d{1,2})?$/)]),
+          salaryQuantity: new FormControl(l.salaryQuantity, [ Validators.pattern(/^\d+(\.\d{1,2})?$/)]),
+          wageMinimum: new FormControl(this.selectedServiceRate.categories[0]?.rates[0]?.amount, [ Validators.pattern(/^\d+(\.\d{1,2})?$/)]),
+
         });
         this.scenario10Service.getScenario10().amount?this.showInputMoney=true:this.showInputMoney=false
       }else{
@@ -57,8 +60,11 @@ export class Scenario10Component implements OnInit {
           name: new FormControl(null, Validators.required),
           address: new FormControl(null, Validators.required),
           entityType: new FormControl(null, Validators.required),
-          categoryCode: new FormControl(null, Validators.required),
+          categoryCode: new FormControl(null),
           amount: new FormControl(null,[ Validators.pattern(/^\d+(\.\d{1,2})?$/)]),
+          salaryQuantity: new FormControl(null,[ Validators.pattern(/^\d+(\.\d{1,2})?$/)]),
+          wageMinimum: new FormControl(this.selectedServiceRate.categories[0]?.rates[0]?.amount,[ Validators.pattern(/^\d+(\.\d{1,2})?$/)]),
+
         });
       }
     }
@@ -70,6 +76,17 @@ export class Scenario10Component implements OnInit {
           this.utils.warning("Campo valor é obrigatório")
           return
       }
+
+      if((this.selectedServiceRate.code=="0018" || "0024" ) && (this.form.get("categoryCode").value==null || this.form.get("categoryCode").value=='null')){
+        this.utils.warning("Campo 'Categoria' é obrigatório")
+        return
+      }
+
+      if(this.selectedServiceRate.code=="0022" && (this.form.get("salaryQuantity").value==null || this.form.get("salaryQuantity").value==0)){
+        this.utils.warning("Campo 'Quantidade de Salários Mínimos' é obrigatório")
+        return
+      }
+
 
       let form = {} as RegistrationLicensePlateModel
       form.address = this.form.get("address").value

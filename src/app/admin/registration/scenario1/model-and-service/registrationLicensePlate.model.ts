@@ -9,6 +9,8 @@ export interface RegistrationLicensePlateModel{
   modelApproval: boolean
   applicant: string
   amount: number
+  salaryQuantity: number
+  wageMinimum: number
 }
 
 export enum  ServiceRateEnum{

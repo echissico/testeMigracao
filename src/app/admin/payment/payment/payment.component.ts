@@ -180,6 +180,29 @@ export class PaymentComponent implements OnInit {
     }
 
     if(serviceRate.scenario==ServiceRateEnum.SCENARIO_10){
+
+      if(serviceRate.code!='0018' && serviceRate.code!='0022'){
+        let rate = { ...serviceRate?.categories[0]?.rates[0] };
+        this.rates=[]
+        this.rates.push(rate)
+        this.totalRate(this.rates)
+        return
+      }
+
+      if(serviceRate.code=="0022"){
+        let rate = { ...serviceRate?.categories[0]?.rates[0] };
+        rate.amount = this.scenario10.salaryQuantity * this.scenario10.wageMinimum
+        this.rates=[]
+        this.rates.push(rate)
+
+        for (let i = 0; i < this.rates.length; i++) {
+          this.rates[i].amount = this.scenario10.salaryQuantity * this.scenario10.wageMinimum
+        }
+
+        this.totalRate(this.rates)
+        return
+      }
+
       serviceRate.categories.forEach(element => {
         element.code==this.scenario10.categoryCode?this.rates=element.rates:null;
       })
@@ -190,7 +213,9 @@ export class PaymentComponent implements OnInit {
       }
       this.totalRate(this.rates)
       return
-    }
+
+    }//end scenario 10
+
 
     if(serviceRate.scenario==ServiceRateEnum.SCENARIO_11){
       console.log(serviceRate);
