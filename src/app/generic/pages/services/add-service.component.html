@@ -1,0 +1,119 @@
+<div class="add-service-container">
+  <h2>Incluir Novo Serviço</h2>
+
+  <form>
+    <div class="form-group">
+      <label for="serviceName">Nome do Serviço</label>
+      <input
+        type="text"
+        id="serviceName"
+        [(ngModel)]="newService.name"
+        name="name"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="serviceType">Tipo de Serviço</label>
+      <select
+        id="serviceType"
+        [(ngModel)]="newService.type"
+        name="type"
+        required
+      >
+        <option value="Taxa">Taxa</option>
+        <option value="Multa">Multa</option>
+        <option value="Produto">Produto</option>
+        <option value="Bens">Bens</option>
+        <option value="Outro">Outro</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="paymentDeadline">Prazo de Pagamento</label>
+      <input
+        type="number"
+        id="paymentDeadline"
+        [(ngModel)]="newService.paymentDeadline"
+        name="paymentDeadline"
+        min="1"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="unitValue">Valor Unitário</label>
+      <input
+        type="number"
+        id="unitValue"
+        [(ngModel)]="newService.unitValue"
+        name="unitValue"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="predefined">Pré-definido</label>
+      <input
+        type="checkbox"
+        id="predefined"
+        [(ngModel)]="newService.predefined"
+        name="predefined"
+      />
+    </div>
+
+    <div class="form-group">
+      <h3>Identificador de Beneficiário</h3>
+      <div class="beneficiary-list">
+        <div
+          *ngFor="let beneficiary of newService.beneficiaries; let i = index"
+          class="beneficiary-item"
+        >
+          <input
+            type="text"
+            [(ngModel)]="beneficiary.name"
+            placeholder="Nome"
+            required
+          />
+          <input
+            type="text"
+            [(ngModel)]="beneficiary.example"
+            placeholder="Exemplo"
+            required
+          />
+          <button type="button" (click)="removeBeneficiary(i)">-</button>
+        </div>
+      </div>
+      <button type="button" (click)="addBeneficiary()">+</button>
+    </div>
+
+    <div class="form-group">
+      <label for="startDate">Data Início de Cobrança</label>
+      <input
+        type="date"
+        id="startDate"
+        [(ngModel)]="newService.startDate"
+        name="startDate"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="endDate">Data Fim de Cobrança</label>
+      <input
+        type="date"
+        id="endDate"
+        [(ngModel)]="newService.endDate"
+        name="endDate"
+      />
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" (click)="nextStep()">Próximo</button>
+      <button type="button" (click)="goBack()">Voltar</button>
+      <button type="button" (click)="cancel()">
+        <a class="nav-link text-white" href="/sespe">Cancelar</a>
+      </button>
+    </div>
+  </form>
+</div>

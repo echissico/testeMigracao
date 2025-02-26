@@ -1,0 +1,126 @@
+<div class="pagamento-container">
+  <h2>Serviço de Pagamento</h2>
+
+  <form [formGroup]="pagamentoForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="referenciaPagamento">Referência de Pagamento</label>
+      <input
+        type="text"
+        id="referenciaPagamento"
+        formControlName="referenciaPagamento"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="numeroNotificacao">Número da Notificação de Pagamento</label>
+      <input
+        type="text"
+        id="numeroNotificacao"
+        formControlName="numeroNotificacao"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="dataExpiracao">Data de Expiração</label>
+      <input type="date" id="dataExpiracao" formControlName="dataExpiracao" />
+    </div>
+
+    <div class="form-group">
+      <label for="unidadeBeneficiaria">Unidade Beneficiária</label>
+      <input
+        type="text"
+        id="unidadeBeneficiaria"
+        formControlName="unidadeBeneficiaria"
+        disabled
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="descricaoServico">Descrição do Serviço</label>
+      <input
+        type="text"
+        id="descricaoServico"
+        formControlName="descricaoServico"
+        disabled
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="valorUnitario">Valor Unitário (MT)</label>
+      <input
+        type="text"
+        id="valorUnitario"
+        formControlName="valorUnitario"
+        disabled
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="quantidade">Quantidade</label>
+      <input
+        type="number"
+        id="quantidade"
+        formControlName="quantidade"
+        (input)="calcularTotal()"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="totalPagar">Total a Pagar (MT)</label>
+      <input
+        type="text"
+        id="totalPagar"
+        formControlName="totalPagar"
+        disabled
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="dadosBeneficiario"
+        >Dados de Identificação do Beneficiário</label
+      >
+      <input
+        type="text"
+        id="dadosBeneficiario"
+        formControlName="dadosBeneficiario"
+      />
+    </div>
+
+    <div class="form-group payment-options">
+      <label>Forma de Pagamento</label>
+      <div>
+        <button
+          type="button"
+          class="payment-button"
+          (click)="selectPaymentMethod('MPESA')"
+        >
+          MPESA
+        </button>
+        <button
+          type="button"
+          class="payment-button"
+          (click)="selectPaymentMethod('e-MOLA')"
+        >
+          e-MOLA
+        </button>
+        <button
+          type="button"
+          class="payment-button"
+          (click)="selectPaymentMethod('VISA')"
+        >
+          VISA
+        </button>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="!pagamentoForm.valid">
+        Gerar Notificação de Pagamento
+      </button>
+      <button type="button" (click)="onCancel()">Voltar</button>
+      <button type="button" (click)="onCancel()">
+        <a class="nav-link text-white" href="/sespe">Cancelar</a>
+      </button>
+    </div>
+  </form>
+</div>

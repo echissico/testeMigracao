@@ -1,0 +1,15 @@
+<app-page-content>
+  <section id="legislacao" class="container my-5">
+    <h2 class="text-center">Legislação</h2>
+    <div class="row">
+      <div
+        class="col-md-4 p-3 border rounded text-center"
+        *ngFor="let item of legislacaoData"
+      >
+        <h4>{{ item.titulo }}</h4>
+        <p>{{ item.descricao }}</p>
+        <a [href]="item.link" class="btn button">Baixar</a>
+      </div>
+    </div>
+  </section>
+</app-page-content>

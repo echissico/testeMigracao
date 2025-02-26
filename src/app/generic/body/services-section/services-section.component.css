@@ -1,0 +1,17 @@
+#servicos {
+  background-color: #f8f9fa;
+}
+
+#servicos .row {
+  margin-top: 20px;
+}
+
+#servicos .col-md-3 {
+  background-color: #ffffff;
+  border: 1px solid #dee2e6;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+#servicos h2 {
+  color: black;
+}

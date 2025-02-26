@@ -1,0 +1,151 @@
+/* Estilo para a tabela de serviços */
+.service-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+}
+
+.service-table th,
+.service-table td {
+  padding: 10px;
+  text-align: left;
+  border: 1px solid #ddd;
+}
+
+.service-table th {
+  background-color: #f2f2f2;
+}
+
+.service-table tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+/* Estilo para o container da lista de serviços */
+.service-list-container {
+  padding: 20px;
+}
+
+/* Estilo para os botões de ação */
+.actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.actions button {
+  padding: 10px 20px;
+  background-color: #007bff;
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+  width: 150px; /* Definindo largura fixa para os botões */
+}
+
+.actions button:hover {
+  background-color: #0056b3;
+}
+
+.actions .nav-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Estilo para o formulário de incluir serviço */
+.add-service-container {
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 5px;
+  margin-top: 20px;
+}
+
+.add-service-container h2 {
+  margin-bottom: 20px;
+}
+
+/* Estilo para o formulário */
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.form-actions button {
+  padding: 10px 20px;
+  background-color: #007bff;
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+  width: 150px; /* Definindo largura fixa para os botões */
+}
+
+.form-actions button:hover {
+  background-color: #0056b3;
+}
+
+.form-actions button a {
+  text-decoration: none;
+  color: white;
+}
+
+/* Beneficiários */
+.beneficiary-item {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.beneficiary-item input {
+  width: 45%;
+}
+
+.beneficiary-list button {
+  background-color: red;
+  color: white;
+  border: none;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+.beneficiary-list button:hover {
+  background-color: darkred;
+}
+
+/* Botões de navegação do formulário */
+button[type="submit"],
+button[type="button"] {
+  padding: 10px 20px;
+  background-color: #007bff;
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+  width: 150px; /* Definindo largura fixa para os botões */
+}
+
+button[type="submit"]:hover,
+button[type="button"]:hover {
+  background-color: #0056b3;
+}

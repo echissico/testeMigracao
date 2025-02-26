@@ -1,125 +1,79 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { NgModule, ErrorHandler, LOCALE_ID, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import {
+  NgModule,
+  ErrorHandler,
+  LOCALE_ID,
+  CUSTOM_ELEMENTS_SCHEMA,
+} from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { AuthInterceptor } from './security/interceptors/auth-interceptor';
-import { GlobalErrorHandler } from './security/global-error-handler';
-import { ErrorHandlerInterceptor } from './security/error-handler-interceptor';
 import { AppRoutingModule } from './app-routing.module';
-import { AppComponent } from './app.component';
-import { FooterModule } from './footer/footer.module';
-import { HeaderModule } from './header/header.module';
-import { HomeModule } from './home/home.module';
-import { TendersModule } from './tenders/tenders.module';
-import { ContractsModule } from './contracts/contracts.module';
-import { CatalogModule } from './catalog/catalog.module';
-import { SuppliersModule } from './suppliers/suppliers.module';
 import { SharedModule } from './shared/shared.module';
-import { PagesModule } from './pages/pages.module';
-import { SecurityModule } from './security/security.module';
-import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
-import { ContractingPlanModule } from './contracting-plan/contracting-plan.module';
-import { ReferencePricesModule } from './reference-prices/reference-prices.module';
-import { NetworkInterceptor } from './shared/interceptors/network.interceptor';
-import { PcpAdminModule } from './pcp-admin/pcp-admin.module';
-import { PublicLayoutComponent } from './layouts/public-layout/public-layout.component';
-import { AdminLayoutComponent } from './layouts/admin-layout/admin-layout.component';
-import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
-import { EffectiveModule } from './effective/effective.module';
-import { CitizenLayoutComponent } from './layouts/citizen-layout/citizen-layout.component';
-import { CitizenServicesPageComponent } from './citizen-pages/citizen-services-page/citizen-services-page.component';
-import { RateComponent } from './admin/rates/rate/rate.component';
-import { RegistrationComponent } from './admin/registration/registration/registration.component';
-import { RegistrationMatriculaComponent } from './admin/registration/registration-matricula/registration-matricula.component';
-import { NuitComponent } from './admin/commom/nuit/nuit.component';
-import { FilterPipe } from './shared/pipes/Filter.pipe';
-import { PaymentComponent } from './admin/payment/payment/payment.component';
-import { AlertModule } from "./shared/components/alert/alert.module";
-import { ToastrComponent } from './shared/components/toastr/toastr.component';
-import { CitizenPaymentComponent } from './citizen-pages/citizen-payment/citizen-payment/citizen-payment.component';
+//import { FooterModule } from './generic/footer/footer.module';
 
+import { AppComponent } from './app.component';
+import { HeaderComponent } from './generic/header/header.component';
+import { TopbarComponent } from './generic/header/top-bar/top-bar.component';
+import { HomeComponent } from './generic/home/home.component';
+import { PaymentSectionComponent } from './generic/body/payment-section/payment-section.component';
+import { ServicesSectionComponent } from './generic/body/services-section/services-section.component';
+import { LegislationSectionComponent } from './generic/body/legislation-section/legislation-section.component';
+import { FooterComponent } from './generic/footer/footer.component';
+import { PaymentComponent } from './generic/pages/payment/payment.component';
+import { AssociateServiceComponent } from './generic/pages/associate-service/associate-service.component';
 
-import { CitizenRateComponent } from './citizen-pages/citizen-rates/citizen-rate/citizen-rate.component';
-import { CitizenRegistrationComponent } from './citizen-pages/citizen-registration/citizen-registration/citizen-registration.component';
-import { CitizenRegistrationMatriculaComponent } from './citizen-pages/citizen-registration/citizen-registration-matricula/citizen-registration-matricula.component';
-import { CitizenRegistrationOwnerComponent } from './citizen-pages/citizen-registration/citizen-registration-owner/citizen-registration-owner.component';
-import { RegistrationOwnerComponent } from './admin/registration/registration-owner/registration-owner.component';
-import { PaymentReportComponent } from './report/payment-report/payment-report.component';
-import { CertificatePlateNumberComponent } from './report/certificate-plate-number/certificate-plate-number.component';
-import { ListPaymentComponent } from './admin/payment/list-payment/list-payment.component';
-import { RegistrationEmissionComponent } from './admin/registration/registration-emission/registration-emission.component';
-
+import { GenericLayoutComponent } from './layouts/generic-layout/generic-layout.component';
+import { CreateAccountComponent } from './generic/pages/citzen/create-account.component';
+import { LoginComponent } from './generic/pages/login/login.component';
+import { LegislacaoComponent } from './generic/pages/legislation/legislation.component';
+import { MenuComponent } from './generic/menu/menu.component';
+import { SespeLayoutComponent } from './layouts/sespe-layout/sespe-layout.component';
+import { ServiceListComponent } from './generic/pages/services/services.component';
+import { ParametrizationServiceComponent } from './generic/pages/parametrization-service/parametrization-service.component';
+import { GerarNotificacaoComponent } from './generic/pages/gerar-notificacao/gerar-notificacao.component';
+import { NotFoundComponent } from './generic/pages/not-found/not-found.component';
+import { AddServiceComponent } from './generic/pages/services/add-service.component';
 
 @NgModule({
   declarations: [
     AppComponent,
-    PublicLayoutComponent,
-    AdminLayoutComponent,
-    CitizenLayoutComponent,
-    CitizenServicesPageComponent,
-    RateComponent,
+    HeaderComponent,
+    TopbarComponent,
+    PaymentSectionComponent,
+    ServicesSectionComponent,
+    LegislationSectionComponent,
+    FooterComponent,
+    AssociateServiceComponent,
+    GenericLayoutComponent,
+    HomeComponent,
+    CreateAccountComponent,
+    LoginComponent,
+    LegislationSectionComponent,
+    PaymentSectionComponent,
+    ServicesSectionComponent,
+    LegislacaoComponent,
+    CreateAccountComponent,
+    MenuComponent,
+    SespeLayoutComponent,
+    ServiceListComponent,
+    ParametrizationServiceComponent,
+    GerarNotificacaoComponent,
     PaymentComponent,
-    RegistrationComponent,
-    RegistrationMatriculaComponent,
-    RegistrationOwnerComponent,
-    NuitComponent,
-    CitizenRateComponent,
-    CitizenPaymentComponent,
-    CitizenRegistrationComponent,
-    CitizenRegistrationMatriculaComponent,
-    CitizenRegistrationOwnerComponent,
-    CertificatePlateNumberComponent,
-    PaymentReportComponent,
-    FilterPipe,
-    ListPaymentComponent,
-    RegistrationEmissionComponent,
+    AddServiceComponent,
+    NotFoundComponent,
   ],
-  exports: [
-    RateComponent,
-    NuitComponent
-  ],
+  exports: [],
   imports: [
     BrowserModule,
     BrowserAnimationsModule,
     AppRoutingModule,
-    SharedModule,
-    HeaderModule,
-    HomeModule,
-    TendersModule,
-    ContractsModule,
-    EffectiveModule,
-    CatalogModule,
-    SuppliersModule,
-    FooterModule,
-    PagesModule,
-    SecurityModule,
-    HttpClientModule,
     FormsModule,
-    ContractingPlanModule,
-    ReferencePricesModule,
     FontAwesomeModule,
-    PcpAdminModule,
     ReactiveFormsModule,
-    AlertModule
-],
-  providers: [
-    ToastrComponent,
-
-    { provide: ErrorHandler, useClass: GlobalErrorHandler },
-    {
-      provide: HTTP_INTERCEPTORS,
-      useClass: ErrorHandlerInterceptor,
-      multi: true,
-    },
-    {
-      provide: HTTP_INTERCEPTORS,
-      useClass: NetworkInterceptor,
-      multi: true,
-    },
-    { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
-    //{ provide: LOCALE_ID, useValue: 'pt-PT'},
+    SharedModule,
   ],
+  providers: [],
 
   bootstrap: [AppComponent],
 })

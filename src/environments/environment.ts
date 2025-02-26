@@ -4,12 +4,12 @@
 
 export const environment = {
   production: false,
-    // apiUrl: 'http://172.31.4.197:8081/cedsif-pcp-api',
-    // apiUrl: 'https://apipcp.portaldecontratacaopublica.rsig.gov.mz '
-    apiUrl: 'http://192.168.5.28:8081',
-    // apiUrl: 'https://inatro.rsig.gov.mz/api',
-    // apiUrl: 'http://172.31.4.173:8086',
-  };
+  // apiUrl: 'http://172.31.4.197:8081/cedsif-pcp-api',
+  // apiUrl: 'https://apipcp.portaldecontratacaopublica.rsig.gov.mz '
+  apiUrl: 'http://192.168.5.46:8081',
+  // apiUrl: 'https://inatro.rsig.gov.mz/api',
+  // apiUrl: 'http://172.31.4.173:8086',
+};
 
 /*
  * For easier debugging in development mode, you can import the following file
@@ -19,4 +19,4 @@ export const environment = {
  * on performance if an error is thrown.
  */
 // import 'zone.js/dist/zone-error';  // Included with Angular CLI.
-0
+0;

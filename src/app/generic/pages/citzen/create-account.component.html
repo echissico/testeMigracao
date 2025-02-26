@@ -1,0 +1,40 @@
+<app-page-content>
+  <section class="container my-5">
+    <h2 class="text-center">Criar Conta</h2>
+    <div class="card p-4 shadow">
+      <form (ngSubmit)="register()">
+        <input
+          [(ngModel)]="form.name"
+          name="name"
+          type="text"
+          class="form-control mb-3"
+          placeholder="Nome completo"
+          required
+        />
+        <input
+          [(ngModel)]="form.birthdate"
+          name="birthdate"
+          type="date"
+          class="form-control mb-3"
+          required
+        />
+        <input
+          [(ngModel)]="form.phone"
+          name="phone"
+          type="tel"
+          class="form-control mb-3"
+          placeholder="Celular"
+          required
+        />
+        <input
+          [(ngModel)]="form.email"
+          name="email"
+          type="email"
+          class="form-control mb-3"
+          placeholder="E-mail (Opcional)"
+        />
+        <button class="btn button w-100" type="submit">Registrar</button>
+      </form>
+    </div>
+  </section>
+</app-page-content>

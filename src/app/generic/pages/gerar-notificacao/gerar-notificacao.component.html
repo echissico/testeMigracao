@@ -1,0 +1,108 @@
+<div class="notificacao-container">
+  <h2>Gerar Aviso de Pagamento</h2>
+
+  <form [formGroup]="notificacaoForm" (ngSubmit)="onGerarNotificacao()">
+    <div class="form-group">
+      <label for="provincia">Província</label>
+      <select
+        id="provincia"
+        formControlName="provincia"
+        (change)="updateDistritos()"
+        class="form-control"
+      >
+        <option *ngFor="let provincia of provincias" [value]="provincia">
+          {{ provincia }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="distrito">Distrito</label>
+      <select id="distrito" formControlName="distrito" class="form-control">
+        <option *ngFor="let distrito of distritosFiltrados" [value]="distrito">
+          {{ distrito }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="instituicao">Instituição</label>
+      <select
+        id="instituicao"
+        formControlName="instituicao"
+        class="form-control"
+      >
+        <option *ngFor="let filial of filiais" [value]="filial">
+          {{ filial }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="servico">Serviço</label>
+      <select
+        id="servico"
+        formControlName="servico"
+        (change)="updateValorUnitario()"
+        class="form-control"
+      >
+        <option *ngFor="let servico of servicos" [value]="servico.id">
+          {{ servico.descricao }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Valor Unitário (MT)</label>
+      <input
+        type="text"
+        formControlName="valorUnitario"
+        class="form-control"
+        disabled
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="quantidade">Quantidade</label>
+      <input
+        id="quantidade"
+        formControlName="quantidade"
+        type="number"
+        class="form-control"
+        (input)="calcularTotal()"
+        min="1"
+      />
+    </div>
+
+    <h3>Identificação</h3>
+    <div class="identificacao-container">
+      <div *ngFor="let campo of camposIdentificacao; let i = index">
+        <label for="campo-{{ i }}">{{ campo.nome }}</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="campo.valor"
+          id="campo-{{ i }}"
+        />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Total a Pagar (MT)</label>
+      <input
+        type="text"
+        formControlName="totalPagar"
+        class="form-control"
+        disabled
+      />
+    </div>
+
+    <div class="buttons">
+      <button type="button" (click)="onBack()">Voltar</button>
+      <button type="submit">Gerar Aviso de Pagamento</button>
+      <button type="button" (click)="onCancel()">
+        <a class="nav-link text-white" href="/sespe">Cancelar</a>
+      </button>
+    </div>
+  </form>
+</div>

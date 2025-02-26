@@ -1,0 +1,12 @@
+.footer {
+  background-color: #2596be;
+  height: 14rem;
+}
+
+.button {
+  background-color: #2596be;
+}
+
+.spacing-list {
+  padding-left: 20px; /* Espaço à esquerda da lista */
+}

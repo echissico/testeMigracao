@@ -1,0 +1,129 @@
+<div class="associate-container">
+  <h2>Associar Serviço à Filial</h2>
+
+  <form [formGroup]="associateForm" (ngSubmit)="onNext()">
+    <div class="form-group">
+      <label for="servico">Serviço</label>
+      <select
+        id="servico"
+        formControlName="servico"
+        (change)="updateValorGeral()"
+        class="form-control"
+      >
+        <option *ngFor="let servico of servicos" [value]="servico.id">
+          {{ servico.descricao }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="provincia">Província</label>
+      <select
+        id="provincia"
+        formControlName="provincia"
+        (change)="updateDistritos()"
+        class="form-control"
+      >
+        <option *ngFor="let provincia of provincias" [value]="provincia">
+          {{ provincia }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="distrito">Distrito</label>
+      <select id="distrito" formControlName="distrito" class="form-control">
+        <option *ngFor="let distrito of distritosFiltrados" [value]="distrito">
+          {{ distrito }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="filial">Filial</label>
+      <select id="filial" formControlName="filial" class="form-control">
+        <option *ngFor="let filial of filiais" [value]="filial">
+          {{ filial }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Valor Geral (MT)</label>
+      <input
+        type="text"
+        formControlName="valorGeral"
+        class="form-control"
+        disabled
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="valorEspecifico">Valor Específico (MT)</label>
+      <input
+        id="valorEspecifico"
+        formControlName="valorEspecifico"
+        type="number"
+        class="form-control"
+      />
+    </div>
+
+    <h3>Secção Consignação</h3>
+    <div class="consignacao-container">
+      <label for="fr">FR</label>
+      <select id="fr" formControlName="fr" class="form-control">
+        <option *ngFor="let item of frs" [value]="item">{{ item }}</option>
+      </select>
+
+      <label for="cer">CER</label>
+      <select id="cer" formControlName="cer" class="form-control">
+        <option *ngFor="let item of cers" [value]="item">{{ item }}</option>
+      </select>
+
+      <button type="button" (click)="addItem()">Adicionar</button>
+    </div>
+
+    <div class="table-container">
+      <table *ngIf="associations.length > 0">
+        <thead>
+          <tr>
+            <th>Serviço</th>
+            <th>Província</th>
+            <th>Distrito</th>
+            <th>Filial</th>
+            <th>Valor Específico (MT)</th>
+            <th>FR</th>
+            <th>CER</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let assoc of associations; let i = index">
+            <td>{{ assoc.servico }}</td>
+            <td>{{ assoc.provincia }}</td>
+            <td>{{ assoc.distrito }}</td>
+            <td>{{ assoc.filial }}</td>
+            <td>{{ assoc.valorEspecifico }}</td>
+            <td>{{ assoc.fr }}</td>
+            <td>{{ assoc.cer }}</td>
+            <td>
+              <button type="button" class="delete-btn" (click)="removeItem(i)">
+                🗑️
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="buttons">
+      <button type="button" (click)="onBack()">Voltar</button>
+      <button type="submit" [disabled]="associations.length === 0">
+        Próximo
+      </button>
+      <button type="button" (click)="onCancel()">
+        <a class="nav-link text-white" href="/sespe">Cancelar</a>
+      </button>
+    </div>
+  </form>
+</div>

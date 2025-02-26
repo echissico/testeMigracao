@@ -1,0 +1,13 @@
+<div
+  *ngIf="isMenuVisible"
+  class="sidebar"
+  style="height: 800px"
+  [class.collapsed]="isCollapsed"
+>
+  <button class="toggle-btn" (click)="toggleSidebar()">☰</button>
+  <ul class="menu-list" *ngIf="menuItems.length > 0">
+    <li *ngFor="let item of menuItems">
+      <a [routerLink]="item.link">{{ item.name }}</a>
+    </li>
+  </ul>
+</div>

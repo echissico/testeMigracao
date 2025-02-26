@@ -1,0 +1,126 @@
+<div class="parametrize-container">
+  <h2>Parametrização do Serviço</h2>
+
+  <form [formGroup]="parametrizeForm" (ngSubmit)="onNext()">
+    <div class="form-group">
+      <label for="nomeServico">Nome do Serviço</label>
+      <input
+        id="nomeServico"
+        formControlName="nomeServico"
+        type="text"
+        class="form-control"
+        disabled
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="tipoServico">Tipo de Serviço</label>
+      <select
+        id="tipoServico"
+        formControlName="tipoServico"
+        class="form-control"
+      >
+        <option *ngFor="let tipo of tiposServico" [value]="tipo">
+          {{ tipo }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="prazoPagamento">Prazo de Pagamento (dias)</label>
+      <input
+        id="prazoPagamento"
+        formControlName="prazoPagamento"
+        type="number"
+        class="form-control"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Valor Unitário</label>
+      <div class="checkbox-container">
+        <input type="checkbox" id="preDefinido" formControlName="preDefinido" />
+        <label for="preDefinido">Pré-definido</label>
+      </div>
+      <input
+        id="valorUnitario"
+        formControlName="valorUnitario"
+        type="number"
+        class="form-control"
+        placeholder="Valor (MT)"
+      />
+    </div>
+
+    <h3>Identificador do Beneficiário</h3>
+    <div class="beneficiary-container">
+      <input
+        type="text"
+        formControlName="nomeBeneficiario"
+        placeholder="Nome"
+      />
+      <input
+        type="text"
+        formControlName="exemploBeneficiario"
+        placeholder="Exemplo"
+      />
+      <button type="button" (click)="addBeneficiary()">+</button>
+    </div>
+
+    <div class="table-container">
+      <table *ngIf="beneficiaries.length > 0">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Exemplo</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let b of beneficiaries; let i = index">
+            <td>{{ b.nome }}</td>
+            <td>{{ b.exemplo }}</td>
+            <td>
+              <button
+                type="button"
+                class="delete-btn"
+                (click)="removeBeneficiary(i)"
+              >
+                🗑️
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="form-group">
+      <label for="dataInicio">Data Início da Cobrança</label>
+      <input
+        id="dataInicio"
+        formControlName="dataInicio"
+        type="date"
+        class="form-control"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="dataFim">Data Fim da Cobrança</label>
+      <input
+        id="dataFim"
+        formControlName="dataFim"
+        type="date"
+        class="form-control"
+      />
+    </div>
+
+    <div class="buttons">
+      <button type="button" (click)="onBack()">Voltar</button>
+      <button type="submit" [disabled]="parametrizeForm.invalid">
+        Próximo
+      </button>
+      <button type="button" (click)="onCancel()">
+        <a class="nav-link text-white" href="/sespe">Cancelar</a>
+      </button>
+    </div>
+  </form>
+</div>
