@@ -106,6 +106,16 @@
           <div class="col-sm-3">
             <div class="form-check">
               <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios1"
+                (click)="showInputEmola()">
+              <span for="exampleRadios1">
+                <img class="smallImgTwice" src="../assets/images/e-mola.png">
+              </span>
+            </div>
+          </div>
+
+          <div class="col-sm-3">
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios1"
                 (click)="showInputCardMethod()">
               <span for="exampleRadios1">
                 <img class="smallImg" src="../assets/images/cards.png" >
@@ -113,7 +123,7 @@
             </div>
           </div>
 
-          <div class="col-md-10 m-1" *ngIf="inputMpesa">
+          <div class="col-md-10 m-1" *ngIf="inputMpesa || inputEmola">
             <div class="input-group mb-4" >
               <div class="input-group-prepend">
                 <span class="input-group-text" id="basic-addon1">+258</span>
@@ -137,7 +147,7 @@
           </div>
         </div>
 
-        <div class="col-md-12 mb-2" *ngIf="inputMpesa">
+        <div class="col-md-12 mb-2" *ngIf="inputMpesa || inputEmola">
           <button *ngIf="!showPaying" type="button" class="btn btn-danger mr-1" (click)="paymentByMpesa()"
             >Efectuar Pagamento</button>
             <button *ngIf="showPaying" type="button" class="btn btn-danger mr-1" disabled>

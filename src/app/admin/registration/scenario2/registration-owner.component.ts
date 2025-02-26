@@ -60,7 +60,10 @@ export class RegistrationOwnerComponent implements OnInit {
 
 
   onFindCar() {
-    if(this.form.get('numberPlate').value.length==8){
+    if(!this.form.value.numberPlate){
+      this.utils.warning("Preencha o campo 'Matrícula'!")
+      return
+    }
       let numberPlate = this.form.value.numberPlate;
       this.registrationOwnerService.getCarByNumberPlate(numberPlate).subscribe({
         next: (data) => {
@@ -86,10 +89,6 @@ export class RegistrationOwnerComponent implements OnInit {
           });
         }
       });
-    }else{
-      // this.form.reset()
-    }
-
 
   }
 

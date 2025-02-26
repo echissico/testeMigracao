@@ -370,20 +370,34 @@ export class PaymentComponent implements OnInit {
     this.payment.rates = this.rates
     this.payment.businessData = JSON.stringify(this.businessData)
     this.payment.unitCode = this.auth?.organicCode
-    this.payment.paymentMethod = "mpesa"
+    this.inputEmola?this.payment.paymentMethod = "EMOLA":null;
+    this.inputMpesa?this.payment.paymentMethod = "MPESA":null;
     this.payment.payerIdentificationType = "NUIT"
     this.payment.payerIdentificationNumber = this.businessData?.nuit+""
     this.payment.customerMSISDN = "258"+this.phoneNumber
   }
 
   paymentByMpesa() {
-    this.showPaying = true
+
+    if(this.phoneNumber.toString().length<9){
+      this.utils.warning("Digite um número válido")
+      return
+    }
+    if(this.inputEmola && this.phoneNumber.toString().substring(0,2)!="87" && this.phoneNumber.toString().substring(0,2)!="86"){
+      this.utils.warning("O método de pagamento 'E-Mola' só aceita os números telefónicos com os seguintes prefixos: 87 e 86")
+      return
+    }
+    if(this.inputMpesa && this.phoneNumber.toString().substring(0,2)!="84" && this.phoneNumber.toString().substring(0,2)!="83"){
+      this.utils.warning("O método de pagamento 'M-Pesa' só aceita os números telefónicos com os seguintes prefixos: 85 e 84")
+      return
+    }
 
     this.setPaymentDetails()
 
     let rates = this.payment.rates.map(r => ({ ...r, creationDate: null, activatedBy: null, updateDate: null, activationDate: null }));
     this.payment.rates = rates
 
+    this.showPaying = true
     this.paymentService.paymentByMpesa(this.payment).subscribe(
       (response) => {
         this.paymentResponse = response;
