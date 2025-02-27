@@ -424,7 +424,8 @@ export class PaymentComponent implements OnInit {
       },
       (error) => {
         console.log("entrou no sitio errado xs");
-        this.utils.showError("Transacção não ocorreu com sucesso")
+        this.utils.showError("Transacção não ocorreu com sucesso.")
+        this.utils.showError(error?.error?.rawMessage+"")
         this.formSuccess = false;
         this.formErro = false;
         this.btnClose = true;
