@@ -276,11 +276,13 @@ export class PaymentComponent implements OnInit {
 
 
     if(serviceRate.scenario==ServiceRateEnum.LICENSEPLATE_SCENARIO ||
-      (serviceRate.scenario==ServiceRateEnum.BOOKLET_SCENARIO && serviceRate.code==="0013")
+      (serviceRate.scenario==ServiceRateEnum.BOOKLET_SCENARIO && serviceRate.code=="0013")
     ){
 
+      console.log(this.car);
+
       serviceRate.categories.forEach(element => {
-        element.code==categoryCode?this.rates=element.rates:null;
+        element.code==this.car?.categoryCode?this.rates=element.rates:null;
       })
 
       if(serviceRate.code!=="0013"){
@@ -291,7 +293,6 @@ export class PaymentComponent implements OnInit {
           this.rates = this.rates.filter(r=>r.description!="Aprovação de marca")
         }
       }
-
       this.totalRate(this.rates)
       return
     }
@@ -300,6 +301,8 @@ export class PaymentComponent implements OnInit {
   }
 
   totalRate(rates: RateModel[]){
+    console.log(rates, "aaaa");
+
     rates.forEach(e => {
       if(e?.amount){
         this.total =  this.total + e.amount
