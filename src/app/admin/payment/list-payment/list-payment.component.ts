@@ -1,3 +1,4 @@
+import { AuthService } from 'src/app/security/auth.service';
 import { Component, OnInit } from '@angular/core';
 import { PaymentService } from '../payment.service';
 import { DomSanitizer } from '@angular/platform-browser';
@@ -24,14 +25,17 @@ export class ListPaymentComponent implements OnInit {
   docNumber: string;
   payments: PaymentReportModel [] = [];
   total: number  = 0;
+  user: any
 
   constructor(
+    private authService: AuthService,
     private paymentService: PaymentService,
     private sanitizer: DomSanitizer,
     private util :UtilsService
   ) {}
 
   ngOnInit(): void {
+    this.user = this.authService.getPrincipal()
   }
 
   public search(){
@@ -39,7 +43,7 @@ export class ListPaymentComponent implements OnInit {
     this.paymentService.findByChassiAndStatus(this.docNumber, this.docType).subscribe(
       (response)=>{
         this.showResult = true
-        this.payments = response
+        this.payments = response.sort((a, b) => (a.paymentDate > b.paymentDate ? 1 : -1))
         console.log(response);
         this.loading = false
         if(this.payments.length==0){
@@ -62,10 +66,14 @@ export class ListPaymentComponent implements OnInit {
 
   public reportRecipt(p: PaymentReportModel) {
 
-    let businessData = JSON.parse(p?.businessData)
+    let businessData = JSON.parse(p?.businessData), chassi
     let rates: RateModel [] = JSON.parse(p?.rates+"")
     console.log(rates, "r and b ", businessData );
     let rates2 = rates.map(({creationDate, activationDate,updateDate, ...rates2}) => rates2)
+
+    businessData?.chassisNumber?chassi= businessData?.chassisNumber: chassi=null;
+    businessData?.chassi?chassi= businessData?.chassisNumber: chassi=null;
+
 
     let licensePlateReport = {
       "username":"n",
@@ -75,6 +83,7 @@ export class ListPaymentComponent implements OnInit {
       "organicDescription":p.unitDescription,
       "applicant": businessData?.name,
       "nuit":businessData?.nuit,
+      "chassi": chassi,
       "paymentPlatform": p?.paymentMethod,
       "transactionReference":p?.transactionReference,
       "serviceDescription":p?.serviceDescription,
@@ -83,6 +92,8 @@ export class ListPaymentComponent implements OnInit {
       "amount":p?.amount,
       "rates": rates2
     }
+
+
 
     console.log(licensePlateReport);
 

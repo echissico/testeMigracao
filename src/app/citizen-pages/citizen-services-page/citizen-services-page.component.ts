@@ -7,7 +7,7 @@ import { Router } from '@angular/router';
   styleUrls: ['./citizen-services-page.component.css']
 })
 export class CitizenServicesPageComponent implements OnInit {
-  
+
   //@Output() selectedServiceResult = new EventEmitter<any>();
 
   constructor(private router: Router) { }
@@ -17,6 +17,10 @@ export class CitizenServicesPageComponent implements OnInit {
 
   navigateToService(){
     this.router.navigate(['cidadao/servicos']);
+  }
+
+  navigateToIssuePayment(){
+    this.router.navigate(['cidadao/recibo']);
   }
 
 }

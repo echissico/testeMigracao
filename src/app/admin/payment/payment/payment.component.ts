@@ -276,12 +276,19 @@ export class PaymentComponent implements OnInit {
 
 
     if(serviceRate.scenario==ServiceRateEnum.LICENSEPLATE_SCENARIO ||
-      (serviceRate.scenario==ServiceRateEnum.BOOKLET_SCENARIO && serviceRate.code==="0013")
+      (serviceRate.scenario==ServiceRateEnum.BOOKLET_SCENARIO && serviceRate.code=="0013")
     ){
 
-      serviceRate.categories.forEach(element => {
-        element.code==categoryCode?this.rates=element.rates:null;
-      })
+      if(serviceRate.code=="0013"){
+        serviceRate.categories.forEach(element => {
+          element.code==this.car?.categoryCode?this.rates=element.rates:null;
+        })
+      }else{
+        serviceRate.categories.forEach(element => {
+          element.code==categoryCode?this.rates=element.rates:null;
+        })
+      }
+
 
       if(serviceRate.code!=="0013"){
         if(this.sonLicensePlate?.modelApproval==null || this.sonLicensePlate?.modelApproval!=true){
@@ -291,7 +298,6 @@ export class PaymentComponent implements OnInit {
           this.rates = this.rates.filter(r=>r.description!="Aprovação de marca")
         }
       }
-
       this.totalRate(this.rates)
       return
     }
@@ -370,20 +376,34 @@ export class PaymentComponent implements OnInit {
     this.payment.rates = this.rates
     this.payment.businessData = JSON.stringify(this.businessData)
     this.payment.unitCode = this.auth?.organicCode
-    this.payment.paymentMethod = "mpesa"
+    this.inputEmola?this.payment.paymentMethod = "EMOLA":null;
+    this.inputMpesa?this.payment.paymentMethod = "MPESA":null;
     this.payment.payerIdentificationType = "NUIT"
     this.payment.payerIdentificationNumber = this.businessData?.nuit+""
-    this.payment.customerMSISDN = "258"+this.phoneNumber
+    this.inputMpesa?this.payment.customerMSISDN = "258"+this.phoneNumber:this.payment.customerMSISDN = this.phoneNumber+"";
   }
 
   paymentByMpesa() {
-    this.showPaying = true
+
+    if(this.phoneNumber.toString().length<9){
+      this.utils.warning("Digite um número válido")
+      return
+    }
+    if(this.inputEmola && this.phoneNumber.toString().substring(0,2)!="87" && this.phoneNumber.toString().substring(0,2)!="86"){
+      this.utils.warning("O método de pagamento 'E-Mola' só aceita os números telefónicos com os seguintes prefixos: 87 e 86")
+      return
+    }
+    if(this.inputMpesa && this.phoneNumber.toString().substring(0,2)!="84" && this.phoneNumber.toString().substring(0,2)!="83"){
+      this.utils.warning("O método de pagamento 'M-Pesa' só aceita os números telefónicos com os seguintes prefixos: 85 e 84")
+      return
+    }
 
     this.setPaymentDetails()
 
     let rates = this.payment.rates.map(r => ({ ...r, creationDate: null, activatedBy: null, updateDate: null, activationDate: null }));
     this.payment.rates = rates
 
+    this.showPaying = true
     this.paymentService.paymentByMpesa(this.payment).subscribe(
       (response) => {
         this.paymentResponse = response;
@@ -410,7 +430,8 @@ export class PaymentComponent implements OnInit {
       },
       (error) => {
         console.log("entrou no sitio errado xs");
-        this.utils.showError("Transacção não ocorreu com sucesso")
+        this.utils.showError("Transacção não ocorreu com sucesso.")
+        this.utils.showError(error?.error?.rawMessage+"")
         this.formSuccess = false;
         this.formErro = false;
         this.btnClose = true;
@@ -482,6 +503,8 @@ export class PaymentComponent implements OnInit {
   }
 
   showInputEmola() {
+    this.utils.warning("Serviço Indisponível!")
+    return
     this.inputMpesa = false;
     this.inputMkesh = false;
     this.inputEmola = true;
