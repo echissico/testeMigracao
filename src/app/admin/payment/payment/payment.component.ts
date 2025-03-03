@@ -380,7 +380,7 @@ export class PaymentComponent implements OnInit {
     this.inputMpesa?this.payment.paymentMethod = "MPESA":null;
     this.payment.payerIdentificationType = "NUIT"
     this.payment.payerIdentificationNumber = this.businessData?.nuit+""
-    this.payment.customerMSISDN = "258"+this.phoneNumber
+    this.inputMpesa?this.payment.customerMSISDN = "258"+this.phoneNumber:this.payment.customerMSISDN = this.phoneNumber+"";
   }
 
   paymentByMpesa() {
@@ -503,6 +503,8 @@ export class PaymentComponent implements OnInit {
   }
 
   showInputEmola() {
+    this.utils.warning("Serviço Indisponível!")
+    return
     this.inputMpesa = false;
     this.inputMkesh = false;
     this.inputEmola = true;

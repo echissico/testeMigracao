@@ -43,7 +43,7 @@ export class ListPaymentComponent implements OnInit {
     this.paymentService.findByChassiAndStatus(this.docNumber, this.docType).subscribe(
       (response)=>{
         this.showResult = true
-        this.payments = response
+        this.payments = response.sort((a, b) => (a.paymentDate > b.paymentDate ? 1 : -1))
         console.log(response);
         this.loading = false
         if(this.payments.length==0){
