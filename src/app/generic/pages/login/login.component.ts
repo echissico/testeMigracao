@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -10,12 +11,15 @@ export class LoginComponent {
   loginFuncionario = { usuario: '', senha: '' };
   loginCidadao = { celular: '' };
 
+  constructor(private router: Router) {}
+
   setAccessType(type: string) {
     this.accessType = type;
     sessionStorage.setItem('accessType', type);
   }
 
   login() {
-    // Adicionar lógica de autenticação
+    this.setAccessType('funcionario');
+    this.router.navigate(['/sespe/']);
   }
 }

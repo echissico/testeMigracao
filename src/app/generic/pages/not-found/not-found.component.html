@@ -1,7 +1,22 @@
-<div class="not-found-container">
-  <h1 class="not-found-title">404 - Página Não Encontrada</h1>
-  <p class="not-found-message">
-    Desculpe, a página que você está procurando não foi encontrada.
-  </p>
-  <a routerLink="/" class="not-found-back-home">Voltar para a página inicial</a>
+<app-header></app-header>
+<div class="pb-4">
+  <div class="row">
+    <div class="col-md-2">
+      <app-menu></app-menu>
+    </div>
+    <div class="col-md-8">
+      <div class="not-found-container">
+        <h1 class="not-found-title">404 - Página Não Encontrada</h1>
+        <p class="not-found-message">
+          Desculpe, a página que você está procurando não foi encontrada.
+        </p>
+        <a routerLink="/" class="not-found-back-home"
+          >Voltar para a página inicial</a
+        >
+      </div>
+    </div>
+  </div>
+  <div class="fixed-bottom">
+    <app-footer></app-footer>
+  </div>
 </div>

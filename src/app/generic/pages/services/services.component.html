@@ -1,167 +1,216 @@
-<div class="service-list-container" *ngIf="!isStep2Visible">
-  <h2>Lista de Serviços</h2>
+<section class="vh-100 my-5">
+  <div class="container-fluid h-custom">
+    <div class="row d-flex justify-content-center align-items-center h-100">
+      <div class="col-md-12 m-0">
+        <!--<alert></alert>-->
+        <form formGroup="listServicesForm">
+          <div
+            class="d-flex flex-row align-items-center justify-content-center justify-content-lg-start"
+          >
+            <h2 class="mb-0 me-3 text-success text-lead">Lista de Serviços</h2>
+          </div>
+          <hr />
+          <div class="table-container">
+            <table class="service-table">
+              <thead>
+                <tr>
+                  <th>Selecionar</th>
+                  <th>Nome do Serviço</th>
+                  <th>Valor Unitário (MT)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let service of services; let i = index">
+                  <td>
+                    <input
+                      type="radio"
+                      [(ngModel)]="selectedService"
+                      [value]="service.id"
+                    />
+                  </td>
+                  <td>{{ service.name }}</td>
+                  <td>{{ service.unitValue }} MT</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
-  <div class="table-container">
-    <table class="service-table">
-      <thead>
-        <tr>
-          <th>Selecionar</th>
-          <th>Nome do Serviço</th>
-          <th>Valor Unitário (MT)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let service of services; let i = index">
-          <td>
-            <input
-              type="radio"
-              [(ngModel)]="selectedService"
-              [value]="service.id"
-            />
-          </td>
-          <td>{{ service.name }}</td>
-          <td>{{ service.unitValue }} MT</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+          <div class="actions">
+            <button (click)="includeService()">
+              <a
+                class="nav-link text-white"
+                [routerLink]="['/sespe/app-add-service']"
+              >
+                Incluir
+              </a>
+            </button>
+            <button (click)="parametrizeService()">
+              <a
+                class="nav-link text-white"
+                [routerLink]="['/sespe/associate-service']"
+              >
+                Parametrizar
+              </a>
+            </button>
+            <button (click)="alterService()">Alterar</button>
+            <button (click)="deactivateService()">Inactivar</button>
+          </div>
 
-  <div class="actions">
-    <button (click)="includeService()">
-      <a class="nav-link text-white" [routerLink]="['/sespe/app-add-service']">
-        Incluir
-      </a>
-    </button>
-    <button (click)="parametrizeService()">
-      <a
-        class="nav-link text-white"
-        [routerLink]="['/sespe/associate-service']"
-      >
-        Parametrizar
-      </a>
-    </button>
-    <button (click)="alterService()">Alterar</button>
-    <button (click)="deactivateService()">Inactivar</button>
-  </div>
-</div>
+          <!-- Step 2 - Incluir Novo Serviço -->
+          <section *ngIf="isStep2Visible" class="vh-100 my-5">
+            <div class="container-fluid h-custom">
+              <div
+                class="row d-flex justify-content-center align-items-center h-100"
+              >
+                <div class="col-md-12 m-0">
+                  <!--<alert></alert>-->
+                  <form formGroup="listServicesForm">
+                    <div
+                      class="d-flex flex-row align-items-center justify-content-center justify-content-lg-start"
+                    >
+                      <h2 class="mb-0 me-3 text-success text-lead">
+                        Incluir Novo Serviço
+                      </h2>
+                    </div>
+                    <hr />
+                    <form>
+                      <div class="form-group">
+                        <label for="serviceName">Nome do Serviço</label>
+                        <input
+                          type="text"
+                          id="serviceName"
+                          [(ngModel)]="newService.name"
+                          name="name"
+                          required
+                        />
+                      </div>
 
-<!-- Step 2 - Incluir Novo Serviço -->
-<div *ngIf="isStep2Visible" class="add-service-container">
-  <h2>Incluir Novo Serviço</h2>
+                      <div class="form-group">
+                        <label for="serviceType">Tipo de Serviço</label>
+                        <select
+                          id="serviceType"
+                          [(ngModel)]="newService.type"
+                          name="type"
+                          required
+                        >
+                          <option value="Taxa">Taxa</option>
+                          <option value="Multa">Multa</option>
+                          <option value="Produto">Produto</option>
+                          <option value="Bens">Bens</option>
+                          <option value="Outro">Outro</option>
+                        </select>
+                      </div>
 
-  <form>
-    <div class="form-group">
-      <label for="serviceName">Nome do Serviço</label>
-      <input
-        type="text"
-        id="serviceName"
-        [(ngModel)]="newService.name"
-        name="name"
-        required
-      />
-    </div>
+                      <div class="form-group">
+                        <label for="paymentDeadline">Prazo de Pagamento</label>
+                        <input
+                          type="number"
+                          id="paymentDeadline"
+                          [(ngModel)]="newService.paymentDeadline"
+                          name="paymentDeadline"
+                          min="1"
+                          required
+                        />
+                      </div>
 
-    <div class="form-group">
-      <label for="serviceType">Tipo de Serviço</label>
-      <select
-        id="serviceType"
-        [(ngModel)]="newService.type"
-        name="type"
-        required
-      >
-        <option value="Taxa">Taxa</option>
-        <option value="Multa">Multa</option>
-        <option value="Produto">Produto</option>
-        <option value="Bens">Bens</option>
-        <option value="Outro">Outro</option>
-      </select>
-    </div>
+                      <div class="form-group">
+                        <label for="unitValue">Valor Unitário</label>
+                        <input
+                          type="number"
+                          id="unitValue"
+                          [(ngModel)]="newService.unitValue"
+                          name="unitValue"
+                          required
+                        />
+                      </div>
 
-    <div class="form-group">
-      <label for="paymentDeadline">Prazo de Pagamento</label>
-      <input
-        type="number"
-        id="paymentDeadline"
-        [(ngModel)]="newService.paymentDeadline"
-        name="paymentDeadline"
-        min="1"
-        required
-      />
-    </div>
+                      <div class="form-group">
+                        <label for="predefined">Pré-definido</label>
+                        <input
+                          type="checkbox"
+                          id="predefined"
+                          [(ngModel)]="newService.predefined"
+                          name="predefined"
+                        />
+                      </div>
 
-    <div class="form-group">
-      <label for="unitValue">Valor Unitário</label>
-      <input
-        type="number"
-        id="unitValue"
-        [(ngModel)]="newService.unitValue"
-        name="unitValue"
-        required
-      />
-    </div>
+                      <div class="form-group">
+                        <h3>Identificador de Beneficiário</h3>
+                        <div class="beneficiary-list">
+                          <div
+                            *ngFor="
+                              let beneficiary of newService.beneficiaries;
+                              let i = index
+                            "
+                            class="beneficiary-item"
+                          >
+                            <input
+                              type="text"
+                              [(ngModel)]="beneficiary.name"
+                              placeholder="Nome"
+                              required
+                            />
+                            <input
+                              type="text"
+                              [(ngModel)]="beneficiary.example"
+                              placeholder="Exemplo"
+                              required
+                            />
+                            <button
+                              type="button"
+                              (click)="removeBeneficiary(i)"
+                            >
+                              -
+                            </button>
+                          </div>
+                        </div>
+                        <button type="button" (click)="addBeneficiary()">
+                          +
+                        </button>
+                      </div>
 
-    <div class="form-group">
-      <label for="predefined">Pré-definido</label>
-      <input
-        type="checkbox"
-        id="predefined"
-        [(ngModel)]="newService.predefined"
-        name="predefined"
-      />
-    </div>
+                      <div class="form-group">
+                        <label for="startDate">Data Início de Cobrança</label>
+                        <input
+                          type="date"
+                          id="startDate"
+                          [(ngModel)]="newService.startDate"
+                          name="startDate"
+                          required
+                        />
+                      </div>
 
-    <div class="form-group">
-      <h3>Identificador de Beneficiário</h3>
-      <div class="beneficiary-list">
-        <div
-          *ngFor="let beneficiary of newService.beneficiaries; let i = index"
-          class="beneficiary-item"
-        >
-          <input
-            type="text"
-            [(ngModel)]="beneficiary.name"
-            placeholder="Nome"
-            required
-          />
-          <input
-            type="text"
-            [(ngModel)]="beneficiary.example"
-            placeholder="Exemplo"
-            required
-          />
-          <button type="button" (click)="removeBeneficiary(i)">-</button>
-        </div>
+                      <div class="form-group">
+                        <label for="endDate">Data Fim de Cobrança</label>
+                        <input
+                          type="date"
+                          id="endDate"
+                          [(ngModel)]="newService.endDate"
+                          name="endDate"
+                        />
+                      </div>
+
+                      <div class="form-actions">
+                        <button type="submit" (click)="nextStep()">
+                          Próximo
+                        </button>
+                        <button type="button" (click)="goBack()">Voltar</button>
+                        <button type="button" (click)="cancel()">
+                          <a
+                            class="nav-link text-white"
+                            [routerLink]="['/sespe']"
+                            >Cancelar</a
+                          >
+                        </button>
+                      </div>
+                    </form>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </section>
+        </form>
       </div>
-      <button type="button" (click)="addBeneficiary()">+</button>
     </div>
-
-    <div class="form-group">
-      <label for="startDate">Data Início de Cobrança</label>
-      <input
-        type="date"
-        id="startDate"
-        [(ngModel)]="newService.startDate"
-        name="startDate"
-        required
-      />
-    </div>
-
-    <div class="form-group">
-      <label for="endDate">Data Fim de Cobrança</label>
-      <input
-        type="date"
-        id="endDate"
-        [(ngModel)]="newService.endDate"
-        name="endDate"
-      />
-    </div>
-
-    <div class="form-actions">
-      <button type="submit" (click)="nextStep()">Próximo</button>
-      <button type="button" (click)="goBack()">Voltar</button>
-      <button type="button" (click)="cancel()">
-        <a class="nav-link text-white" [routerLink]="['/sespe']">Cancelar</a>
-      </button>
-    </div>
-  </form>
-</div>
+  </div>
+</section>

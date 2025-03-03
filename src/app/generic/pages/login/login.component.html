@@ -3,25 +3,8 @@
     <div class="card p-4 shadow" style="width: 300px">
       <h3 class="text-center">Autenticação</h3>
 
-      <!-- Opções de Usuário -->
-      <div class="mb-3 text-center">
-        <label class="form-label">Escolha seu tipo de acesso:</label><br />
-        <input
-          type="radio"
-          name="tipoAcesso"
-          (change)="setAccessType('funcionario')"
-        />
-        Funcionário
-        <input
-          type="radio"
-          name="tipoAcesso"
-          (change)="setAccessType('cidadao')"
-        />
-        Cidadão
-      </div>
-
-      <!-- Formulário Funcionário -->
-      <form *ngIf="accessType === 'funcionario'" (ngSubmit)="login()">
+      <!-- Formulário Funcionário  *ngIf="accessType === 'funcionario'" -->
+      <form (ngSubmit)="login()">
         <div class="mb-3">
           <label class="form-label">NUIT</label>
           <input
@@ -45,25 +28,7 @@
           />
         </div>
         <button type="submit" class="btn button w-100">
-          <a class="nav-link text-white" href="/sespe">Entrar</a>
-        </button>
-      </form>
-
-      <!-- Formulário Cidadão -->
-      <form *ngIf="accessType === 'cidadao'" (ngSubmit)="login()">
-        <div class="mb-3">
-          <label class="form-label">Número de Celular</label>
-          <input
-            [(ngModel)]="loginCidadao.celular"
-            name="celular"
-            type="text"
-            class="form-control"
-            placeholder="Introduza o seu Celular"
-            required
-          />
-        </div>
-        <button type="submit" class="btn button w-100">
-          <a class="nav-link text-white" href="/sespe">Próximo</a>
+          <a class="nav-link text-white">Entrar</a>
         </button>
       </form>
     </div>

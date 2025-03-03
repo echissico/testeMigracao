@@ -14,6 +14,9 @@ import { ParametrizationServiceComponent } from './generic/pages/parametrization
 import { GerarNotificacaoComponent } from './generic/pages/gerar-notificacao/gerar-notificacao.component';
 import { NotFoundComponent } from './generic/pages/not-found/not-found.component';
 import { AddServiceComponent } from './generic/pages/services/add-service.component';
+import { CreateUserComponent } from './generic/pages/users/create-user.component';
+import { UpdateUserComponent } from './generic/pages/users/update-user.component';
+import { RecoverPasswordComponent } from './generic/pages/recover-password/recover-password.component';
 
 const routes: Routes = [
   {
@@ -46,6 +49,10 @@ const routes: Routes = [
       {
         path: 'gerar-notificacao',
         component: GerarNotificacaoComponent,
+      },
+      {
+        path: 'create-user',
+        component: CreateUserComponent,
       },
     ],
   },
@@ -82,6 +89,18 @@ const routes: Routes = [
       {
         path: 'gerar-notificacao',
         component: GerarNotificacaoComponent,
+      },
+      {
+        path: 'create-user',
+        component: CreateUserComponent,
+      },
+      {
+        path: 'update-user',
+        component: UpdateUserComponent,
+      },
+      {
+        path: 'recover-password',
+        component: RecoverPasswordComponent,
       },
     ],
   },

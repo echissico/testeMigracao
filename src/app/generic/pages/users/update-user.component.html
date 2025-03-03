@@ -1,0 +1,291 @@
+<section class="vh-100 my-5">
+  <div class="container-fluid h-custom">
+    <div class="row d-flex justify-content-center align-items-center h-100">
+      <div class="col-md-12 m-0">
+        <!--<alert></alert>-->
+        <form [formGroup]="signupForm">
+          <div
+            class="d-flex flex-row align-items-center justify-content-center justify-content-lg-start"
+          >
+            <h2 class="mb-0 me-3 text-success text-lead">
+              Actualizar Utilizador
+            </h2>
+          </div>
+          <hr />
+
+          <div class="row">
+            <div class="col-sm-12 col-md-6">
+              <!-- Email input -->
+              <div class="form-group">
+                <label class="form-label" for="username">NUIT*</label>
+                <input
+                  type="text"
+                  id="username"
+                  name="username"
+                  class="form-control"
+                  placeholder="Introduz o seu NUIT"
+                  formControlName="username"
+                  maxlength="9"
+                  minlength="9"
+                  required
+                  (input)="allowOnlyNumbers($event)"
+                  (input)="getNuitDetails()"
+                />
+              </div>
+              <div
+                *ngIf="
+                  signupForm.get('username').errors?.required &&
+                  signupForm.get('username').touched
+                "
+                class="alert alert-danger"
+              >
+                É obrigatório preencher o NUIT.
+              </div>
+              <div
+                *ngIf="
+                  signupForm.get('username').errors?.minlength &&
+                  signupForm.get('username').touched
+                "
+                class="alert alert-danger"
+              >
+                O NUIT n&atilde;o pode conter menos de 9 d&iacute;gitos.
+              </div>
+              <div
+                *ngIf="
+                  signupForm.get('username').errors?.maxlength &&
+                  signupForm.get('username').touched
+                "
+                class="alert alert-danger"
+              >
+                O NUIT n&atilde;o pode conter mais de 9 d&iacute;gitos.
+              </div>
+            </div>
+            <div class="col-sm-12 col-md-6">
+              <div class="form-group">
+                <label class="form-label" for="name">NOME*</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  class="form-control"
+                  formControlName="name"
+                  required
+                  readonly
+                />
+              </div>
+              <!-- <div *ngIf="signupForm.get('name').errors?.required && signupForm.get('name').touched" class="alert alert-danger">
+                É obrigatório preencher o Nome.
+              </div> -->
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-sm-12 col-md-6">
+              <div class="form-group">
+                <label class="form-label" for="email">Email*</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="form-control"
+                  formControlName="email"
+                  placeholder="Introduz o seu Email"
+                  required
+                />
+              </div>
+              <div
+                *ngIf="
+                  signupForm.get('email').errors?.required &&
+                  signupForm.get('email').touched
+                "
+                class="alert alert-danger"
+              >
+                É obrigatório preencher o Email.
+              </div>
+              <div
+                *ngIf="
+                  signupForm.get('email').errors?.email &&
+                  signupForm.get('email').touched
+                "
+                class="alert alert-danger"
+              >
+                Email inv&aacute;lido.
+              </div>
+            </div>
+            <div class="col-sm-12 col-md-6">
+              <div class="form-group">
+                <label class="form-label" for="phone">Contacto*</label>
+                <input
+                  type="text"
+                  id="phone"
+                  name="phone"
+                  class="form-control"
+                  formControlName="phone"
+                  placeholder="Introduz o seu Contacto"
+                />
+              </div>
+              <div
+                *ngIf="
+                  signupForm.get('phone').errors?.required &&
+                  signupForm.get('phone').touched
+                "
+                class="alert alert-danger"
+              >
+                É obrigatório preencher o Contacto.
+              </div>
+            </div>
+            <div class="col-md-12">
+              <div class="row mb-3">
+                <div class="col-sm-12 col-md-6">
+                  <div class="form-group">
+                    <label class="form-label" for="province">Província*</label>
+                    <select
+                      name="province"
+                      id="province"
+                      class="form-control"
+                      formControlName="province"
+                    >
+                      <option value="">Clique para selecionar</option>
+                      <option
+                        *ngFor="let province of provincesList"
+                        [value]="province.value"
+                      >
+                        {{ province.label }}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-sm-12 col-md-6">
+                  <div class="form-group">
+                    <label class="form-label" for="district">Distrito*</label>
+                    <select
+                      name="district"
+                      id="district"
+                      class="form-control"
+                      formControlName="district"
+                    >
+                      <option value="">Clique para selecionar</option>
+                      <option
+                        *ngFor="let district of districtsList"
+                        [value]="district.value"
+                      >
+                        {{ district.label }}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row mb-3">
+                <div class="col-sm-12 col-md-6">
+                  <div class="form-group">
+                    <label class="form-label" for="unitCode">Unidade*</label>
+                    <select
+                      name="unitCode"
+                      id="unitCode"
+                      class="form-control"
+                      formControlName="unitCode"
+                    >
+                      <option value="">Clique para selecionar</option>
+                      <option
+                        *ngFor="let unit of unitsList"
+                        [value]="unit.value"
+                      >
+                        {{ unit.label }}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-sm-12 col-md-6">
+                  <div class="form-group">
+                    <label class="form-label" for="subUnitCode"
+                      >Subunidade*</label
+                    >
+                    <select
+                      name="subUnitCode"
+                      id="subUnitCode"
+                      class="form-control"
+                      formControlName="subUnitCode"
+                    >
+                      <option value="">Clique para selecionar</option>
+                      <option
+                        *ngFor="let subunit of subUnitsList"
+                        [value]="subunit.value"
+                      >
+                        {{ subunit.label }}
+                      </option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!--
+                <div *ngIf="signupForm.get('unitCode').errors?.required && signupForm.get('unitCode').touched" class="alert alert-danger">
+                  É obrigatório preencher a Unidade.
+                </div>-->
+            </div>
+            <div class="col-sm-12 col-md-6">
+              <div class="form-group">
+                <label class="form-label" for="accessProfileCode"
+                  >Perfil*</label
+                >
+                <select
+                  name="accessProfileCode"
+                  id="accessProfileCode"
+                  class="form-control"
+                  (change)="onAccessProfileChange($event.target.value)"
+                >
+                  <option value="">Clique para selecionar</option>
+                  <option
+                    *ngFor="let profile of profilesList"
+                    [value]="profile.code"
+                  >
+                    {{ profile.description }}
+                  </option>
+                </select>
+              </div>
+              <!--
+                <div *ngIf="signupForm.get('accessProfileCode').errors?.required && signupForm.get('accessProfileCode').touched" class="alert alert-danger">
+                  É obrigatório preencher o Perfil.
+                </div>-->
+            </div>
+            <div class="col-sm-12 col-md-6">
+              <div class="form-group">
+                <label class="form-label" for="accessLevelCode"
+                  >Nível de acesso*</label
+                >
+                <select
+                  name="accessLevelCode"
+                  id="accessLevelCode"
+                  class="form-control"
+                  (change)="onAccessLevelChange($event.target.value)"
+                  formControlName="accessLevelCode"
+                >
+                  <option value="">Clique para selecionar</option>
+                  <option
+                    *ngFor="let accessLevel of accessLevels"
+                    [value]="accessLevel"
+                  >
+                    Nível {{ accessLevel }}
+                  </option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-lg-start mt-4 pt-2">
+            <button
+              type="submit"
+              class="btn btn-primary btn-pcp"
+              [disabled]="!validateFields()"
+              style="padding-left: 2.5rem; padding-right: 2.5rem"
+              (click)="signup()"
+            >
+              Submeter
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
