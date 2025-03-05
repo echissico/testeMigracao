@@ -181,7 +181,7 @@ export class PaymentComponent implements OnInit {
 
     if(serviceRate.scenario==ServiceRateEnum.SCENARIO_10){
 
-      if(serviceRate.code!='0018' && serviceRate.code!='0022'){
+      if(serviceRate.code!='0018' && serviceRate.code!='0022'&& serviceRate.code!='0028'){
         let rate = { ...serviceRate?.categories[0]?.rates[0] };
         this.rates=[]
         this.rates.push(rate)
@@ -194,23 +194,33 @@ export class PaymentComponent implements OnInit {
         rate.amount = this.scenario10.salaryQuantity * this.scenario10.wageMinimum
         this.rates=[]
         this.rates.push(rate)
+        this.totalRate(this.rates)
+        return
+      }
 
-        for (let i = 0; i < this.rates.length; i++) {
-          this.rates[i].amount = this.scenario10.salaryQuantity * this.scenario10.wageMinimum
-        }
+      if(serviceRate.code=="0028"){
+        let rate = { ...serviceRate?.categories[0]?.rates[0] };
+        rate.amount = this.scenario10.amount
+        this.rates=[]
+        this.rates.push(rate)
 
         this.totalRate(this.rates)
         return
       }
 
+
       serviceRate.categories.forEach(element => {
         element.code==this.scenario10.categoryCode?this.rates=element.rates:null;
       })
+
       if(this.scenario10.categoryCode=="00180006" || this.scenario10.categoryCode=="00180005"){
         for (let i = 0; i < this.rates.length; i++) {
           this.rates[i].amount = this.scenario10.amount
         }
       }
+
+      console.log(this.rates);
+
       this.totalRate(this.rates)
       return
 
@@ -269,6 +279,30 @@ export class PaymentComponent implements OnInit {
       }
       if(this.scenario5?.equippingRate==null || this.scenario5?.equippingRate!=true){
         this.rates = this.rates.filter(r=>r.code!="000900010003")
+      }
+      if(this.scenario5?.transferPropertyByLicenseEndorsement==null || this.scenario5?.transferPropertyByLicenseEndorsement!=true){
+        this.rates = this.rates.filter(r=>r.code!="000900010004")
+      }
+      if(this.scenario5?.changeDesignationbyLicenseEndorsement==null || this.scenario5?.changeDesignationbyLicenseEndorsement!=true){
+        this.rates = this.rates.filter(r=>r.code!="000900010005")
+      }
+      if(this.scenario5?.changeHeadquartersLicenseEndorsement==null || this.scenario5?.changeHeadquartersLicenseEndorsement!=true){
+        this.rates = this.rates.filter(r=>r.code!="000900010006")
+      }
+      if(this.scenario5?.changeVehicleClassLicenseEndorsement==null || this.scenario5?.changeVehicleClassLicenseEndorsement!=true){
+        this.rates = this.rates.filter(r=>r.code!="000900010007")
+      }
+      if(this.scenario5?.proofCertificateLicenseIssuance==null || this.scenario5?.proofCertificateLicenseIssuance!=true){
+        this.rates = this.rates.filter(r=>r.code!="000900010008")
+      }
+      if(this.scenario5?.itinerantDrivingLessonsAuthorizationRate==null || this.scenario5?.itinerantDrivingLessonsAuthorizationRate!=true){
+        this.rates = this.rates.filter(r=>r.code!="000900010009")
+      }
+      if(this.scenario5?.permanentActivityClosedAuthorizationRate==null || this.scenario5?.permanentActivityClosedAuthorizationRate!=true){
+        this.rates = this.rates.filter(r=>r.code!="000900010010")
+      }
+      if(this.scenario5?.temporaryClosedAuthorizationRate==null || this.scenario5?.temporaryClosedAuthorizationRate!=true){
+        this.rates = this.rates.filter(r=>r.code!="000900010011")
       }
       this.totalRate(this.rates)
       return
@@ -393,7 +427,7 @@ export class PaymentComponent implements OnInit {
       this.utils.warning("O método de pagamento 'E-Mola' só aceita os números telefónicos com os seguintes prefixos: 87 e 86")
       return
     }
-    if(this.inputMpesa && this.phoneNumber.toString().substring(0,2)!="84" && this.phoneNumber.toString().substring(0,2)!="83"){
+    if(this.inputMpesa && this.phoneNumber.toString().substring(0,2)!="84" && this.phoneNumber.toString().substring(0,2)!="85"){
       this.utils.warning("O método de pagamento 'M-Pesa' só aceita os números telefónicos com os seguintes prefixos: 85 e 84")
       return
     }

@@ -34,33 +34,68 @@ export class Scenario5Component implements OnInit {
   }
 
 
-
   OnInitForm(data: Scenario5Model){
     if(data!=null){
       this.form = new FormGroup({
         nuit: new FormControl(data.nuit, Validators.required),
         name: new FormControl(data.name, Validators.required),
         address: new FormControl(data.address, Validators.required),
+        categoryCode: new FormControl(data.category, Validators.required),
+
         alvaraIssuanceRate: new FormControl(data.alvaraIssuanceRate, ),
         installationInspectionRate: new FormControl(data.installationInspectionRate, ),
         equippingRate: new FormControl(data.equippingRate,),
+
+        transferPropertyByLicenseEndorsement: new FormControl(data.transferPropertyByLicenseEndorsement,),
+        changeDesignationbyLicenseEndorsement: new FormControl(data.changeDesignationbyLicenseEndorsement,),
+        changeHeadquartersLicenseEndorsement: new FormControl(data.changeHeadquartersLicenseEndorsement,),
+        changeVehicleClassLicenseEndorsement: new FormControl(data.changeVehicleClassLicenseEndorsement,),
+
+        proofCertificateLicenseIssuance: new FormControl(data.proofCertificateLicenseIssuance,),
+
+        itinerantDrivingLessonsAuthorizationRate: new FormControl(data.itinerantDrivingLessonsAuthorizationRate,),
+        permanentActivityClosedAuthorizationRate: new FormControl(data.permanentActivityClosedAuthorizationRate,),
+        temporaryClosedAuthorizationRate: new FormControl(data.temporaryClosedAuthorizationRate,),
       });
     }else{
       this.form = new FormGroup({
         nuit: new FormControl(null, Validators.required),
         name: new FormControl(null, Validators.required),
         address: new FormControl(null, Validators.required),
+        categoryCode: new FormControl(null),
+
         alvaraIssuanceRate: new FormControl(false, ),
         installationInspectionRate: new FormControl(false, ),
         equippingRate: new FormControl(false,),
+
+        transferPropertyByLicenseEndorsement: new FormControl(false,),
+        changeDesignationbyLicenseEndorsement: new FormControl(false,),
+        changeHeadquartersLicenseEndorsement: new FormControl(false,),
+        changeVehicleClassLicenseEndorsement: new FormControl(false,),
+
+        proofCertificateLicenseIssuance: new FormControl(false,),
+
+        itinerantDrivingLessonsAuthorizationRate: new FormControl(false,),
+        permanentActivityClosedAuthorizationRate: new FormControl(false,),
+        temporaryClosedAuthorizationRate: new FormControl(false,),
       });
     }
   }
 
   submitToParent(){
 
-    if( this.form.get("alvaraIssuanceRate").value==false && this.form.get("installationInspectionRate").value==false
-        && this.form.get("equippingRate").value==false){
+    if( this.form.get("alvaraIssuanceRate").value==false
+        && this.form.get("installationInspectionRate").value==false
+        && this.form.get("equippingRate").value==false
+        && this.form.get("transferPropertyByLicenseEndorsement").value==false
+        && this.form.get("changeDesignationbyLicenseEndorsement").value==false
+        && this.form.get("changeHeadquartersLicenseEndorsement").value==false
+        && this.form.get("changeVehicleClassLicenseEndorsement").value==false
+        && this.form.get("proofCertificateLicenseIssuance").value==false
+        && this.form.get("itinerantDrivingLessonsAuthorizationRate").value==false
+        && this.form.get("permanentActivityClosedAuthorizationRate").value==false
+        && this.form.get("temporaryClosedAuthorizationRate").value==false
+      ){
       this.utils.warning("Selecione uma das taxa para avançar!")
       return
     }
@@ -70,6 +105,14 @@ export class Scenario5Component implements OnInit {
     form.alvaraIssuanceRate = this.form.get("alvaraIssuanceRate").value
     form.installationInspectionRate = this.form.get("installationInspectionRate").value
     form.equippingRate = this.form.get("equippingRate").value
+    form.transferPropertyByLicenseEndorsement = this.form.get("transferPropertyByLicenseEndorsement").value
+    form.changeDesignationbyLicenseEndorsement = this.form.get("changeDesignationbyLicenseEndorsement").value
+    form.changeHeadquartersLicenseEndorsement = this.form.get("changeHeadquartersLicenseEndorsement").value
+    form.changeVehicleClassLicenseEndorsement = this.form.get("changeVehicleClassLicenseEndorsement").value
+    form.proofCertificateLicenseIssuance = this.form.get("proofCertificateLicenseIssuance").value
+    form.itinerantDrivingLessonsAuthorizationRate = this.form.get("itinerantDrivingLessonsAuthorizationRate").value
+    form.permanentActivityClosedAuthorizationRate = this.form.get("permanentActivityClosedAuthorizationRate").value
+    form.temporaryClosedAuthorizationRate = this.form.get("temporaryClosedAuthorizationRate").value
     form.name = this.form.get("name").value
     form.nuit = this.form.get("nuit").value
 
