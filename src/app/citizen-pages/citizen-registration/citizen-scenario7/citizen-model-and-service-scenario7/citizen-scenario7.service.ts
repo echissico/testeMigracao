@@ -26,6 +26,13 @@ export class Scenario7Service {
         url(`${this.ResourceUrl}/driver/find-by-license-number/${licenseNumber}/validateExpiration/${validateExpiration}`));
     }
 
+    public findDriverDataFirstIssuance(licenseNumber: string): Observable<CitizenRegistrationEmissionModel> {
+      return this.http.get<CitizenRegistrationEmissionModel>(this.config.
+        url(`${this.ResourceUrl}/driver/find-by-license-number/${licenseNumber}`));
+    }
+
+
+
     setScenario7(rate: CitizenRegistrationEmissionModel){
       sessionStorage.setItem('scenario7', JSON.stringify(rate));
     }

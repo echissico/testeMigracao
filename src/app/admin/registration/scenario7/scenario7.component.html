@@ -39,13 +39,12 @@
           <input type="text" id="birthday" name="birthday" formControlName="birthday" class="form-control " [attr.disabled]="true"/>
         </div>
       </div>
-      <div class="col-md-3">
+      <div class="col-md-3" *ngIf="form.get('expirationDate').value">
         <div class="form-group">
           <label class="form-label" for="expirationDate">Validade da Carta</label>
           <input type="date" id="expirationDate" name="expirationDate" formControlName="expirationDate" class="form-control " [attr.disabled]="true"/>
         </div>
       </div>
-
     </div>
 
 

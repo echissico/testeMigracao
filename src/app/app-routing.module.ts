@@ -55,6 +55,7 @@ import { Scenario5Component } from './admin/registration/scenario5/scenario5.com
 import { RegistrationMatriculaComponent } from './admin/registration/scenario1/registration-matricula.component';
 import { RegistrationOwnerComponent } from './admin/registration/scenario2/registration-owner.component';
 import { RegistrationEmissionComponent } from './admin/registration/scenario6/registration-emission.component';
+import { CitizenPagesReceiptIssuanceComponent } from './citizen-pages/citizen-pages-receipt-issuance/citizen-pages-receipt-issuance.component';
 
 const routes: Routes = [
   {
@@ -146,6 +147,7 @@ const routes: Routes = [
       { path: '', component: CitizenServicesPageComponent },
 
       { path: 'servicos', component: CitizenRegistrationComponent },
+      { path: 'recibo', component: CitizenPagesReceiptIssuanceComponent},
 
       // { path: 'servicos', component: CitizenServicesListComponent },
       { path: 'proprietario', component: CitizenRegistrationOwnerComponent },

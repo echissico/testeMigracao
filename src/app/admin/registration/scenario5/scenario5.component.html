@@ -23,32 +23,112 @@
           disabled/>
         </div>
       </div>
-      <div class="col-md-12">
+      <div class="col-md-6">
         <div class="form-group">
           <label class="form-label" for="address">Endereço <span style="color: red">*</span></label>
           <input type="email" id="address" name="address" formControlName="address"  class="form-control"
             placeholder="Introduz o Endereço"/>
         </div>
       </div>
+      <div class="col-md-6">
+        <div class="form-group">
+          <label class="form-label" for="categoryCode">Categoria</label>
+          <select name="role" id="categoryCode" formControlName="categoryCode" class="form-control">
+            <option [value]="null"> Selecione</option>
+            <option [value]="'ESCOLADECONDUCAO'"> Escola de Condução</option>
+            <option [value]="'ESTAMPADORAS'"> Estampadoras</option>
+
+          </select>
+        </div>
+      </div>
     </div>
 
+    <hr>
+    <div class="row">
+      <div class="col-md-6">
 
-    <div class="form-check form-check-inline">
-      <input class="form-check-input" type="checkbox" id="alvaraIssuanceRate" value="true" name="alvaraIssuanceRate" formControlName="alvaraIssuanceRate">
-      <label class="form-check-label" for="alvaraIssuanceRate">Taxa de Emissão de alvará da escola de condução</label>
-    </div>
-    <br>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="checkbox" id="alvaraIssuanceRate" value="true" name="alvaraIssuanceRate" formControlName="alvaraIssuanceRate">
+          <label class="form-check-label" for="alvaraIssuanceRate">Taxa de Emissão de Alvará da Escola de Condução/Estampadoras</label>
+        </div>
+        <br>
 
-    <div class="form-check form-check-inline">
-      <input class="form-check-input" type="checkbox" id="installationInspectionRate" value="true" name="installationInspectionRate" formControlName="installationInspectionRate">
-      <label class="form-check-label" for="installationInspectionRate">Taxa de vistoria de instalações escola de condução</label>
-    </div>
-    <br>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="checkbox" id="installationInspectionRate" value="true" name="installationInspectionRate" formControlName="installationInspectionRate">
+          <label class="form-check-label" for="installationInspectionRate">Taxa de Vistoria de Instalações Escola de Condução/Estampadoras</label>
+        </div>
+        <br>
 
-    <div class="form-check form-check-inline">
-      <input class="form-check-input" type="checkbox" id="equippingRate" value="true" name="equippingRate" formControlName="equippingRate">
-      <label class="form-check-label" for="equippingRate">Taxa de apetrechamento escola de condução</label>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="checkbox" id="equippingRate" value="true" name="equippingRate" formControlName="equippingRate">
+          <label class="form-check-label" for="equippingRate">Taxa de Apetrechamento Escola de Condução/Estampadoras</label>
+        </div>
+        <br>
+
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="checkbox" id="itinerantDrivingLessonsAuthorizationRate" value="true"
+          name="itinerantDrivingLessonsAuthorizationRate" formControlName="itinerantDrivingLessonsAuthorizationRate">
+          <label class="form-check-label" for="itinerantDrivingLessonsAuthorizationRate">Taxa de Autorização de Ensino Itinerante de Condução</label>
+        </div>
+        <br>
+
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="checkbox" id="permanentActivityClosedAuthorizationRate" value="true"
+          name="permanentActivityClosedAuthorizationRate" formControlName="permanentActivityClosedAuthorizationRate">
+          <label class="form-check-label" for="permanentActivityClosedAuthorizationRate">Taxa de Autorização para Encerramento definitivo da actividade</label>
+        </div>
+        <br>
+
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="checkbox" id="temporaryClosedAuthorizationRate" value="true"
+          name="temporaryClosedAuthorizationRate" formControlName="temporaryClosedAuthorizationRate">
+          <label class="form-check-label" for="temporaryClosedAuthorizationRate">Taxa de Autorização para Encerramento temporário da actividade</label>
+        </div>
+        <br>
+      </div>
+
+
+      <div class="col-md-6">
+
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="checkbox" id="transferPropertyByLicenseEndorsement" value="true" name="transferPropertyByLicenseEndorsement"
+           formControlName="transferPropertyByLicenseEndorsement">
+          <label class="form-check-label" for="transferPropertyByLicenseEndorsement">Averbamento de Alvará por Transferência de Propriedade</label>
+        </div>
+        <br>
+
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="checkbox" id="changeDesignationbyLicenseEndorsement" value="true" name="changeDesignationbyLicenseEndorsement"
+           formControlName="changeDesignationbyLicenseEndorsement">
+          <label class="form-check-label" for="changeDesignationbyLicenseEndorsement">Averbamento de Alvará por mudança de designação de nome</label>
+        </div>
+        <br>
+
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="checkbox" id="changeHeadquartersLicenseEndorsement" value="true" name="changeHeadquartersLicenseEndorsement"
+           formControlName="changeHeadquartersLicenseEndorsement">
+          <label class="form-check-label" for="changeHeadquartersLicenseEndorsement">Averbamento de Alvará por mudança de sede</label>
+        </div>
+        <br>
+
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="checkbox" id="changeVehicleClassLicenseEndorsement" value="true" name="changeVehicleClassLicenseEndorsement"
+           formControlName="changeVehicleClassLicenseEndorsement">
+          <label class="form-check-label" for="changeVehicleClassLicenseEndorsement">Averbamento de Alvará por alteração de classe de veículo</label>
+        </div>
+        <br>
+
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="checkbox" id="proofCertificateLicenseIssuance" value="true" name="proofCertificateLicenseIssuance"
+           formControlName="proofCertificateLicenseIssuance">
+          <label class="form-check-label" for="proofCertificateLicenseIssuance">Certidão Comprovativo da Emissão do Alvará</label>
+        </div>
+        <br>
+
+      </div>
     </div>
+    <hr>
+
 
 
     <div class="text-lg-start mt-4 pt-2">

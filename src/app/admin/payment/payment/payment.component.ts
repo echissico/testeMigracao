@@ -181,7 +181,7 @@ export class PaymentComponent implements OnInit {
 
     if(serviceRate.scenario==ServiceRateEnum.SCENARIO_10){
 
-      if(serviceRate.code!='0018' && serviceRate.code!='0022'){
+      if(serviceRate.code!='0018' && serviceRate.code!='0022'&& serviceRate.code!='0028'){
         let rate = { ...serviceRate?.categories[0]?.rates[0] };
         this.rates=[]
         this.rates.push(rate)
@@ -194,23 +194,33 @@ export class PaymentComponent implements OnInit {
         rate.amount = this.scenario10.salaryQuantity * this.scenario10.wageMinimum
         this.rates=[]
         this.rates.push(rate)
+        this.totalRate(this.rates)
+        return
+      }
 
-        for (let i = 0; i < this.rates.length; i++) {
-          this.rates[i].amount = this.scenario10.salaryQuantity * this.scenario10.wageMinimum
-        }
+      if(serviceRate.code=="0028"){
+        let rate = { ...serviceRate?.categories[0]?.rates[0] };
+        rate.amount = this.scenario10.amount
+        this.rates=[]
+        this.rates.push(rate)
 
         this.totalRate(this.rates)
         return
       }
 
+
       serviceRate.categories.forEach(element => {
         element.code==this.scenario10.categoryCode?this.rates=element.rates:null;
       })
+
       if(this.scenario10.categoryCode=="00180006" || this.scenario10.categoryCode=="00180005"){
         for (let i = 0; i < this.rates.length; i++) {
           this.rates[i].amount = this.scenario10.amount
         }
       }
+
+      console.log(this.rates);
+
       this.totalRate(this.rates)
       return
 
@@ -270,18 +280,49 @@ export class PaymentComponent implements OnInit {
       if(this.scenario5?.equippingRate==null || this.scenario5?.equippingRate!=true){
         this.rates = this.rates.filter(r=>r.code!="000900010003")
       }
+      if(this.scenario5?.transferPropertyByLicenseEndorsement==null || this.scenario5?.transferPropertyByLicenseEndorsement!=true){
+        this.rates = this.rates.filter(r=>r.code!="000900010004")
+      }
+      if(this.scenario5?.changeDesignationbyLicenseEndorsement==null || this.scenario5?.changeDesignationbyLicenseEndorsement!=true){
+        this.rates = this.rates.filter(r=>r.code!="000900010005")
+      }
+      if(this.scenario5?.changeHeadquartersLicenseEndorsement==null || this.scenario5?.changeHeadquartersLicenseEndorsement!=true){
+        this.rates = this.rates.filter(r=>r.code!="000900010006")
+      }
+      if(this.scenario5?.changeVehicleClassLicenseEndorsement==null || this.scenario5?.changeVehicleClassLicenseEndorsement!=true){
+        this.rates = this.rates.filter(r=>r.code!="000900010007")
+      }
+      if(this.scenario5?.proofCertificateLicenseIssuance==null || this.scenario5?.proofCertificateLicenseIssuance!=true){
+        this.rates = this.rates.filter(r=>r.code!="000900010008")
+      }
+      if(this.scenario5?.itinerantDrivingLessonsAuthorizationRate==null || this.scenario5?.itinerantDrivingLessonsAuthorizationRate!=true){
+        this.rates = this.rates.filter(r=>r.code!="000900010009")
+      }
+      if(this.scenario5?.permanentActivityClosedAuthorizationRate==null || this.scenario5?.permanentActivityClosedAuthorizationRate!=true){
+        this.rates = this.rates.filter(r=>r.code!="000900010010")
+      }
+      if(this.scenario5?.temporaryClosedAuthorizationRate==null || this.scenario5?.temporaryClosedAuthorizationRate!=true){
+        this.rates = this.rates.filter(r=>r.code!="000900010011")
+      }
       this.totalRate(this.rates)
       return
     }
 
 
     if(serviceRate.scenario==ServiceRateEnum.LICENSEPLATE_SCENARIO ||
-      (serviceRate.scenario==ServiceRateEnum.BOOKLET_SCENARIO && serviceRate.code==="0013")
+      (serviceRate.scenario==ServiceRateEnum.BOOKLET_SCENARIO && serviceRate.code=="0013")
     ){
 
-      serviceRate.categories.forEach(element => {
-        element.code==categoryCode?this.rates=element.rates:null;
-      })
+      if(serviceRate.code=="0013"){
+        serviceRate.categories.forEach(element => {
+          element.code==this.car?.categoryCode?this.rates=element.rates:null;
+        })
+      }else{
+        serviceRate.categories.forEach(element => {
+          element.code==categoryCode?this.rates=element.rates:null;
+        })
+      }
+
 
       if(serviceRate.code!=="0013"){
         if(this.sonLicensePlate?.modelApproval==null || this.sonLicensePlate?.modelApproval!=true){
@@ -291,7 +332,6 @@ export class PaymentComponent implements OnInit {
           this.rates = this.rates.filter(r=>r.description!="Aprovação de marca")
         }
       }
-
       this.totalRate(this.rates)
       return
     }
@@ -370,20 +410,35 @@ export class PaymentComponent implements OnInit {
     this.payment.rates = this.rates
     this.payment.businessData = JSON.stringify(this.businessData)
     this.payment.unitCode = this.auth?.organicCode
-    this.payment.paymentMethod = "mpesa"
+    this.payment.paymentMethod = "CARD"
+    this.inputEmola?this.payment.paymentMethod = "EMOLA":null;
+    this.inputMpesa?this.payment.paymentMethod = "MPESA":null;
     this.payment.payerIdentificationType = "NUIT"
     this.payment.payerIdentificationNumber = this.businessData?.nuit+""
-    this.payment.customerMSISDN = "258"+this.phoneNumber
+    this.inputMpesa?this.payment.customerMSISDN = "258"+this.phoneNumber:this.payment.customerMSISDN = this.phoneNumber+"";
   }
 
   paymentByMpesa() {
-    this.showPaying = true
+
+    if(this.phoneNumber.toString().length<9){
+      this.utils.warning("Digite um número válido")
+      return
+    }
+    if(this.inputEmola && this.phoneNumber.toString().substring(0,2)!="87" && this.phoneNumber.toString().substring(0,2)!="86"){
+      this.utils.warning("O método de pagamento 'E-Mola' só aceita os números telefónicos com os seguintes prefixos: 87 e 86")
+      return
+    }
+    if(this.inputMpesa && this.phoneNumber.toString().substring(0,2)!="84" && this.phoneNumber.toString().substring(0,2)!="85"){
+      this.utils.warning("O método de pagamento 'M-Pesa' só aceita os números telefónicos com os seguintes prefixos: 85 e 84")
+      return
+    }
 
     this.setPaymentDetails()
 
     let rates = this.payment.rates.map(r => ({ ...r, creationDate: null, activatedBy: null, updateDate: null, activationDate: null }));
     this.payment.rates = rates
 
+    this.showPaying = true
     this.paymentService.paymentByMpesa(this.payment).subscribe(
       (response) => {
         this.paymentResponse = response;
@@ -410,7 +465,8 @@ export class PaymentComponent implements OnInit {
       },
       (error) => {
         console.log("entrou no sitio errado xs");
-        this.utils.showError("Transacção não ocorreu com sucesso")
+        this.utils.showError("Transacção não ocorreu com sucesso.")
+        this.utils.showError(error?.error?.rawMessage+"")
         this.formSuccess = false;
         this.formErro = false;
         this.btnClose = true;
@@ -482,6 +538,8 @@ export class PaymentComponent implements OnInit {
   }
 
   showInputEmola() {
+    this.utils.warning("Serviço Indisponível!")
+    return
     this.inputMpesa = false;
     this.inputMkesh = false;
     this.inputEmola = true;

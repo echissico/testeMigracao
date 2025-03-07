@@ -1,5 +1,6 @@
 <div class="p-3 card border border-0 shadow" >
-  <h3 class="text-muted text-center">Emissão da 2ª Via de Recibo de Pagamento</h3>
+  <h3 class="text-muted text-center" *ngIf="user?.accessProfileCode=='CID'">Emissão do Recibo de Pagamento</h3>
+  <h3 class="text-muted text-center" *ngIf="user?.accessProfileCode!='CID'">Emissão da 2ª Via de Recibo de Pagamento</h3>
 
   <div class="row mt-3">
     <div class="col-md-3">
