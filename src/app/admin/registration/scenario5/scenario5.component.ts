@@ -40,7 +40,7 @@ export class Scenario5Component implements OnInit {
         nuit: new FormControl(data.nuit, Validators.required),
         name: new FormControl(data.name, Validators.required),
         address: new FormControl(data.address, Validators.required),
-        categoryCode: new FormControl(data.category, Validators.required),
+        categoryCode: new FormControl(data.categoryCode, Validators.required),
 
         alvaraIssuanceRate: new FormControl(data.alvaraIssuanceRate, ),
         installationInspectionRate: new FormControl(data.installationInspectionRate, ),
@@ -62,7 +62,7 @@ export class Scenario5Component implements OnInit {
         nuit: new FormControl(null, Validators.required),
         name: new FormControl(null, Validators.required),
         address: new FormControl(null, Validators.required),
-        categoryCode: new FormControl(null),
+        categoryCode: new FormControl(null, Validators.required),
 
         alvaraIssuanceRate: new FormControl(false, ),
         installationInspectionRate: new FormControl(false, ),
@@ -115,6 +115,7 @@ export class Scenario5Component implements OnInit {
     form.temporaryClosedAuthorizationRate = this.form.get("temporaryClosedAuthorizationRate").value
     form.name = this.form.get("name").value
     form.nuit = this.form.get("nuit").value
+    form.categoryCode = this.form.get("categoryCode").value
 
     if (this.form.valid) {
       this.scenario5Service.setScenario5(form)

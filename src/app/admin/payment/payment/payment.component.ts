@@ -410,6 +410,7 @@ export class PaymentComponent implements OnInit {
     this.payment.rates = this.rates
     this.payment.businessData = JSON.stringify(this.businessData)
     this.payment.unitCode = this.auth?.organicCode
+    this.payment.paymentMethod = "CARD"
     this.inputEmola?this.payment.paymentMethod = "EMOLA":null;
     this.inputMpesa?this.payment.paymentMethod = "MPESA":null;
     this.payment.payerIdentificationType = "NUIT"

@@ -41,51 +41,87 @@ export class CitizenScenario7Component implements OnInit {
           licenseNumber: new FormControl(this.scenario7Service.getScenario7()?.licenseNumber, Validators.required),
           name: new FormControl(this.scenario7Service.getScenario7()?.name, Validators.required),
           birthday: new FormControl(this.scenario7Service.getScenario7()?.birthday, Validators.required),
-          expirationDate: new FormControl(this.scenario7Service.getScenario7()?.expirationDate, Validators.required),
+          expirationDate: new FormControl(this.scenario7Service.getScenario7()?.expirationDate,),
         });
       }else{
         this.form = new FormGroup({
           licenseNumber: new FormControl(null, Validators.required),
           name: new FormControl(null, Validators.required),
           birthday: new FormControl(null, Validators.required),
-          expirationDate: new FormControl(null, Validators.required),
+          expirationDate: new FormControl(null, ),
         });
       }
     }
 
+
     onFindDrivingLicensing(){
 
-      if(!this.form.get('licenseNumber').value){
-        return this.alert.warning("O campo Número da Carta é de preenchimento obrigatório!")
+        if(!this.form.get('licenseNumber').value){
+          return this.alert.warning("O campo Número da Carta é de preenchimento obrigatório!")
+        }
+
+        this.showSearching = true
+          this.driver = {}  as CitizenRegistrationEmissionModel;
+
+          if (this.selectedServiceRate?.code=="0021") {
+            this.getDrivingLicensingFirstIssuance()
+          }else{
+            this.getDrivingLicensing()
+          }
+
+
       }
 
-      this.showSearching = true
-        this.driver = {}  as CitizenRegistrationEmissionModel;
-
-      this.scenario7Service.findDriverData(this.form.get('licenseNumber').value, false).subscribe(
-        (response)=>{
-          if(response?.name){
-            this.driver = response
-            this.form.controls.name.setValue(response.name)
-            this.form.controls.birthday.setValue(response.birthday)
-            this.form.controls.expirationDate.setValue(response.expirationDate)
-            this.alert.giveFeedack("O número da carta foi  encontrada com sucesso!")
-            this.showData = true
+      getDrivingLicensingFirstIssuance(){
+        this.scenario7Service.findDriverDataFirstIssuance(this.form.get('licenseNumber').value).subscribe(
+          (response)=>{
+            if(response?.name){
+              this.driver = response
+              this.form.controls.name.setValue(response.name)
+              this.form.controls.birthday.setValue(response.birthday)
+              this.form.controls.expirationDate.setValue(response.expirationDate)
+              this.alert.giveFeedack("O número da carta foi  encontrada com sucesso!")
+              this.showData = true
+              this.showSearching = false
+            }else{
+              this.alert.showError("O número da carta não encontrada!")
+            }
+          },
+          (error)=>{
+            this.showData = false
             this.showSearching = false
-          }else{
             this.alert.showError("O número da carta não encontrada!")
+            this.alert.showError(error?.error?.rawMessage)
+            // console.log(error?.error?.rawMessage);
           }
-        },
-        (error)=>{
-          this.showData = false
-          this.showSearching = false
-          this.alert.showError("O número da carta não encontrada!")
-          this.alert.showError(error?.error?.rawMessage)
-          // console.log(error?.error?.rawMessage);
-        }
-      )
+        )
+      }
 
-    }
+
+      getDrivingLicensing(){
+        this.scenario7Service.findDriverData(this.form.get('licenseNumber').value, false).subscribe(
+          (response)=>{
+            if(response?.name){
+              this.driver = response
+              this.form.controls.name.setValue(response.name)
+              this.form.controls.birthday.setValue(response.birthday)
+              this.form.controls.expirationDate.setValue(response.expirationDate)
+              this.alert.giveFeedack("O número da carta foi  encontrada com sucesso!")
+              this.showData = true
+              this.showSearching = false
+            }else{
+              this.alert.showError("O número da carta não encontrada!")
+            }
+          },
+          (error)=>{
+            this.showData = false
+            this.showSearching = false
+            this.alert.showError("O número da carta não encontrada!")
+            this.alert.showError(error?.error?.rawMessage)
+            // console.log(error?.error?.rawMessage);
+          }
+        )
+      }
 
     submitToParent(){
       console.log("===", this.driver);

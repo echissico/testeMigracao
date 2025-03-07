@@ -2,7 +2,7 @@ export interface Scenario5Model{
   nuit: number
   name: string
   address: string
-  category: string
+  categoryCode: string
 
   alvaraIssuanceRate: boolean
   installationInspectionRate: boolean

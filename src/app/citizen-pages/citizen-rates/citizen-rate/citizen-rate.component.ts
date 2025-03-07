@@ -51,7 +51,8 @@ export class CitizenRateComponent implements OnInit {
           this.rateService.getRateServices(this.delegationCode).subscribe(
             (response)=>{
               this.rates = response.sort((a, b) => (a.description > b.description ? 1 : -1))
-              this.rates = this.rates.filter(r=>r.code!="0020" && r.code!="0019" && r.code!= "0018")
+              this.rates = this.rates.filter(r=>r.code!="0020" && r.code!="0019" && r.code!= "0018" && r.code!= "0022" && r.code!= "0023" &&
+                r.code!= "0024" && r.code!= "0025" && r.code!= "0026" && r.code!= "0027" && r.code!= "0028")
               this.codeEmitterService.changeCode('');
               this.utils.checkResponse(response,"")
             },

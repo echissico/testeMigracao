@@ -265,7 +265,9 @@ export class CitizenPaymentComponent implements OnInit {
     this.payment.unitCode = delegationCode || this.auth?.organicCode;  // Usa o delegationCode ou o código orgânico como backup
     this.payment.payerIdentificationType = "NUIT"
     this.payment.payerIdentificationNumber = this.businessData?.nuit+""
-    this.phoneNumber?this.payment.paymentMethod = "mpesa":null
+    this.payment.paymentMethod = "CARD"
+    this.inputEmola?this.payment.paymentMethod = "EMOLA":null;
+    this.inputMpesa?this.payment.paymentMethod = "MPESA":null;
     this.email?this.payment.paymentMethod = "card":null
     this.phoneNumber?this.payment.customerMSISDN = "258"+this.phoneNumber:null
     this.email?this.payment.email = this.email:null
