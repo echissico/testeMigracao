@@ -1,4 +1,5 @@
 export interface RegistrationLicensePlateModel{
+  [x: string]: any
   nuit: number
   name: string
   address: string
@@ -26,5 +27,6 @@ export enum  ServiceRateEnum{
   SCENARIO_10 = "10",
   SCENARIO_11 = "11",
   SCENARIO_12 = "12",
+  SCENARIO_15 = "15",
 
 }

@@ -26,6 +26,8 @@ import { Scenario10Service } from '../../registration/scenario10/model-and-servi
 import { Scenario12Service } from '../../registration/scenario12/model-and-service/scenario12.service';
 import { Scenario12Model } from '../../registration/scenario12/model-and-service/scenario12.model';
 import { Scenario11Service } from '../../registration/scenario11/model-and-service-scenario11/scenario11.service';
+import { Scenario15Service } from '../../registration/scenario15/model-and-service-scenario7/scenario15.service';
+import { Scenario15Model } from '../../registration/scenario15/model-and-service-scenario7/scenario15.model';
 
 @Component({
   selector: 'app-payment',
@@ -100,10 +102,12 @@ export class PaymentComponent implements OnInit {
   scenario10: RegistrationLicensePlateModel
   scenario11: RegistrationLicensePlateModel
   scenario12: Scenario12Model;
+  scenario15: Scenario15Model;
 
   constructor(
     private paymentService: PaymentService,
     private authservice: AuthService,
+    private utils: UtilsService,
     private licensePlateService: RegistrationLicensePlateService,
     private registrationOwnerService: RegistrationOwnerService,
     private registrationEmissionService: RegistrationEmissionService,
@@ -115,7 +119,7 @@ export class PaymentComponent implements OnInit {
     private scenario10Service: Scenario10Service,
     private scenario11Service: Scenario11Service,
     private scenario12Service: Scenario12Service,
-    private utils: UtilsService,
+    private scenario15Service: Scenario15Service,
   ) { }
 
   ngOnInit(): void {
@@ -133,6 +137,7 @@ export class PaymentComponent implements OnInit {
     this.scenario10 = this.scenario10Service.getScenario10()
     this.scenario11 = this.scenario11Service.getScenario11()
     this.scenario12 = this.scenario12Service.getScenario12()
+    this.scenario15 = this.scenario15Service.getScenario15()
 
     if(this.sonServicesRate && (this.sonServicesRate?.scenario == ServiceRateEnum.BOOKLET_SCENARIO ||
       this.sonServicesRate?.scenario == ServiceRateEnum.EMISSION_SCENARIO ||
@@ -166,10 +171,7 @@ export class PaymentComponent implements OnInit {
       serviceRate.scenario==ServiceRateEnum.SCENARIO_8 ||
       serviceRate.scenario==ServiceRateEnum.SCENARIO_9
     ){
-      if(serviceRate.code=="0029" || serviceRate.code=="0031" || serviceRate.code=="0032"){
-        console.log(serviceRate);
-        console.log(this.car);
-
+      if(["0029", "0031", "0032"].includes(serviceRate.code)){
         this.rates = serviceRate?.categories.filter(r=>r.code==this.car?.categoryCode || r.code==this.driver?.categoryCode)[0].rates
         this.totalRate(this.rates)
         return
@@ -608,7 +610,7 @@ export class PaymentComponent implements OnInit {
       "username":"",
       "numberPlate":this.car?.numberPlate,
       "currency":"MZN",
-      "entityCode":"12351",
+      "entityCode":"12315",
       "organicDescription":this.paymentResponse.unitDescription,
       "applicant":applicant,
       "nuit": nuit,
@@ -685,7 +687,7 @@ export class PaymentComponent implements OnInit {
       "username":"",
       "numberPlate":this.car?.numberPlate,
       "currency":"MZN",
-      "entityCode":"12351",
+      "entityCode":"12315",
       "organicDescription":this.paymentResponse.unitDescription,
       "applicant": applicant,
       "nuit": nuit,

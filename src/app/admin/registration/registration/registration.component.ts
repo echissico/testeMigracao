@@ -18,6 +18,7 @@ import { Scenario9Service } from '../scenario9/model-and-service-scenario9/scena
 import { Scenario10Service } from '../scenario10/model-and-service-scenario10/scenario10.service';
 import { Scenario12Service } from '../scenario12/model-and-service/scenario12.service';
 import { Scenario11Service } from '../scenario11/model-and-service-scenario11/scenario11.service';
+import { Scenario15Service } from '../scenario15/model-and-service-scenario7/scenario15.service';
 
 @Component({
   selector: 'app-registration',
@@ -46,6 +47,7 @@ export class RegistrationComponent implements OnInit {
   showScenario10: boolean = false;
   showScenario11: boolean = false;
   showScenario12: boolean = false;
+  showScenario15: boolean = false;
 
   constructor(
     private rateService: RateService,
@@ -61,6 +63,7 @@ export class RegistrationComponent implements OnInit {
     private scenario10Service: Scenario10Service,
     private scenario11Service: Scenario11Service,
     private scenario12Service: Scenario12Service,
+    private scenario15Service: Scenario15Service,
 
   ) { }
 
@@ -82,6 +85,7 @@ export class RegistrationComponent implements OnInit {
     this.scenario10Service.removeScenario10()
     this.scenario11Service.removeScenario11()
     this.scenario12Service.removeScenario12()
+    this.scenario15Service.removeScenario15()
   }
 
   removeDataScenario(scenario: string){
@@ -127,6 +131,9 @@ export class RegistrationComponent implements OnInit {
     }
     if(scenario!= ServiceRateEnum.SCENARIO_12){
       this.scenario12Service.removeScenario12()
+    }
+    if(scenario!= ServiceRateEnum.SCENARIO_15){
+      this.scenario15Service.removeScenario15()
     }
   }
 
@@ -248,6 +255,10 @@ export class RegistrationComponent implements OnInit {
     if(this.selectedServiceRate.scenario == ServiceRateEnum.SCENARIO_12){
       this.removeDataScenario(ServiceRateEnum.SCENARIO_12)
       this.showScenario12=true
+    }
+    if(this.selectedServiceRate.scenario == ServiceRateEnum.SCENARIO_15){
+      this.removeDataScenario(ServiceRateEnum.SCENARIO_15)
+      this.showScenario15=true
     }
   }
 

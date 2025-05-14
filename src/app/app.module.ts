@@ -66,6 +66,8 @@ import { Scenario10Component } from './admin/registration/scenario10/scenario10.
 import { Scenario11Component } from './admin/registration/scenario11/scenario11.component';
 import { Scenario12Component } from './admin/registration/scenario12/scenario12.component';
 import { CitizenPagesReceiptIssuanceComponent } from './citizen-pages/citizen-pages-receipt-issuance/citizen-pages-receipt-issuance.component';
+import { Scenario15Component } from './admin/registration/scenario15/scenario15.component';
+import { LocationStrategy, HashLocationStrategy } from '@angular/common';
 
 
 @NgModule({
@@ -109,7 +111,8 @@ import { CitizenPagesReceiptIssuanceComponent } from './citizen-pages/citizen-pa
     Scenario10Component,
     Scenario11Component,
     Scenario12Component,
-    CitizenPagesReceiptIssuanceComponent
+    CitizenPagesReceiptIssuanceComponent,
+    Scenario15Component
   ],
   exports: [
     RateComponent,
@@ -154,6 +157,7 @@ import { CitizenPagesReceiptIssuanceComponent } from './citizen-pages/citizen-pa
       multi: true,
     },
     { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
+    { provide: LocationStrategy, useClass: HashLocationStrategy },
     //{ provide: LOCALE_ID, useValue: 'pt-PT'},
   ],
 
