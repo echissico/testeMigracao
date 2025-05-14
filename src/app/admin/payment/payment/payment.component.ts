@@ -166,6 +166,15 @@ export class PaymentComponent implements OnInit {
       serviceRate.scenario==ServiceRateEnum.SCENARIO_8 ||
       serviceRate.scenario==ServiceRateEnum.SCENARIO_9
     ){
+      if(serviceRate.code=="0029" || serviceRate.code=="0031" || serviceRate.code=="0032"){
+        console.log(serviceRate);
+        console.log(this.car);
+
+        this.rates = serviceRate?.categories.filter(r=>r.code==this.car?.categoryCode || r.code==this.driver?.categoryCode)[0].rates
+        this.totalRate(this.rates)
+        return
+      }
+
       this.rates = serviceRate?.categories[0]?.rates
       this.totalRate(this.rates)
       return

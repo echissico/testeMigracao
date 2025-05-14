@@ -27,13 +27,29 @@
     </div>
 
     <div class="row" *ngIf="showData">
-      <div class="col-md-12 alert alert-light" >
+
+      <div class="col-md-9 alert alert-light" >
         <div class="form-group">
           <label class="form-label" for="name">Nome Completo</label>
           <input type="text" id="name" name="name" formControlName="name" class="form-control " [attr.disabled]="true"/>
         </div>
       </div>
+
+      <div class="col-md-3 alert alert-light my-0 py-0" *ngIf="selectedServiceRate?.code==0031 || selectedServiceRate?.code==0032">
+        <div class="form-group">
+          <label class="form-label" for="categoryCode">Categoria</label>
+          <select name="role" id="categoryCode" formControlName="categoryCode" class="form-control" required >
+            <option [value]="null"> Selecione</option>
+            <option *ngFor="let c of selectedServiceRate?.categories | sortArray:'description'" [value]="c.code">
+              {{ c.description }}
+            </option>
+          </select>
+        </div>
+      </div>
+
     </div>
+
+
 
 
     <div class="text-lg-start mt-4 pt-2">

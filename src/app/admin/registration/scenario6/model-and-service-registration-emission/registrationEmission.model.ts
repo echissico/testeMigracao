@@ -6,6 +6,7 @@ export interface RegistrationEmissionModel{
   birthday: Date
   expirationDate: Date
   emissionNumber: number
+  categoryCode: string
 }
 
 export interface Scenario9Model{

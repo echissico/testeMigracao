@@ -38,11 +38,13 @@ export class RegistrationEmissionComponent implements OnInit {
       this.form = new FormGroup({
         licenseNumber: new FormControl(this.registrationEmissionService.getDriverData()?.licenseNumber, Validators.required),
         name: new FormControl(this.registrationEmissionService.getDriverData()?.name, Validators.required),
+        categoryCode: new FormControl(this.registrationEmissionService.getDriverData()?.categoryCode, Validators.required),
       });
     }else{
       this.form = new FormGroup({
         licenseNumber: new FormControl(null, Validators.required),
         name: new FormControl(null, Validators.required),
+        categoryCode: new FormControl(null, Validators.required),
       });
     }
   }
@@ -88,8 +90,9 @@ export class RegistrationEmissionComponent implements OnInit {
 
     let form = {} as RegistrationEmissionModel
     form.licenseNumber = this.form.get("licenseNumber").value
-    form.birthday = this.driver?.birthday
     form.name = this.form.get("name").value
+    form.categoryCode = this.form.get("categoryCode").value
+    form.birthday = this.driver?.birthday
     form.address = this.driver?.address
     form.expirationDate = this.driver?.expirationDate
     form.phone = this.driver?.phone

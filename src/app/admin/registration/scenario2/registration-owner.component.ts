@@ -41,6 +41,7 @@ export class RegistrationOwnerComponent implements OnInit {
         brand: new FormControl(owner?.brand, ),
         model: new FormControl(owner?.model, ),
         owner: new FormControl(null),
+        licenseYear: new FormControl(this.registrationOwnerService.getRegistrationOwner()?.licenseYear, [Validators.min(1111), Validators.max(9999), Validators.pattern(/^\d{4}$/) ]),
         categoryCode: new FormControl(this.registrationOwnerService.getRegistrationOwner()?.categoryCode),
 
       });
@@ -51,6 +52,7 @@ export class RegistrationOwnerComponent implements OnInit {
         brand: new FormControl(null, ),
         model: new FormControl(null, ),
         owner: new FormControl(null),
+        licenseYear: new FormControl(null, [Validators.min(1111), Validators.max(9999), Validators.pattern(/^\d{4}$/)]),
         categoryCode: new FormControl(null),
 
       });
@@ -64,31 +66,31 @@ export class RegistrationOwnerComponent implements OnInit {
       this.utils.warning("Preencha o campo 'Matrícula'!")
       return
     }
-      let numberPlate = this.form.value.numberPlate;
-      this.registrationOwnerService.getCarByNumberPlate(numberPlate).subscribe({
-        next: (data) => {
-          this.form.controls['numberPlate'].setValue(data?.car?.numberPlate);
-          this.form.controls['chassisNumber'].setValue(data.car?.chassisNumber);
-          this.form.controls['brand'].setValue(data?.car?.brand);
-          this.form.controls['model'].setValue(data?.car?.model);
+    let numberPlate = this.form.value.numberPlate;
+    this.registrationOwnerService.getCarByNumberPlate(numberPlate).subscribe({
+      next: (data) => {
+        this.form.controls['numberPlate'].setValue(data?.car?.numberPlate);
+        this.form.controls['chassisNumber'].setValue(data.car?.chassisNumber);
+        this.form.controls['brand'].setValue(data?.car?.brand);
+        this.form.controls['model'].setValue(data?.car?.model);
 
-          this.obj = this.form.value
-          this.disableFielad()
+        this.obj = this.form.value
+        this.disableFielad()
 
-          this.carFound = true;
-          this.showOwner = false;
-        },
-        error: (err) => {
-          this.carFound = false;
-          this.showOwner = true;
-          this.obj = null
-          Object.keys(this.form.controls).forEach(field => {
-            if(field !== 'numberPlate')
-              this.form.get(field).setValue('');
-              this.form.get(field).enable();
-          });
-        }
-      });
+        this.carFound = true;
+        this.showOwner = false;
+      },
+      error: (err) => {
+        this.carFound = false;
+        this.showOwner = true;
+        this.obj = null
+        Object.keys(this.form.controls).forEach(field => {
+          if(field !== 'numberPlate')
+            this.form.get(field).setValue('');
+            this.form.get(field).enable();
+        });
+      }
+    });
 
   }
 
@@ -120,7 +122,7 @@ export class RegistrationOwnerComponent implements OnInit {
 
   disableFielad(){
     Object.keys(this.form.controls).forEach(field => {
-      if(field !== 'numberPlate' && field !== 'categoryCode')
+      if(field !== 'numberPlate' && field !== 'categoryCode' && field !== 'licenseYear')
         this.form.get(field).disable();
     });
   }
