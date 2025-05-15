@@ -4,9 +4,9 @@ import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { UtilsService } from 'src/app/shared/services/utils.service';
 import { NuitDetails } from '../../commom/commom.model';
 import { NuitService } from '../../commom/nuit.service';
-import { RegistrationLicensePlateModel } from '../scenario1/model-and-service/registrationLicensePlate.model';
 import { RegistrationLicensePlateService } from '../scenario1/model-and-service/registrationLicensePlate.services';
 import { Scenario10Service } from './model-and-service-scenario10/scenario10.service';
+import { RegistrationLicensePlateModel } from '../service-mode-registration/registration.model';
 
 @Component({
   selector: 'app-scenario10',

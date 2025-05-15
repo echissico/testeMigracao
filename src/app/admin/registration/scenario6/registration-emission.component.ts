@@ -2,8 +2,8 @@ import { UtilsService } from './../../../shared/services/utils.service';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { RegistrationEmissionService } from './model-and-service-registration-emission/registrationEmission.service';
-import { RegistrationEmissionModel } from './model-and-service-registration-emission/registrationEmission.model';
 import { ServiceRateModel } from '../../rates/rate.model';
+import { RegistrationEmissionModel } from '../service-mode-registration/registration.model';
 
 @Component({
   selector: 'app-scenario6',
@@ -23,7 +23,7 @@ export class RegistrationEmissionComponent implements OnInit {
 
   constructor(
     private registrationEmissionService: RegistrationEmissionService,
-    private alert: UtilsService
+    private utils: UtilsService
 
   ) { }
 
@@ -38,13 +38,13 @@ export class RegistrationEmissionComponent implements OnInit {
       this.form = new FormGroup({
         licenseNumber: new FormControl(this.registrationEmissionService.getDriverData()?.licenseNumber, Validators.required),
         name: new FormControl(this.registrationEmissionService.getDriverData()?.name, Validators.required),
-        categoryCode: new FormControl(this.registrationEmissionService.getDriverData()?.categoryCode, Validators.required),
+        categoryCode: new FormControl(this.registrationEmissionService.getDriverData()?.categoryCode),
       });
     }else{
       this.form = new FormGroup({
         licenseNumber: new FormControl(null, Validators.required),
         name: new FormControl(null, Validators.required),
-        categoryCode: new FormControl(null, Validators.required),
+        categoryCode: new FormControl(null),
       });
     }
   }
@@ -52,7 +52,7 @@ export class RegistrationEmissionComponent implements OnInit {
   onFindDrivingLicensing(){
 
     if(!this.form.get('licenseNumber').value){
-      return this.alert.warning("O campo Número da Carta é de preenchimento obrigatório!")
+      return this.utils.warning("O campo Número da Carta é de preenchimento obrigatório!")
     }
 
     this.showSearching = true
@@ -63,18 +63,18 @@ export class RegistrationEmissionComponent implements OnInit {
         if(response?.name){
           this.driver = response
           this.form.controls.name.setValue(response.name)
-          this.alert.giveFeedack("O número da carta foi  encontrada com sucesso!")
+          this.utils.giveFeedack("O número da carta foi  encontrada com sucesso!")
           this.showData = true
           this.showSearching = false
         }else{
-          this.alert.showError("O número da carta não encontrada!")
+          this.utils.showError("O número da carta não encontrada!")
         }
       },
       (error)=>{
         this.showData = false
         this.showSearching = false
-        this.alert.showError("O número da carta não encontrada!")
-        this.alert.showError(error?.error?.rawMessage)
+        this.utils.showError("O número da carta não encontrada!")
+        this.utils.showError(error?.error?.rawMessage)
         // console.log(error?.error?.rawMessage);
       }
     )
@@ -85,8 +85,15 @@ export class RegistrationEmissionComponent implements OnInit {
     console.log("===", this.driver);
 
     if(this.driver==null || this.driver?.name==null){
-      this.alert.warning("número da carta de condução não encontrada!")
+      this.utils.warning("número da carta de condução não encontrada!")
+      return
     }
+
+    if(['null', null].includes(this.form.get("categoryCode").value) && ['0031', '0032'].includes(this.selectedServiceRate?.code)){
+      this.utils.warning("O campo 'Categoria' é obrigatório")
+      return
+    }
+
 
     let form = {} as RegistrationEmissionModel
     form.licenseNumber = this.form.get("licenseNumber").value

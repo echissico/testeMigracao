@@ -68,6 +68,7 @@ import { Scenario12Component } from './admin/registration/scenario12/scenario12.
 import { CitizenPagesReceiptIssuanceComponent } from './citizen-pages/citizen-pages-receipt-issuance/citizen-pages-receipt-issuance.component';
 import { Scenario15Component } from './admin/registration/scenario15/scenario15.component';
 import { LocationStrategy, HashLocationStrategy } from '@angular/common';
+import { Scenario14Component } from './admin/registration/scenario14/scenario14.component';
 
 
 @NgModule({
@@ -112,7 +113,8 @@ import { LocationStrategy, HashLocationStrategy } from '@angular/common';
     Scenario11Component,
     Scenario12Component,
     CitizenPagesReceiptIssuanceComponent,
-    Scenario15Component
+    Scenario15Component,
+    Scenario14Component
   ],
   exports: [
     RateComponent,

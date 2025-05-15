@@ -13,7 +13,6 @@ import { PaymentModel, PaymentRequestModel } from 'src/app/admin/payment/payment
 import { RegistrationLicensePlateService } from 'src/app/admin/registration/scenario1/model-and-service/registrationLicensePlate.services';
 import { RegistrationOwnerService } from 'src/app/admin/registration/scenario2/registration-owner-model-service/registration-owner.service';
 import { CarModel } from 'src/app/admin/registration/scenario2/registration-owner-model-service/commin.model';
-import { RegistrationEmissionModel, Scenario9Model } from 'src/app/admin/registration/scenario6/model-and-service-registration-emission/registrationEmission.model';
 import { CitizenScenario4Model } from '../../citizen-registration/citizen-scenario4/citizen-model-and-service-scenario4/citizen-scenario4.model';
 import { CitizenScenario3Model } from '../../citizen-registration/citizen-scenario3/citizen-model-and-service-scenario3/citizen-scenario3.model';
 import { Scenario3Service } from 'src/app/admin/registration/scenario3/model-and-service-scenario3/scenario3.services';
@@ -25,6 +24,7 @@ import { Scenario9Service } from 'src/app/admin/registration/scenario9/model-and
 import { Scenario4Service } from '../../citizen-registration/citizen-scenario4/citizen-model-and-service-scenario4/citizen-scenario4.services';
 import { CitizenScenario5Model } from '../../citizen-registration/citizen-scenario5/citizen-model-and-service-scenario5/citizen-scenario5.model';
 import { StringUtils } from 'turbocommons-ts/utils/StringUtils';
+import { RegistrationEmissionModel, Scenario9Model } from 'src/app/admin/registration/service-mode-registration/registration.model';
 
 @Component({
   selector: 'app-citizen-payment',
@@ -131,8 +131,8 @@ export class CitizenPaymentComponent implements OnInit {
     this.car = this.registrationOwnerService.getRegistrationOwner()
     this.scenario9 = this.scenario9Service.getScenario9()
 
-    if(this.sonServicesRate && (this.sonServicesRate?.scenario == ServiceRateEnum.BOOKLET_SCENARIO ||
-      this.sonServicesRate?.scenario == ServiceRateEnum.EMISSION_SCENARIO ||
+    if(this.sonServicesRate && (this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_2 ||
+      this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_6 ||
       this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_4 ||
       this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_3 ||
       this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_5 ||
@@ -155,8 +155,8 @@ export class CitizenPaymentComponent implements OnInit {
   }
 
   filterRate(serviceRate: ServiceRateModel, categoryCode: string){
-    if((serviceRate.scenario==ServiceRateEnum.BOOKLET_SCENARIO && serviceRate.code!=="0013") ||
-      serviceRate.scenario==ServiceRateEnum.EMISSION_SCENARIO ||
+    if((serviceRate.scenario==ServiceRateEnum.SCENARIO_2 && serviceRate.code!=="0013") ||
+      serviceRate.scenario==ServiceRateEnum.SCENARIO_6 ||
       serviceRate.scenario==ServiceRateEnum.SCENARIO_7 ||
       serviceRate.scenario==ServiceRateEnum.SCENARIO_8 ||
       serviceRate.scenario==ServiceRateEnum.SCENARIO_9
@@ -203,8 +203,8 @@ export class CitizenPaymentComponent implements OnInit {
 
 
 
-   if(serviceRate.scenario==ServiceRateEnum.LICENSEPLATE_SCENARIO ||
-      (serviceRate.scenario==ServiceRateEnum.BOOKLET_SCENARIO && serviceRate.code==="0013")
+   if(serviceRate.scenario==ServiceRateEnum.SCENARIO_1 ||
+      (serviceRate.scenario==ServiceRateEnum.SCENARIO_2 && serviceRate.code==="0013")
     ){
 
       serviceRate.categories.forEach(element => {
@@ -237,9 +237,9 @@ export class CitizenPaymentComponent implements OnInit {
   setPaymentDetails(){
     this.auth = this.authservice.getPrincipal()
 
-    if(this.sonServicesRate.scenario==ServiceRateEnum.BOOKLET_SCENARIO){
+    if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_2){
       this
-    }else if(this.sonServicesRate.scenario==ServiceRateEnum.EMISSION_SCENARIO){
+    }else if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_6){
       this.businessData = this.driver
     }else if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_3){
       this.businessData = this.scenario3

@@ -97,6 +97,12 @@ export class RegistrationOwnerComponent implements OnInit {
 
   submitToParent(){
 
+    if(['null', null].includes(this.form.get("categoryCode").value) && ['0013', '0029'].includes(this.selectedServiceRate?.code)){
+      this.utils.warning("O campo 'Categoria' é obrigatório")
+      return
+    }
+
+
     this.form.enable()
 
     this.registrationOwnerService.removeRegistrationOwner()

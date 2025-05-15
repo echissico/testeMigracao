@@ -3,7 +3,6 @@ import { ServiceRateModel } from '../../rates/rate.model';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { UtilsService } from 'src/app/shared/services/utils.service';
 import { Scenario12Service } from './model-and-service/scenario12.service';
-import { RegistrationLicensePlateService } from '../scenario1/model-and-service/registrationLicensePlate.services';
 import { RegistrationOwnerService } from '../scenario2/registration-owner-model-service/registration-owner.service';
 
 @Component({

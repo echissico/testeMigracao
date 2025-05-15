@@ -8,7 +8,7 @@
     <hr>
 
     <div class="row">
-      <div class="col-md-3">
+      <div class="col-md-4" *ngIf="showNuitFound">
         <!-- Email input -->
         <div class="form-group">
           <label class="form-label" for="nuit">NUIT da Entidade <span style="color: red">*</span></label>
@@ -18,29 +18,31 @@
             <!-- <div *ngIf="name.invalid && (name.dirty || name.touched)" class="alert alert-danger"> -->
         </div>
       </div>
-      <div class="col-md-6">
+      <div class="col-md-4" *ngIf="!showNuitFound">
         <div class="form-group">
-          <label class="form-label" for="name">Nome do Entidade</label>
+          <label class="form-label" for="businessLicenseNumber">Número de Alvará <span style="color: red">*</span></label>
+          <input type="number" id="businessLicenseNumber" name="businessLicenseNumber" formControlName="businessLicenseNumber"  class="form-control"
+            placeholder="Número de Alvará" required/>
+        </div>
+      </div>
+
+      <div class="col-md-8">
+        <div class="form-group">
+          <label class="form-label" for="name">Nome da Entidade <span style="color: red">*</span></label>
           <input type="text" id="name" name="name" formControlName="name" class="form-control " placeholder="Nome do Fornecedor" [attr.disabled]="true"/>
         </div>
       </div>
-      <div class="col-md-4">
+      <div class="col-md-6">
         <div class="form-group">
-          <label class="form-label" for="address">Endereço</label>
+          <label class="form-label" for="address">Endereço <span style="color: red">*</span></label>
           <input type="text" id="address" name="address" formControlName="address"  class="form-control"
             placeholder="Introduz o endereço"/>
         </div>
       </div>
-      <div class="col-md-4">
+
+      <div class="col-md-6  ">
         <div class="form-group">
-          <label class="form-label" for="businessLicenseNumber">Número de Alvará</label>
-          <input type="number" id="businessLicenseNumber" name="businessLicenseNumber" formControlName="businessLicenseNumber"  class="form-control"
-            placeholder="Número de Alvará"/>
-        </div>
-      </div>
-      <div class="col-md-4 alert alert-light">
-        <div class="form-group">
-          <label class="form-label" for="categoryCode">Categoria</label>
+          <label class="form-label" for="categoryCode">Categoria <span style="color: red">*</span></label>
           <select name="role" id="categoryCode" formControlName="categoryCode" class="form-control" required >
             <option [value]="null"> Selecione</option>
             <option *ngFor="let c of selectedServiceRate?.categories | sortArray:'description'" [value]="c.code">
