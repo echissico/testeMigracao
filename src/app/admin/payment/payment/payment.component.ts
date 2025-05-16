@@ -38,12 +38,10 @@ export class PaymentComponent implements OnInit {
   @Output() paymentResult = new EventEmitter<PaymentModel>();
   @Output() showRegistrationMatricula = new EventEmitter<boolean>();
 
-
   CategoryModel: CategoryModel
   rates: RateModel [] = []
 
   public form: FormGroup;
-
   public payments: PaymentModel[];
   public payment = {} as PaymentRequestModel;
   public paymentResponse = {} as PaymentModel;
@@ -175,8 +173,6 @@ export class PaymentComponent implements OnInit {
       serviceRate.scenario==ServiceRateEnum.SCENARIO_14 ||
       serviceRate.scenario==ServiceRateEnum.SCENARIO_15
     ){
-      console.log(serviceRate);
-      console.log(this.scenario15);
 
       if(Object.values(ServiceCodeEnum).includes(serviceRate.code as ServiceCodeEnum)){
         this.rates = serviceRate?.categories.filter(r=>r.code==this.car?.categoryCode || r.code==this.driver?.categoryCode
@@ -287,7 +283,6 @@ export class PaymentComponent implements OnInit {
       return
     }
 
-
     if(serviceRate.scenario==ServiceRateEnum.SCENARIO_5){
       this.rates = serviceRate?.categories[0]?.rates
 
@@ -328,7 +323,6 @@ export class PaymentComponent implements OnInit {
       return
     }
 
-
     if(serviceRate.scenario==ServiceRateEnum.SCENARIO_1 ||
       (serviceRate.scenario==ServiceRateEnum.SCENARIO_2 && serviceRate.code=="0013")
     ){
@@ -343,7 +337,6 @@ export class PaymentComponent implements OnInit {
         })
       }
 
-
       if(serviceRate.code!=="0013"){
         if(this.sonLicensePlate?.modelApproval==null || this.sonLicensePlate?.modelApproval!=true){
           this.rates = this.rates.filter(r=>r.description!="Aprovação de modelo")
@@ -352,6 +345,7 @@ export class PaymentComponent implements OnInit {
           this.rates = this.rates.filter(r=>r.description!="Aprovação de marca")
         }
       }
+
       this.totalRate(this.rates)
       return
     }
@@ -646,7 +640,7 @@ export class PaymentComponent implements OnInit {
 
     this.paymentService.reportInvoice(licensePlateReport).subscribe(
       file => {
-        const report: Blob = new Blob([file], { type: 'application/pdf' });
+        const report: Blob = new Blob([file], { type: 'application/pdf'});
         const url = window.URL.createObjectURL(report);
 
         // Create a link element
@@ -709,7 +703,6 @@ export class PaymentComponent implements OnInit {
     }
 
 
-
     let licensePlateReport = {
       "username":"",
       "numberPlate":this.car?.numberPlate,
@@ -749,8 +742,5 @@ export class PaymentComponent implements OnInit {
   previuos() {
     this.showRegistrationMatricula.emit(true);
   }
-
-
-
 
 }
