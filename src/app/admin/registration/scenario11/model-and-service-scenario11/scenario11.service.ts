@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { RegistrationLicensePlateModel } from '../../scenario1/model-and-service/registrationLicensePlate.model';
+import { RegistrationLicensePlateModel } from '../../service-mode-registration/registration.model';
 
 
 @Injectable({

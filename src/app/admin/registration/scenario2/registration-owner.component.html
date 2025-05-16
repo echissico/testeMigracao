@@ -11,7 +11,7 @@
       <div class="col-md-4">
         <!-- Email input -->
         <div class="form-group">
-          <label class="form-label" for="licensePlate">Matrícula <span style="color: red">*</span></label><br>
+          <label class="form-label" for="licensePlate">Matrícula<span style="color: red">*</span></label><br>
           <div class=" form-check-inline">
             <input type="text" id="numberPlate" class="form-control"  name="numberPlate" formControlName="numberPlate" required
             placeholder="Nº da Matrícula"/>
@@ -52,10 +52,25 @@
         </div>
       </div>
 
-      <div class="col-md-5" *ngIf="selectedServiceRate?.code==0013">
+      <div class="col-md-3 my-0 py-0" *ngIf="selectedServiceRate?.code == 0033">
+        <div class="form-group">
+          <label for="licenseYear" class="form-label">Ano da Licença</label>
+          <input class="form-control" id="licenseYear" type="number" formControlName="licenseYear" placeholder="Ex: 2025"
+            [attr.min]="1111"
+            [attr.max]="9999"
+            aria-describedby="yearHelp" required
+          />
+          <div *ngIf="form.get('licenseYear')?.invalid && form.get('licenseYear')?.touched" class="text-danger">
+            Ano inválido. Verifique se está entre {{ 1111 }} e {{ 9999 }}.
+          </div>
+        </div>
+      </div>
+
+
+      <div class="col-md-5" *ngIf="selectedServiceRate?.code==0013 || selectedServiceRate?.code==0029">
         <div class="form-group">
           <label class="form-label" for="categoryCode">Categoria</label>
-          <select name="role" id="categoryCode" formControlName="categoryCode" class="form-control" required >
+          <select name="role" id="categoryCode" formControlName="categoryCode" class="form-control" required>
             <option [value]="null"> Selecione</option>
             <option *ngFor="let c of selectedServiceRate?.categories | sortArray:'description'" [value]="c.code">
               {{ c.description }}

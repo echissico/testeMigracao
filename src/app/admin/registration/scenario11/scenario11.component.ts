@@ -4,8 +4,8 @@ import { UtilsService } from 'src/app/shared/services/utils.service';
 import { NuitDetails } from '../../commom/commom.model';
 import { NuitService } from '../../commom/nuit.service';
 import { ServiceRateModel } from '../../rates/rate.model';
-import { RegistrationLicensePlateModel } from '../scenario1/model-and-service/registrationLicensePlate.model';
 import { Scenario11Service } from '../scenario11/model-and-service-scenario11/scenario11.service';
+import { RegistrationLicensePlateModel } from '../service-mode-registration/registration.model';
 
 @Component({
   selector: 'app-scenario11',
