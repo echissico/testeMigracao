@@ -5,7 +5,7 @@ import { NuitDetails } from '../../commom/commom.model';
 import { ServiceRateModel } from '../../rates/rate.model';
 import { UtilsService } from 'src/app/shared/services/utils.service';
 import { RegistrationLicensePlateService } from './model-and-service/registrationLicensePlate.services';
-import { RegistrationLicensePlateModel } from './model-and-service/registrationLicensePlate.model';
+import { RegistrationLicensePlateModel } from '../service-mode-registration/registration.model';
 
 @Component({
   selector: 'app-registration-matricula',

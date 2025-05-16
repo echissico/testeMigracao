@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { ClientService } from 'src/app/security/client.service';
-import { Scenario12Model } from './scenario12.model';
+import { Scenario12Model } from '../../service-mode-registration/registration.model';
 
 
 @Injectable({

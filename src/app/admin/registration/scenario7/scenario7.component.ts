@@ -2,8 +2,8 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { UtilsService } from 'src/app/shared/services/utils.service';
 import { ServiceRateModel } from '../../rates/rate.model';
-import { RegistrationEmissionModel } from '../scenario6/model-and-service-registration-emission/registrationEmission.model';
 import { Scenario7Service } from './model-and-service-scenario7/scenario7.service';
+import { RegistrationEmissionModel } from '../service-mode-registration/registration.model';
 
 @Component({
   selector: 'app-scenario7',

@@ -117,13 +117,13 @@ export class CitizenRegistrationComponent implements OnInit {
 
   removeDataScenario(scenario: string){
 
-    if(scenario!=ServiceRateEnum.LICENSEPLATE_SCENARIO){
+    if(scenario!=ServiceRateEnum.SCENARIO_1){
       this.licensePlateService.removeRegistrationPlate()
     }
-    if(scenario!=ServiceRateEnum.BOOKLET_SCENARIO){
+    if(scenario!=ServiceRateEnum.SCENARIO_2){
       this.registrationOwnerService.removeRegistrationOwner()
     }
-     if(scenario!=ServiceRateEnum.EMISSION_SCENARIO){
+     if(scenario!=ServiceRateEnum.SCENARIO_6){
       this.registrationEmissionService.removeDriverData()
     }
     if(scenario!=ServiceRateEnum.SCENARIO_3){
@@ -216,8 +216,8 @@ export class CitizenRegistrationComponent implements OnInit {
 
   checkTemplateForm(){
 
-    if(this.selectedServiceRate.scenario == ServiceRateEnum.LICENSEPLATE_SCENARIO){
-      this.removeDataScenario(ServiceRateEnum.LICENSEPLATE_SCENARIO)
+    if(this.selectedServiceRate.scenario == ServiceRateEnum.SCENARIO_1){
+      this.removeDataScenario(ServiceRateEnum.SCENARIO_1)
       this.showScenario3=false
       this.showScenario4=false
       this.showScenario5=false
@@ -230,8 +230,8 @@ export class CitizenRegistrationComponent implements OnInit {
       this.showPayment=false
       this.showRate=false
     }
-    if(this.selectedServiceRate.scenario == ServiceRateEnum.BOOKLET_SCENARIO){
-      this.removeDataScenario(ServiceRateEnum.BOOKLET_SCENARIO)
+    if(this.selectedServiceRate.scenario == ServiceRateEnum.SCENARIO_2){
+      this.removeDataScenario(ServiceRateEnum.SCENARIO_2)
       this.showScenario3=false
       this.showScenario4=false
       this.showScenario5=false
@@ -244,8 +244,8 @@ export class CitizenRegistrationComponent implements OnInit {
       this.showPayment=false
       this.showRate=false
     }
-    if(this.selectedServiceRate.scenario == ServiceRateEnum.EMISSION_SCENARIO){
-      this.removeDataScenario(ServiceRateEnum.EMISSION_SCENARIO)
+    if(this.selectedServiceRate.scenario == ServiceRateEnum.SCENARIO_6){
+      this.removeDataScenario(ServiceRateEnum.SCENARIO_6)
       this.showScenario3=false
       this.showScenario4=false
       this.showScenario5=false
@@ -361,7 +361,7 @@ export class CitizenRegistrationComponent implements OnInit {
   // Mudança de delegação
   onDelegationChange(delegacaoId: number) {
     this.selectedDelegationCode = this.inatroDelegations.filter(d => d.id == delegacaoId)[0].code;
-    
+
     this.selectedDelegationDescription = this.inatroDelegations.filter(d => d.id == delegacaoId)[0].description;
 
     console.log("Código da delegação selecionada:", this.selectedDelegationDescription);

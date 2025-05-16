@@ -41,46 +41,4 @@ export class RateService {
     }
 
 
-    // getRateServices(delegation: string): Observable<any[]> {
-    //     let rate = [
-    //       {
-    //         "id":1,
-    //         "description": "Atribuição da Matrícula",
-    //         "amount":"--",
-    //         "rateType":"form1",
-    //         "select":""
-    //       },
-    //       {
-    //         "id":2,
-    //         "description": "Taxa de Matrícula Industrial ",
-    //         "amount":"1050.00",
-    //         "rateType":"form1",
-    //         "select":""
-    //       },
-    //       {
-    //         "id":3,
-    //         "description": "Multa de Pesado (PB > 3500 Kg)",
-    //         "amount":"140.00",
-    //         "rateType":"form2",
-    //         "select":""
-    //       },
-    //       {
-    //         "id":4,
-    //         "description": "Multa de Ligeiro (PB <= 3500 Kg)",
-    //         "amount":"270.00",
-    //         "rateType":"form2",
-    //         "select":""
-    //       },
-    //       {
-    //         "id":5,
-    //         "description": "Teste Prático (C,CE)",
-    //         "amount":"3000.00",
-    //         "rateType":"form2",
-    //         "select":""
-    //       }
-    //     ]
-    //     return of(rate);
-    // }
-
-
 }
