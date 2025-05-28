@@ -10,7 +10,7 @@ import { CitizenRegistrationEmissionModel } from '../../citizen-scenario6/citize
 })
 export class Scenario7Service {
 
-    private readonly ResourceUrl = '/licensingws/moztiz';
+    private readonly ResourceUrl = '/paymentws/moztiz';
     private readonly url: string;
 
     constructor(

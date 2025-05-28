@@ -11,7 +11,7 @@ import { CitizenPaymentModel, CitizenPaymentRequestModel } from './citizen-payme
 export class CitizenPaymentService {
 
 
-    private readonly ResourceUrl = '/licensingws/payment';
+    private readonly ResourceUrl = '/paymentws/payment';
     private readonly url: string;
 
     constructor(private config: ClientService, private http: HttpClient) {

@@ -25,7 +25,7 @@ export class ClientService {
 
 
     public psUrl(context: string): string {
-      return this.url(`/licensingws${context}`);
+      return this.url(`/paymentws${context}`);
     }
 
     public authUrl(context: string): string {

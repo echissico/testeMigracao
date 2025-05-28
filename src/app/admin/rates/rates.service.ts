@@ -10,7 +10,7 @@ import { RateModel, ServiceRateModel } from './rate.model';
 })
 export class RateService {
 
-    private readonly ResourceUrl = '/licensingws/service-rate';
+    private readonly ResourceUrl = '/paymentws/service-rate';
     private readonly url: string;
 
     constructor(

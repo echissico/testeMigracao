@@ -10,7 +10,7 @@ import { RegistrationEmissionModel } from '../../service-mode-registration/regis
 })
 export class RegistrationEmissionService {
 
-    private readonly ResourceUrl = '/licensingws/moztiz';
+    private readonly ResourceUrl = '/paymentws/moztiz';
     private readonly url: string;
 
     constructor(

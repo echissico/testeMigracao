@@ -22,8 +22,9 @@ import { Scenario10Service } from '../../registration/scenario10/model-and-servi
 import { Scenario12Service } from '../../registration/scenario12/model-and-service/scenario12.service';
 import { Scenario11Service } from '../../registration/scenario11/model-and-service-scenario11/scenario11.service';
 import { Scenario15Service } from '../../registration/scenario15/model-and-service-scenario15/scenario15.service';
-import { RegistrationEmissionModel, RegistrationLicensePlateModel, Scenario12Model, Scenario14Model, Scenario15Model, Scenario9Model } from '../../registration/service-mode-registration/registration.model';
-import { ServiceCodeEnum, ServiceRateEnum } from '../../registration/service-mode-registration/registration.enum';
+import { RegistrationEmissionModel, RegistrationLicensePlateModel, Scenario12Model,
+  Scenario14Model, Scenario15Model, Scenario9Model } from '../../registration/service-mode-registration/registration.model';
+import { PaymentMethodEnum, ProfileEnum, ServiceCodeEnum, ServiceRateEnum } from '../../registration/service-mode-registration/registration.enum';
 import { Scenario14Service } from '../../registration/scenario14/model-and-service-scenario14/scenario14.service';
 
 @Component({
@@ -82,7 +83,6 @@ export class PaymentComponent implements OnInit {
   requestId: number;
   licenseNumber: string;
   total: number = 0;
-  auth: any;
   phoneNumber: number
   businessData: any;
   licensePlate: RegistrationLicensePlateModel;
@@ -120,6 +120,7 @@ export class PaymentComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+
     this.scenario3 = this.scenario3Service.getScenario3()
     this.scenario4 = this.scenario4Service.getScenario4()
     this.scenario5 = this.scenario5Service.getScenario5()
@@ -393,7 +394,7 @@ export class PaymentComponent implements OnInit {
   }
 
   setPaymentDetails(){
-    this.auth = this.authservice.getPrincipal()
+
 
     if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_2){
       this.businessData = this.car
@@ -427,10 +428,13 @@ export class PaymentComponent implements OnInit {
 
     this.payment.rates = this.rates
     this.payment.businessData = JSON.stringify(this.businessData)
-    this.payment.unitCode = this.auth?.organicCode
-    this.payment.paymentMethod = "CARD"
-    this.inputEmola?this.payment.paymentMethod = "EMOLA":null;
-    this.inputMpesa?this.payment.paymentMethod = "MPESA":null;
+    this.authservice.getPrincipal()?.accessProfileCode.toUpperCase()==ProfileEnum.CIDADAO?
+    this.payment.unitCode = localStorage.getItem('selectedDelegationCode'):
+    this.payment.unitCode = this.authservice.getPrincipal()?.organicCode;
+
+    this.payment.paymentMethod = PaymentMethodEnum.CARTAO
+    this.inputEmola?this.payment.paymentMethod = PaymentMethodEnum.EMOLA:null;
+    this.inputMpesa?this.payment.paymentMethod = PaymentMethodEnum.MPESA:null;
     this.payment.payerIdentificationType = "NUIT"
     this.payment.payerIdentificationNumber = this.businessData?.nuit+""
     this.inputMpesa?this.payment.customerMSISDN = "258"+this.phoneNumber:this.payment.customerMSISDN = this.phoneNumber+"";
@@ -477,19 +481,14 @@ export class PaymentComponent implements OnInit {
         }
 
         this.showPaying = false
-
-        console.log("gravado com sucesso")
-        // this.spinner.hide();
       },
       (error) => {
-        console.log("entrou no sitio errado xs");
         this.utils.showError("Transacção não ocorreu com sucesso.")
         this.utils.showError(error?.error?.rawMessage+"")
         this.formSuccess = false;
         this.formErro = false;
         this.btnClose = true;
         this.showPaying = false
-        // this.spinner.hide();
       }
     );
 

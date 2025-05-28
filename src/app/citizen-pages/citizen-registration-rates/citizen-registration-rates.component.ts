@@ -81,14 +81,7 @@ export class CitizenRegistrationRatesComponent implements OnInit {
     ) { }
 
     ngOnInit(): void {
-
-      // if(this.rateService.getRate()!=null){
-      //   this.rateSelected.push(this.rateService.getRate())
-      //   this.showSelected = true
-      // }
-
       this.organics()
-
       this.removeData()
     }
 
@@ -101,19 +94,6 @@ export class CitizenRegistrationRatesComponent implements OnInit {
           console.log("Erro ao recuperar delegações do INATRO: " + error.message);
         }
       );
-    }
-
-    servicesRates(){
-      // this.rateService.getRateServices(this.authService.getPrincipal().organicCode).subscribe(
-      //   (response)=>{
-      //     this.rates = response.sort((a, b) => (a.description > b.description ? 1 : -1))
-      //     this.utils.checkResponse(response,"")
-      //   },
-      //   (error)=>{
-      //     console.log(error);
-      //     this.utils.showError(error)
-      //   }
-      // )
     }
 
     removeData(){
@@ -320,11 +300,12 @@ export class CitizenRegistrationRatesComponent implements OnInit {
     }
 
     // Mudança de delegação
-  onDelegationChange(delegacaoId: number) {
-    this.selectedDelegationCode = this.inatroDelegations.filter(d => d.id == delegacaoId)[0].code;
-    this.selectedDelegationDescription = this.inatroDelegations.filter(d => d.id == delegacaoId)[0].description;
-    this.codeEmitterService.changeCode(this.selectedDelegationCode);
-  }
+    onDelegationChange(delegacaoId: number) {
+      this.selectedDelegationCode = this.inatroDelegations.filter(d => d.id == delegacaoId)[0].code;
+      this.selectedDelegationDescription = this.inatroDelegations.filter(d => d.id == delegacaoId)[0].description;
+      this.codeEmitterService.changeCode(this.selectedDelegationCode);
+      localStorage.setItem('selectedDelegationCode',this.selectedDelegationCode)
+    }
 
 
 
