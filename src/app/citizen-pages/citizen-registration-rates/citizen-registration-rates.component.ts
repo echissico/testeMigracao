@@ -57,7 +57,7 @@ export class CitizenRegistrationRatesComponent implements OnInit {
     delegationServices: any[] = [];
     selectedDelegationCode: string = '';
     selectedDelegationDescription: string = '';
-    hideDelegationSelect: boolean;
+    hideDelegationSelect: boolean = false;
 
     constructor(
       private rateService: RateService,
@@ -169,6 +169,7 @@ export class CitizenRegistrationRatesComponent implements OnInit {
     rateResult($event: ServiceRateModel){
       this.selectedServiceRate = $event
       this.checkTemplateForm()
+      this.hideDelegationSelect = true
     }
 
     paymentResult($event: PaymentModel){
@@ -228,6 +229,7 @@ export class CitizenRegistrationRatesComponent implements OnInit {
       this.showScenario12 = false
       this.showScenario14 = false
       this.showScenario15 = false
+      this.hideDelegationSelect = false
     }
 
     previous(){
