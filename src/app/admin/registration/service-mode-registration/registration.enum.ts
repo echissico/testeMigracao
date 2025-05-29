@@ -25,3 +25,19 @@ export enum ServiceCodeEnum{
   EXAME_EXTRAORDINARIO_CONDUTOR = "0037",
 
 }
+
+export enum ProfileEnum {
+  AGENTE_CONFORMIDADE = 'AGC',
+  AGENTE_PAGAMENTO = 'AP',
+  ADMIN_SEGURANCA = 'AS',
+  ADMIN_SISTEMA = 'ASIS',
+  AGENTE_CONSULTA = 'AC',
+  CIDADAO = 'CID',
+  AGENTE_PARECER = 'AGP'
+}
+
+export enum PaymentMethodEnum {
+  CARTAO = 'CARD',
+  EMOLA = 'EMOLA',
+  MPESA = 'MPESA'
+}

@@ -50,6 +50,7 @@ export class CitizenRegistrationComponent implements OnInit {
   showScenario7: boolean = false;
   showScenario8: boolean = false;
   showScenario9: boolean = false;
+  showScenario10: boolean = false;
 
 
 
@@ -78,9 +79,9 @@ export class CitizenRegistrationComponent implements OnInit {
 
     ngOnInit(): void {
     // Subscrição para esconder opção de delegação
-    this.codeEmitterService.currentHideDelegationOption.subscribe(
-      option => this.hideDelegationSelect = option
-    );
+    // this.codeEmitterService.currentHideDelegationOption.subscribe(
+    //   option => this.hideDelegationSelect = option
+    // );
 
     // Carrega delegações do INATRO
     this.delegationsService.getINATRODelegations().subscribe(
@@ -102,6 +103,7 @@ export class CitizenRegistrationComponent implements OnInit {
 
 
   removeData(){
+
     this.rateService.removeRate()
     this.licensePlateService.removeRegistrationPlate()
     this.registrationOwnerService.removeRegistrationOwner()

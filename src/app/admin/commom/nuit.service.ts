@@ -10,7 +10,7 @@ import { ClientService } from 'src/app/security/client.service';
 
 export class NuitService {
 
-  private readonly nuitUrl = '/licensingws/nuit';
+  private readonly nuitUrl = '/paymentws/nuit';
   private url;
 
   constructor(

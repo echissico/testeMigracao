@@ -34,6 +34,8 @@ export class RateComponent implements OnInit {
 
   ngOnInit(): void {
 
+    localStorage.removeItem('selectedDelegationCode')
+
     if(this.rateService.getRate()!=null){
       this.rateSelected.push(this.rateService.getRate())
       this.showSelected = true

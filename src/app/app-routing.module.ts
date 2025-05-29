@@ -56,6 +56,7 @@ import { RegistrationMatriculaComponent } from './admin/registration/scenario1/r
 import { RegistrationOwnerComponent } from './admin/registration/scenario2/registration-owner.component';
 import { RegistrationEmissionComponent } from './admin/registration/scenario6/registration-emission.component';
 import { CitizenPagesReceiptIssuanceComponent } from './citizen-pages/citizen-pages-receipt-issuance/citizen-pages-receipt-issuance.component';
+import { CitizenRegistrationRatesComponent } from './citizen-pages/citizen-registration-rates/citizen-registration-rates.component';
 
 const routes: Routes = [
   {
@@ -146,7 +147,8 @@ const routes: Routes = [
     children: [
       { path: '', component: CitizenServicesPageComponent },
 
-      { path: 'servicos', component: CitizenRegistrationComponent },
+      // { path: 'servicos', component: CitizenRegistrationComponent },
+      { path: 'servicos', component: CitizenRegistrationRatesComponent },
       { path: 'recibo', component: CitizenPagesReceiptIssuanceComponent},
 
       // { path: 'servicos', component: CitizenServicesListComponent },

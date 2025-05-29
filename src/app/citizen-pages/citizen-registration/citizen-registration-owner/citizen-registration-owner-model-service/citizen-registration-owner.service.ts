@@ -9,7 +9,7 @@ import { CarModel,  DetailedDriverModel, DriverModel } from './citizen-commin.mo
 })
 export class CitizenRegistrationOwnerService {
 
-  private readonly moztiztUrl = '/licensingws/moztiz';
+  private readonly moztiztUrl = '/paymentws/moztiz';
   private url;
 
   constructor(
