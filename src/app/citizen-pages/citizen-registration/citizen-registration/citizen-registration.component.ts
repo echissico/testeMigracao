@@ -18,7 +18,6 @@ import { Scenario5Service } from 'src/app/admin/registration/scenario5/model-and
 import { Scenario7Service } from 'src/app/admin/registration/scenario7/model-and-service-scenario7/scenario7.service';
 import { Scenario8Service } from 'src/app/admin/registration/scenario8/model-and-service-scenario8/scenario8.service';
 import { Scenario9Service } from 'src/app/admin/registration/scenario9/model-and-service-scenario9/scenario9.service';
-import { Scenario4Service } from '../citizen-scenario4/citizen-model-and-service-scenario4/citizen-scenario4.services';
 import { RegistrationEmissionService } from 'src/app/admin/registration/scenario6/model-and-service-registration-emission/registrationEmission.service';
 import { Scenario3Service } from 'src/app/admin/registration/scenario3/model-and-service-scenario3/scenario3.services';
 
@@ -68,7 +67,6 @@ export class CitizenRegistrationComponent implements OnInit {
     private licensePlateService: RegistrationLicensePlateService,
     private registrationOwnerService: RegistrationOwnerService,
     private registrationEmissionService: RegistrationEmissionService,
-    private scenario4Service: Scenario4Service,
     private scenario3Service: Scenario3Service,
     private scenario5Service: Scenario5Service,
     private scenario7Service: Scenario7Service,
@@ -108,7 +106,6 @@ export class CitizenRegistrationComponent implements OnInit {
     this.licensePlateService.removeRegistrationPlate()
     this.registrationOwnerService.removeRegistrationOwner()
     this.registrationEmissionService.removeDriverData()
-    this.scenario4Service.removeScenario4()
     this.scenario3Service.removeScenario3()
     this.scenario5Service.removeScenario5()
     this.scenario7Service.removeScenario7()
@@ -131,9 +128,7 @@ export class CitizenRegistrationComponent implements OnInit {
     if(scenario!=ServiceRateEnum.SCENARIO_3){
       this.scenario3Service.removeScenario3()
     }
-     if(scenario!= ServiceRateEnum.SCENARIO_4){
-      this.scenario4Service.removeScenario4()
-    }
+
      if(scenario!= ServiceRateEnum.SCENARIO_5){
       this.scenario5Service.removeScenario5()
     }

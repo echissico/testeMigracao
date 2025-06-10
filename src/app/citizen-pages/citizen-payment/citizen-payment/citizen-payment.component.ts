@@ -2,7 +2,6 @@ import { CitizenCategoryModel,RateCodeEnum, CitizenRateModel } from '../../citiz
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { AuthService } from 'src/app/security/auth.service';
 import { CitizenPaymentModel, CitizenPaymentRequestModel } from '../citizen-payment.model';
-import { CitizenPaymentService } from '../citizen-payment.service';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { CitizenServiceRateModel } from '../../citizen-rates/citizen-rate.model';
 import { RegistrationLicensePlateModel, ServiceRateEnum } from '../../citizen-registration/citizen-registration.model';
@@ -13,16 +12,12 @@ import { PaymentModel, PaymentRequestModel } from 'src/app/admin/payment/payment
 import { RegistrationLicensePlateService } from 'src/app/admin/registration/scenario1/model-and-service/registrationLicensePlate.services';
 import { RegistrationOwnerService } from 'src/app/admin/registration/scenario2/registration-owner-model-service/registration-owner.service';
 import { CarModel } from 'src/app/admin/registration/scenario2/registration-owner-model-service/commin.model';
-import { CitizenScenario4Model } from '../../citizen-registration/citizen-scenario4/citizen-model-and-service-scenario4/citizen-scenario4.model';
-import { CitizenScenario3Model } from '../../citizen-registration/citizen-scenario3/citizen-model-and-service-scenario3/citizen-scenario3.model';
 import { Scenario3Service } from 'src/app/admin/registration/scenario3/model-and-service-scenario3/scenario3.services';
 import { Scenario5Service } from 'src/app/admin/registration/scenario5/model-and-service-scenario5/scenario5.services';
 import { RegistrationEmissionService } from 'src/app/admin/registration/scenario6/model-and-service-registration-emission/registrationEmission.service';
 import { Scenario7Service } from 'src/app/admin/registration/scenario7/model-and-service-scenario7/scenario7.service';
 import { Scenario8Service } from 'src/app/admin/registration/scenario8/model-and-service-scenario8/scenario8.service';
 import { Scenario9Service } from 'src/app/admin/registration/scenario9/model-and-service-scenario9/scenario9.service';
-import { Scenario4Service } from '../../citizen-registration/citizen-scenario4/citizen-model-and-service-scenario4/citizen-scenario4.services';
-import { CitizenScenario5Model } from '../../citizen-registration/citizen-scenario5/citizen-model-and-service-scenario5/citizen-scenario5.model';
 import { StringUtils } from 'turbocommons-ts/utils/StringUtils';
 import { RegistrationEmissionModel, Scenario9Model } from 'src/app/admin/registration/service-mode-registration/registration.model';
 
@@ -92,10 +87,9 @@ export class CitizenPaymentComponent implements OnInit {
   businessData: any;
   licensePlate: RegistrationLicensePlateModel;
   driver: RegistrationEmissionModel;
-  scenario4: CitizenScenario4Model;
+  scenario4: any;
   car: CarModel;
-  scenario3: CitizenScenario3Model;
-  scenario5: CitizenScenario5Model;
+  scenario3: any;
   scenario7: RegistrationEmissionModel;
   scenario8: any;
   scenario9: Scenario9Model
@@ -107,7 +101,7 @@ export class CitizenPaymentComponent implements OnInit {
     private licensePlateService: RegistrationLicensePlateService,
     private registrationOwnerService: RegistrationOwnerService,
     private registrationEmissionService: RegistrationEmissionService,
-    private scenario4Service: Scenario4Service,
+    private scenario4Service: Scenario3Service,
     private scenario3Service: Scenario3Service,
     private scenario5Service: Scenario5Service,
     private scenario7Service: Scenario7Service,
@@ -120,8 +114,6 @@ export class CitizenPaymentComponent implements OnInit {
   ngOnInit(): void {
 
     this.scenario3 = this.scenario3Service.getScenario3()
-    this.scenario4 = this.scenario4Service.getScenario4()
-    this.scenario5 = this.scenario5Service.getScenario5()
     this.scenario7 = this.scenario7Service.getScenario7()
     this.scenario7Service.getScenario7()?this.scenario8 = this.scenario7Service.getScenario7():null
     this.registrationOwnerService.getRegistrationOwner()?this.scenario8 = this.registrationOwnerService.getRegistrationOwner():null
@@ -185,22 +177,6 @@ export class CitizenPaymentComponent implements OnInit {
     }
 
 
-    if(serviceRate.scenario==ServiceRateEnum.SCENARIO_5){
-      this.rates = serviceRate?.categories[0]?.rates
-
-      if(this.scenario5?.alvaraIssuanceRate==null || this.scenario5?.alvaraIssuanceRate!=true){
-        this.rates = this.rates.filter(r=>r.code!="000900010001")
-      }
-      if(this.scenario5?.installationInspectionRate==null || this.scenario5?.installationInspectionRate!=true){
-        this.rates = this.rates.filter(r=>r.code!="000900010002")
-      }
-      if(this.scenario5?.equippingRate==null || this.scenario5?.equippingRate!=true){
-        this.rates = this.rates.filter(r=>r.code!="000900010003")
-      }
-      this.totalRate(this.rates)
-      return
-    }
-
 
 
    if(serviceRate.scenario==ServiceRateEnum.SCENARIO_1 ||
@@ -237,25 +213,6 @@ export class CitizenPaymentComponent implements OnInit {
   setPaymentDetails(){
     this.auth = this.authservice.getPrincipal()
 
-    if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_2){
-      this
-    }else if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_6){
-      this.businessData = this.driver
-    }else if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_3){
-      this.businessData = this.scenario3
-    }else if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_4){
-      this.businessData = this.scenario4
-    }else if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_5){
-      this.businessData = this.scenario5
-    }else if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_7){
-      this.businessData = this.scenario7
-    }else if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_8){
-      this.businessData = this.scenario8
-    }else if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_9){
-      this.businessData = this.scenario9
-    }else{
-      this.businessData = this.licensePlateService.getRegistrationPlate()
-    }
 
     const delegationCode = localStorage.getItem('selectedDelegationCode');
 
@@ -546,10 +503,7 @@ export class CitizenPaymentComponent implements OnInit {
     if(this.scenario4?.name ){
       applicant = this.scenario4?.name
     }
-    if(this.scenario5?.name){
-      applicant = this.scenario5?.name
-      nuit = this.scenario5?.nuit
-    }
+
     if(this.scenario7?.name){
       applicant = this.scenario7?.name
     }
