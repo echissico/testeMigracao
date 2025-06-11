@@ -1,16 +1,12 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
-import { CitizenPaymentService } from '../../citizen-payment/citizen-payment.service';
+import { Component, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 import { RegistrationLicensePlateModel, ServiceRateEnum } from '../citizen-registration.model';
-import { CitizenPaymentModel } from '../../citizen-payment/citizen-payment.model';
 import { CitizenServiceRateModel } from '../../citizen-rates/citizen-rate.model';
 import { CitizenService } from '../../citizen-services-list/citizen.service';
 import { CitizenRateService } from '../../citizen-rates/citizen-rates.service';
-import { UtilsService } from 'src/app/shared/services/utils.service';
 import { CodeEmitterService } from '../../services/code-emitter.service';
 import { ServiceRateModel } from 'src/app/admin/rates/rate.model';
 import { PaymentModel } from 'src/app/admin/payment/payment.model';
-import { PaymentService } from 'src/app/admin/payment/payment.service';
 import { RateService } from 'src/app/admin/rates/rates.service';
 import { RegistrationOwnerService } from 'src/app/admin/registration/scenario2/registration-owner-model-service/registration-owner.service';
 import { RegistrationLicensePlateService } from 'src/app/admin/registration/scenario1/model-and-service/registrationLicensePlate.services';
@@ -35,7 +31,6 @@ export class CitizenRegistrationComponent implements OnInit {
   showPayment: boolean = false;
   showRegistrationEmission:  boolean = false
   selectedServiceRate: CitizenServiceRateModel | ServiceRateModel;
-  payment: CitizenPaymentModel | PaymentModel;
   licensePlate: RegistrationLicensePlateModel;
   inatroDelegations: any[] = [];
   delegationServices: any[] = [];
@@ -57,12 +52,9 @@ export class CitizenRegistrationComponent implements OnInit {
   form: FormGroup;
 
   constructor(
-    private paymentService: CitizenPaymentService,
     private delegationsService: CitizenService,
     private rateService: CitizenRateService,
-    private utils: UtilsService,
     private codeEmitterService: CodeEmitterService,
-    private paymentServiceAdmin: PaymentService,
     private rateServiceAdmin: RateService,
     private licensePlateService: RegistrationLicensePlateService,
     private registrationOwnerService: RegistrationOwnerService,
@@ -157,9 +149,9 @@ export class CitizenRegistrationComponent implements OnInit {
     this.checkTemplateForm();
   }
 
-  paymentResult($event: CitizenPaymentModel | PaymentModel) {
-    this.payment = $event;
-  }
+  // paymentResult($event: CitizenPaymentModel | PaymentModel) {
+  //   this.payment = $event;
+  // }
 
   onGoToPayment($event: any){
     this.licensePlate = $event

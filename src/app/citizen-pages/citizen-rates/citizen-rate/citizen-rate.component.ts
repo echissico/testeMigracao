@@ -1,10 +1,8 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { CitizenRateService } from '../citizen-rates.service';
 import { PagerService } from 'src/app/shared/pager/pager.service';
-import { Router } from '@angular/router';
 import { CitizenRateModel, CitizenServiceRateModel } from '../citizen-rate.model';
 import { UtilsService } from 'src/app/shared/services/utils.service';
-import { AuthService } from 'src/app/security/auth.service';
 import { CodeEmitterService } from '../../services/code-emitter.service';
 
 
@@ -31,8 +29,6 @@ export class CitizenRateComponent implements OnInit {
     private rateService: CitizenRateService,
     public pagerService: PagerService,
     private utils: UtilsService,
-    private authService: AuthService,
-    private router: Router,
     private codeEmitterService: CodeEmitterService
   ) { }
 
@@ -64,7 +60,6 @@ export class CitizenRateComponent implements OnInit {
 
   onSelectRate($event: any){
     const id = $event.target.value;
-    const isChecked = $event.target.checked;
     this.rateSelected = this.rates.filter(r=>r.id == id)
     this.showSelected = true
   }

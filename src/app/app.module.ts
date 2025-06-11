@@ -36,10 +36,8 @@ import { FilterPipe } from './shared/pipes/Filter.pipe';
 import { PaymentComponent } from './admin/payment/payment/payment.component';
 import { AlertModule } from "./shared/components/alert/alert.module";
 import { ToastrComponent } from './shared/components/toastr/toastr.component';
-import { CitizenPaymentComponent } from './citizen-pages/citizen-payment/citizen-payment/citizen-payment.component';
 import { CitizenRateComponent } from './citizen-pages/citizen-rates/citizen-rate/citizen-rate.component';
 import { CitizenRegistrationComponent } from './citizen-pages/citizen-registration/citizen-registration/citizen-registration.component';
-import { CitizenRegistrationOwnerComponent } from './citizen-pages/citizen-registration/citizen-registration-owner/citizen-registration-owner.component';
 import { PaymentReportComponent } from './report/payment-report/payment-report.component';
 import { CertificatePlateNumberComponent } from './report/certificate-plate-number/certificate-plate-number.component';
 import { ListPaymentComponent } from './admin/payment/list-payment/list-payment.component';
@@ -62,6 +60,8 @@ import { Scenario15Component } from './admin/registration/scenario15/scenario15.
 import { LocationStrategy, HashLocationStrategy } from '@angular/common';
 import { Scenario14Component } from './admin/registration/scenario14/scenario14.component';
 import { CitizenRegistrationRatesComponent } from './citizen-pages/citizen-registration-rates/citizen-registration-rates.component';
+import { CheckDrivingLicenseComponent } from './admin/driving-license/check-driving-license/check-driving-license.component';
+import { DrivingLicensePersonDetailComponent } from './admin/driving-license/check-driving-license/driving-license-person-detail/driving-license-person-detail.component';
 
 
 @NgModule({
@@ -78,9 +78,7 @@ import { CitizenRegistrationRatesComponent } from './citizen-pages/citizen-regis
     RegistrationOwnerComponent,
     NuitComponent,
     CitizenRateComponent,
-    CitizenPaymentComponent,
     CitizenRegistrationComponent,
-    CitizenRegistrationOwnerComponent,
     CertificatePlateNumberComponent,
     PaymentReportComponent,
     FilterPipe,
@@ -100,7 +98,9 @@ import { CitizenRegistrationRatesComponent } from './citizen-pages/citizen-regis
     CitizenPagesReceiptIssuanceComponent,
     Scenario15Component,
     Scenario14Component,
-    CitizenRegistrationRatesComponent
+    CitizenRegistrationRatesComponent,
+    CheckDrivingLicenseComponent,
+    DrivingLicensePersonDetailComponent
   ],
   exports: [
     RateComponent,
