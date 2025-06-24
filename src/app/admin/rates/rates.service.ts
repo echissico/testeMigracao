@@ -24,6 +24,10 @@ export class RateService {
       return this.http.get<ServiceRateModel[]>(`${this.url}/find-by-unit-code/${unitCode}`);
     }
 
+    getRateServicesBycode(code: string): Observable<ServiceRateModel> {
+      return this.http.get<ServiceRateModel>(`${this.url}/find-by-code/${code}`);
+    }
+
     findEffectives(): Observable<any[]> {
       return this.http.get<any[]>(`${this.url}/find-effective`);
     }

@@ -2,7 +2,9 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { RegistrationOwnerService } from './registration-owner-model-service/registration-owner.service';
 import { UtilsService } from 'src/app/shared/services/utils.service';
-import { ServiceRateModel } from '../../rates/rate.model';
+import { RateModel, ServiceRateModel } from '../../rates/rate.model';
+import { RateService } from '../../rates/rates.service';
+import { ServiceCodeEnum } from '../service-mode-registration/registration.enum';
 
 @Component({
   selector: 'app-scenario2',
@@ -19,19 +21,25 @@ export class RegistrationOwnerComponent implements OnInit {
   carFound: boolean = false;
   form: FormGroup;
   obj: any
+  serviceRates = {} as ServiceRateModel
+  rate: RateModel;
 
   constructor(
     private registrationOwnerService: RegistrationOwnerService,
     private utils: UtilsService,
+    private rateService: RateService
   ) { }
 
   ngOnInit(): void {
     this.onInitForm()
+    this.shouldFindRate && this.findRateBycode()
+  }
+
+  public shouldFindRate(): boolean {
+    return this.selectedServiceRate.code == ServiceCodeEnum.TAXA_FIXACAO_LOTACAO;
   }
 
   onInitForm(){
-    console.log(this.registrationOwnerService.getRegistrationOwner());
-
     if(this.registrationOwnerService.getRegistrationOwner()!=null){
       let owner = this.registrationOwnerService.getRegistrationOwner()
 
@@ -43,7 +51,7 @@ export class RegistrationOwnerComponent implements OnInit {
         owner: new FormControl(null),
         licenseYear: new FormControl(this.registrationOwnerService.getRegistrationOwner()?.licenseYear, [Validators.min(1111), Validators.max(9999), Validators.pattern(/^\d{4}$/) ]),
         categoryCode: new FormControl(this.registrationOwnerService.getRegistrationOwner()?.categoryCode),
-
+        CapacityFixingRate: new FormControl(this.registrationOwnerService.getRegistrationOwner()?.CapacityFixingRate),
       });
     }else{
       this.form = new FormGroup({
@@ -54,7 +62,7 @@ export class RegistrationOwnerComponent implements OnInit {
         owner: new FormControl(null),
         licenseYear: new FormControl(null, [Validators.min(1111), Validators.max(9999), Validators.pattern(/^\d{4}$/)]),
         categoryCode: new FormControl(null),
-
+        CapacityFixingRate: new FormControl(null),
       });
     }
 
@@ -102,7 +110,6 @@ export class RegistrationOwnerComponent implements OnInit {
       return
     }
 
-
     this.form.enable()
 
     this.registrationOwnerService.removeRegistrationOwner()
@@ -115,6 +122,8 @@ export class RegistrationOwnerComponent implements OnInit {
     this.disableFielad()
 
     if (this.form.valid) {
+      console.log(this.registrationOwnerService.getRegistrationOwner(), "aaa");
+
       this.registrationOwner.emit(this.registrationOwnerService.getRegistrationOwner())
     } else {
       this.utils.showError("Por favor, Preencha devidamente o formulário")
@@ -128,9 +137,22 @@ export class RegistrationOwnerComponent implements OnInit {
 
   disableFielad(){
     Object.keys(this.form.controls).forEach(field => {
-      if(field !== 'numberPlate' && field !== 'categoryCode' && field !== 'licenseYear')
+      if(field !== 'numberPlate' && field !== 'categoryCode' && field !== 'licenseYear' && field !== 'CapacityFixingRate')
         this.form.get(field).disable();
     });
+  }
+
+  findRateBycode(){
+    this.rateService.getRateServicesBycode(ServiceCodeEnum.SUBSTITUICAO_LIVRETE).subscribe(
+      (response)=>{
+        this.serviceRates = response
+        this.rate = this.serviceRates?.categories[0]?.rates[0]
+      },
+      (error)=>{
+        console.log(error);
+        this.utils.showError(error)
+      }
+    )
   }
 
 }

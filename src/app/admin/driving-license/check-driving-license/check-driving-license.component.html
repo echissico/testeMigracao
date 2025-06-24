@@ -1,76 +1,71 @@
+<div class="p-3 card border border-0 shadow">
+  <form [formGroup]="form" (ngSubmit)="onSearchingDrivingLicense()">
 
+    <div class="row">
 
-  <div class="p-3 card border border-0 shadow">
-    <form [formGroup]="form" (ngSubmit)="onSearchingDrivingLicense()" >
-
-      <div class="row">
-
-        <div class="col-md-4">
-          <div class="form-group">
-            <label for="docType">Tipo de Documento de Identificação:*</label>
-            <select id="docType" formControlName="docType" class="form-control">
-              <option value="null" disabled>Selecione...</option>
-              <option *ngFor="let type of documentTypes" [value]="type.code">
-                {{ type.label }}
-              </option>
-            </select>
-            <div *ngIf="form.get('docType')?.invalid && form.get('docType')?.touched">
-              Campo obrigatório.
-            </div>
+      <div class="col-md-4">
+        <div class="form-group">
+          <label for="docType">Tipo de Documento de Identificação:*</label>
+          <select id="docType" formControlName="docType" class="form-control">
+            <option value="null" disabled>Selecione...</option>
+            <option *ngFor="let type of documentTypes" [value]="type.code">
+              {{ type.label }}
+            </option>
+          </select>
+          <div *ngIf="form.get('docType')?.invalid && form.get('docType')?.touched">
+            Campo obrigatório.
           </div>
         </div>
-        <div class="col-md-4">
-          <div class="form-group">
-            <label for="idNumber">Número de Identificação:</label>
-            <input class="form-control" type="text" id="idNumber" formControlName="idNumber">
-          </div>
+      </div>
+      <div class="col-md-4">
+        <div class="form-group">
+          <label for="idNumber">Número de Identificação:</label>
+          <input class="form-control" type="text" id="idNumber" formControlName="idNumber">
         </div>
-        <div class="col-md-4">
-          <div class="form-group">
-            <label for="birthDate">Data de Nascimento:</label>
-            <input class="form-control" type="date" id="birthDate" formControlName="birthDate">
-          </div>
+      </div>
+      <div class="col-md-4">
+        <div class="form-group">
+          <label for="birthDate">Data de Nascimento:</label>
+          <input class="form-control" type="date" id="birthDate" formControlName="birthDate">
         </div>
-
       </div>
 
-        <button type="submit" class="btn btn-outline-secondary col-12">Pesquisar</button>
-    </form>
-
-  </div>
-
-  <br>
-
-
-  <div>
-
-    <!-- Abas Bootstrap -->
-    <ul class="nav nav-tabs mb-3">
-      <li class="nav-item">
-        <a class="nav-link" [class.active]="activeTab === 'personalTab'" (click)="activeTab = 'personalTab'">Dados Pessoais</a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" [class.active]="activeTab === 'citizenStatus'" (click)="activeTab = 'citizenStatus'">Estado do Utente</a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" [class.active]="activeTab === 'docTab'" (click)="activeTab = 'docTab'">Documento</a>
-      </li>
-    </ul>
-
-    <!-- Aba Documento -->
-    <div [hidden]="activeTab !== 'docTab'">
-      <p>Doc</p>
     </div>
 
-    <!-- Aba Dados Pessoais -->
-    <div [hidden]="activeTab !== 'personalTab'">
-      <div class="form-group">
-        <label for="birthDate">Data de Nascimento:</label>
-        <input id="birthDate" type="date" formControlName="birthDate" class="form-control">
-      </div>
-    </div>
+    <button type="submit" class="btn btn-outline-secondary col-12">Pesquisar</button>
+  </form>
+
+</div>
+
+<br>
+
+<div>
+
+  <!-- Abas Bootstrap -->
+  <ul class="nav nav-tabs mb-3">
+    <li class="nav-item">
+      <a class="nav-link" [class.active]="activeTab === 'personalTab'" (click)="activeTab = 'personalTab'">Dados
+        Pessoais</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" [class.active]="activeTab === 'citizenStatus'" (click)="activeTab = 'citizenStatus'">Estado do
+        Utente</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" [class.active]="activeTab === 'docTab'" (click)="activeTab = 'docTab'">Documento</a>
+    </li>
+  </ul>
+
+  <!-- Aba Documento -->
+  <div [hidden]="activeTab !== 'docTab'">
+    <p>Doc</p>
   </div>
 
-
-
-
+  <!-- Aba Dados Pessoais -->
+  <div [hidden]="activeTab !== 'personalTab'">
+    <div class="form-group">
+      <label for="birthDate">Data de Nascimento:</label>
+      <input id="birthDate" type="date" formControlName="birthDate" class="form-control">
+    </div>
+  </div>
+</div>
