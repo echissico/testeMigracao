@@ -32,7 +32,7 @@ export class RegistrationOwnerComponent implements OnInit {
 
   ngOnInit(): void {
     this.onInitForm()
-    this.shouldFindRate && this.findRateBycode()
+    this.shouldFindRate() && this.findRateBycode()
   }
 
   public shouldFindRate(): boolean {
@@ -43,6 +43,12 @@ export class RegistrationOwnerComponent implements OnInit {
     if(this.registrationOwnerService.getRegistrationOwner()!=null){
       let owner = this.registrationOwnerService.getRegistrationOwner()
 
+      if(this.registrationOwnerService.getRegistrationOwner()?.categoryCode!=null &&
+        this.selectedServiceRate?.code==this.registrationOwnerService.getRegistrationOwner()?.categoryCode.substring(0,4)){
+        owner.category = this.registrationOwnerService.getRegistrationOwner()?.categoryCode
+      }else{
+        owner.category = null
+      }
       this.form = new FormGroup({
         numberPlate: new FormControl(owner?.numberPlate, Validators.required),
         chassisNumber: new FormControl(owner?.chassisNumber, Validators.required),
@@ -50,8 +56,10 @@ export class RegistrationOwnerComponent implements OnInit {
         model: new FormControl(owner?.model, ),
         owner: new FormControl(null),
         licenseYear: new FormControl(this.registrationOwnerService.getRegistrationOwner()?.licenseYear, [Validators.min(1111), Validators.max(9999), Validators.pattern(/^\d{4}$/) ]),
-        categoryCode: new FormControl(this.registrationOwnerService.getRegistrationOwner()?.categoryCode),
+        categoryCode: new FormControl(owner?.category),
         CapacityFixingRate: new FormControl(this.registrationOwnerService.getRegistrationOwner()?.CapacityFixingRate),
+        CapacityFixingRateDescription: new FormControl(this.registrationOwnerService.getRegistrationOwner()?.CapacityFixingRateDescription),
+        CapacityFixingRateAmount: new FormControl(this.registrationOwnerService.getRegistrationOwner()?.CapacityFixingRateAmount),
       });
     }else{
       this.form = new FormGroup({
@@ -63,6 +71,8 @@ export class RegistrationOwnerComponent implements OnInit {
         licenseYear: new FormControl(null, [Validators.min(1111), Validators.max(9999), Validators.pattern(/^\d{4}$/)]),
         categoryCode: new FormControl(null),
         CapacityFixingRate: new FormControl(null),
+        CapacityFixingRateDescription: new FormControl(null),
+        CapacityFixingRateAmount: new FormControl(null),
       });
     }
 
@@ -102,6 +112,20 @@ export class RegistrationOwnerComponent implements OnInit {
 
   }
 
+  onSelectedBookletReplacement(){
+    if(this.form.get("CapacityFixingRate").value==true){
+      this.form.patchValue({
+        CapacityFixingRateDescription: this.rate?.description,
+        CapacityFixingRateAmount: this.rate?.amount,
+      })
+    }else{
+      this.form.patchValue({
+        CapacityFixingRateDescription: null,
+        CapacityFixingRateAmount: null,
+      })
+    }
+  }
+
 
   submitToParent(){
 
@@ -123,7 +147,6 @@ export class RegistrationOwnerComponent implements OnInit {
 
     if (this.form.valid) {
       console.log(this.registrationOwnerService.getRegistrationOwner(), "aaa");
-
       this.registrationOwner.emit(this.registrationOwnerService.getRegistrationOwner())
     } else {
       this.utils.showError("Por favor, Preencha devidamente o formulário")
@@ -143,10 +166,11 @@ export class RegistrationOwnerComponent implements OnInit {
   }
 
   findRateBycode(){
-    this.rateService.getRateServicesBycode(ServiceCodeEnum.SUBSTITUICAO_LIVRETE).subscribe(
+    this.rateService.getRateServicesBycode("0003").subscribe(
       (response)=>{
         this.serviceRates = response
         this.rate = this.serviceRates?.categories[0]?.rates[0]
+        console.log("finding rate");
       },
       (error)=>{
         console.log(error);
