@@ -42,9 +42,6 @@ import { CitizenServicesPageComponent } from './citizen-pages/citizen-services-p
 import { WelcomeComponent } from './admin/welcome/welcome.component';
 import { RegistrationComponent } from './admin/registration/registration/registration.component';
 import { PaymentComponent } from './admin/payment/payment/payment.component';
-import { CitizenRegistrationComponent } from './citizen-pages/citizen-registration/citizen-registration/citizen-registration.component';
-import { CitizenRegistrationOwnerComponent } from './citizen-pages/citizen-registration/citizen-registration-owner/citizen-registration-owner.component';
-import { CitizenPaymentComponent } from './citizen-pages/citizen-payment/citizen-payment/citizen-payment.component';
 import { AdminSignUpComponent } from './security/admin-sign-up/admin-sign-up.component';
 import { RecoverPasswordComponent } from './security/recover-password/recover-password.component';
 import { PaymentReportComponent } from './report/payment-report/payment-report.component';
@@ -57,6 +54,7 @@ import { RegistrationOwnerComponent } from './admin/registration/scenario2/regis
 import { RegistrationEmissionComponent } from './admin/registration/scenario6/registration-emission.component';
 import { CitizenPagesReceiptIssuanceComponent } from './citizen-pages/citizen-pages-receipt-issuance/citizen-pages-receipt-issuance.component';
 import { CitizenRegistrationRatesComponent } from './citizen-pages/citizen-registration-rates/citizen-registration-rates.component';
+import { CheckDrivingLicenseComponent } from './admin/driving-license/check-driving-license/check-driving-license.component';
 
 const routes: Routes = [
   {
@@ -71,23 +69,12 @@ const routes: Routes = [
       { path: 'ajustes-directos', component: DirectAwardComponent },
       { path: 'contratos', component: ContractsComponent },
       { path: 'consultar-bens-e-servicos', component: CatalogComponent },
-      {
-        path: 'solicitar-inclusao-de-novo-item',
-        component: RequestItemInclusionComponent,
-      },
+      { path: 'solicitar-inclusao-de-novo-item', component: RequestItemInclusionComponent},
       { path: 'precos-de-referencia', component: ReferencePricesComponent },
       { path: 'cadastro-unico', component: SupplierRegistrationComponent },
       { path: 'consultar-inscricao', component: SuppliersComponent },
-      {
-        path: 'fornecedores-impedidos',
-        component: PreventedSuppliersComponent,
-      },
-
-      {
-        path: 'beneficiarios-efetivos',
-        component: BeneficiaryReportComponent,
-      },
-
+      { path: 'fornecedores-impedidos', component: PreventedSuppliersComponent},
+      { path: 'beneficiarios-efetivos', component: BeneficiaryReportComponent},
       { path: 'servicos-disponiveis', component: AboutComponent },
       { path: 'contacte-nos', component: ContactComponent },
       { path: 'legislacao', component: LegislationComponent },
@@ -109,16 +96,17 @@ const routes: Routes = [
       { path: '', component: WelcomeComponent },
       { path: 'servicos', component: RegistrationComponent },
       { path: 'cenario1', component: RegistrationMatriculaComponent },
+      { path:  'cenario2', component:  RegistrationEmissionComponent},
+      { path:  'cenario5', component:  Scenario5Component},
+      { path:  'cenario4', component:  Scenario4Component},
+      { path:  'cenario3', component:  Scenario3Component},
+
       { path: 'proprietario', component: RegistrationOwnerComponent },
       { path: 'pagamento', component: PaymentComponent },
       { path: 'cadastrar-utilizador', component: AdminSignUpComponent },
-      {path:  'report', component:  PaymentReportComponent},
-      {path:  'certificate', component:  CertificatePlateNumberComponent},
-      {path:  'consular-pagamento', component:  ListPaymentComponent},
-      {path:  'cenario2', component:  RegistrationEmissionComponent},
-      {path:  'cenario5', component:  Scenario5Component},
-      {path:  'cenario4', component:  Scenario4Component},
-      {path:  'cenario3', component:  Scenario3Component},
+      { path:  'report', component:  PaymentReportComponent},
+      { path:  'certificate', component:  CertificatePlateNumberComponent},
+      { path:  'consular-pagamento', component:  ListPaymentComponent},
 
       { path: 'registar-item', component: RequestItemInclusionComponent},
       { path: 'registar-preco-de-mercado', component: RegisterPriceComponent},
@@ -134,8 +122,7 @@ const routes: Routes = [
       { path: 'gerir-documentos', component: ListDocumentsComponent },
       { path: 'adicionar-documento', component: AddDocumentComponent },
       { path: 'editar-documento/:id', component: EditDocumentComponent },
-
-
+      { path: 'carta', component: CheckDrivingLicenseComponent },
 
       { path: 'logout', component: LogoutComponent },
     ],
@@ -146,18 +133,9 @@ const routes: Routes = [
     //canActivate: [AuthGuard],
     children: [
       { path: '', component: CitizenServicesPageComponent },
-
-      // { path: 'servicos', component: CitizenRegistrationComponent },
       { path: 'servicos', component: CitizenRegistrationRatesComponent },
       { path: 'recibo', component: CitizenPagesReceiptIssuanceComponent},
-
-      // { path: 'servicos', component: CitizenServicesListComponent },
-      { path: 'proprietario', component: CitizenRegistrationOwnerComponent },
-      { path: 'pagamento', component: CitizenPaymentComponent },
       { path: 'trocar-senha', component: ChangePasswordComponent },
-
-
-
       { path: 'logout', component: LogoutComponent },
     ],
   },

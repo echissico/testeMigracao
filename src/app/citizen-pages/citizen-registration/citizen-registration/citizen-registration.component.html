@@ -34,18 +34,18 @@
 
 <!-- <app-citizen-rate *ngIf="selectedServiceRate == null" (selectedRateResult)="rateResult($event)"></app-citizen-rate> -->
 
-<app-citizen-rate *ngIf="showRate" (selectedRateResult)="rateResult($event)"></app-citizen-rate>
+<!-- <app-citizen-rate *ngIf="showRate" (selectedRateResult)="rateResult($event)"></app-citizen-rate>
 
 <app-citizen-registration-matricula *ngIf="showRegistrationMatricula" [selectedServiceRate]="selectedServiceRate"
   (registrationMatricula)="onGoToPayment($event)" (showRate)="backToRate()"></app-citizen-registration-matricula>
 
 <app-citizen-registration-owner  *ngIf="showRegistrationOwner" [selectedServiceRate]="selectedServiceRate"
-(registrationOwner)="onGoToPayment($event)" (showRate)="backToRate()"></app-citizen-registration-owner>
+(registrationOwner)="onGoToPayment($event)" (showRate)="backToRate()"></app-citizen-registration-owner> -->
 
 <!-- <app-citizen-payment *ngIf="showPayment" [sonServicesRate]="selectedServiceRate"  [sonLicensePlate]="licensePlate"
  (payment)="paymentResult($event)" (showRate)="backToRate()"></app-citizen-payment> -->
 
- <app-citizen-scenario3 *ngIf="showScenario3" [selectedServiceRate]="selectedServiceRate"
+ <!-- <app-citizen-scenario3 *ngIf="showScenario3" [selectedServiceRate]="selectedServiceRate"
 (scenario3)="onGoToPayment($event)" (showRate)="backToRate()"></app-citizen-scenario3>
 
  <app-citizen-scenario4 *ngIf="showScenario4" [selectedServiceRate]="selectedServiceRate"
@@ -67,10 +67,10 @@
 (registrationEmission)="onGoToPayment($event)" (showRate)="backToRate()"></app-citizen-scenario6>
 
 <app-scenario10 *ngIf="showScenario10" [selectedServiceRate]="selectedServiceRate"
-(scenario10)="onGoToPayment($event)" (showRate)="backToRate()"></app-scenario10>
+(scenario10)="onGoToPayment($event)" (showRate)="backToRate()"></app-scenario10> -->
 
-<app-citizen-payment *ngIf="showPayment" [sonServicesRate]="selectedServiceRate"  [sonLicensePlate]="licensePlate"
- (payment)="paymentResult($event)" (showRegistrationMatricula)="previous()"></app-citizen-payment>
+<!-- <app-citizen-payment *ngIf="showPayment" [sonServicesRate]="selectedServiceRate"  [sonLicensePlate]="licensePlate"
+ (payment)="paymentResult($event)" (showRegistrationMatricula)="previous()"></app-citizen-payment> -->
 
 
 <!--

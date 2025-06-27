@@ -138,7 +138,8 @@ export class PaymentComponent implements OnInit {
     this.scenario14 = this.scenario14Service.getScenario14()
     this.scenario15 = this.scenario15Service.getScenario15()
 
-    if(this.sonServicesRate && (this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_2 ||
+    if(this.sonServicesRate &&
+      (this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_2 ||
       this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_6 ||
       this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_4 ||
       this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_3 ||
@@ -174,6 +175,21 @@ export class PaymentComponent implements OnInit {
       serviceRate.scenario==ServiceRateEnum.SCENARIO_14 ||
       serviceRate.scenario==ServiceRateEnum.SCENARIO_15
     ){
+
+      if(serviceRate.code==ServiceCodeEnum.TAXA_FIXACAO_LOTACAO){
+
+        if(this.car?.CapacityFixingRate!=null && this.car?.CapacityFixingRate!=false){
+          let rate = {} as RateModel
+          rate.amount = this.car?.CapacityFixingRateAmount
+          rate.description = this.car?.CapacityFixingRateDescription
+          rate.code = this.sonServicesRate?.categories[0]?.rates[0]?.code
+          this.rates.push(rate)
+        }
+
+        this.rates.push({...serviceRate?.categories[0]?.rates[0]})
+        this.totalRate(this.rates)
+        return
+      }
 
       if(Object.values(ServiceCodeEnum).includes(serviceRate.code as ServiceCodeEnum)){
         this.rates = serviceRate?.categories.filter(r=>r.code==this.car?.categoryCode || r.code==this.driver?.categoryCode
@@ -394,7 +410,6 @@ export class PaymentComponent implements OnInit {
   }
 
   setPaymentDetails(){
-
 
     if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_2){
       this.businessData = this.car
@@ -641,15 +656,13 @@ export class PaymentComponent implements OnInit {
       file => {
         const report: Blob = new Blob([file], { type: 'application/pdf'});
         const url = window.URL.createObjectURL(report);
-
-        // Create a link element
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'avisodePagamento.pdf'; // Set the desired file name
-        document.body.appendChild(a); // Append the link to the body
-        a.click(); // Trigger the download
-        document.body.removeChild(a); // Remove the link after triggering the download
-        window.URL.revokeObjectURL(url); // Clean up the URL object
+        a.download = 'avisodePagamento.pdf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
       }
     );
   }
@@ -724,15 +737,13 @@ export class PaymentComponent implements OnInit {
       file => {
         const report: Blob = new Blob([file], { type: 'application/pdf' });
         const url = window.URL.createObjectURL(report);
-
-        // Create a link element
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'recibo.pdf'; // Set the desired file name
-        document.body.appendChild(a); // Append the link to the body
-        a.click(); // Trigger the download
-        document.body.removeChild(a); // Remove the link after triggering the download
-        window.URL.revokeObjectURL(url); // Clean up the URL object
+        a.download = 'recibo.pdf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
       }
     );
 

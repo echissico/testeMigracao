@@ -36,11 +36,8 @@ import { FilterPipe } from './shared/pipes/Filter.pipe';
 import { PaymentComponent } from './admin/payment/payment/payment.component';
 import { AlertModule } from "./shared/components/alert/alert.module";
 import { ToastrComponent } from './shared/components/toastr/toastr.component';
-import { CitizenPaymentComponent } from './citizen-pages/citizen-payment/citizen-payment/citizen-payment.component';
 import { CitizenRateComponent } from './citizen-pages/citizen-rates/citizen-rate/citizen-rate.component';
 import { CitizenRegistrationComponent } from './citizen-pages/citizen-registration/citizen-registration/citizen-registration.component';
-import { CitizenRegistrationMatriculaComponent } from './citizen-pages/citizen-registration/citizen-registration-matricula/citizen-registration-matricula.component';
-import { CitizenRegistrationOwnerComponent } from './citizen-pages/citizen-registration/citizen-registration-owner/citizen-registration-owner.component';
 import { PaymentReportComponent } from './report/payment-report/payment-report.component';
 import { CertificatePlateNumberComponent } from './report/certificate-plate-number/certificate-plate-number.component';
 import { ListPaymentComponent } from './admin/payment/list-payment/list-payment.component';
@@ -54,13 +51,6 @@ import { Scenario7Component } from './admin/registration/scenario7/scenario7.com
 import { Scenario8Component } from './admin/registration/scenario8/scenario8.component';
 import { SortArrayPipe } from './shared/pipes/sort-array.pipe';
 import { Scenario9Component } from './admin/registration/scenario9/scenario9.component';
-import { CitizenScenario4Component } from './citizen-pages/citizen-registration/citizen-scenario4/citizen-scenario4.component';
-import { CitizenScenario3Component } from './citizen-pages/citizen-registration/citizen-scenario3/citizen-scenario3.component';
-import { CitizenScenario5Component } from './citizen-pages/citizen-registration/citizen-scenario5/citizen-scenario5.component';
-import { CitizenScenario7Component } from './citizen-pages/citizen-registration/citizen-scenario7/citizen-scenario7.component';
-import { CitizenScenario8Component } from './citizen-pages/citizen-registration/citizen-scenario8/citizen-scenario8.component';
-import { CitizenScenario9Component } from './citizen-pages/citizen-registration/citizen-scenario9/citizen-scenario9.component';
-import { CitizenRegistrationEmissionComponent } from './citizen-pages/citizen-registration/citizen-scenario6/citizen-registration-emission.component';
 import { SafePipe } from './shared/pipes/safe.pipe';
 import { Scenario10Component } from './admin/registration/scenario10/scenario10.component';
 import { Scenario11Component } from './admin/registration/scenario11/scenario11.component';
@@ -70,6 +60,8 @@ import { Scenario15Component } from './admin/registration/scenario15/scenario15.
 import { LocationStrategy, HashLocationStrategy } from '@angular/common';
 import { Scenario14Component } from './admin/registration/scenario14/scenario14.component';
 import { CitizenRegistrationRatesComponent } from './citizen-pages/citizen-registration-rates/citizen-registration-rates.component';
+import { CheckDrivingLicenseComponent } from './admin/driving-license/check-driving-license/check-driving-license.component';
+import { DrivingLicensePersonDetailComponent } from './admin/driving-license/check-driving-license/driving-license-person-detail/driving-license-person-detail.component';
 
 
 @NgModule({
@@ -86,10 +78,7 @@ import { CitizenRegistrationRatesComponent } from './citizen-pages/citizen-regis
     RegistrationOwnerComponent,
     NuitComponent,
     CitizenRateComponent,
-    CitizenPaymentComponent,
     CitizenRegistrationComponent,
-    CitizenRegistrationMatriculaComponent,
-    CitizenRegistrationOwnerComponent,
     CertificatePlateNumberComponent,
     PaymentReportComponent,
     FilterPipe,
@@ -103,20 +92,15 @@ import { CitizenRegistrationRatesComponent } from './citizen-pages/citizen-regis
     Scenario7Component,
     Scenario8Component,
     Scenario9Component,
-    CitizenScenario4Component,
-    CitizenScenario3Component,
-    CitizenScenario5Component,
-    CitizenScenario7Component,
-    CitizenScenario8Component,
-    CitizenScenario9Component,
-    CitizenRegistrationEmissionComponent,
     Scenario10Component,
     Scenario11Component,
     Scenario12Component,
     CitizenPagesReceiptIssuanceComponent,
     Scenario15Component,
     Scenario14Component,
-    CitizenRegistrationRatesComponent
+    CitizenRegistrationRatesComponent,
+    CheckDrivingLicenseComponent,
+    DrivingLicensePersonDetailComponent
   ],
   exports: [
     RateComponent,
