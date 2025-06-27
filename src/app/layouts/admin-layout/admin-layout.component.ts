@@ -67,19 +67,19 @@ export class AdminLayoutComponent implements OnInit {
         ]
       },
 
-      {
-        "code": "12315",
-        "label": "Carta de Condução",
-        "routerLink": "",
-        "items": [
-          {
-            "code": "fa fa-user",
-            "label": "Consultar Carta de Condução",
-            "routerLink":  "carta",
-          }
+      // {
+      //   "code": "12315",
+      //   "label": "Carta de Condução",
+      //   "routerLink": "",
+      //   "items": [
+      //     {
+      //       "code": "fa fa-user",
+      //       "label": "Consultar Carta de Condução",
+      //       "routerLink":  "carta",
+      //     }
 
-        ]
-      },
+      //   ]
+      // },
 
       {
         "code": "12321",

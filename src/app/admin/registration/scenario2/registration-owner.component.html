@@ -83,7 +83,7 @@
       <input class="form-check-input" type="checkbox" id="CapacityFixingRate" name="CapacityFixingRate" [value]="true"
         formControlName="CapacityFixingRate" (change)="onSelectedBookletReplacement()" autocomplete="off" />
       <label class="form-check-label" for="CapacityFixingRate">
-        {{ rate?.description }} - {{ rate?.amount | currency:'MZN':'symbol':'1.2-2' }}
+        {{ rate?.description }} - {{ rate?.amount }}.00 MT
       </label>
     </div>
 
