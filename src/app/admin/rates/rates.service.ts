@@ -10,7 +10,7 @@ import { RateModel, ServiceRateModel } from './rate.model';
 })
 export class RateService {
 
-    private readonly ResourceUrl = '/licensingws/service-rate';
+    private readonly ResourceUrl = '/paymentws/service-rate';
     private readonly url: string;
 
     constructor(
@@ -22,6 +22,10 @@ export class RateService {
 
     getRateServices(unitCode: string): Observable<ServiceRateModel[]> {
       return this.http.get<ServiceRateModel[]>(`${this.url}/find-by-unit-code/${unitCode}`);
+    }
+
+    getRateServicesBycode(code: string): Observable<ServiceRateModel> {
+      return this.http.get<ServiceRateModel>(`${this.url}/find-by-code/${code}`);
     }
 
     findEffectives(): Observable<any[]> {

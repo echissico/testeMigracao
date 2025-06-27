@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
-import { PaymentService } from '../../payment/payment.service';
 import { PaymentModel } from '../../payment/payment.model';
 import { ServiceRateModel } from '../../rates/rate.model';
 import { RateService } from '../../rates/rates.service';

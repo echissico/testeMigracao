@@ -12,10 +12,10 @@ import { MoztizRequestDTO } from '../rates/rate.model';
 export class PaymentService {
 
 
-  private readonly ResourceUrl = '/licensingws/payments';
-  private readonly ResourceUrlNew = '/licensingws/payment';
+  private readonly ResourceUrl = '/paymentws/payments';
+  private readonly ResourceUrlNew = '/paymentws/payment';
   private readonly url: string;
-    private readonly ResourceRate = '/licensingws/rate';
+    private readonly ResourceRate = '/paymentws/rate';
 
 
     constructor(private config: ClientService, private http: HttpClient) {

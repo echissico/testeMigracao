@@ -22,8 +22,9 @@ import { Scenario10Service } from '../../registration/scenario10/model-and-servi
 import { Scenario12Service } from '../../registration/scenario12/model-and-service/scenario12.service';
 import { Scenario11Service } from '../../registration/scenario11/model-and-service-scenario11/scenario11.service';
 import { Scenario15Service } from '../../registration/scenario15/model-and-service-scenario15/scenario15.service';
-import { RegistrationEmissionModel, RegistrationLicensePlateModel, Scenario12Model, Scenario14Model, Scenario15Model, Scenario9Model } from '../../registration/service-mode-registration/registration.model';
-import { ServiceCodeEnum, ServiceRateEnum } from '../../registration/service-mode-registration/registration.enum';
+import { RegistrationEmissionModel, RegistrationLicensePlateModel, Scenario12Model,
+  Scenario14Model, Scenario15Model, Scenario9Model } from '../../registration/service-mode-registration/registration.model';
+import { PaymentMethodEnum, ProfileEnum, ServiceCodeEnum, ServiceRateEnum } from '../../registration/service-mode-registration/registration.enum';
 import { Scenario14Service } from '../../registration/scenario14/model-and-service-scenario14/scenario14.service';
 
 @Component({
@@ -82,7 +83,6 @@ export class PaymentComponent implements OnInit {
   requestId: number;
   licenseNumber: string;
   total: number = 0;
-  auth: any;
   phoneNumber: number
   businessData: any;
   licensePlate: RegistrationLicensePlateModel;
@@ -120,6 +120,7 @@ export class PaymentComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+
     this.scenario3 = this.scenario3Service.getScenario3()
     this.scenario4 = this.scenario4Service.getScenario4()
     this.scenario5 = this.scenario5Service.getScenario5()
@@ -137,7 +138,8 @@ export class PaymentComponent implements OnInit {
     this.scenario14 = this.scenario14Service.getScenario14()
     this.scenario15 = this.scenario15Service.getScenario15()
 
-    if(this.sonServicesRate && (this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_2 ||
+    if(this.sonServicesRate &&
+      (this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_2 ||
       this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_6 ||
       this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_4 ||
       this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_3 ||
@@ -173,6 +175,21 @@ export class PaymentComponent implements OnInit {
       serviceRate.scenario==ServiceRateEnum.SCENARIO_14 ||
       serviceRate.scenario==ServiceRateEnum.SCENARIO_15
     ){
+
+      if(serviceRate.code==ServiceCodeEnum.TAXA_FIXACAO_LOTACAO){
+
+        if(this.car?.CapacityFixingRate!=null && this.car?.CapacityFixingRate!=false){
+          let rate = {} as RateModel
+          rate.amount = this.car?.CapacityFixingRateAmount
+          rate.description = this.car?.CapacityFixingRateDescription
+          rate.code = this.sonServicesRate?.categories[0]?.rates[0]?.code
+          this.rates.push(rate)
+        }
+
+        this.rates.push({...serviceRate?.categories[0]?.rates[0]})
+        this.totalRate(this.rates)
+        return
+      }
 
       if(Object.values(ServiceCodeEnum).includes(serviceRate.code as ServiceCodeEnum)){
         this.rates = serviceRate?.categories.filter(r=>r.code==this.car?.categoryCode || r.code==this.driver?.categoryCode
@@ -393,7 +410,6 @@ export class PaymentComponent implements OnInit {
   }
 
   setPaymentDetails(){
-    this.auth = this.authservice.getPrincipal()
 
     if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_2){
       this.businessData = this.car
@@ -427,10 +443,13 @@ export class PaymentComponent implements OnInit {
 
     this.payment.rates = this.rates
     this.payment.businessData = JSON.stringify(this.businessData)
-    this.payment.unitCode = this.auth?.organicCode
-    this.payment.paymentMethod = "CARD"
-    this.inputEmola?this.payment.paymentMethod = "EMOLA":null;
-    this.inputMpesa?this.payment.paymentMethod = "MPESA":null;
+    this.authservice.getPrincipal()?.accessProfileCode.toUpperCase()==ProfileEnum.CIDADAO?
+    this.payment.unitCode = localStorage.getItem('selectedDelegationCode'):
+    this.payment.unitCode = this.authservice.getPrincipal()?.organicCode;
+
+    this.payment.paymentMethod = PaymentMethodEnum.CARTAO
+    this.inputEmola?this.payment.paymentMethod = PaymentMethodEnum.EMOLA:null;
+    this.inputMpesa?this.payment.paymentMethod = PaymentMethodEnum.MPESA:null;
     this.payment.payerIdentificationType = "NUIT"
     this.payment.payerIdentificationNumber = this.businessData?.nuit+""
     this.inputMpesa?this.payment.customerMSISDN = "258"+this.phoneNumber:this.payment.customerMSISDN = this.phoneNumber+"";
@@ -477,19 +496,14 @@ export class PaymentComponent implements OnInit {
         }
 
         this.showPaying = false
-
-        console.log("gravado com sucesso")
-        // this.spinner.hide();
       },
       (error) => {
-        console.log("entrou no sitio errado xs");
         this.utils.showError("Transacção não ocorreu com sucesso.")
         this.utils.showError(error?.error?.rawMessage+"")
         this.formSuccess = false;
         this.formErro = false;
         this.btnClose = true;
         this.showPaying = false
-        // this.spinner.hide();
       }
     );
 
@@ -642,15 +656,13 @@ export class PaymentComponent implements OnInit {
       file => {
         const report: Blob = new Blob([file], { type: 'application/pdf'});
         const url = window.URL.createObjectURL(report);
-
-        // Create a link element
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'avisodePagamento.pdf'; // Set the desired file name
-        document.body.appendChild(a); // Append the link to the body
-        a.click(); // Trigger the download
-        document.body.removeChild(a); // Remove the link after triggering the download
-        window.URL.revokeObjectURL(url); // Clean up the URL object
+        a.download = 'avisodePagamento.pdf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
       }
     );
   }
@@ -725,15 +737,13 @@ export class PaymentComponent implements OnInit {
       file => {
         const report: Blob = new Blob([file], { type: 'application/pdf' });
         const url = window.URL.createObjectURL(report);
-
-        // Create a link element
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'recibo.pdf'; // Set the desired file name
-        document.body.appendChild(a); // Append the link to the body
-        a.click(); // Trigger the download
-        document.body.removeChild(a); // Remove the link after triggering the download
-        window.URL.revokeObjectURL(url); // Clean up the URL object
+        a.download = 'recibo.pdf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
       }
     );
 
