@@ -570,8 +570,8 @@ export class PaymentComponent implements OnInit {
   }
 
   showInputEmola() {
-    this.utils.warning("Serviço Indisponível!")
-    return
+    // this.utils.warning("Serviço Indisponível!")
+    // return
     this.inputMpesa = false;
     this.inputMkesh = false;
     this.inputEmola = true;
