@@ -1,6 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { DrivingLicenseDocTypeList } from '../model-and-services/driving-license.model';
+import { DrivingLicenseDocTypeList, MoztisDriverDTO } from '../model-and-services/moztis-driving-license.model';
+import { MoztisDriverLicenseService } from '../model-and-services/moztis-driver-license.service';
+import { UtilsService } from 'src/app/shared/services/utils.service';
 
 @Component({
   selector: 'app-check-driving-license',
@@ -14,8 +16,13 @@ export class CheckDrivingLicenseComponent implements OnInit {
   form: FormGroup;
 
   activeTab: string = 'personalTab';
+  loading: boolean = false
+  moztisDriver = {} as MoztisDriverDTO
 
-  constructor() { }
+  constructor(
+    private moztisDriverLicenseService: MoztisDriverLicenseService,
+    private alert: UtilsService,
+  ) { }
 
   ngOnInit(): void {
      this.initForm()
@@ -30,6 +37,18 @@ export class CheckDrivingLicenseComponent implements OnInit {
   }
 
   onSearchingDrivingLicense(){
+    const currentDate = new Date();
+    this.moztisDriverLicenseService.findByDriverLicenseNumber("10722255").subscribe(
+      (response)=>{
+        this.moztisDriver = response
+        console.log(this.moztisDriver)
+      },
+      (error)=>{
+        console.error(error)
+        this.alert.showError(error?.error?.error)
+
+      }
+    )
 
   }
 

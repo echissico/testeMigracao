@@ -62,6 +62,10 @@ import { Scenario14Component } from './admin/registration/scenario14/scenario14.
 import { CitizenRegistrationRatesComponent } from './citizen-pages/citizen-registration-rates/citizen-registration-rates.component';
 import { CheckDrivingLicenseComponent } from './admin/driving-license/check-driving-license/check-driving-license.component';
 import { DrivingLicensePersonDetailComponent } from './admin/driving-license/check-driving-license/driving-license-person-detail/driving-license-person-detail.component';
+import { DrivingStatusComponent } from './admin/driving-license/check-driving-license/driving-status/driving-status.component';
+import { DocIssuedComponent } from './admin/driving-license/check-driving-license/doc-issued/doc-issued.component';
+import { DriverLicenseComponent } from './admin/driving-license/check-driving-license/driver-license/driver-license.component';
+import { RequestProcessStatusComponent } from './admin/driving-license/check-driving-license/request-process-status/request-process-status.component';
 
 
 @NgModule({
@@ -100,7 +104,11 @@ import { DrivingLicensePersonDetailComponent } from './admin/driving-license/che
     Scenario14Component,
     CitizenRegistrationRatesComponent,
     CheckDrivingLicenseComponent,
-    DrivingLicensePersonDetailComponent
+    DrivingLicensePersonDetailComponent,
+    DrivingStatusComponent,
+    DocIssuedComponent,
+    DriverLicenseComponent,
+    RequestProcessStatusComponent
   ],
   exports: [
     RateComponent,

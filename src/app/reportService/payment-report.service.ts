@@ -22,7 +22,7 @@ export class PaymentReportService {
 
 
   public generateReport(): Observable<any[]> {
-    this.url =this.clientService.psUrl(`${this.report}/payment-report`)
+    this.url =this.clientService.paymentUrl(`${this.report}/payment-report`)
     return this.http.get<any[]>(this.url)
   }
 
