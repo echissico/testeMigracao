@@ -6,7 +6,7 @@
 
   <groupId>cedsif-sespe-cli-web</groupId>
   <artifactId>PPS-PORTAL-WEB-CONTAINER</artifactId>
-  <version>v.01.11.04</version>
+  <version>v.01.11.05</version>
   <packaging>jar</packaging>
 
   <name>cedsif-sespe-cli-web</name>
