@@ -66,6 +66,8 @@ import { DrivingStatusComponent } from './admin/driving-license/check-driving-li
 import { DocIssuedComponent } from './admin/driving-license/check-driving-license/doc-issued/doc-issued.component';
 import { DriverLicenseComponent } from './admin/driving-license/check-driving-license/driver-license/driver-license.component';
 import { RequestProcessStatusComponent } from './admin/driving-license/check-driving-license/request-process-status/request-process-status.component';
+import { RequestForTypeComponent } from './admin/driving-license/check-driving-license/request-for-type/request-for-type.component';
+import { RequestCategoryPDPComponent } from './admin/driving-license/check-driving-license/request-category-pdp/request-category-pdp.component';
 
 
 @NgModule({
@@ -108,7 +110,9 @@ import { RequestProcessStatusComponent } from './admin/driving-license/check-dri
     DrivingStatusComponent,
     DocIssuedComponent,
     DriverLicenseComponent,
-    RequestProcessStatusComponent
+    RequestProcessStatusComponent,
+    RequestForTypeComponent,
+    RequestCategoryPDPComponent
   ],
   exports: [
     RateComponent,

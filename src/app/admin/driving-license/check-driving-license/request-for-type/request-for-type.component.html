@@ -1,0 +1,30 @@
+<div>
+  <table class="table table-striped text-center small">
+    <thead>
+      <tr>
+        <th scope="col">Tipo de Carta</th>
+        <th scope="col">Classe da Carta</th>
+        <th scope="col">Restrições do Veiculo</th>
+        <th scope="col">Data de Solicitação</th>
+        <th scope="col">Data de Emissão</th>
+        <th scope="col">Estado da Carta</th>
+        <th scope="col">Nome da Escola</th>
+        <th scope="col">Data</th>
+        <th scope="col">Data de Validade</th>
+      </tr>
+    </thead>
+    <tbody class="text-muted">
+      <tr *ngFor="let r of requestForType">
+        <td>{{ r.driverlicenseType }}</td>
+        <td>{{ r.driverLicenseClass }}</td>
+        <td>{{ r.vehicleRestrictions }}</td>
+        <td>{{ r.requestDate | date:'dd-MM-yyyy HH:mm:ss' }}</td>
+        <td>{{ r.issueDate | date:'dd-MM-yyyy HH:mm:ss' }}</td>
+        <td>{{ r.processStatus }}</td>
+        <td>{{ r.school }}</td>
+        <td>{{ r.schoolDate | date:'dd-MM-yyyy HH:mm:ss' }}</td>
+        <td>{{ r.expirationDate | date:'dd-MM-yyyy' }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

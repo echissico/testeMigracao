@@ -38,7 +38,7 @@ export class CheckDrivingLicenseComponent implements OnInit {
 
   onSearchingDrivingLicense(){
     const currentDate = new Date();
-    this.moztisDriverLicenseService.findByDriverLicenseNumber("10722255").subscribe(
+    this.moztisDriverLicenseService.findByDriverLicenseNumber(this.form.get('idNumber')?.value, this.form.get('docType')?.value).subscribe(
       (response)=>{
         this.moztisDriver = response
         console.log(this.moztisDriver)
@@ -46,7 +46,6 @@ export class CheckDrivingLicenseComponent implements OnInit {
       (error)=>{
         console.error(error)
         this.alert.showError(error?.error?.error)
-
       }
     )
 

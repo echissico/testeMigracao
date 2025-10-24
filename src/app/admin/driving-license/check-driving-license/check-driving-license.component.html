@@ -9,12 +9,12 @@
         <div class="form-group">
 
           <select id="docType" formControlName="docType" class="form-control">
-            <option value="null" disabled>Selecione...</option>
+            <option value="null" disabled>Selecione o Tipo de Documento</option>
             <option *ngFor="let type of documentTypes" [value]="type.code">
               {{ type.label }}
             </option>
           </select>
-          <div *ngIf="form.get('docType')?.invalid && form.get('docType')?.touched">
+          <div class="text-danger" *ngIf="form.get('docType')?.invalid && form.get('docType')?.touched">
             Campo obrigatório.
           </div>
         </div>
@@ -23,6 +23,9 @@
         <div class="form-group">
           <input class="form-control" type="text" id="idNumber" formControlName="idNumber"
             placeholder="Número de Identificação">
+          <div class="text-danger" *ngIf="form.get('idNumber')?.invalid && form.get('idNumber')?.touched">
+            Campo obrigatório.
+          </div>
         </div>
       </div>
       <!-- <div class="col-sm-4">
@@ -35,7 +38,7 @@
 
       <div class="col-sm-2  mb-2 ml-0 p-0">
         <div hidden>a</div>
-        <button *ngIf="!loading" type="submit" class="btn btn-info mr-1">Pesquisar</button>
+        <button *ngIf="!loading" type="submit" class="btn btn-info mr-1" [disabled]="form.invalid">Pesquisar</button>
         <button *ngIf="loading" type="button" class="btn btn-info mr-1">
           <span class="spinner-grow spinner-grow-sm" role="status" aria-hidden="true"></span>
           <span class="sr-only">Buscar...</span>
@@ -52,7 +55,7 @@
 
 <br>
 
-<div class="m-0 p-0">
+<div class="m-0 p-0" *ngIf="moztisDriver?.driverLicenseNumber">
 
   <!-- Abas Menu -->
   <ul class="nav nav-tabs">
@@ -104,11 +107,11 @@
     </div>
     <!-- Aba solicitacao ao tipo -->
     <div [hidden]="activeTab !== 'requestTypeTab'">
-      request type
+      <app-request-for-type [requestForType]="moztisDriver?.requestForTheType"></app-request-for-type>
     </div>
     <!-- Aba solicitacao de categoria PDP-->
     <div [hidden]="activeTab !== 'requestCategTab'">
-      request categoria
+      <app-request-category-pdp [requestCategoryPDP]="moztisDriver?.categoryRequestPDP"></app-request-category-pdp>
     </div>
     <!-- Aba carta -->
     <div [hidden]="activeTab !== 'licenseTab'">

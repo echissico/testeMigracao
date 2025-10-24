@@ -12,8 +12,6 @@ export const DrivingLicenseDocTypeList: DrivingLicenseDocTypeModel[] = [
   { code: '06', label: 'NUIT' }
 ];
 
-
-
 export class MoztisDriverDTO {
   driverLicenseNumber: number;
   surname: string;
@@ -41,6 +39,7 @@ export class MoztisDriverDTO {
   driverLicenseStatus: MoztisDriverLicenseStatusDTO[];
   orderProcessStatus: MoztisOrderProcessStatusDTO[];
   requestForTheType: MoztisDLAppDTO[];
+  categoryRequestPDP: MoztisCategoryRequestPDPEntity[];
 }
 
 export interface MoztisSuspensionDTO {
@@ -89,5 +88,25 @@ export interface MoztisOrderProcessStatusDTO {
 }
 
 export interface MoztisDLAppDTO {
-  // Defina as propriedades de MoztisDLAppDTO aqui
+  driverLicenseNumber: number;        // Long → number
+  driverLicenseClass: string;
+  vehicleRestrictions: string;
+  processStatus: string;
+  driverlicenseType: string;
+  requestDate: Date;                  // Timestamp → Date
+  expirationDate: Date;
+  issueDate: Date;
+  schoolDate: Date;
+  school: string;
 }
+
+export interface MoztisCategoryRequestPDPEntity {
+  appNo: number;                  // Long → number
+  categoryCode: string;
+  expirationDate: Date;           // Timestamp → Date
+  requestDate: Date;
+  licenseStatusCode: string;
+  schoolName: string;
+  issueDate: Date;
+}
+
