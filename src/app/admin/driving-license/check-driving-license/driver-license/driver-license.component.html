@@ -1,0 +1,21 @@
+<div>
+  <table class="table table-striped text-center small">
+    <thead>
+      <tr>
+        <th scope="col">Número da carta</th>
+        <th scope="col">Estado da Carta</th>
+        <th scope="col">Data de Validade da Carta</th>
+        <th scope="col">Número do grupo</th>
+      </tr>
+    </thead>
+    <tbody class="text-muted">
+      <!-- Looping sobre os dados com *ngFor -->
+      <tr *ngFor="let d of driverLicenses">
+        <td>{{ d.driverLicenseNumber }}</td>
+        <td>{{ d.licenseStatusCode }}</td>
+        <td>{{ d.licenseExpiryDate | date:'dd-MM-yyyy HH:mm:ss' }}</td>
+        <td>{{ d.batchNumber }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

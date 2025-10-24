@@ -24,7 +24,7 @@ export class ClientService {
     }
 
 
-    public psUrl(context: string): string {
+    public paymentUrl(context: string): string {
       return this.url(`/paymentws${context}`);
     }
 

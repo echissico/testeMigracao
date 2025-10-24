@@ -1,0 +1,23 @@
+<div>
+  <table class="table table-striped text-center small">
+    <thead>
+      <tr>
+        <th scope="col">Número de Candidatura</th>
+        <th scope="col">Estado da Candidatura</th>
+        <th scope="col">Data de Solicitação</th>
+        <th scope="col">Continua em curso</th>
+        <th scope="col">Operação</th>
+      </tr>
+    </thead>
+    <tbody class="text-muted">
+      <!-- Looping sobre os dados com *ngFor -->
+      <tr *ngFor="let r of requestProcessStatus">
+        <td>{{ r.orderProcessNumber }}</td>
+        <td>{{ r.orderStatus }}</td>
+        <td>{{ r.orderDate | date:'dd-MM-yyyy HH:mm:ss' }}</td>
+        <td>{{ r.orderInProcess }}</td>
+        <td>null</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
