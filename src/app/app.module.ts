@@ -68,6 +68,7 @@ import { DriverLicenseComponent } from './admin/driving-license/check-driving-li
 import { RequestProcessStatusComponent } from './admin/driving-license/check-driving-license/request-process-status/request-process-status.component';
 import { RequestForTypeComponent } from './admin/driving-license/check-driving-license/request-for-type/request-for-type.component';
 import { RequestCategoryPDPComponent } from './admin/driving-license/check-driving-license/request-category-pdp/request-category-pdp.component';
+import { CapitalizePipe } from './shared/pipes/capitalize.pipe';
 
 
 @NgModule({
@@ -88,8 +89,9 @@ import { RequestCategoryPDPComponent } from './admin/driving-license/check-drivi
     CertificatePlateNumberComponent,
     PaymentReportComponent,
     FilterPipe,
-    SortArrayPipe,
     SafePipe,
+    CapitalizePipe,
+    SortArrayPipe,
     ListPaymentComponent,
     RegistrationEmissionComponent,
     Scenario4Component,

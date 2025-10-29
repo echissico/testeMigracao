@@ -450,23 +450,29 @@ export class PaymentComponent implements OnInit {
     this.payment.paymentMethod = PaymentMethodEnum.CARTAO
     this.inputEmola?this.payment.paymentMethod = PaymentMethodEnum.EMOLA:null;
     this.inputMpesa?this.payment.paymentMethod = PaymentMethodEnum.MPESA:null;
+    this.inputMkesh?this.payment.paymentMethod = PaymentMethodEnum.MKESH:null;
     this.payment.payerIdentificationType = "NUIT"
     this.payment.payerIdentificationNumber = this.businessData?.nuit+""
-    this.inputMpesa?this.payment.customerMSISDN = "258"+this.phoneNumber:this.payment.customerMSISDN = this.phoneNumber+"";
+    this.inputMpesa?this.payment.customerMSISDN = "258"+this.form.get('customerMSISDN').value:this.payment.customerMSISDN = this.form.get('customerMSISDN').value+"";
   }
 
   paymentByMpesa() {
 
-    if(this.phoneNumber.toString().length<9){
+    if(this.form.get('customerMSISDN').value.toString().length<9){
       this.utils.warning("Digite um número válido")
       return
     }
-    if(this.inputEmola && this.phoneNumber.toString().substring(0,2)!="87" && this.phoneNumber.toString().substring(0,2)!="86"){
+    if(this.inputEmola && this.form.get('customerMSISDN').value.toString().substring(0,2)!="87" && this.form.get('customerMSISDN').value.toString().substring(0,2)!="86"){
       this.utils.warning("O método de pagamento 'E-Mola' só aceita os números telefónicos com os seguintes prefixos: 87 e 86")
       return
     }
-    if(this.inputMpesa && this.phoneNumber.toString().substring(0,2)!="84" && this.phoneNumber.toString().substring(0,2)!="85"){
+    if(this.inputMpesa && this.form.get('customerMSISDN').value.toString().substring(0,2)!="84" && this.form.get('customerMSISDN').value.toString().substring(0,2)!="85"){
       this.utils.warning("O método de pagamento 'M-Pesa' só aceita os números telefónicos com os seguintes prefixos: 85 e 84")
+      return
+    }
+
+    if(this.inputMkesh && this.form.get('customerMSISDN').value.toString().substring(0,2)!="82" && this.form.get('customerMSISDN').value.toString().substring(0,2)!="83"){
+      this.utils.warning("O método de pagamento 'mKesh' só aceita os números telefónicos com os seguintes prefixos: 82 e 83")
       return
     }
 
@@ -495,6 +501,7 @@ export class PaymentComponent implements OnInit {
           this.showInputCard = false
         }
 
+        this.paymentResponse?.status.toUpperCase() == "PENDING"? this.utils.warning("Transacção não ocorreu com sucesso."):null;
         this.showPaying = false
       },
       (error) => {
@@ -504,6 +511,7 @@ export class PaymentComponent implements OnInit {
         this.formErro = false;
         this.btnClose = true;
         this.showPaying = false
+        this.paymentResponse = {}  as PaymentModel
       }
     );
 

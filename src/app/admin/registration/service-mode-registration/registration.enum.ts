@@ -42,5 +42,6 @@ export enum ProfileEnum {
 export enum PaymentMethodEnum {
   CARTAO = 'CARD',
   EMOLA = 'EMOLA',
-  MPESA = 'MPESA'
+  MPESA = 'MPESA',
+  MKESH = 'MKESH'
 }

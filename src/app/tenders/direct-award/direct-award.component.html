@@ -1,73 +1,60 @@
 <pcp-page-header title="Ajustes Directos"></pcp-page-header>
 <pcp-page-content>
-    <p>O processo de contratação publica prevê em uma das suas fases a publicação do lançamento dos procedimentos de contratação em jornais de maior circulação do país, o que tem acarretado custos ao estado. Para minimizar esta situação são divulgados de forma automática neste espaço, todos os concursos aprovados em todas as instituições e estarão disponíveis para visualização e partilha de documentos afins sem nenhum custo.</p>
-    <pcp-search-box>
-        <form>
-            <div class="form-row">
-                <div class="form-group col-md-3">
-                    <label for="tenderNumber">Nr do ajuste directo</label>
-                    <input type="text" class="form-control" name="tenderNumber" [(ngModel)]="filter.tenderNumber">
-                </div>
-                <div class="form-group col-md-7">
-                    <label for="objectCode">Objecto de contratação</label>
-                    <ng-select [items]="groups"
-                        bindLabel="name"
-                        bindValue="code"
-                        [(ngModel)]="filter.groupCode"
-                        name="objectCode">
-                    </ng-select>
-                    
-            </div>
-            <div class="form-group col-md-2">
-                <label for="tenderStatus">Estado</label>
-                <ng-select [items]="status"
-                    bindLabel="name"
-                    bindValue="code"
-                    [(ngModel)]="filter.tenderStatus"
-                    name="tenderStatus">
-                </ng-select>
-            </div>
-                
-            </div>
-            <div class="form-row">
-                <div class="form-group col-md-3">
-                    <label for="provinceCode">Província</label>
-                    <ng-select [items]="provinces"
-                        bindLabel="name"
-                        bindValue="code"
-                        [(ngModel)]="filter.provinceCode"
-                        name="provinceCode">
-                    </ng-select>
-                </div>
-                <div class="form-group col-md-5">
-                    <label for="ugbDescription">Instituição</label>
-                    <input type="text" class="form-control" name="ugbDescription" [(ngModel)]="filter.ugbDescription">
-                </div>
-                <div class="form-group col-md-2">
-                    <label for="year">Ano</label>
-                    <input type="text" class="form-control" name="year" [(ngModel)]="filter.year">
-                </div>
-                <div class="form-group col-md-2">
-                    <button class="btn btn-pcp inline-btn btn-block"  (click)="onSearch()">Pesquisar</button>
-                  </div>
-            </div>
-          </form>
-    </pcp-search-box>
-    <p>Neste Portal são apresentados apenas ajustes directos realizados pelas Instituições do Estado que já executam a despesa através do Módulo de Gestão do Património do Estado (MPE), sendo que, para as demais instituições queira por favor utilizar o endereço <a href="http://www.ufsa.gov.mz/" target="_blank">www.ufsa.gov.mz</a> para consultar os respectivos ajustes directos.</p>
-    <div class="m-3">&nbsp;</div>
-    <pcp-spinner></pcp-spinner>
-    <pcp-tender-details *ngFor="let tender of tenders" [tender]="tender"></pcp-tender-details>
-    <pagination
-        *ngIf="page.totalPages > 1"
-        [totalItems]="page.totalElements"
-        [itemsPerPage]="page.size"
-        [(ngModel)]="currentPage"
-        [boundaryLinks]="true"
-        firstText="&laquo;" lastText="&raquo;"
-        nextText="&rsaquo;"
-        previousText="&lsaquo;" 
-        [rotate]="true" 
-        [maxSize]="maxSize"
-        (pageChanged)="onPageChange($event)">
-      </pagination>
+  <p>O processo de contratação publica prevê em uma das suas fases a publicação do lançamento dos procedimentos de
+    contratação em jornais de maior circulação do país, o que tem acarretado custos ao estado. Para minimizar esta
+    situação são divulgados de forma automática neste espaço, todos os concursos aprovados em todas as instituições e
+    estarão disponíveis para visualização e partilha de documentos afins sem nenhum custo.</p>
+  <pcp-search-box>
+    <form>
+      <div class="form-row">
+        <div class="form-group col-md-3">
+          <label for="tenderNumber">Nr do ajuste directo</label>
+          <input type="text" class="form-control" name="tenderNumber" [(ngModel)]="filter.tenderNumber">
+        </div>
+        <div class="form-group col-md-7">
+          <label for="objectCode">Objecto de contratação</label>
+          <ng-select [items]="groups" bindLabel="name" bindValue="code" [(ngModel)]="filter.groupCode"
+            name="objectCode">
+          </ng-select>
+
+        </div>
+        <div class="form-group col-md-2">
+          <label for="tenderStatus">Estado</label>
+          <ng-select [items]="status" bindLabel="name" bindValue="code" [(ngModel)]="filter.tenderStatus"
+            name="tenderStatus">
+          </ng-select>
+        </div>
+
+      </div>
+      <div class="form-row">
+        <div class="form-group col-md-3">
+          <label for="provinceCode">Província</label>
+          <ng-select [items]="provinces" bindLabel="name" bindValue="code" [(ngModel)]="filter.provinceCode"
+            name="provinceCode">
+          </ng-select>
+        </div>
+        <div class="form-group col-md-5">
+          <label for="ugbDescription">Instituição</label>
+          <input type="text" class="form-control" name="ugbDescription" [(ngModel)]="filter.ugbDescription">
+        </div>
+        <div class="form-group col-md-2">
+          <label for="year">Ano</label>
+          <input type="text" class="form-control" name="year" [(ngModel)]="filter.year">
+        </div>
+        <div class="form-group col-md-2">
+          <button class="btn btn-pcp inline-btn btn-block" (click)="onSearch()">Pesquisar</button>
+        </div>
+      </div>
+    </form>
+  </pcp-search-box>
+  <p>Neste Portal são apresentados apenas ajustes directos realizados pelas Instituições do Estado que já executam a
+    despesa através do Módulo de Gestão do Património do Estado (MPE), sendo que, para as demais instituições queira por
+    favor utilizar o endereço <a href="http://www.ufsa.gov.mz/" target="_blank">www.ufsa.gov.mz</a> para consultar os
+    respectivos ajustes directos.</p>
+  <div class="m-3">&nbsp;</div>
+  <pcp-tender-details *ngFor="let tender of tenders" [tender]="tender"></pcp-tender-details>
+  <pagination *ngIf="page.totalPages > 1" [totalItems]="page.totalElements" [itemsPerPage]="page.size"
+    [(ngModel)]="currentPage" [boundaryLinks]="true" firstText="&laquo;" lastText="&raquo;" nextText="&rsaquo;"
+    previousText="&lsaquo;" [rotate]="true" [maxSize]="maxSize" (pageChanged)="onPageChange($event)">
+  </pagination>
 </pcp-page-content>

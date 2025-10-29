@@ -1,17 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+// src/app/spinner/spinner.component.ts
+import { Component } from '@angular/core';
 import { SpinnerService } from '../../services/spinner.service';
 
 @Component({
-  selector: 'pcp-spinner',
-  templateUrl: './spinner.component.html'
+  selector: 'app-spinner',
+  templateUrl: './spinner.component.html',
+  styleUrls: ['./spinner.component.css']
 })
-export class SpinnerComponent implements OnInit {
+export class SpinnerComponent {
+  loading$ = this.spinnerService.loading$;
 
-  loading$ = this.spinner.loading$;
-
-  constructor(public spinner: SpinnerService) { }
-
-  ngOnInit(): void {
-  }
-
+  constructor(private spinnerService: SpinnerService) {}
 }

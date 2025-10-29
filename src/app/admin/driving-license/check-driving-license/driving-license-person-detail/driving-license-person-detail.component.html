@@ -2,11 +2,11 @@
   <div class="col">
     <div>
       <span class="font-weight-bold">Tipo de ID:</span>
-      <span class="text-muted"> {{driverDetail?.docType}}</span>
+      <span class="text-muted"> {{driverDetail?.docType | capitalize}}</span>
     </div>
     <div>
       <span class="font-weight-bold">País Emissor:</span>
-      <span class="text-muted"> {{driverDetail?.placeOfOrigin}}</span>
+      <span class="text-muted"> {{driverDetail?.issuedCountry | capitalize}}</span>
     </div>
     <div>
       <span class="font-weight-bold">Número ID:</span>
@@ -14,27 +14,23 @@
     </div>
     <div>
       <span class="font-weight-bold">Categoria do Condutor:</span>
-      <span class="text-muted"> {{driverDetail?.driverCategory}}</span>
+      <span class="text-muted"> {{driverDetail?.driverCategory | capitalize}}</span>
     </div>
     <div>
       <span class="font-weight-bold">Apelido:</span>
-      <span class="text-muted"> {{driverDetail?.surname}}</span>
+      <span class="text-muted"> {{driverDetail?.surname | capitalize}}</span>
     </div>
     <div>
       <span class="font-weight-bold">Outros Nomes:</span>
-      <span class="text-muted"> {{driverDetail?.fullName}}</span>
+      <span class="text-muted"> {{driverDetail?.fullName | capitalize}}</span>
     </div>
     <div>
       <span class="font-weight-bold">Sexo:</span>
-      <span class="text-muted"> {{driverDetail?.gender}}</span>
-    </div>
-    <div>
-      <span class="font-weight-bold">Apelido:</span>
-      <span class="text-muted"> {{driverDetail?.surname}}</span>
+      <span class="text-muted"> {{driverDetail?.gender | capitalize}}</span>
     </div>
     <div>
       <span class="font-weight-bold">Data de Nascimento:</span>
-      <span class="text-muted"> {{driverDetail?.birthDate }}</span>
+      <span class="text-muted"> {{driverDetail?.birthDate | date :'dd-MM-yyyy'}}</span>
     </div>
     <div>
       <span class="font-weight-bold">Idade:</span>
@@ -42,34 +38,34 @@
     </div>
     <div>
       <span class="font-weight-bold">País de Nascimento:</span>
-      <span class="text-muted"> {{driverDetail?.birthCountry}}</span>
+      <span class="text-muted"> {{driverDetail?.birthCountry | capitalize}}</span>
     </div>
     <div>
       <span class="font-weight-bold">Estado Civil:</span>
-      <span class="text-muted"> {{driverDetail?.maritalStatus}}</span>
+      <span class="text-muted"> {{driverDetail?.maritalStatus | capitalize}}</span>
     </div>
   </div>
   <div class="col">
     <div>
       <span class="font-weight-bold">Profissão:</span>
-      <span class="text-muted"> {{driverDetail?.profession}}</span>
+      <span class="text-muted"> {{driverDetail?.profession | capitalize}}</span>
     </div>
     <div>
       <span class="font-weight-bold">Naturalidade:</span>
-      <span class="text-muted"> {{driverDetail?.placeOfOrigin}}</span>
+      <span class="text-muted"> {{driverDetail?.placeOfOrigin | capitalize}}</span>
     </div>
     <div>
       <span class="font-weight-bold">Localidade:</span>
-      <span class="text-muted"> {{driverDetail?.locality}}</span>
+      <span class="text-muted"> {{driverDetail?.locality | capitalize}}</span>
     </div>
     <div>
       <span class="font-weight-bold">Distrito:</span>
-      <span class="text-muted"> {{driverDetail?.district}}</span>
+      <span class="text-muted"> {{driverDetail?.district | capitalize}}</span>
     </div>
-    <!-- <div>
+    <div>
       <span class="font-weight-bold">Província:</span>
       <span class="text-muted"> {{driverDetail?.province}}</span>
-    </div> -->
+    </div>
     <div>
       <span class="font-weight-bold">Telefone:</span>
       <span class="text-muted"> {{driverDetail?.phone}}</span>
@@ -93,11 +89,11 @@
     </div>
     <div>
       <span class="font-weight-bold">Bairro:</span>
-      <span class="text-muted"> {{driverDetail?.neighborhood}}</span>
+      <span class="text-muted"> {{driverDetail?.neighborhood | capitalize}}</span>
     </div>
     <div>
       <span class="font-weight-bold">Cidade:</span>
-      <span class="text-muted"> {{driverDetail?.city}}</span>
+      <span class="text-muted"> {{driverDetail?.city | capitalize}}</span>
     </div>
   </div>
 </div>

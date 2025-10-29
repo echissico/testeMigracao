@@ -31,13 +31,12 @@ export class CheckDrivingLicenseComponent implements OnInit {
   private initForm(): void {
     this.form = new FormGroup({
       docType: new FormControl(null, [Validators.required]),
-      idNumber: new FormControl(null, [Validators.maxLength(20)]),
-      birthDate: new FormControl(null)
+      idNumber: new FormControl(null, [Validators.required, Validators.maxLength(20)]),
     });
   }
 
   onSearchingDrivingLicense(){
-    const currentDate = new Date();
+    this.moztisDriver = {} as MoztisDriverDTO
     this.moztisDriverLicenseService.findByDriverLicenseNumber(this.form.get('idNumber')?.value, this.form.get('docType')?.value).subscribe(
       (response)=>{
         this.moztisDriver = response
@@ -45,10 +44,15 @@ export class CheckDrivingLicenseComponent implements OnInit {
       },
       (error)=>{
         console.error(error)
-        this.alert.showError(error?.error?.error)
+        this.alert.showError(error?.error?.rawMessage)
       }
     )
 
+  }
+
+  clean(){
+    this.moztisDriver = {} as MoztisDriverDTO
+    this.form.reset()
   }
 
 }
