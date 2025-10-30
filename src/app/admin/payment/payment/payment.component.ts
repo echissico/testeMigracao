@@ -51,6 +51,7 @@ export class PaymentComponent implements OnInit {
   formInvoice: boolean = false;
   formPayment: boolean = false;
   formSuccess: boolean = false;
+  formPendingMkesh: boolean = false;
   formErro: boolean = false;
   inputMpesa: boolean = false;
   inputMkesh: boolean = false;
@@ -67,6 +68,7 @@ export class PaymentComponent implements OnInit {
   showInputCard: boolean = false;
   showPaying: boolean = false;
   showReference: boolean = false;
+
 
   fileToUpload: File | null = null;
   fieldMessage: String = 'Escolher ficheiro';
@@ -441,6 +443,7 @@ export class PaymentComponent implements OnInit {
       this.businessData = this.licensePlateService.getRegistrationPlate()
     }
 
+    this.payment.id = null
     this.payment.rates = this.rates
     this.payment.businessData = JSON.stringify(this.businessData)
     this.authservice.getPrincipal()?.accessProfileCode.toUpperCase()==ProfileEnum.CIDADAO?
@@ -482,26 +485,40 @@ export class PaymentComponent implements OnInit {
     this.payment.rates = rates
 
     this.showPaying = true
-    this.paymentService.paymentByMpesa(this.payment).subscribe(
+
+    this.pay()
+
+  }
+
+  paymentByCard(){
+  }
+
+  checkPaymentStatus(){
+    this.paymentService.checkPaymentStatus(this.paymentResponse?.referenceIdentifier).subscribe(
       (response) => {
         this.paymentResponse = response;
         if( this.paymentResponse?.status == "PROCESSED"){
-          this.utils.giveFeedack("Pagamento efectuado com sucesso")
-          this.formRequest = true;
-          this.formInvoice = true;
-          this.formPayment = false;
-          this.formSuccess = true;
-          this.formErro = false;
-          this.btnGenerateReference = true
-          this.btnInvoice = true
-          this.btnPay = false
-          this.btnDownload = false;
-          this.btnReceipt = true;
-          this.btnClose = true;
-          this.showInputCard = false
+          this.utils.giveFeedack("Pagamento efectuado com sucesso!")
+          this.showFinishedPayment()
         }
 
-        this.paymentResponse?.status.toUpperCase() == "PENDING"? this.utils.warning("Transacção não ocorreu com sucesso."):null;
+        if( this.paymentResponse?.status == "PENDING"){
+          this.utils.warning("Transacção não ocorreu com sucesso!")
+          this.formRequest = false;
+          this.formInvoice = false;
+          this.formPayment = false;
+          this.formSuccess = false;
+          this.formErro = false;
+          this.btnGenerateReference = false
+          this.btnInvoice = false
+          this.btnPay = false
+          this.btnDownload = false;
+          this.btnReceipt = false;
+          this.btnClose = false;
+          this.showInputCard = false
+          this.formPendingMkesh = true
+        }
+
         this.showPaying = false
       },
       (error) => {
@@ -514,13 +531,6 @@ export class PaymentComponent implements OnInit {
         this.paymentResponse = {}  as PaymentModel
       }
     );
-
-  }
-
-  paymentByCard(){
-  }
-
-  checkPaymentStatus(referenceIdentifier: string){
   }
 
   showFormPayment() {
@@ -593,6 +603,22 @@ export class PaymentComponent implements OnInit {
     this.inputMkesh = false;
     this.inputEmola = false;
     this.inputCard = true;
+  }
+
+  showFinishedPayment(){
+    this.formRequest = true;
+    this.formInvoice = true;
+    this.formPayment = false;
+    this.formSuccess = true;
+    this.formErro = false;
+    this.btnGenerateReference = true
+    this.btnInvoice = true
+    this.btnPay = false
+    this.btnDownload = false;
+    this.btnReceipt = true;
+    this.btnClose = true;
+    this.showInputCard = false
+    this.formPendingMkesh = false
   }
 
   reportInv(){
@@ -759,6 +785,46 @@ export class PaymentComponent implements OnInit {
 
   previuos() {
     this.showRegistrationMatricula.emit(true);
+  }
+
+  pay(){
+    this.paymentService.paymentByMpesa(this.payment).subscribe(
+      (response) => {
+        this.paymentResponse = response;
+        if( this.paymentResponse?.status == "PROCESSED"){
+          this.utils.giveFeedack("Pagamento efectuado com sucesso!")
+          this.showFinishedPayment()
+        }
+
+        if( this.paymentResponse?.status == "PENDING" && this.inputMkesh == true){
+          this.utils.warning("Transacção não ocorreu com sucesso!")
+          this.formRequest = false;
+          this.formInvoice = false;
+          this.formPayment = false;
+          this.formSuccess = false;
+          this.formErro = false;
+          this.btnGenerateReference = false
+          this.btnInvoice = false
+          this.btnPay = false
+          this.btnDownload = false;
+          this.btnReceipt = false;
+          this.btnClose = false;
+          this.showInputCard = false
+          this.formPendingMkesh = true
+        }
+
+        this.showPaying = false
+      },
+      (error) => {
+        this.utils.showError("Transacção não ocorreu com sucesso.")
+        this.utils.showError(error?.error?.rawMessage+"")
+        this.formSuccess = false;
+        this.formErro = false;
+        this.btnClose = true;
+        this.showPaying = false
+        this.paymentResponse = {}  as PaymentModel
+      }
+    );
   }
 
 }

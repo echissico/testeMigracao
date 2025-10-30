@@ -69,6 +69,7 @@ import { RequestProcessStatusComponent } from './admin/driving-license/check-dri
 import { RequestForTypeComponent } from './admin/driving-license/check-driving-license/request-for-type/request-for-type.component';
 import { RequestCategoryPDPComponent } from './admin/driving-license/check-driving-license/request-category-pdp/request-category-pdp.component';
 import { CapitalizePipe } from './shared/pipes/capitalize.pipe';
+import { HttpInterceptorService } from './shared/services/spinner-interceptor.service';
 
 
 @NgModule({
@@ -153,6 +154,12 @@ import { CapitalizePipe } from './shared/pipes/capitalize.pipe';
       useClass: ErrorHandlerInterceptor,
       multi: true,
     },
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: HttpInterceptorService,
+      multi: true,
+    },
+
     {
       provide: HTTP_INTERCEPTORS,
       useClass: NetworkInterceptor,

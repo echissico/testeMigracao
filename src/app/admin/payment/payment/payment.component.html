@@ -209,6 +209,18 @@
         </div>
       </div>
 
+      <div class="alert alert-light alert-dismissible fade show shadow" *ngIf="formPendingMkesh" role="alert">
+
+        <button type="button" class="close text-dark" data-dismiss="alert" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+
+        <div style="font-size: x-large;">
+          <p class="mb-0"><span class="text-warning">Pagamento Pendente de Actualização: </span></p>
+          <button type="button" class="btn btn-primary mr-1" (click)="checkPaymentStatus()">Actualizar Agora</button>
+        </div>
+      </div>
+
     </div>
   </div>
 </form>

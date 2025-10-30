@@ -92,7 +92,7 @@ export class Scenario11Component implements OnInit {
               }
             },
             (error)=>{
-              this.utils.showError(`Dados do NUIT ${nuit} não encontrado`)
+              // this.utils.showError(`Dados do NUIT ${nuit} não encontrado`)
             }
           )
         }else{

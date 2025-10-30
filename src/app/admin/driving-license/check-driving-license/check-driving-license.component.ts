@@ -44,7 +44,7 @@ export class CheckDrivingLicenseComponent implements OnInit {
       },
       (error)=>{
         console.error(error)
-        this.alert.showError(error?.error?.rawMessage)
+        // this.alert.showError(error?.error?.rawMessage)
       }
     )
 
