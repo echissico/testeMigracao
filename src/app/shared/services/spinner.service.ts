@@ -5,17 +5,15 @@ import { BehaviorSubject } from 'rxjs';
   providedIn: 'root'
 })
 export class SpinnerService {
-
-  private _loading = new BehaviorSubject<boolean>(false);
-  public readonly loading$ = this._loading.asObservable();
-
-  constructor() {}
+  private spinnerCounter = new BehaviorSubject<number>(0);
+  spinnerCounter$ = this.spinnerCounter.asObservable();
+  loading$: any;
 
   show() {
-    this._loading.next(true);
+    this.spinnerCounter.next(this.spinnerCounter.value + 1);
   }
 
   hide() {
-    this._loading.next(false);
+    this.spinnerCounter.next(this.spinnerCounter.value - 1);
   }
 }

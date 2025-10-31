@@ -34,6 +34,7 @@ export class MoztisDriverDTO {
   gender: string;
   docType: string;
   docNumber: string;
+  issuedCountry: string;
   suspension: MoztisSuspensionDTO;
   certificate: MoztisCertificateDTO[];
   driverLicenseStatus: MoztisDriverLicenseStatusDTO[];
@@ -55,6 +56,7 @@ export interface MoztisSuspensionDTO {
   userDetail: string;
   suspensionStatus: string;
   suspensionRestrictions: string;
+  driverRestrictions: string;
 }
 
 export interface MoztisCertificateDTO {
@@ -85,6 +87,7 @@ export interface MoztisOrderProcessStatusDTO {
     orderDate: Date;
     orderStatus: string;
     orderInProcess: string;
+    requestOperationStatus: string;
 }
 
 export interface MoztisDLAppDTO {

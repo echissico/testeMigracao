@@ -47,8 +47,6 @@ export class RateComponent implements OnInit {
         this.utils.checkResponse(response,"")
       },
       (error)=>{
-        console.log(error);
-        this.utils.showError(error)
       }
     )
   }

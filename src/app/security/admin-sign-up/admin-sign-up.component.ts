@@ -105,8 +105,8 @@ export class AdminSignUpComponent implements OnInit {
         // Extrai a última parte da mensagem após os últimos dois pontos
         const lastPart = rawMessage.split(':').pop().trim();
 
-        this.utils.showError(error.error['prettyMessage']);
-        this.utils.showError(lastPart);
+        // this.utils.showError(error.error['prettyMessage']);
+        // this.utils.showError(lastPart);
     },
 
       });

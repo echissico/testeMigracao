@@ -51,6 +51,7 @@ export class PaymentComponent implements OnInit {
   formInvoice: boolean = false;
   formPayment: boolean = false;
   formSuccess: boolean = false;
+  formPendingMkesh: boolean = false;
   formErro: boolean = false;
   inputMpesa: boolean = false;
   inputMkesh: boolean = false;
@@ -67,6 +68,7 @@ export class PaymentComponent implements OnInit {
   showInputCard: boolean = false;
   showPaying: boolean = false;
   showReference: boolean = false;
+
 
   fileToUpload: File | null = null;
   fieldMessage: String = 'Escolher ficheiro';
@@ -441,6 +443,7 @@ export class PaymentComponent implements OnInit {
       this.businessData = this.licensePlateService.getRegistrationPlate()
     }
 
+    this.payment.id = null
     this.payment.rates = this.rates
     this.payment.businessData = JSON.stringify(this.businessData)
     this.authservice.getPrincipal()?.accessProfileCode.toUpperCase()==ProfileEnum.CIDADAO?
@@ -450,23 +453,29 @@ export class PaymentComponent implements OnInit {
     this.payment.paymentMethod = PaymentMethodEnum.CARTAO
     this.inputEmola?this.payment.paymentMethod = PaymentMethodEnum.EMOLA:null;
     this.inputMpesa?this.payment.paymentMethod = PaymentMethodEnum.MPESA:null;
+    this.inputMkesh?this.payment.paymentMethod = PaymentMethodEnum.MKESH:null;
     this.payment.payerIdentificationType = "NUIT"
     this.payment.payerIdentificationNumber = this.businessData?.nuit+""
-    this.inputMpesa?this.payment.customerMSISDN = "258"+this.phoneNumber:this.payment.customerMSISDN = this.phoneNumber+"";
+    this.inputMpesa?this.payment.customerMSISDN = "258"+this.form.get('customerMSISDN').value:this.payment.customerMSISDN = this.form.get('customerMSISDN').value+"";
   }
 
   paymentByMpesa() {
 
-    if(this.phoneNumber.toString().length<9){
+    if(this.form.get('customerMSISDN').value.toString().length<9){
       this.utils.warning("Digite um número válido")
       return
     }
-    if(this.inputEmola && this.phoneNumber.toString().substring(0,2)!="87" && this.phoneNumber.toString().substring(0,2)!="86"){
+    if(this.inputEmola && this.form.get('customerMSISDN').value.toString().substring(0,2)!="87" && this.form.get('customerMSISDN').value.toString().substring(0,2)!="86"){
       this.utils.warning("O método de pagamento 'E-Mola' só aceita os números telefónicos com os seguintes prefixos: 87 e 86")
       return
     }
-    if(this.inputMpesa && this.phoneNumber.toString().substring(0,2)!="84" && this.phoneNumber.toString().substring(0,2)!="85"){
+    if(this.inputMpesa && this.form.get('customerMSISDN').value.toString().substring(0,2)!="84" && this.form.get('customerMSISDN').value.toString().substring(0,2)!="85"){
       this.utils.warning("O método de pagamento 'M-Pesa' só aceita os números telefónicos com os seguintes prefixos: 85 e 84")
+      return
+    }
+
+    if(this.inputMkesh && this.form.get('customerMSISDN').value.toString().substring(0,2)!="82" && this.form.get('customerMSISDN').value.toString().substring(0,2)!="83"){
+      this.utils.warning("O método de pagamento 'mKesh' só aceita os números telefónicos com os seguintes prefixos: 82 e 83")
       return
     }
 
@@ -476,23 +485,38 @@ export class PaymentComponent implements OnInit {
     this.payment.rates = rates
 
     this.showPaying = true
-    this.paymentService.paymentByMpesa(this.payment).subscribe(
+
+    this.pay()
+
+  }
+
+  paymentByCard(){
+  }
+
+  checkPaymentStatus(){
+    this.paymentService.checkPaymentStatus(this.paymentResponse?.referenceIdentifier).subscribe(
       (response) => {
         this.paymentResponse = response;
         if( this.paymentResponse?.status == "PROCESSED"){
-          this.utils.giveFeedack("Pagamento efectuado com sucesso")
-          this.formRequest = true;
-          this.formInvoice = true;
+          this.utils.giveFeedack("Pagamento efectuado com sucesso!")
+          this.showFinishedPayment()
+        }
+
+        if( this.paymentResponse?.status == "PENDING"){
+          this.utils.warning("Transacção não ocorreu com sucesso!")
+          this.formRequest = false;
+          this.formInvoice = false;
           this.formPayment = false;
-          this.formSuccess = true;
+          this.formSuccess = false;
           this.formErro = false;
-          this.btnGenerateReference = true
-          this.btnInvoice = true
+          this.btnGenerateReference = false
+          this.btnInvoice = false
           this.btnPay = false
           this.btnDownload = false;
-          this.btnReceipt = true;
-          this.btnClose = true;
+          this.btnReceipt = false;
+          this.btnClose = false;
           this.showInputCard = false
+          this.formPendingMkesh = true
         }
 
         this.showPaying = false
@@ -504,15 +528,9 @@ export class PaymentComponent implements OnInit {
         this.formErro = false;
         this.btnClose = true;
         this.showPaying = false
+        this.paymentResponse = {}  as PaymentModel
       }
     );
-
-  }
-
-  paymentByCard(){
-  }
-
-  checkPaymentStatus(referenceIdentifier: string){
   }
 
   showFormPayment() {
@@ -585,6 +603,22 @@ export class PaymentComponent implements OnInit {
     this.inputMkesh = false;
     this.inputEmola = false;
     this.inputCard = true;
+  }
+
+  showFinishedPayment(){
+    this.formRequest = true;
+    this.formInvoice = true;
+    this.formPayment = false;
+    this.formSuccess = true;
+    this.formErro = false;
+    this.btnGenerateReference = true
+    this.btnInvoice = true
+    this.btnPay = false
+    this.btnDownload = false;
+    this.btnReceipt = true;
+    this.btnClose = true;
+    this.showInputCard = false
+    this.formPendingMkesh = false
   }
 
   reportInv(){
@@ -751,6 +785,46 @@ export class PaymentComponent implements OnInit {
 
   previuos() {
     this.showRegistrationMatricula.emit(true);
+  }
+
+  pay(){
+    this.paymentService.paymentByMpesa(this.payment).subscribe(
+      (response) => {
+        this.paymentResponse = response;
+        if( this.paymentResponse?.status == "PROCESSED"){
+          this.utils.giveFeedack("Pagamento efectuado com sucesso!")
+          this.showFinishedPayment()
+        }
+
+        if( this.paymentResponse?.status == "PENDING" && this.inputMkesh == true){
+          this.utils.warning("Transacção não ocorreu com sucesso!")
+          this.formRequest = false;
+          this.formInvoice = false;
+          this.formPayment = false;
+          this.formSuccess = false;
+          this.formErro = false;
+          this.btnGenerateReference = false
+          this.btnInvoice = false
+          this.btnPay = false
+          this.btnDownload = false;
+          this.btnReceipt = false;
+          this.btnClose = false;
+          this.showInputCard = false
+          this.formPendingMkesh = true
+        }
+
+        this.showPaying = false
+      },
+      (error) => {
+        this.utils.showError("Transacção não ocorreu com sucesso.")
+        this.utils.showError(error?.error?.rawMessage+"")
+        this.formSuccess = false;
+        this.formErro = false;
+        this.btnClose = true;
+        this.showPaying = false
+        this.paymentResponse = {}  as PaymentModel
+      }
+    );
   }
 
 }

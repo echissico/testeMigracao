@@ -11,10 +11,12 @@ import { finalize } from 'rxjs/operators';
 
 @Injectable()
 export class NetworkInterceptor implements HttpInterceptor {
-
   constructor(private spinner: SpinnerService) {}
 
-  intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
+  intercept(
+    request: HttpRequest<unknown>,
+    next: HttpHandler
+  ): Observable<HttpEvent<unknown>> {
     this.spinner.show();
     return next.handle(request).pipe(
       finalize(() => {
