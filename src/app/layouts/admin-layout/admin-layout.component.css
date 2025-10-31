@@ -11779,3 +11779,12 @@ body.sidebar-toggled footer.sticky-footer {
 .nav-link.active {
   background-color: #e9aa0b;
 }
+
+
+/* @media screen and (max-width: 1050px){
+  .sidebar{
+    display: none;
+    background-color: black !important;
+  }
+  
+} */

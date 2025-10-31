@@ -13,22 +13,11 @@
       <div class="form-row">
         <div class="form-group col-md-3">
           <label for="nuit">NUIT</label>
-          <input
-            type="text"
-            class="form-control"
-            name="nuit"
-            [(ngModel)]="filter.nuit"
-            maxlength="9"
-          />
+          <input type="text" class="form-control" name="nuit" [(ngModel)]="filter.nuit" maxlength="9" />
         </div>
         <div class="form-group col-md-7">
           <label for="name">Nome</label>
-          <input
-            type="text"
-            class="form-control"
-            name="name"
-            [(ngModel)]="filter.name"
-          />
+          <input type="text" class="form-control" name="name" [(ngModel)]="filter.name" />
         </div>
         <div class="form-group col-md-2">
           <button class="btn btn-pcp btn-block" (click)="onSearch()">
@@ -38,22 +27,14 @@
       </div>
     </form>
   </pcp-search-box>
-  <pcp-spinner></pcp-spinner>
-  <pcp-supplier-details
-    *ngFor="let supplier of suppliers"
-    [supplier]="supplier"
-  ></pcp-supplier-details>
+
+  <pcp-supplier-details *ngFor="let supplier of suppliers" [supplier]="supplier"></pcp-supplier-details>
   <div class="row">
     <div class="col-md-2" *ngIf="suppliers.length >= 1">
       <label for="itemsPerPage">Itens por página</label>
     </div>
     <div class="col-md-2" *ngIf="suppliers.length >= 1">
-      <select
-        name="itemsPerPage"
-        [(ngModel)]="filter.size"
-        class="form-control"
-        (change)="onPageSizeChange($event)"
-      >
+      <select name="itemsPerPage" [(ngModel)]="filter.size" class="form-control" (change)="onPageSizeChange($event)">
         <option value="20" selected="true"></option>
         <option value="5">5</option>
         <option value="10">10</option>
@@ -61,20 +42,9 @@
         <option value="20">20</option>
       </select>
     </div>
-    <pagination
-      *ngIf="page.totalPages > 1"
-      [totalItems]="page.totalElements"
-      [itemsPerPage]="page.size"
-      [(ngModel)]="currentPage"
-      [boundaryLinks]="true"
-      firstText="&laquo;"
-      lastText="&raquo;"
-      nextText="&rsaquo;"
-      previousText="&lsaquo;"
-      [rotate]="true"
-      [maxSize]="maxSize"
-      (pageChanged)="onPageChange($event)"
-    >
+    <pagination *ngIf="page.totalPages > 1" [totalItems]="page.totalElements" [itemsPerPage]="page.size"
+      [(ngModel)]="currentPage" [boundaryLinks]="true" firstText="&laquo;" lastText="&raquo;" nextText="&rsaquo;"
+      previousText="&lsaquo;" [rotate]="true" [maxSize]="maxSize" (pageChanged)="onPageChange($event)">
     </pagination>
   </div>
 </pcp-page-content>

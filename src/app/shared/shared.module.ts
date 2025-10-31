@@ -4,7 +4,6 @@ import { PageContentComponent } from './components/page-content/page-content.com
 import { SearchBoxComponent } from './components/search-box/search-box.component';
 import { AlertModule } from './components/alert/alert.module';
 import { StatusToStringPipe, StatusDisplayColorPipe, TenderStatusToStringPipe } from './pipes/pcp.pipe';
-import { SpinnerComponent } from './components/spinner/spinner.component';
 import { CommonModule } from '@angular/common';
 import { ProgressBarComponent } from './components/progress-bar/progress-bar.component';
 import { ToastrComponent } from './components/toastr/toastr.component';
@@ -17,7 +16,6 @@ import { ToastrComponent } from './components/toastr/toastr.component';
         StatusToStringPipe,
         StatusDisplayColorPipe,
         TenderStatusToStringPipe,
-        SpinnerComponent,
         ProgressBarComponent,
         ToastrComponent
     ],
@@ -28,7 +26,6 @@ import { ToastrComponent } from './components/toastr/toastr.component';
         StatusToStringPipe,
         StatusDisplayColorPipe,
         TenderStatusToStringPipe,
-        SpinnerComponent,
         ToastrComponent
     ],
     imports: [
