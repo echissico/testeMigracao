@@ -55,6 +55,7 @@ import { RegistrationEmissionComponent } from './admin/registration/scenario6/re
 import { CitizenPagesReceiptIssuanceComponent } from './citizen-pages/citizen-pages-receipt-issuance/citizen-pages-receipt-issuance.component';
 import { CitizenRegistrationRatesComponent } from './citizen-pages/citizen-registration-rates/citizen-registration-rates.component';
 import { CheckDrivingLicenseComponent } from './admin/driving-license/check-driving-license/check-driving-license.component';
+import { AdminEditUserComponent } from './security/admin-edit-user/admin-edit-user.component';
 
 const routes: Routes = [
   {
@@ -103,7 +104,12 @@ const routes: Routes = [
 
       { path: 'proprietario', component: RegistrationOwnerComponent },
       { path: 'pagamento', component: PaymentComponent },
+
+      // users
       { path: 'cadastrar-utilizador', component: AdminSignUpComponent },
+      { path: 'manter-utilizador', component: AdminEditUserComponent },
+
+
       { path:  'report', component:  PaymentReportComponent},
       { path:  'certificate', component:  CertificatePlateNumberComponent},
       { path:  'consular-pagamento', component:  ListPaymentComponent},
@@ -111,7 +117,7 @@ const routes: Routes = [
       { path: 'registar-item', component: RequestItemInclusionComponent},
       { path: 'registar-preco-de-mercado', component: RegisterPriceComponent},
       { path: 'consultar-utilizadores', component: UsersComponent },
-      { path: 'cadastrar-utilizador', component: AddUserComponent },
+      // { path: 'cadastrar-utilizador2', component: AddUserComponent },
       { path: 'cadastrar-representante', component: AddRepresentativeComponent},
       { path: 'trocar-senha', component: ChangePasswordComponent },
       { path: 'definicoes', component: EditUserComponent },

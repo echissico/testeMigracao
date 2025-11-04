@@ -57,14 +57,14 @@ export class AuthService {
     return this.http.post(`${this.url}/users/create-internal`, signupRequestPayload);
   }
 
-  addRepresentative(
-    signupRequestPayload: SignupRequestPayload
-  ): Observable<any> {
-    return this.http.post(
-      `${this.url}/add-representative`,
-      signupRequestPayload
-    );
+  userUpdate(signupRequestPayload: AdminSignupModel): Observable<any> {
+    return this.http.put(`${this.url}/users/update`, signupRequestPayload);
   }
+
+  getUserByNuit(nuit: number): Observable<AdminSignupModel> {
+    return this.http.get<AdminSignupModel>(`${this.url}/users/nuit/${nuit}`);
+  }
+
 
   login(signinRequestPayload: SigninRequestPayload): Observable<any> {
     const payload = new HttpParams()
@@ -86,7 +86,7 @@ changeUserPassword(nuit: string, newPassword: string): Observable<any> {
   console.log('Chegou')
   return this.http.get(`${this.url}/users/changePassword/${nuit}/${newPassword}`);
 }
-  
+
   getPrincipal() {
     this.principal = JSON.parse(sessionStorage.getItem('sespeCli'));
     return this.principal;
@@ -131,7 +131,6 @@ changeUserPassword(nuit: string, newPassword: string): Observable<any> {
   }
 
   isAdmin() {
-
     return this.getPrincipal().role == 'ADMIN';
   }
 

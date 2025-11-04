@@ -14,17 +14,12 @@ import { CitizenService } from 'src/app/citizen-pages/citizen-services-list/citi
 })
 export class AdminSignUpComponent implements OnInit {
 
+  signupForm!: FormGroup;
   accessLevels: number[] = [1, 2, 3];
   signupRequestPayload = {} as AdminSignupModel;
-  public signupForm!: FormGroup;
-  isCollectivePerson = true;
-  isSingularPerson = true;
   nuitDetails = {} as NuitDetails;
   delegationsList: any[] = [];
   profilesList: any[] = [];
-  selectedDelegationCode: string;
-  selectedAccessProfileCode: string;
-  selectedAccessLevelCode: string;
 
   constructor(
     private authService: AuthService,
@@ -35,22 +30,19 @@ export class AdminSignUpComponent implements OnInit {
 
   ngOnInit(): void {
     this.initForm();
+    this.onGetLookUp()
+  }
+
+  onGetLookUp(){
     this.citizenService.getINATRODelegations().subscribe(
-      (delegations) => {
-        this.delegationsList = delegations;
+      (response) => {
+        this.delegationsList = response;
       },
-      (error) => {
-        this.utils.showError('Erro ao buscar unidades');
-      }
     );
     this.citizenService.getProfiles().subscribe(
-      (profiles) => {
-        this.profilesList = profiles;
-        console.log(this.profilesList);
+      (response) => {
+        this.profilesList = response;
       },
-      (error) => {
-        this.utils.showError('Erro ao buscar perfis de acesso');
-      }
     );
   }
 
@@ -60,24 +52,11 @@ export class AdminSignUpComponent implements OnInit {
       'name': new FormControl(null, [Validators.required]),
       'phone': new FormControl(null, [Validators.required]),
       'email': new FormControl(null, [Validators.required, Validators.email]),
-      'accessProfileCode': new FormControl(null), // Certifique-se de que 'entityType' está presente,
+      'unitCode': new FormControl(null, [Validators.required]),
+      'accessProfileCode': new FormControl(null, [Validators.required]), // Certifique-se de que 'entityType' está presente,
       'accessLevelCode': new FormControl(null), // Certifique-se de que 'entityType' está presente
-      entityType: new FormControl(null, Validators.required),
-
+      // entityType: new FormControl(null, Validators.required),
     });
-  }
-
-
-  onDelegationChange(delegationCode: string) {
-    this.selectedDelegationCode = delegationCode;
-  }
-
-  onAccessProfileChange(accessProfileCode: string) {
-    this.selectedAccessProfileCode = accessProfileCode;
-  }
-
-  onAccessLevelChange(accessLevelCode: string) {
-    this.selectedAccessLevelCode = accessLevelCode;
   }
 
   signup() {
@@ -85,11 +64,11 @@ export class AdminSignUpComponent implements OnInit {
     this.signupRequestPayload.username = this.signupForm.get('username').value;
     this.signupRequestPayload.phone = this.signupForm.get('phone').value;
     this.signupRequestPayload.email = this.signupForm.get('email').value;
-
-    this.signupRequestPayload.unitCode = this.selectedDelegationCode;
-    this.signupRequestPayload.accessLevelCode = this.selectedAccessLevelCode
-    this.signupRequestPayload.accessProfileCode = this.selectedAccessProfileCode;
+    this.signupRequestPayload.unitCode =  this.signupForm.get('unitCode').value;
+    this.signupRequestPayload.accessLevelCode =  this.signupForm.get('accessLevelCode').value;
+    this.signupRequestPayload.accessProfileCode = this.signupForm.get('accessProfileCode').value;
     console.log(this.signupRequestPayload)
+
     this.authService.adminSignup(this.signupRequestPayload).subscribe({
       next: (data) => {
         this.utils.giveFeedack(
@@ -98,24 +77,14 @@ export class AdminSignUpComponent implements OnInit {
         this.signupForm.reset();
         this.signupRequestPayload = {} as AdminSignupModel;
       },
-
-      error: (error) => {
-        const rawMessage = error.error['rawMessage'];
-
-        // Extrai a última parte da mensagem após os últimos dois pontos
-        const lastPart = rawMessage.split(':').pop().trim();
-
-        // this.utils.showError(error.error['prettyMessage']);
-        // this.utils.showError(lastPart);
-    },
-
       });
-    }
+  }
 
 
   public allowOnlyNumbers(event) {
     return (event.charCode >= 48 && event.charCode <= 57)
   }
+
   getNuitDetails() {
     const nuit = this.signupForm.get('username').value;
 
@@ -124,14 +93,13 @@ export class AdminSignUpComponent implements OnInit {
             (response) => {
                 this.nuitDetails = response;
                 this.signupForm.controls.name.setValue(this.nuitDetails?.taxpayer?.firstName);
-
                 // Definir o tipo de entidade
                 if (Number(nuit.substring(0, 1)) >= 4) {
-                    this.signupForm.controls.entityType.setValue('COLECTIVO');
+                    // this.signupForm.controls.entityType.setValue('COLECTIVO');
+                    this.signupForm.controls.name.setValue(this.nuitDetails?.taxpayer?.taxpayerNames);
                 } else {
-                    this.signupForm.controls.entityType.setValue('SINGULAR');
+                    // this.signupForm.controls.entityType.setValue('SINGULAR');
                 }
-
                 // Desabilitar o campo NUIT após 9 dígitos
                 this.signupForm.controls.username.disable();
             },
@@ -144,7 +112,7 @@ export class AdminSignUpComponent implements OnInit {
         // this.utils.showError('O NUIT deve ter exatamente 9 dígitos');
         return
     }
-}
+  }
 
   validateFields(): boolean {
     return (
@@ -152,9 +120,9 @@ export class AdminSignUpComponent implements OnInit {
       this.signupForm.get('name').valid &&
       this.signupForm.get('email').valid &&
       this.signupForm.get('phone').valid &&
-      this.selectedAccessLevelCode != null &&
-      this.selectedAccessProfileCode != null &&
-      this.selectedDelegationCode != null
+      this.signupForm.get('unitCode').valid &&
+      this.signupForm.get('accessLevelCode').valid &&
+      this.signupForm.get('accessProfileCode').valid
     );
   }
 

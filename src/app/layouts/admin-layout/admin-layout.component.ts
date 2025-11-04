@@ -111,6 +111,25 @@ export class AdminLayoutComponent implements OnInit {
 
         ]
       },
+
+      {
+        "code": "12316",
+        "label": "Manutenção do Cadastro",
+        "routerLink": "",
+        "items": [
+          {
+            "code": "fa fa-user",
+            "label": "Criar Utilizador",
+            "routerLink":  "cadastrar-utilizador",
+          },
+          {
+            "code": "fa fa-user",
+            "label": "Manter Utilizador",
+            "routerLink":  "manter-utilizador",
+          }
+
+        ]
+      },
     ]
   }
 }

@@ -5,5 +5,9 @@ export interface AdminSignupModel {
     unitCode: string;
     accessProfileCode: string;
     accessLevelCode: string;
+    fullname: string;
+    cellPhone: number;
+    accessLevel: number;
+    organicCode: string;
+    nuit: string;
 }
-  

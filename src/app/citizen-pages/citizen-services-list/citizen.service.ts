@@ -8,7 +8,6 @@ import { ClientService } from 'src/app/security/client.service';
 })
 export class CitizenService {
 
-
   private readonly delegationsUrl = '/authws/organizations';
   private readonly profilesUrl = '/authws/profiles';
   private url;
@@ -19,13 +18,11 @@ export class CitizenService {
   ) { }
 
   public getINATRODelegations(): Observable<any[]> {
-    this.url = this.config.url(`${this.delegationsUrl}`);
-    return this.http.get<any[]>(this.url);
+    return this.http.get<any[]>(this.config.url(`${this.delegationsUrl}`));
   }
 
   public getProfiles(): Observable<any[]> {
-    this.url = this.config.url(`${this.profilesUrl}`);
-    return this.http.get<any[]>(this.url);
+    return this.http.get<any[]>(this.config.url(`${this.profilesUrl}`));
   }
 
 }
