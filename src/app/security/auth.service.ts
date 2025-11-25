@@ -65,6 +65,9 @@ export class AuthService {
     return this.http.get<AdminSignupModel>(`${this.url}/users/nuit/${nuit}`);
   }
 
+  addRepresentative(signupRequestPayload: SignupRequestPayload){
+    return null;
+  }
 
   login(signinRequestPayload: SigninRequestPayload): Observable<any> {
     const payload = new HttpParams()

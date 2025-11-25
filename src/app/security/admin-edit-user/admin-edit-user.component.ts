@@ -28,17 +28,24 @@ export class AdminEditUserComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.onGetLookUp()
+    // this.onGetLookUp()
     this.signupForm = new FormGroup({
       'username': new FormControl(null, [Validators.required, Validators.minLength(9), Validators.maxLength(9)]),
       'name': new FormControl(null, [Validators.required]),
       'phone': new FormControl(null, [Validators.required]),
       'email': new FormControl(null, [Validators.required, Validators.email]),
       'unitCode': new FormControl(null, [Validators.required]),
+      'unitCodeDesc': new FormControl(null, [Validators.required]),
       'accessProfileCode': new FormControl(null, [Validators.required]),
       'accessLevelCode': new FormControl(null),
     });
 
+  }
+
+
+  ngAfterViewInit() {
+    // resolve o erro do ExpressionChangedAfterItHasBeenCheckedError
+    setTimeout(() => this.onGetLookUp());
   }
 
   onGetLookUp(){
@@ -93,12 +100,18 @@ export class AdminEditUserComponent implements OnInit {
   }
 
   onSubmit(){
+    this.signupRequestPayload.accessLevel = this.signupForm.get('accessLevelCode').value;
+    this.signupRequestPayload.accessProfileCode = this.signupForm.get('accessProfileCode').value;
+    this.signupRequestPayload.cellPhone = this.signupForm.get('phone').value;
+    this.signupRequestPayload.email = this.signupForm.get('email').value;
+
     this.authService.userUpdate(this.signupRequestPayload).subscribe({
       next: (data) => {
         this.utils.giveFeedack(
           'Conta Actualizada com sucesso. A conta ficará activa após a validacão.'
         );
         this.signupForm.reset();
+        this.signupForm.controls.username.enable();
         this.signupRequestPayload = {} as AdminSignupModel;
       },
       });
