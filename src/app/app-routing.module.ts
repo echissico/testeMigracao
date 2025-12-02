@@ -56,6 +56,7 @@ import { CitizenPagesReceiptIssuanceComponent } from './citizen-pages/citizen-pa
 import { CitizenRegistrationRatesComponent } from './citizen-pages/citizen-registration-rates/citizen-registration-rates.component';
 import { CheckDrivingLicenseComponent } from './admin/driving-license/check-driving-license/check-driving-license.component';
 import { AdminEditUserComponent } from './security/admin-edit-user/admin-edit-user.component';
+import { LoginCitizenComponent } from './security/login-citizen/login-citizen.component';
 
 const routes: Routes = [
   {
@@ -82,6 +83,7 @@ const routes: Routes = [
       { path: 'perguntas-frequentes', component: FaqComponent },
       { path: 'criar-conta', component: SignUpComponent },
       { path: 'login', component: LoginComponent },
+      { path: 'login-utente', component: LoginCitizenComponent },
       { path: 'recuperar-senha', component: RecoverPasswordComponent },
       { path: 'trocar-senha', component: ChangePasswordComponent },
 

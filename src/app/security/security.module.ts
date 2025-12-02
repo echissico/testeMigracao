@@ -12,9 +12,10 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import { AdminSignUpComponent } from './admin-sign-up/admin-sign-up.component';
 import { RecoverPasswordComponent } from './recover-password/recover-password.component';
 import { AdminEditUserComponent } from './admin-edit-user/admin-edit-user.component';
+import { LoginCitizenComponent } from './login-citizen/login-citizen.component';
 
 @NgModule({
-  declarations: [LoginComponent, SignUpComponent, LogoutComponent, AdminSignUpComponent, RecoverPasswordComponent, AdminEditUserComponent],
+  declarations: [LoginComponent, SignUpComponent, LogoutComponent, AdminSignUpComponent, RecoverPasswordComponent, AdminEditUserComponent, LoginCitizenComponent],
   imports: [
     CommonModule,
     SharedModule,
