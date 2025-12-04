@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { UtilsService } from 'src/app/shared/services/utils.service';
 import { AuthService } from '../auth.service';
 import { SigninRequestPayload } from '../security.model';
@@ -18,6 +18,7 @@ export class LoginCitizenComponent implements OnInit {
   constructor(
     private authService: AuthService,
     private utils: UtilsService,
+    private activatedRoute: ActivatedRoute,
     private router: Router
   ) {
     this.signinRequestPayload = {} as SigninRequestPayload;
@@ -40,13 +41,12 @@ export class LoginCitizenComponent implements OnInit {
           this.utils.giveFeedack('Utilizador logado com sucesso');
           this.signinForm.reset();
           this.authService.setPrincipal(data);
-          data?.organicCode?.trim() ? this.router.navigate(['/admin']) : this.router.navigate(['/cidadao']);
-      },
-      error: (error) => {
-        // this.signinForm.get('password').reset();
-        console.log(error.error['prettyMessage']);
-        // this.utils.showError('NUIT ou senha inválido');
-      },
+          console.log(this.activatedRoute.snapshot.queryParamMap.get('redirectTo'), "redirect");
+
+          const redirectTo = this.activatedRoute.snapshot.queryParamMap.get('redirectTo') || '';
+          this.router.navigate(["/cidadao/"+redirectTo]);
+          // data?.organicCode?.trim() ? this.router.navigateByUrl(redirectUrl || '/admin') : this.router.navigateByUrl(redirectUrl || '/cidadao');
+      }
     });
   }
 

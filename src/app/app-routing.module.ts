@@ -2,7 +2,7 @@ import { CertificatePlateNumberComponent } from './report/certificate-plate-numb
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { HomeComponent } from './home/home.component';
-import { ContractingPlanComponent } from './contracting-plan/contracting-plan.component';
+// import { ContractingPlanComponent } from './contracting-plan/contracting-plan.component';
 import { TendersComponent } from './tenders/tenders.component';
 import { ViewTenderComponent } from './tenders/view-tender/view-tender.component';
 import { ContractsComponent } from './contracts/contracts.component';
@@ -57,6 +57,8 @@ import { CitizenRegistrationRatesComponent } from './citizen-pages/citizen-regis
 import { CheckDrivingLicenseComponent } from './admin/driving-license/check-driving-license/check-driving-license.component';
 import { AdminEditUserComponent } from './security/admin-edit-user/admin-edit-user.component';
 import { LoginCitizenComponent } from './security/login-citizen/login-citizen.component';
+import { AuthGuard } from './security/auth.guard';
+import { AddAppointmentsComponent } from './appointments/add-appointments/add-appointments.component';
 
 const routes: Routes = [
   {
@@ -65,7 +67,7 @@ const routes: Routes = [
     //pathMatch: 'full',
     children: [
       { path: '', component: HomeComponent, pathMatch: 'full' },
-      { path: 'plano-de-contratacao', component: ContractingPlanComponent },
+      // { path: 'plano-de-contratacao', component: ContractingPlanComponent },
       { path: 'concursos', component: TendersComponent },
       { path: 'concursos/:number', component: ViewTenderComponent },
       { path: 'ajustes-directos', component: DirectAwardComponent },
@@ -87,14 +89,13 @@ const routes: Routes = [
       { path: 'recuperar-senha', component: RecoverPasswordComponent },
       { path: 'trocar-senha', component: ChangePasswordComponent },
 
-
       { path: 'logout', component: LogoutComponent },
     ],
   },
   {
     path: 'admin',
     component: AdminLayoutComponent,
-    //canActivate: [AuthGuard],
+    canActivate: [AuthGuard],
     children: [
       { path: '', component: WelcomeComponent },
       { path: 'servicos', component: RegistrationComponent },
@@ -110,7 +111,6 @@ const routes: Routes = [
       // users
       { path: 'cadastrar-utilizador', component: AdminSignUpComponent },
       { path: 'manter-utilizador', component: AdminEditUserComponent },
-
 
       { path:  'report', component:  PaymentReportComponent},
       { path:  'certificate', component:  CertificatePlateNumberComponent},
@@ -138,10 +138,11 @@ const routes: Routes = [
   {
     path: 'cidadao',
     component: CitizenLayoutComponent,
-    //canActivate: [AuthGuard],
+    canActivate: [AuthGuard],
     children: [
       { path: '', component: CitizenServicesPageComponent },
       { path: 'servicos', component: CitizenRegistrationRatesComponent },
+      { path: 'appoiment', component: AddAppointmentsComponent },
       { path: 'recibo', component: CitizenPagesReceiptIssuanceComponent},
       { path: 'trocar-senha', component: ChangePasswordComponent },
       { path: 'logout', component: LogoutComponent },

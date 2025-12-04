@@ -14,29 +14,19 @@ export class AdminLayoutComponent implements OnInit {
   year = new Date().getFullYear()
 
   constructor(private authService: AuthService, private router: Router) {
-    // this.authService.getPrincipal().subscribe((response) => {
-    //   // this.principal = response;
-    // });
-    //console.log(this.principal);
   }
 
   ngOnInit(): void {
-    this.principal = this.authService.getPrincipal();
-    if (this.principal == null) {
-      this.router.navigate(['/login']);
-    } else {
-      if (!this.principal?.organicCode) {
-        this.authService.logout();
+
+      this.principal = this.authService.getPrincipal();
+      if (this.principal == null) {
         this.router.navigate(['/login']);
+      } else {
+        if (!this.principal?.organicCode) {
+          this.authService.logout();
+          this.router.navigate(['/login']);
+        }
       }
-
-      console.log(this.principal?.firstLogin);
-
-      // Verifique se é o primeiro acesso
-      // if (this.principal?.firstLogin) {
-      //   this.router.navigate(['/trocar-senha']); // Redirecione para a tela de primeiro acesso
-      // }
-    }
 
     this.menus = [
       {

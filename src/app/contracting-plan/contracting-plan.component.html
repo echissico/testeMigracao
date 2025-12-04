@@ -1,4 +1,4 @@
-<pcp-page-header title="Plano de Contratação"></pcp-page-header>
+<!-- <pcp-page-header title="Plano de Contratação"></pcp-page-header>
 <pcp-page-content>
   <p>
     O plano de contratações agrega todo o detalhe da intenção de compras que o
@@ -12,40 +12,20 @@
       <div class="form-row">
         <div class="form-group col-md-6">
           <label for="modalityCode">Modalidade</label>
-          <ng-select
-            [items]="modalities"
-            bindLabel="name"
-            bindValue="code"
-            [(ngModel)]="filter.modalityCode"
-            name="modalityCode"
-          >
+          <ng-select [items]="modalities" bindLabel="name" bindValue="code" [(ngModel)]="filter.modalityCode"
+            name="modalityCode">
           </ng-select>
         </div>
         <div class="form-group col-md-2">
           <label for="year">Ano</label>
-          <input
-            type="number"
-            class="form-control"
-            name="year"
-            [(ngModel)]="filter.year"
-          />
+          <input type="number" class="form-control" name="year" [(ngModel)]="filter.year" />
         </div>
         <div class="form-group col-md-2">
           <label for="year">Mês</label>
-          <input
-            type="number"
-            min="1"
-            max="12"
-            class="form-control"
-            name="year"
-            [(ngModel)]="filter.month"
-          />
+          <input type="number" min="1" max="12" class="form-control" name="year" [(ngModel)]="filter.month" />
         </div>
         <div class="form-group col-md-2">
-          <button
-            class="btn btn-pcp inline-btn btn-block"
-            (click)="searchPlans()"
-          >
+          <button class="btn btn-pcp inline-btn btn-block" (click)="searchPlans()">
             Pesquisar
           </button>
         </div>
@@ -60,7 +40,7 @@
       <div class="row small">
         <div class="col-md-4 mb-3">
           <strong>Período de Lançamento: </strong>{{ plan.year }}/{{
-            plan.month
+          plan.month
           }}
         </div>
         <div class="col-md-4"><strong>Regime: </strong>{{ plan.regime }}</div>
@@ -88,4 +68,4 @@
       </table>
     </div>
   </div>
-</pcp-page-content>
+</pcp-page-content> -->

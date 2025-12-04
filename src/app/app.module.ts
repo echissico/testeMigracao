@@ -19,7 +19,7 @@ import { SharedModule } from './shared/shared.module';
 import { PagesModule } from './pages/pages.module';
 import { SecurityModule } from './security/security.module';
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
-import { ContractingPlanModule } from './contracting-plan/contracting-plan.module';
+// import { ContractingPlanModule } from './contracting-plan/contracting-plan.module';
 import { ReferencePricesModule } from './reference-prices/reference-prices.module';
 import { NetworkInterceptor } from './shared/interceptors/network.interceptor';
 import { PcpAdminModule } from './pcp-admin/pcp-admin.module';
@@ -70,6 +70,7 @@ import { RequestForTypeComponent } from './admin/driving-license/check-driving-l
 import { RequestCategoryPDPComponent } from './admin/driving-license/check-driving-license/request-category-pdp/request-category-pdp.component';
 import { CapitalizePipe } from './shared/pipes/capitalize.pipe';
 import { HttpInterceptorService } from './shared/services/spinner-interceptor.service';
+import { AddAppointmentsComponent } from './appointments/add-appointments/add-appointments.component';
 
 
 @NgModule({
@@ -115,7 +116,8 @@ import { HttpInterceptorService } from './shared/services/spinner-interceptor.se
     DriverLicenseComponent,
     RequestProcessStatusComponent,
     RequestForTypeComponent,
-    RequestCategoryPDPComponent
+    RequestCategoryPDPComponent,
+    AddAppointmentsComponent
   ],
   exports: [
     RateComponent,
@@ -124,7 +126,7 @@ import { HttpInterceptorService } from './shared/services/spinner-interceptor.se
   imports: [
     BrowserModule,
     BrowserAnimationsModule,
-    AppRoutingModule,
+    AppRoutingModule, 
     SharedModule,
     HeaderModule,
     HomeModule,
@@ -138,7 +140,7 @@ import { HttpInterceptorService } from './shared/services/spinner-interceptor.se
     SecurityModule,
     HttpClientModule,
     FormsModule,
-    ContractingPlanModule,
+    // ContractingPlanModule,
     ReferencePricesModule,
     FontAwesomeModule,
     PcpAdminModule,

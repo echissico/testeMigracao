@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, UrlTree } from '@angular/router';
 
 @Component({
   selector: 'app-service-block',
@@ -13,7 +13,9 @@ export class ServiceBlockComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  loginCitizen() {
-    this.router.navigate(['/login-utente']);
+  loginCitizen(url: string) {
+    this.router.navigate(['/login-utente'],{
+      queryParams: { redirectTo: url }
+    });
   }
 }

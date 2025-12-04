@@ -15,13 +15,13 @@ import { AlertModule } from '../shared/components/alert/alert.module';
 import { AppRoutingModule } from '../app-routing.module';
 
 
-@NgModule({
+@NgModule({ 
   declarations: [
-    AboutComponent, 
-    ContactComponent, 
-    LegislationComponent, 
-    FaqComponent, 
-    SupplierRegistrationComponent, 
+    AboutComponent,
+    ContactComponent,
+    LegislationComponent,
+    FaqComponent,
+    SupplierRegistrationComponent,
     NotFoundComponent
   ],
   imports: [

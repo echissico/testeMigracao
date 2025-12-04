@@ -22,7 +22,7 @@ export class CitizenLayoutComponent implements OnInit {
 
     this.principal = this.authService.getPrincipal();
     if (this.principal == null) {
-      this.router.navigate(['/login']);
+      this.router.navigate(['/login-utente']);
     }else{
            if (this.principal.firstLogin) {
             this.router.navigate(['/trocar-senha']);
