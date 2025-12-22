@@ -13,7 +13,6 @@ import { NotificationService } from './notification.service';
 import { AuthService } from './auth.service';
 import { UtilsService } from '../shared/services/utils.service';
 
-
 @Injectable()
 export class ErrorHandlerInterceptor implements HttpInterceptor {
   constructor(
@@ -39,9 +38,7 @@ export class ErrorHandlerInterceptor implements HttpInterceptor {
             error?.error?.error_description ||
               'Sessão expirada. Faça login novamente.'
           );
-        }
-
-        else if (error.status >= 400 && error.status < 500) {
+        } else if (error.status >= 400 && error.status < 500) {
           try {
             if (error.error instanceof ArrayBuffer) {
               const decoded = new TextDecoder().decode(error.error);
@@ -60,9 +57,7 @@ export class ErrorHandlerInterceptor implements HttpInterceptor {
           }
 
           this.notifier.showError(message);
-        }
-
-        else if (error.status >= 500) {
+        } else if (error.status >= 500) {
           try {
             if (Array.isArray(error?.error)) {
               const htmlMessage = error.error
@@ -72,14 +67,18 @@ export class ErrorHandlerInterceptor implements HttpInterceptor {
             } else if (error.error instanceof ArrayBuffer) {
               const decoded = new TextDecoder().decode(error.error);
               const json = JSON.parse(decoded);
-              this.notifier.showError(json?.error || 'Erro interno no servidor.');
+              this.notifier.showError(
+                json?.error || 'Erro interno no servidor.'
+              );
             } else {
               this.notifier.showError(
                 error?.error?.message || 'Erro interno no servidor.'
               );
             }
           } catch {
-            this.notifier.showError('Erro interno inesperado. Contate o suporte.');
+            this.notifier.showError(
+              'Erro interno inesperado. Contate o suporte.'
+            );
           }
         }
 
