@@ -25,7 +25,7 @@ export class RateService {
     }
 
     getRateServicesBycode(code: string): Observable<ServiceRateModel> {
-      return this.http.get<ServiceRateModel>(`${this.url}/find-by-code/${code}`);
+      return this.http.get<ServiceRateModel>(`${this.url}/code/${code}`);
     }
 
     findEffectives(): Observable<any[]> {

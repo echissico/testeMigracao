@@ -1,1 +1,147 @@
-<p>add-appointments works!</p>
+<!-- <div class="topbar pcp-bg-green"><br></div> -->
+<alert></alert>
+
+<section class="my-5 container shadow py-3">
+  <div class="container-fluid h-custom ">
+    <div class="row d-flex justify-content-center align-items-center h-100">
+
+      <div class="col-md-12">
+        <div class="d-flex flex-row align-items-center justify-content-center justify-content-lg-start">
+          <h4 class="mb-0 me-3 text-success text-lead">Efectuar Agendamento</h4>
+        </div>
+        <hr>
+      </div>
+
+      <div class="col-md-12 m-0" *ngIf="!showPayment">
+        <form [formGroup]="appointmentForm" (ngSubmit)="onSubmit()">
+
+
+          <div class="row mb-2">
+            <div class="col">
+              <p class="text-muted m-0 p-0">Número da Carta: <span>{{principal?.username}}</span></p>
+              <p class="text-muted m-0 p-0">Nome do Condutor: <span>{{principal?.userFullName}}</span></p>
+              <p class="text-muted m-0 p-0">Período de Validade da Carta:
+                <span>Data Inicio - 12/08/2021</span>
+                <span>Data Fim - 12/02/2025</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="serviceCode" class="form-label">
+                  Serviço <span class="text-danger">*</span>
+                </label>
+                <select id="serviceCode" class="form-control" formControlName="serviceCode" required
+                  (change)="getDelegation($event.target.value)">
+                  <option [value]="null" disabled selected>Selecione o Serviço</option>
+                  <option *ngFor="let service of serviceList" [value]="service?.code"> {{service?.name}}</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label for="delegationCode" class="form-label">
+                  Delegação <span class="text-danger">*</span>
+                </label>
+                <select id="delegationCode" class="form-control" formControlName="delegationCode" required
+                  (change)="getLocation($event.target.value)" [disabled]="!delegationList?.length">
+                  <option [value]="null" disabled selected>Selecione a Delegação</option>
+                  <option *ngFor="let delegation of delegationList" [value]="delegation?.code">
+                    {{delegation?.description}}</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-sm-4">
+              <div class="form-group">
+                <label for="locationCode" class="form-label">
+                  Local do Agendamento <span class="text-danger">*</span>
+                </label>
+                <select id="locationCode" class="form-control" formControlName="locationCode" required
+                  [disabled]="!delegationList?.length" (change)="enableSelectedDate()">
+                  <option [value]="null" disabled selected>Selecione o Local</option>
+                  <option *ngFor="let location of locationList" [value]="location?.code"> {{location?.local}}</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-sm-12 col-md-4">
+              <div class="form-group">
+                <label class="form-label" for="selectedDate">Data do Agendamento<span
+                    class="text-danger">*</span></label>
+                <input type="date" id="selectedDate" name="selectedDate" class="form-control"
+                  formControlName="selectedDate" [min]="todayDate" (change)="getSlotOfTime()" />
+              </div>
+              <div
+                *ngIf="appointmentForm.get('selectedDate').errors?.required && appointmentForm.get('selectedDate').touched"
+                class="alert alert-danger">
+                É obrigatório preencher a Data do Agendamento.
+              </div>
+            </div>
+
+            <div class="col-sm-4">
+              <div class="form-group">
+                <label for="selectedTime" class="form-label">
+                  Hora do Agendamento <span class="text-danger">*</span>
+                </label>
+                <select id="selectedTime" class="form-control" formControlName="selectedTime" required
+                  [disabled]="!locationList?.length">
+                  <option [value]="null" disabled selected>Selecione a Hora</option>
+                  <option *ngFor="let time of slotOfTime" [value]="time"> {{time | date:'h:mm:ss a' }}</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-sm-12 col-md-6">
+              <div class="form-group">
+                <label class="form-label" for="email">Email de Notificação*</label>
+                <input type="email" id="email" name="email" class="form-control" formControlName="email"
+                  placeholder="Introduz o seu Email" required />
+              </div>
+              <div *ngIf="appointmentForm.get('email').errors?.required && appointmentForm.get('email').touched"
+                class="alert alert-danger">
+                É obrigatório preencher o Email.
+              </div>
+            </div>
+
+            <div class="col-sm-12 col-md-6">
+              <div class="form-group">
+                <label class="form-label" for="phone">Telefone de Notificação <span class="text-danger">*</span></label>
+                <input type="text" id="phone" name="phone" class="form-control" formControlName="phone"
+                  placeholder="Introduz o seu Contacto" required />
+              </div>
+              <div *ngIf="appointmentForm.get('phone').errors?.required && appointmentForm.get('phone').touched"
+                class="alert alert-danger">
+                É obrigatório preencher o Contacto.
+              </div>
+            </div>
+
+          </div>
+
+          <div *ngIf="!showSubmit" class="text-lg-start mt-4 pt-2 justify-content-end d-flex">
+            <button class="btn btn-warning mx-1" [disabled]="!validateFields()">Cancelar</button>
+            <button type="button" class="btn btn-pcp mx-1" (click)="showSubmitMethod('showSubmit')"
+              [disabled]="!validateFields()">Submeter</button>
+          </div>
+
+          <div *ngIf="showSubmit" class="text-lg-start mt-4 pt-2 justify-content-end d-flex">
+            <button class="btn btn-warning mx-1" (click)="showSubmitMethod('showEdit')">Editar</button>
+            <button class="btn btn-pcp mx-1">Confirmar</button>
+          </div>
+
+
+        </form>
+      </div>
+
+      <div class="col-md-12">
+        <app-payment-processing [rates]="rates" [organicCode]="appointmentForm.get('delegationCode').value"
+          *ngIf="showPayment"></app-payment-processing>
+      </div>
+
+    </div>
+
+  </div>
+</section>

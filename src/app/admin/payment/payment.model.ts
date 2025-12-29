@@ -33,7 +33,7 @@ export interface PaymentModel {
 	url: string
 	paymentMethod: string
 	applicationId: string
-  }
+}
 
   export interface PaymentRequestModel{
     id: number
@@ -49,25 +49,25 @@ export interface PaymentModel {
     unitCode: string
   }
 
-  export interface PaymentReportModel{
-    status: string
-    amount: number
-    entityCode: number
-    paymentDate: Date
-    customerMSISDN: string
-    serviceCode: string
-    serviceDescription: string
-    transactionReference: string
-    unitDescription: string
-    businessData: string
-    businessDataTemplete: string
-    email: string
-    payerIdentificationType: string
-    payerIdentificationNumber: string
-    paymentMethod: string
-    rates: RateModel[]
-    unitCode: string
-  }
+export interface PaymentReportModel{
+  status: string
+  amount: number
+  entityCode: number
+  paymentDate: Date
+  customerMSISDN: string
+  serviceCode: string
+  serviceDescription: string
+  transactionReference: string
+  unitDescription: string
+  businessData: string
+  businessDataTemplete: string
+  email: string
+  payerIdentificationType: string
+  payerIdentificationNumber: string
+  paymentMethod: string
+  rates: RateModel[]
+  unitCode: string
+}
 
 
 export interface InputPaymentReportModel {
@@ -77,5 +77,11 @@ export interface InputPaymentReportModel {
   organizationCode: string
   serviceCode: string
   reportType: string
+}
 
+enum PaymentMethod {
+  MPESA = 'MPESA',
+  MKESH = 'MKESH',
+  EMOLA = 'EMOLA',
+  CARD = 'CARD'
 }

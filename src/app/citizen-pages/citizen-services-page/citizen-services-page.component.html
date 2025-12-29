@@ -26,22 +26,24 @@
   <!-- Card com link para outra página -->
   <div class="row my-5 justify-content-center">
 
-    <div class="col-3">
+    <div class="col-3" (click)="loginCitizen('/marcacao', '0001')">
       <div class="flip-card">
         <div class="flip-card-inner">
           <div class="flip-card-front">
             <!-- <img src="img_avatar.png" alt="Avatar" style="width:300px;height:300px;"> -->
-            <i class="fa fa-undo fa-5x"></i>
-            <h6 class="font-weight-bold text-muted">Renovação da Carta</h6>
+            <i class="fa fa-search fa-5x"></i>
+            <h6 class="font-weight-bold text-muted">Consulta de Multa</h6>
           </div>
           <div class="flip-card-back">
-            <h1>John Doe</h1>
-            <p>Architect & Engineer</p>
-            <p>We love that guy</p>
+            <p>
+              Serviço relacionado a consulta e pagamento de multas atribuídas aos condutores
+              <button class="btn btn-outline-light">Consultar</button>
+            </p>
           </div>
         </div>
       </div>
     </div>
+
 
     <div class="col-md-2">
       <div class="card mt-10 service-card" style="cursor: pointer;" (click)="navigateToService()">

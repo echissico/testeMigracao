@@ -11,28 +11,26 @@ import { MoztizRequestDTO } from '../rates/rate.model';
 })
 export class PaymentService {
 
-
-  private readonly ResourceUrl = '/paymentws/payments';
-  private readonly ResourceUrlNew = '/paymentws/payment';
-  private readonly url: string;
+    private readonly ResourceUrl = '/paymentws/payments';
+    private readonly ResourceUrlNew = '/paymentws/payment';
+    private readonly url: string;
     private readonly ResourceRate = '/paymentws/rate';
-
 
     constructor(private config: ClientService, private http: HttpClient) {
         this.url = this.config.url(this.ResourceUrl);
     }
-
-
-    /** Payment */
-
 
     public requestReference(payment: PaymentRequestModel): Observable<PaymentModel> {
       return this.http.post<PaymentModel>(this.config.url(
         `${this.ResourceUrlNew}/reference`), payment);
     }
 
-
     public paymentByMpesa(payment: PaymentRequestModel): Observable<PaymentModel> {
+      return this.http.post<PaymentModel>(this.config.url(
+        `${this.ResourceUrlNew}/instantPayment`), payment);
+    }
+
+    public paymentByMobileWallet(payment: PaymentRequestModel): Observable<PaymentModel> {
       return this.http.post<PaymentModel>(this.config.url(
         `${this.ResourceUrlNew}/instantPayment`), payment);
     }
@@ -51,9 +49,6 @@ export class PaymentService {
       return this.http.get<PaymentModel>(this.config.url(`${this.ResourceUrlNew}/checkPaymentStatus/referenceIdentifier/${referenceIdentifier}`));
     }
 
-
-
-    /** Payments */
     public reportInvoice(licensePlateReport: any){
       return this.http.post(this.config.url(`${this.ResourceUrl}`) + `/invoice`, licensePlateReport, {responseType: 'arraybuffer'});
     }
@@ -70,43 +65,18 @@ export class PaymentService {
       );
     }
 
-
     public getReference(serviceCode: String): Observable<PaymentModel>{
       return this.http.get<PaymentModel>(this.config.url(`${this.ResourceUrl}/generate`));
     }
 
     public generateReport(paymentModel: InputPaymentReportModel): Observable<any> {
       const apiUrl = this.config.url(`${this.ResourceUrl}/payment-report`);
-
-      console.log("Dados a serem enviados:", paymentModel);
-      console.log("URL da API:", apiUrl);
-
-      // Realiza a requisição POST com o corpo
       return this.http.post<any>(apiUrl, paymentModel, { responseType: 'blob' as 'json' });
     }
 
-
     public findAllRates(): Observable<any> {
       const apiUrl = this.config.url(`${this.ResourceRate}/find-all`);
-
       return this.http.get<any>(apiUrl);
     }
-
-
-
-
-    //  public generateReporit(paymentModel: PaymentModel): Observable<any> {
-    //    const apiUrl = this.config.url(`${this.ResourceUrl}/payment-report`);
-
-    //    const headers = new HttpHeaders({
-    //     'Accept': paymentModel.reportType === 'pdf' ? 'application/pdf' : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-    //   });
-    //   console.log("Dados a serem enviados:", paymentModel);
-    //   console.log("URL da API:", apiUrl);
-
-    //   // Realiza a requisição POST com o corpo
-    //   return this.http.post<any>(apiUrl, paymentModel, {headers, responseType: 'blob' as 'json' });
-    // }
-
 
 }

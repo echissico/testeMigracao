@@ -46,6 +46,9 @@ export class LoginCitizenComponent implements OnInit {
           const redirectTo = this.activatedRoute.snapshot.queryParamMap.get('redirectTo') || '';
           this.router.navigate(["/cidadao/"+redirectTo]);
           // data?.organicCode?.trim() ? this.router.navigateByUrl(redirectUrl || '/admin') : this.router.navigateByUrl(redirectUrl || '/cidadao');
+      },
+      error: (error) => {
+          this.utils.showError('Erro ao efectuar login.');
       }
     });
   }

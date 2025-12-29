@@ -76,17 +76,16 @@ export class PagerService {
         this.allItems = [...this.allItems];
     }
 
+
     setPage(page: number) {
+      this.page = page;
+      // Add a check to ensure allItems is not undefined
+      if (!this.allItems || !Array.isArray(this.allItems)) {
+          return;
+      }
 
-        this.page = page
-        // if (this.page < 1 || this.page > this.pager.totalPages) {
-        //     return;
-        // }
+      this.pager = this.getPager(this.allItems.length, this.page);
+      this.pagedItems = this.allItems.slice(this.pager.startIndex, this.pager.endIndex + 1);
+  }
 
-        // get pager object from service
-        this.pager = this.getPager(this.allItems.length, this.page);
-
-        // get current page of items
-        this.pagedItems = this.allItems.slice(this.pager.startIndex, this.pager.endIndex + 1);
-    }
 }

@@ -1,4 +1,12 @@
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { DelegationModel, SaonAppointmentResponseModel, SaonLocationModel, SaonServiceModel } from '../appointment.model';
+import { AppointmentService } from './../appointment.service';
 import { Component, OnInit } from '@angular/core';
+import { formatDate } from '@angular/common';
+import { AuthService } from 'src/app/security/auth.service';
+import { UtilsService } from 'src/app/shared/services/utils.service';
+import { RateService } from 'src/app/admin/rates/rates.service';
+import { RateModel } from 'src/app/admin/rates/rate.model';
 
 @Component({
   selector: 'app-add-appointments',
@@ -7,9 +15,170 @@ import { Component, OnInit } from '@angular/core';
 })
 export class AddAppointmentsComponent implements OnInit {
 
-  constructor() { }
+  appointmentForm: FormGroup;
+  serviceList: SaonServiceModel[] = [];
+  delegation = {} as DelegationModel;
+  delegationList: DelegationModel[];
+  locationList: SaonLocationModel [];
 
-  ngOnInit(): void {
+  now = new Date();
+  todayDate: string;
+  slotOfTime: String[];
+  principal: any;
+  appointmented: SaonAppointmentResponseModel;
+
+  showSubmit: boolean = false;
+  showPayment: boolean = false;
+  rateCode: string;
+  rates: RateModel[] = [];
+
+  constructor(
+    private appointmentService: AppointmentService,
+    private rateService: RateService,
+    private util: UtilsService,
+    private authservice: AuthService
+  ) {
+    this.todayDate = formatDate(this.now, 'yyyy-MM-dd', 'en-US');
+    this.principal = this.authservice.getPrincipal();
   }
 
+  ngAfterViewInit() {
+    // resolve o erro do ExpressionChangedAfterItHasBeenCheckedError
+    setTimeout(() => this.getService());
+  }
+
+
+  ngOnInit(): void {
+    this.initForm();
+  }
+
+  getService(){
+    this.appointmentService.getService('0039').subscribe(
+      response => {
+      const exists = this.serviceList.some(s => s.code === response.code);
+      if (!exists) {
+        this.serviceList.push(response);
+        this.rateCode = response.code;
+      }
+    });
+  }
+
+  getDelegation(serviceCode: string){
+    this.appointmentService.getDelegations(serviceCode).subscribe(response => {
+      this.delegationList = response
+      this.appointmentForm.get('delegationCode').enable();
+    },
+    error => {
+      this.appointmentForm.get('delegationCode').disable();
+    });
+
+    console.log(serviceCode);
+
+    this.rateService.getRateServicesBycode(serviceCode).subscribe(
+      response=>{
+        this.rates = response?.categories[0]?.rates
+      });
+  }
+
+  getLocation(delegationCode: string){
+      this.appointmentService.getLocation(delegationCode).subscribe(response => {
+      this.locationList = response
+      this.appointmentForm.get('locationCode').enable();
+    },
+    error => {
+      this.appointmentForm.get('locationCode').disable();
+    });
+  }
+
+  enableSelectedDate(){
+    if  (this.appointmentForm.get('serviceCode').valid &&
+      this.appointmentForm.get('delegationCode').valid &&
+      this.appointmentForm.get('locationCode').valid) {
+      this.appointmentForm.get('selectedDate').enable();
+    }else {
+      this.appointmentForm.get('selectedDate').disable();
+      this.appointmentForm.get('selectedDate').setValue(null);
+    }
+  }
+
+
+  getSlotOfTime(){
+    this.appointmentService.getAvailableSlots(
+      this.appointmentForm.get("serviceCode").value,
+      this.appointmentForm.get("locationCode").value,
+      this.appointmentForm.get("selectedDate").value
+    ).subscribe(response => {
+      this.slotOfTime = response
+      this.appointmentForm.get('selectedTime').enable();
+    },
+    error => {
+      this.appointmentForm.get('selectedTime').disable();
+      this.appointmentForm.get('selectedTime').setValue(null);
+    });
+  }
+
+  showSubmitMethod(s: string){
+
+    if (s === 'showSubmit') {
+      this.showSubmit = true;
+      this.appointmentForm.disable();
+    }
+    if (s === 'showEdit') {
+      this.showSubmit = false;
+      this.appointmentForm.enable();
+    }
+  }
+
+  initForm(): void {
+    this.appointmentForm = new FormGroup({
+      'serviceCode': new FormControl(null, [Validators.required]),
+      'delegationCode': new FormControl(null, [Validators.required]),
+      'locationCode': new FormControl(null, [Validators.required]),
+      'selectedDate': new FormControl(null, [Validators.required]),
+      'selectedTime': new FormControl(null, [Validators.required]),
+      'phone': new FormControl(null, [Validators.required]),
+      'email': new FormControl(null, [Validators.required, Validators.email]),
+    });
+
+    this.appointmentForm.get('delegationCode').disable();
+    this.appointmentForm.get('locationCode').disable();
+    this.appointmentForm.get('selectedDate').disable();
+    this.appointmentForm.get('selectedTime').disable();
+  }
+
+
+
+  onSubmit(): void {
+
+    // console.log('Form submitted:', this.appointmentForm.get("selectedTime").value,);
+
+    this.appointmentService.createAppointment({
+      appointmentDate: this.appointmentForm.get("selectedTime").value,
+      cellPhone: this.appointmentForm.get("phone").value,
+      email: this.appointmentForm.get("email").value,
+      fullName: this.principal.userFullName,
+      serviceSettingCode: this.appointmentForm.get("serviceCode").value,
+      delegationCode: this.appointmentForm.get("delegationCode").value,
+    }).subscribe(
+    response => {
+      this.appointmented = response
+      console.log(response, 'Appointment without payment created successfully' );
+      this.showPayment = true;
+    },
+    error => {
+      // this.appointmentForm.get('selectedTime').disable();
+    });
+  }
+
+
+  validateFields(): boolean {
+    return (
+      this.appointmentForm.get('serviceCode').valid &&
+      this.appointmentForm.get('delegationCode').valid &&
+      this.appointmentForm.get('locationCode').valid &&
+      this.appointmentForm.get('selectedDate').valid &&
+      this.appointmentForm.get('selectedTime').valid &&
+      this.appointmentForm.get('phone').valid
+    );
+  }
 }

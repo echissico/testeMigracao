@@ -13,9 +13,9 @@ export class ServiceBlockComponent implements OnInit {
   ngOnInit(): void {
   }
 
-  loginCitizen(url: string) {
+  loginCitizen(url: string, code: string): void {
     this.router.navigate(['/login-utente'],{
-      queryParams: { redirectTo: url }
+      queryParams: {redirectTo: url, code: code}
     });
   }
 }

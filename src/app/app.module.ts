@@ -71,6 +71,7 @@ import { RequestCategoryPDPComponent } from './admin/driving-license/check-drivi
 import { CapitalizePipe } from './shared/pipes/capitalize.pipe';
 import { HttpInterceptorService } from './shared/services/spinner-interceptor.service';
 import { AddAppointmentsComponent } from './appointments/add-appointments/add-appointments.component';
+import { PaymentProcessingComponent } from './admin/payment/payment-processing/payment-processing.component';
 
 
 @NgModule({
@@ -117,7 +118,8 @@ import { AddAppointmentsComponent } from './appointments/add-appointments/add-ap
     RequestProcessStatusComponent,
     RequestForTypeComponent,
     RequestCategoryPDPComponent,
-    AddAppointmentsComponent
+    AddAppointmentsComponent,
+    PaymentProcessingComponent
   ],
   exports: [
     RateComponent,

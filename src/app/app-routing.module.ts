@@ -142,7 +142,7 @@ const routes: Routes = [
     children: [
       { path: '', component: CitizenServicesPageComponent },
       { path: 'servicos', component: CitizenRegistrationRatesComponent },
-      { path: 'appoiment', component: AddAppointmentsComponent },
+      { path: 'marcacao', component: AddAppointmentsComponent },
       { path: 'recibo', component: CitizenPagesReceiptIssuanceComponent},
       { path: 'trocar-senha', component: ChangePasswordComponent },
       { path: 'logout', component: LogoutComponent },
