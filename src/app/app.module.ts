@@ -1,6 +1,11 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { NgModule, ErrorHandler, LOCALE_ID, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import {
+  NgModule,
+  ErrorHandler,
+  LOCALE_ID,
+  CUSTOM_ELEMENTS_SCHEMA,
+} from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { AuthInterceptor } from './security/interceptors/auth-interceptor';
@@ -34,13 +39,10 @@ import { RegistrationComponent } from './admin/registration/registration/registr
 import { NuitComponent } from './admin/commom/nuit/nuit.component';
 import { FilterPipe } from './shared/pipes/Filter.pipe';
 import { PaymentComponent } from './admin/payment/payment/payment.component';
-import { AlertModule } from "./shared/components/alert/alert.module";
+import { AlertModule } from './shared/components/alert/alert.module';
 import { ToastrComponent } from './shared/components/toastr/toastr.component';
-import { CitizenPaymentComponent } from './citizen-pages/citizen-payment/citizen-payment/citizen-payment.component';
 import { CitizenRateComponent } from './citizen-pages/citizen-rates/citizen-rate/citizen-rate.component';
 import { CitizenRegistrationComponent } from './citizen-pages/citizen-registration/citizen-registration/citizen-registration.component';
-import { CitizenRegistrationMatriculaComponent } from './citizen-pages/citizen-registration/citizen-registration-matricula/citizen-registration-matricula.component';
-import { CitizenRegistrationOwnerComponent } from './citizen-pages/citizen-registration/citizen-registration-owner/citizen-registration-owner.component';
 import { PaymentReportComponent } from './report/payment-report/payment-report.component';
 import { CertificatePlateNumberComponent } from './report/certificate-plate-number/certificate-plate-number.component';
 import { ListPaymentComponent } from './admin/payment/list-payment/list-payment.component';
@@ -54,19 +56,29 @@ import { Scenario7Component } from './admin/registration/scenario7/scenario7.com
 import { Scenario8Component } from './admin/registration/scenario8/scenario8.component';
 import { SortArrayPipe } from './shared/pipes/sort-array.pipe';
 import { Scenario9Component } from './admin/registration/scenario9/scenario9.component';
-import { CitizenScenario4Component } from './citizen-pages/citizen-registration/citizen-scenario4/citizen-scenario4.component';
-import { CitizenScenario3Component } from './citizen-pages/citizen-registration/citizen-scenario3/citizen-scenario3.component';
-import { CitizenScenario5Component } from './citizen-pages/citizen-registration/citizen-scenario5/citizen-scenario5.component';
-import { CitizenScenario7Component } from './citizen-pages/citizen-registration/citizen-scenario7/citizen-scenario7.component';
-import { CitizenScenario8Component } from './citizen-pages/citizen-registration/citizen-scenario8/citizen-scenario8.component';
-import { CitizenScenario9Component } from './citizen-pages/citizen-registration/citizen-scenario9/citizen-scenario9.component';
-import { CitizenRegistrationEmissionComponent } from './citizen-pages/citizen-registration/citizen-scenario6/citizen-registration-emission.component';
 import { SafePipe } from './shared/pipes/safe.pipe';
 import { Scenario10Component } from './admin/registration/scenario10/scenario10.component';
 import { Scenario11Component } from './admin/registration/scenario11/scenario11.component';
 import { Scenario12Component } from './admin/registration/scenario12/scenario12.component';
 import { CitizenPagesReceiptIssuanceComponent } from './citizen-pages/citizen-pages-receipt-issuance/citizen-pages-receipt-issuance.component';
-
+import { Scenario15Component } from './admin/registration/scenario15/scenario15.component';
+import { LocationStrategy, HashLocationStrategy } from '@angular/common';
+import { Scenario14Component } from './admin/registration/scenario14/scenario14.component';
+import { CitizenRegistrationRatesComponent } from './citizen-pages/citizen-registration-rates/citizen-registration-rates.component';
+import { CheckDrivingLicenseComponent } from './admin/driving-license/check-driving-license/check-driving-license.component';
+import { DrivingLicensePersonDetailComponent } from './admin/driving-license/check-driving-license/driving-license-person-detail/driving-license-person-detail.component';
+import { DrivingStatusComponent } from './admin/driving-license/check-driving-license/driving-status/driving-status.component';
+import { DocIssuedComponent } from './admin/driving-license/check-driving-license/doc-issued/doc-issued.component';
+import { DriverLicenseComponent } from './admin/driving-license/check-driving-license/driver-license/driver-license.component';
+import { RequestProcessStatusComponent } from './admin/driving-license/check-driving-license/request-process-status/request-process-status.component';
+import { RequestForTypeComponent } from './admin/driving-license/check-driving-license/request-for-type/request-for-type.component';
+import { RequestCategoryPDPComponent } from './admin/driving-license/check-driving-license/request-category-pdp/request-category-pdp.component';
+import { CapitalizePipe } from './shared/pipes/capitalize.pipe';
+import { HttpInterceptorService } from './shared/services/spinner-interceptor.service';
+import { SearchVehicleComponent } from './admin/vehicle/search-vehicle/search-vehicle.component';
+import { OwnerDetailsComponent } from './admin/vehicle/search-vehicle/owner-details/owner-details.component';
+import { VehicleDetailsComponent } from './admin/vehicle/search-vehicle/vehicle-details/vehicle-details.component';
+import { BuyerDetailsComponent } from './admin/vehicle/search-vehicle/buyer-details/buyer-details.component';
 
 @NgModule({
   declarations: [
@@ -82,15 +94,13 @@ import { CitizenPagesReceiptIssuanceComponent } from './citizen-pages/citizen-pa
     RegistrationOwnerComponent,
     NuitComponent,
     CitizenRateComponent,
-    CitizenPaymentComponent,
     CitizenRegistrationComponent,
-    CitizenRegistrationMatriculaComponent,
-    CitizenRegistrationOwnerComponent,
     CertificatePlateNumberComponent,
     PaymentReportComponent,
     FilterPipe,
-    SortArrayPipe,
     SafePipe,
+    CapitalizePipe,
+    SortArrayPipe,
     ListPaymentComponent,
     RegistrationEmissionComponent,
     Scenario4Component,
@@ -99,22 +109,27 @@ import { CitizenPagesReceiptIssuanceComponent } from './citizen-pages/citizen-pa
     Scenario7Component,
     Scenario8Component,
     Scenario9Component,
-    CitizenScenario4Component,
-    CitizenScenario3Component,
-    CitizenScenario5Component,
-    CitizenScenario7Component,
-    CitizenScenario8Component,
-    CitizenScenario9Component,
-    CitizenRegistrationEmissionComponent,
     Scenario10Component,
     Scenario11Component,
     Scenario12Component,
-    CitizenPagesReceiptIssuanceComponent
+    CitizenPagesReceiptIssuanceComponent,
+    Scenario15Component,
+    Scenario14Component,
+    CitizenRegistrationRatesComponent,
+    CheckDrivingLicenseComponent,
+    SearchVehicleComponent,
+    DrivingLicensePersonDetailComponent,
+    DrivingStatusComponent,
+    DocIssuedComponent,
+    DriverLicenseComponent,
+    RequestProcessStatusComponent,
+    RequestForTypeComponent,
+    RequestCategoryPDPComponent,
+    OwnerDetailsComponent,
+    BuyerDetailsComponent,
+    VehicleDetailsComponent,
   ],
-  exports: [
-    RateComponent,
-    NuitComponent
-  ],
+  exports: [RateComponent, NuitComponent],
   imports: [
     BrowserModule,
     BrowserAnimationsModule,
@@ -137,8 +152,8 @@ import { CitizenPagesReceiptIssuanceComponent } from './citizen-pages/citizen-pa
     FontAwesomeModule,
     PcpAdminModule,
     ReactiveFormsModule,
-    AlertModule
-],
+    AlertModule,
+  ],
   providers: [
     ToastrComponent,
 
@@ -150,10 +165,17 @@ import { CitizenPagesReceiptIssuanceComponent } from './citizen-pages/citizen-pa
     },
     {
       provide: HTTP_INTERCEPTORS,
+      useClass: HttpInterceptorService,
+      multi: true,
+    },
+
+    {
+      provide: HTTP_INTERCEPTORS,
       useClass: NetworkInterceptor,
       multi: true,
     },
     { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
+    { provide: LocationStrategy, useClass: HashLocationStrategy },
     //{ provide: LOCALE_ID, useValue: 'pt-PT'},
   ],
 

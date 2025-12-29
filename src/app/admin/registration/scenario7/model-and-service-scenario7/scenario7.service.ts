@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { ClientService } from 'src/app/security/client.service';
-import { RegistrationEmissionModel } from '../../scenario6/model-and-service-registration-emission/registrationEmission.model';
+import { RegistrationEmissionModel } from '../../service-mode-registration/registration.model';
 
 
 @Injectable({
@@ -10,7 +10,7 @@ import { RegistrationEmissionModel } from '../../scenario6/model-and-service-reg
 })
 export class Scenario7Service {
 
-    private readonly ResourceUrl = '/licensingws/moztiz';
+    private readonly ResourceUrl = '/paymentws/moztiz';
     private readonly url: string;
 
     constructor(

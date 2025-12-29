@@ -79,7 +79,7 @@ export class ListPaymentComponent implements OnInit {
       "username":"n",
       "numberPlate":businessData?.numberPlate,
       "currency":"MZN",
-      "entityCode":"12351",
+      "entityCode":"12315",
       "organicDescription":p.unitDescription,
       "applicant": businessData?.name,
       "nuit":businessData?.nuit,

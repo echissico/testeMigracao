@@ -1,0 +1,68 @@
+
+<div class="container">
+
+  <div class="col-md-12 my-3" *ngIf="!hideDelegationSelect">
+    <label style="font-weight: bold;">SELECIONE O LOCAL</label>
+  </div>
+  <div class="col-md-12" *ngIf="!hideDelegationSelect">
+    <div class="form-group col-md-12">
+      <select name="delegacao" id="delegacao" class="form-control" (change)="onDelegationChange($event.target.value)">
+        <option value="">Clique para selecionar</option>
+        <option *ngFor="let d of inatroDelegations" [value]="d.id">{{ d.description }}</option>
+      </select>
+    </div>
+  </div>
+
+  <app-citizen-rate *ngIf="showRate" (selectedRateResult)="rateResult($event)"></app-citizen-rate>
+
+  <app-registration-matricula *ngIf="showRegistrationMatricula" [selectedServiceRate]="selectedServiceRate"
+    (registrationMatricula)="onGoToPayment($event)"  (showRate)="backToRate()"></app-registration-matricula>
+
+  <app-scenario2 *ngIf="showRegistrationOwner" [selectedServiceRate]="selectedServiceRate"
+  (registrationOwner)="onGoToPayment($event)" (showRate)="backToRate()"></app-scenario2>
+
+  <app-scenario3 *ngIf="showScenario3" [selectedServiceRate]="selectedServiceRate"
+  (scenario3)="onGoToPayment($event)" (showRate)="backToRate()"></app-scenario3>
+
+  <app-scenario4 *ngIf="showScenario4" [selectedServiceRate]="selectedServiceRate"
+  (scenario4)="onGoToPayment($event)" (showRate)="backToRate()"></app-scenario4>
+
+  <app-scenario5 *ngIf="showScenario5" [selectedServiceRate]="selectedServiceRate"
+  (scenario5)="onGoToPayment($event)" (showRate)="backToRate()"></app-scenario5>
+
+  <app-scenario6 *ngIf="showRegistrationEmission" [selectedServiceRate]="selectedServiceRate"
+  (registrationEmission)="onGoToPayment($event)" (showRate)="backToRate()"></app-scenario6>
+
+  <app-scenario7 *ngIf="showScenario7" [selectedServiceRate]="selectedServiceRate"
+  (scenario7)="onGoToPayment($event)" (showRate)="backToRate()"></app-scenario7>
+
+  <app-scenario8 *ngIf="showScenario8" [selectedServiceRate]="selectedServiceRate"
+  (scenario8)="selectTypeOfScenario($event)" (showRate)="backToRate()"></app-scenario8>
+
+  <app-scenario9 *ngIf="showScenario9" [selectedServiceRate]="selectedServiceRate"
+  (scenario9)="onGoToPayment($event)" (showRate)="backToRate()"></app-scenario9>
+
+  <app-scenario10 *ngIf="showScenario10" [selectedServiceRate]="selectedServiceRate"
+  (scenario10)="onGoToPayment($event)" (showRate)="backToRate()"></app-scenario10>
+
+  <app-scenario11 *ngIf="showScenario11" [selectedServiceRate]="selectedServiceRate"
+  (scenario11)="onGoToPayment($event)" (showRate)="backToRate()"></app-scenario11>
+
+  <app-scenario12 *ngIf="showScenario12" [selectedServiceRate]="selectedServiceRate"
+  (scenario12)="onGoToPayment($event)" (showRate)="backToRate()"></app-scenario12>
+
+  <app-scenario14 *ngIf="showScenario14" [selectedServiceRate]="selectedServiceRate"
+  (scenario14)="onGoToPayment($event)" (showRate)="backToRate()"></app-scenario14>
+
+  <app-scenario15 *ngIf="showScenario15" [selectedServiceRate]="selectedServiceRate"
+  (scenario15)="onGoToPayment($event)" (showRate)="backToRate()"></app-scenario15>
+
+  <app-payment *ngIf="showPayment" [sonServicesRate]="selectedServiceRate"  [sonLicensePlate]="licensePlate"
+  (payment)="paymentResult($event)" (showRegistrationMatricula)="previous()"></app-payment>
+
+  <p>
+    &nbsp;
+  </p>
+
+
+</div>

@@ -1,0 +1,58 @@
+<div class="vehicle-table">
+  <div class="vehicle-row">
+    <span class="vehicle-label">Data de Registo:</span>
+    <span class="vehicle-value"> {{ vehicleDetails?.registrationDate }}</span>
+  </div>
+  <div class="vehicle-row">
+    <span class="vehicle-label">Ano de Fabrico:</span>
+    <span class="vehicle-value"> {{ vehicleDetails?.makeYear }}</span>
+  </div>
+  <div class="vehicle-row">
+    <span class="vehicle-label">Matrícula:</span>
+    <span class="vehicle-value">
+      {{ vehicleDetails?.registrationNumber | capitalize }}</span
+    >
+  </div>
+  <div class="vehicle-row">
+    <span class="vehicle-label">Marca:</span>
+    <span class="vehicle-value">
+      {{ vehicleDetails?.makeType | capitalize }}</span
+    >
+  </div>
+  <div class="vehicle-row">
+    <span class="vehicle-label">Modelo:</span>
+    <span class="vehicle-value">
+      {{ vehicleDetails?.modelType | capitalize }}</span
+    >
+  </div>
+  <div class="vehicle-row">
+    <span class="vehicle-label">Tipo de Veículo:</span>
+    <span class="vehicle-value">
+      {{ vehicleDetails?.vehicleType | capitalize }}</span
+    >
+  </div>
+  <div class="vehicle-row">
+    <span class="vehicle-label">Número do Motor:</span>
+    <span class="vehicle-value">
+      {{ vehicleDetails?.engineNumber | capitalize }}</span
+    >
+  </div>
+  <div class="vehicle-row">
+    <span class="vehicle-label">Número de Chassi:</span>
+    <span class="vehicle-value">
+      {{ vehicleDetails?.chassisNumber | capitalize }}</span
+    >
+  </div>
+  <div class="vehicle-row">
+    <span class="vehicle-label">Cilindrada:</span>
+    <span class="vehicle-value"> {{ vehicleDetails?.cylinder }}</span>
+  </div>
+  <div class="vehicle-row">
+    <span class="vehicle-label">Lotação:</span>
+    <span class="vehicle-value"> {{ vehicleDetails?.passengerCapacity }}</span>
+  </div>
+  <div class="vehicle-row">
+    <span class="vehicle-label">Capacidade de Carga:</span>
+    <span class="vehicle-value"> {{ vehicleDetails?.loadCapacity }}</span>
+  </div>
+</div>

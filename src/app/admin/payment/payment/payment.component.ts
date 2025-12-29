@@ -4,7 +4,6 @@ import { AuthService } from 'src/app/security/auth.service';
 import { PaymentModel, PaymentRequestModel } from '../payment.model';
 import { PaymentService } from '../payment.service';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
-import { StringUtils } from 'turbocommons-ts';
 import { ServiceRateModel } from '../../rates/rate.model';
 import { UtilsService } from 'src/app/shared/services/utils.service';
 import { Scenario4Model } from '../../registration/scenario4/model-and-service-scenario4/scenario4.model';
@@ -16,16 +15,17 @@ import { Scenario5Model } from '../../registration/scenario5/model-and-service-s
 import { RegistrationLicensePlateService } from '../../registration/scenario1/model-and-service/registrationLicensePlate.services';
 import { CarModel } from '../../registration/scenario2/registration-owner-model-service/commin.model';
 import { RegistrationOwnerService } from '../../registration/scenario2/registration-owner-model-service/registration-owner.service';
-import { RegistrationEmissionModel, Scenario9Model } from '../../registration/scenario6/model-and-service-registration-emission/registrationEmission.model';
 import { RegistrationEmissionService } from '../../registration/scenario6/model-and-service-registration-emission/registrationEmission.service';
-import { RegistrationLicensePlateModel, ServiceRateEnum } from '../../registration/scenario1/model-and-service/registrationLicensePlate.model';
 import { Scenario7Service } from '../../registration/scenario7/model-and-service-scenario7/scenario7.service';
-import { Scenario8Service } from '../../registration/scenario8/model-and-service-scenario8/scenario8.service';
 import { Scenario9Service } from '../../registration/scenario9/model-and-service-scenario9/scenario9.service';
 import { Scenario10Service } from '../../registration/scenario10/model-and-service-scenario10/scenario10.service';
 import { Scenario12Service } from '../../registration/scenario12/model-and-service/scenario12.service';
-import { Scenario12Model } from '../../registration/scenario12/model-and-service/scenario12.model';
 import { Scenario11Service } from '../../registration/scenario11/model-and-service-scenario11/scenario11.service';
+import { Scenario15Service } from '../../registration/scenario15/model-and-service-scenario15/scenario15.service';
+import { RegistrationEmissionModel, RegistrationLicensePlateModel, Scenario12Model,
+  Scenario14Model, Scenario15Model, Scenario9Model } from '../../registration/service-mode-registration/registration.model';
+import { PaymentMethodEnum, ProfileEnum, ServiceCodeEnum, ServiceRateEnum } from '../../registration/service-mode-registration/registration.enum';
+import { Scenario14Service } from '../../registration/scenario14/model-and-service-scenario14/scenario14.service';
 
 @Component({
   selector: 'app-payment',
@@ -39,12 +39,10 @@ export class PaymentComponent implements OnInit {
   @Output() paymentResult = new EventEmitter<PaymentModel>();
   @Output() showRegistrationMatricula = new EventEmitter<boolean>();
 
-
   CategoryModel: CategoryModel
   rates: RateModel [] = []
 
   public form: FormGroup;
-
   public payments: PaymentModel[];
   public payment = {} as PaymentRequestModel;
   public paymentResponse = {} as PaymentModel;
@@ -53,6 +51,7 @@ export class PaymentComponent implements OnInit {
   formInvoice: boolean = false;
   formPayment: boolean = false;
   formSuccess: boolean = false;
+  formPendingMkesh: boolean = false;
   formErro: boolean = false;
   inputMpesa: boolean = false;
   inputMkesh: boolean = false;
@@ -70,6 +69,7 @@ export class PaymentComponent implements OnInit {
   showPaying: boolean = false;
   showReference: boolean = false;
 
+
   fileToUpload: File | null = null;
   fieldMessage: String = 'Escolher ficheiro';
 
@@ -85,7 +85,6 @@ export class PaymentComponent implements OnInit {
   requestId: number;
   licenseNumber: string;
   total: number = 0;
-  auth: any;
   phoneNumber: number
   businessData: any;
   licensePlate: RegistrationLicensePlateModel;
@@ -100,10 +99,13 @@ export class PaymentComponent implements OnInit {
   scenario10: RegistrationLicensePlateModel
   scenario11: RegistrationLicensePlateModel
   scenario12: Scenario12Model;
+  scenario14: Scenario14Model;
+  scenario15: Scenario15Model;
 
   constructor(
     private paymentService: PaymentService,
     private authservice: AuthService,
+    private utils: UtilsService,
     private licensePlateService: RegistrationLicensePlateService,
     private registrationOwnerService: RegistrationOwnerService,
     private registrationEmissionService: RegistrationEmissionService,
@@ -115,10 +117,12 @@ export class PaymentComponent implements OnInit {
     private scenario10Service: Scenario10Service,
     private scenario11Service: Scenario11Service,
     private scenario12Service: Scenario12Service,
-    private utils: UtilsService,
+    private scenario14Service: Scenario14Service,
+    private scenario15Service: Scenario15Service,
   ) { }
 
   ngOnInit(): void {
+
     this.scenario3 = this.scenario3Service.getScenario3()
     this.scenario4 = this.scenario4Service.getScenario4()
     this.scenario5 = this.scenario5Service.getScenario5()
@@ -133,9 +137,12 @@ export class PaymentComponent implements OnInit {
     this.scenario10 = this.scenario10Service.getScenario10()
     this.scenario11 = this.scenario11Service.getScenario11()
     this.scenario12 = this.scenario12Service.getScenario12()
+    this.scenario14 = this.scenario14Service.getScenario14()
+    this.scenario15 = this.scenario15Service.getScenario15()
 
-    if(this.sonServicesRate && (this.sonServicesRate?.scenario == ServiceRateEnum.BOOKLET_SCENARIO ||
-      this.sonServicesRate?.scenario == ServiceRateEnum.EMISSION_SCENARIO ||
+    if(this.sonServicesRate &&
+      (this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_2 ||
+      this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_6 ||
       this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_4 ||
       this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_3 ||
       this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_5 ||
@@ -144,7 +151,9 @@ export class PaymentComponent implements OnInit {
       this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_9 ||
       this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_10 ||
       this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_11 ||
-      this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_12
+      this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_12 ||
+      this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_14 ||
+      this.sonServicesRate?.scenario == ServiceRateEnum.SCENARIO_15
     )){
       this.filterRate(this.sonServicesRate, null)
     }else if(this.sonServicesRate && this.sonLicensePlate?.categoryCode){
@@ -160,12 +169,38 @@ export class PaymentComponent implements OnInit {
 
   filterRate(serviceRate: ServiceRateModel, categoryCode: string){
 
-    if((serviceRate.scenario==ServiceRateEnum.BOOKLET_SCENARIO && serviceRate.code!=="0013") ||
-      serviceRate.scenario==ServiceRateEnum.EMISSION_SCENARIO ||
+    if((serviceRate.scenario==ServiceRateEnum.SCENARIO_2 && serviceRate.code!=="0013") ||
+      serviceRate.scenario==ServiceRateEnum.SCENARIO_6 ||
       serviceRate.scenario==ServiceRateEnum.SCENARIO_7 ||
       serviceRate.scenario==ServiceRateEnum.SCENARIO_8 ||
-      serviceRate.scenario==ServiceRateEnum.SCENARIO_9
+      serviceRate.scenario==ServiceRateEnum.SCENARIO_9 ||
+      serviceRate.scenario==ServiceRateEnum.SCENARIO_14 ||
+      serviceRate.scenario==ServiceRateEnum.SCENARIO_15
     ){
+
+      if(serviceRate.code==ServiceCodeEnum.TAXA_FIXACAO_LOTACAO){
+
+        if(this.car?.CapacityFixingRate!=null && this.car?.CapacityFixingRate!=false){
+          let rate = {} as RateModel
+          rate.amount = this.car?.CapacityFixingRateAmount
+          rate.description = this.car?.CapacityFixingRateDescription
+          rate.code = this.sonServicesRate?.categories[0]?.rates[0]?.code
+          this.rates.push(rate)
+        }
+
+        this.rates.push({...serviceRate?.categories[0]?.rates[0]})
+        this.totalRate(this.rates)
+        return
+      }
+
+      if(Object.values(ServiceCodeEnum).includes(serviceRate.code as ServiceCodeEnum)){
+        this.rates = serviceRate?.categories.filter(r=>r.code==this.car?.categoryCode || r.code==this.driver?.categoryCode
+          || r.code==this.scenario15?.categoryCode || r.code==this.scenario14?.categoryCode
+        )[0].rates
+        this.totalRate(this.rates)
+        return
+      }
+
       this.rates = serviceRate?.categories[0]?.rates
       this.totalRate(this.rates)
       return
@@ -267,7 +302,6 @@ export class PaymentComponent implements OnInit {
       return
     }
 
-
     if(serviceRate.scenario==ServiceRateEnum.SCENARIO_5){
       this.rates = serviceRate?.categories[0]?.rates
 
@@ -308,9 +342,8 @@ export class PaymentComponent implements OnInit {
       return
     }
 
-
-    if(serviceRate.scenario==ServiceRateEnum.LICENSEPLATE_SCENARIO ||
-      (serviceRate.scenario==ServiceRateEnum.BOOKLET_SCENARIO && serviceRate.code=="0013")
+    if(serviceRate.scenario==ServiceRateEnum.SCENARIO_1 ||
+      (serviceRate.scenario==ServiceRateEnum.SCENARIO_2 && serviceRate.code=="0013")
     ){
 
       if(serviceRate.code=="0013"){
@@ -323,7 +356,6 @@ export class PaymentComponent implements OnInit {
         })
       }
 
-
       if(serviceRate.code!=="0013"){
         if(this.sonLicensePlate?.modelApproval==null || this.sonLicensePlate?.modelApproval!=true){
           this.rates = this.rates.filter(r=>r.description!="Aprovação de modelo")
@@ -332,6 +364,7 @@ export class PaymentComponent implements OnInit {
           this.rates = this.rates.filter(r=>r.description!="Aprovação de marca")
         }
       }
+
       this.totalRate(this.rates)
       return
     }
@@ -379,11 +412,10 @@ export class PaymentComponent implements OnInit {
   }
 
   setPaymentDetails(){
-    this.auth = this.authservice.getPrincipal()
 
-    if(this.sonServicesRate.scenario==ServiceRateEnum.BOOKLET_SCENARIO){
+    if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_2){
       this.businessData = this.car
-    }else if(this.sonServicesRate.scenario==ServiceRateEnum.EMISSION_SCENARIO){
+    }else if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_6){
       this.businessData = this.driver
     }else if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_3){
       this.businessData = this.scenario3
@@ -403,33 +435,47 @@ export class PaymentComponent implements OnInit {
         this.businessData = this.scenario11
     }else if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_12){
       this.businessData = this.scenario12
+    }else if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_14){
+      this.businessData = this.scenario14
+    }else if(this.sonServicesRate.scenario==ServiceRateEnum.SCENARIO_15){
+      this.businessData = this.scenario15
     }else{
       this.businessData = this.licensePlateService.getRegistrationPlate()
     }
 
+    this.payment.id = null
     this.payment.rates = this.rates
     this.payment.businessData = JSON.stringify(this.businessData)
-    this.payment.unitCode = this.auth?.organicCode
-    this.payment.paymentMethod = "CARD"
-    this.inputEmola?this.payment.paymentMethod = "EMOLA":null;
-    this.inputMpesa?this.payment.paymentMethod = "MPESA":null;
+    this.authservice.getPrincipal()?.accessProfileCode.toUpperCase()==ProfileEnum.CIDADAO?
+    this.payment.unitCode = localStorage.getItem('selectedDelegationCode'):
+    this.payment.unitCode = this.authservice.getPrincipal()?.organicCode;
+
+    this.payment.paymentMethod = PaymentMethodEnum.CARTAO
+    this.inputEmola?this.payment.paymentMethod = PaymentMethodEnum.EMOLA:null;
+    this.inputMpesa?this.payment.paymentMethod = PaymentMethodEnum.MPESA:null;
+    this.inputMkesh?this.payment.paymentMethod = PaymentMethodEnum.MKESH:null;
     this.payment.payerIdentificationType = "NUIT"
     this.payment.payerIdentificationNumber = this.businessData?.nuit+""
-    this.inputMpesa?this.payment.customerMSISDN = "258"+this.phoneNumber:this.payment.customerMSISDN = this.phoneNumber+"";
+    this.inputMpesa?this.payment.customerMSISDN = "258"+this.form.get('customerMSISDN').value:this.payment.customerMSISDN = this.form.get('customerMSISDN').value+"";
   }
 
   paymentByMpesa() {
 
-    if(this.phoneNumber.toString().length<9){
+    if(this.form.get('customerMSISDN').value.toString().length<9){
       this.utils.warning("Digite um número válido")
       return
     }
-    if(this.inputEmola && this.phoneNumber.toString().substring(0,2)!="87" && this.phoneNumber.toString().substring(0,2)!="86"){
+    if(this.inputEmola && this.form.get('customerMSISDN').value.toString().substring(0,2)!="87" && this.form.get('customerMSISDN').value.toString().substring(0,2)!="86"){
       this.utils.warning("O método de pagamento 'E-Mola' só aceita os números telefónicos com os seguintes prefixos: 87 e 86")
       return
     }
-    if(this.inputMpesa && this.phoneNumber.toString().substring(0,2)!="84" && this.phoneNumber.toString().substring(0,2)!="85"){
+    if(this.inputMpesa && this.form.get('customerMSISDN').value.toString().substring(0,2)!="84" && this.form.get('customerMSISDN').value.toString().substring(0,2)!="85"){
       this.utils.warning("O método de pagamento 'M-Pesa' só aceita os números telefónicos com os seguintes prefixos: 85 e 84")
+      return
+    }
+
+    if(this.inputMkesh && this.form.get('customerMSISDN').value.toString().substring(0,2)!="82" && this.form.get('customerMSISDN').value.toString().substring(0,2)!="83"){
+      this.utils.warning("O método de pagamento 'mKesh' só aceita os números telefónicos com os seguintes prefixos: 82 e 83")
       return
     }
 
@@ -439,48 +485,52 @@ export class PaymentComponent implements OnInit {
     this.payment.rates = rates
 
     this.showPaying = true
-    this.paymentService.paymentByMpesa(this.payment).subscribe(
-      (response) => {
-        this.paymentResponse = response;
-        if( this.paymentResponse?.status == "PROCESSED"){
-          this.utils.giveFeedack("Pagamento efectuado com sucesso")
-          this.formRequest = true;
-          this.formInvoice = true;
-          this.formPayment = false;
-          this.formSuccess = true;
-          this.formErro = false;
-          this.btnGenerateReference = true
-          this.btnInvoice = true
-          this.btnPay = false
-          this.btnDownload = false;
-          this.btnReceipt = true;
-          this.btnClose = true;
-          this.showInputCard = false
-        }
 
-        this.showPaying = false
-
-        console.log("gravado com sucesso")
-        // this.spinner.hide();
-      },
-      (error) => {
-        console.log("entrou no sitio errado xs");
-        this.utils.showError("Transacção não ocorreu com sucesso.")
-        this.utils.showError(error?.error?.rawMessage+"")
-        this.formSuccess = false;
-        this.formErro = false;
-        this.btnClose = true;
-        this.showPaying = false
-        // this.spinner.hide();
-      }
-    );
+    this.pay()
 
   }
 
   paymentByCard(){
   }
 
-  checkPaymentStatus(referenceIdentifier: string){
+  checkPaymentStatus(){
+    this.paymentService.checkPaymentStatus(this.paymentResponse?.referenceIdentifier).subscribe(
+      (response) => {
+        this.paymentResponse = response;
+        if( this.paymentResponse?.status == "PROCESSED"){
+          this.utils.giveFeedack("Pagamento efectuado com sucesso!")
+          this.showFinishedPayment()
+        }
+
+        if( this.paymentResponse?.status == "PENDING"){
+          this.utils.warning("Transacção não ocorreu com sucesso!")
+          this.formRequest = false;
+          this.formInvoice = false;
+          this.formPayment = false;
+          this.formSuccess = false;
+          this.formErro = false;
+          this.btnGenerateReference = false
+          this.btnInvoice = false
+          this.btnPay = false
+          this.btnDownload = false;
+          this.btnReceipt = false;
+          this.btnClose = false;
+          this.showInputCard = false
+          this.formPendingMkesh = true
+        }
+
+        this.showPaying = false
+      },
+      (error) => {
+        this.utils.showError("Transacção não ocorreu com sucesso.")
+        this.utils.showError(error?.error?.rawMessage+"")
+        this.formSuccess = false;
+        this.formErro = false;
+        this.btnClose = true;
+        this.showPaying = false
+        this.paymentResponse = {}  as PaymentModel
+      }
+    );
   }
 
   showFormPayment() {
@@ -538,8 +588,8 @@ export class PaymentComponent implements OnInit {
   }
 
   showInputEmola() {
-    this.utils.warning("Serviço Indisponível!")
-    return
+    // this.utils.warning("Serviço Indisponível!")
+    // return
     this.inputMpesa = false;
     this.inputMkesh = false;
     this.inputEmola = true;
@@ -553,6 +603,22 @@ export class PaymentComponent implements OnInit {
     this.inputMkesh = false;
     this.inputEmola = false;
     this.inputCard = true;
+  }
+
+  showFinishedPayment(){
+    this.formRequest = true;
+    this.formInvoice = true;
+    this.formPayment = false;
+    this.formSuccess = true;
+    this.formErro = false;
+    this.btnGenerateReference = true
+    this.btnInvoice = true
+    this.btnPay = false
+    this.btnDownload = false;
+    this.btnReceipt = true;
+    this.btnClose = true;
+    this.showInputCard = false
+    this.formPendingMkesh = false
   }
 
   reportInv(){
@@ -594,12 +660,19 @@ export class PaymentComponent implements OnInit {
     if(this.scenario12?.chassisNumber){
       chassi = this.scenario12?.chassisNumber
     }
+    if(this.scenario14?.name){
+      applicant = this.scenario14?.name
+    }
+    if(this.scenario15?.name){
+      applicant = this.scenario15?.name
+    }
+
 
     let licensePlateReport = {
       "username":"",
       "numberPlate":this.car?.numberPlate,
       "currency":"MZN",
-      "entityCode":"12351",
+      "entityCode":"12315",
       "organicDescription":this.paymentResponse.unitDescription,
       "applicant":applicant,
       "nuit": nuit,
@@ -615,17 +688,15 @@ export class PaymentComponent implements OnInit {
 
     this.paymentService.reportInvoice(licensePlateReport).subscribe(
       file => {
-        const report: Blob = new Blob([file], { type: 'application/pdf' });
+        const report: Blob = new Blob([file], { type: 'application/pdf'});
         const url = window.URL.createObjectURL(report);
-
-        // Create a link element
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'avisodePagamento.pdf'; // Set the desired file name
-        document.body.appendChild(a); // Append the link to the body
-        a.click(); // Trigger the download
-        document.body.removeChild(a); // Remove the link after triggering the download
-        window.URL.revokeObjectURL(url); // Clean up the URL object
+        a.download = 'avisodePagamento.pdf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
       }
     );
   }
@@ -670,13 +741,19 @@ export class PaymentComponent implements OnInit {
       applicant = this.scenario12?.owner
       chassi = this.scenario12?.chassisNumber
     }
+    if(this.scenario14?.name){
+      applicant = this.scenario14?.name
+    }
+    if(this.scenario15?.name){
+      applicant = this.scenario15?.name
+    }
 
 
     let licensePlateReport = {
       "username":"",
       "numberPlate":this.car?.numberPlate,
       "currency":"MZN",
-      "entityCode":"12351",
+      "entityCode":"12315",
       "organicDescription":this.paymentResponse.unitDescription,
       "applicant": applicant,
       "nuit": nuit,
@@ -694,15 +771,13 @@ export class PaymentComponent implements OnInit {
       file => {
         const report: Blob = new Blob([file], { type: 'application/pdf' });
         const url = window.URL.createObjectURL(report);
-
-        // Create a link element
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'recibo.pdf'; // Set the desired file name
-        document.body.appendChild(a); // Append the link to the body
-        a.click(); // Trigger the download
-        document.body.removeChild(a); // Remove the link after triggering the download
-        window.URL.revokeObjectURL(url); // Clean up the URL object
+        a.download = 'recibo.pdf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
       }
     );
 
@@ -712,7 +787,44 @@ export class PaymentComponent implements OnInit {
     this.showRegistrationMatricula.emit(true);
   }
 
+  pay(){
+    this.paymentService.paymentByMpesa(this.payment).subscribe(
+      (response) => {
+        this.paymentResponse = response;
+        if( this.paymentResponse?.status == "PROCESSED"){
+          this.utils.giveFeedack("Pagamento efectuado com sucesso!")
+          this.showFinishedPayment()
+        }
 
+        if( this.paymentResponse?.status == "PENDING" && this.inputMkesh == true){
+          this.utils.warning("Transacção não ocorreu com sucesso!")
+          this.formRequest = false;
+          this.formInvoice = false;
+          this.formPayment = false;
+          this.formSuccess = false;
+          this.formErro = false;
+          this.btnGenerateReference = false
+          this.btnInvoice = false
+          this.btnPay = false
+          this.btnDownload = false;
+          this.btnReceipt = false;
+          this.btnClose = false;
+          this.showInputCard = false
+          this.formPendingMkesh = true
+        }
 
+        this.showPaying = false
+      },
+      (error) => {
+        this.utils.showError("Transacção não ocorreu com sucesso.")
+        this.utils.showError(error?.error?.rawMessage+"")
+        this.formSuccess = false;
+        this.formErro = false;
+        this.btnClose = true;
+        this.showPaying = false
+        this.paymentResponse = {}  as PaymentModel
+      }
+    );
+  }
 
 }

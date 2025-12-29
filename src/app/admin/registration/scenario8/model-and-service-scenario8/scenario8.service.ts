@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { RegistrationEmissionModel } from '../../scenario6/model-and-service-registration-emission/registrationEmission.model';
+import { RegistrationEmissionModel } from '../../service-mode-registration/registration.model';
 
 
 @Injectable({

@@ -13,101 +13,51 @@
       <div class="form-row">
         <div class="form-group col-md-3">
           <label for="tenderNumber">Nr do concurso</label>
-          <input
-            type="text"
-            class="form-control"
-            name="tenderNumber"
-            [(ngModel)]="filter.tenderNumber"
-          />
+          <input type="text" class="form-control" name="tenderNumber" [(ngModel)]="filter.tenderNumber" />
         </div>
         <div class="form-group col-md-5">
           <label for="objectCode">Objecto de contratação</label>
-          <ng-select
-            [items]="groups"
-            bindLabel="name"
-            bindValue="code"
-            [(ngModel)]="filter.groupCode"
-            name="objectCode"
-          >
+          <ng-select [items]="groups" bindLabel="name" bindValue="code" [(ngModel)]="filter.groupCode"
+            name="objectCode">
           </ng-select>
         </div>
         <div class="form-group col-md-2">
           <label for="modalityCode">Modalidade</label>
-          <ng-select
-            [items]="modalities"
-            bindLabel="name"
-            bindValue="code"
-            [(ngModel)]="filter.modalityCode"
-            name="modalityCode"
-          >
+          <ng-select [items]="modalities" bindLabel="name" bindValue="code" [(ngModel)]="filter.modalityCode"
+            name="modalityCode">
           </ng-select>
         </div>
         <div class="form-group col-md-2">
           <label for="tenderStatus">Estado</label>
-          <ng-select
-            [items]="status"
-            bindLabel="name"
-            bindValue="code"
-            [(ngModel)]="filter.tenderStatus"
-            name="tenderStatus"
-          >
+          <ng-select [items]="status" bindLabel="name" bindValue="code" [(ngModel)]="filter.tenderStatus"
+            name="tenderStatus">
           </ng-select>
         </div>
       </div>
       <div class="form-row">
         <div class="form-group col-md-2">
           <label for="provinceCode">Província</label>
-          <ng-select
-            [items]="provinces"
-            bindLabel="name"
-            bindValue="code"
-            [(ngModel)]="filter.provinceCode"
-            name="provinceCode"
-          >
+          <ng-select [items]="provinces" bindLabel="name" bindValue="code" [(ngModel)]="filter.provinceCode"
+            name="provinceCode">
           </ng-select>
         </div>
         <div class="form-group col-md-3">
           <label for="ugbDescription">Instituição</label>
-          <input
-            type="text"
-            class="form-control"
-            name="ugbDescription"
-            [(ngModel)]="filter.ugbDescription"
-          />
+          <input type="text" class="form-control" name="ugbDescription" [(ngModel)]="filter.ugbDescription" />
         </div>
         <div class="form-group col-md-1">
           <label for="year">Ano</label>
-          <input
-            type="number"
-            class="form-control"
-            name="year"
-            [(ngModel)]="filter.year"
-          />
+          <input type="number" class="form-control" name="year" [(ngModel)]="filter.year" />
         </div>
         <div class="form-group col-md-2">
           <label for="startDate">Lançamento Inicial</label>
-          <input
-            type="text"
-            id="startDate"
-            name="startDate"
-            class="form-control"
-            bsDatepicker
-            [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-            [(ngModel)]="startDate"
-            (bsValueChange)="onDatePick()"
-          />
+          <input type="text" id="startDate" name="startDate" class="form-control" bsDatepicker
+            [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }" [(ngModel)]="startDate" (bsValueChange)="onDatePick()" />
         </div>
         <div class="form-group col-md-2">
           <label for="endDate">Lançamento Fim</label>
-          <input
-            type="text"
-            class="form-control"
-            bsDatepicker
-            [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
-            name="endDate"
-            [(ngModel)]="endDate"
-            (bsValueChange)="onDatePick()"
-          />
+          <input type="text" class="form-control" bsDatepicker [bsConfig]="{ dateInputFormat: 'DD/MM/YYYY' }"
+            name="endDate" [(ngModel)]="endDate" (bsValueChange)="onDatePick()" />
         </div>
 
         <div class="form-group col-md-2">
@@ -126,23 +76,15 @@
     <a href="http://www.ufsa.gov.mz/" target="_blank">www.ufsa.gov.mz</a> para
     consultar os respectivos concursos.
   </p>
-  <pcp-spinner></pcp-spinner>
+
   <div class="m-3">&nbsp;</div>
-  <pcp-tender-details
-    *ngFor="let tender of tenders"
-    [tender]="tender"
-  ></pcp-tender-details>
+  <pcp-tender-details *ngFor="let tender of tenders" [tender]="tender"></pcp-tender-details>
   <div class="row">
     <div class="col-md-2" *ngIf="tenders.length >= 1">
       <label for="itemsPerPage">Itens por página</label>
     </div>
     <div class="col-md-2" *ngIf="tenders.length >= 1">
-      <select
-        name="itemsPerPage"
-        [(ngModel)]="filter.size"
-        class="form-control"
-        (change)="onPageSizeChange($event)"
-      >
+      <select name="itemsPerPage" [(ngModel)]="filter.size" class="form-control" (change)="onPageSizeChange($event)">
         <option value="20" selected="true"></option>
         <option value="5">5</option>
         <option value="10">10</option>
@@ -150,20 +92,9 @@
         <option value="20">20</option>
       </select>
     </div>
-    <pagination
-      *ngIf="page.totalPages > 1"
-      [totalItems]="page.totalElements"
-      [itemsPerPage]="page.size"
-      [(ngModel)]="currentPage"
-      [boundaryLinks]="true"
-      firstText="&laquo;"
-      lastText="&raquo;"
-      nextText="&rsaquo;"
-      previousText="&lsaquo;"
-      [rotate]="true"
-      [maxSize]="maxSize"
-      (pageChanged)="onPageChange($event)"
-    >
+    <pagination *ngIf="page.totalPages > 1" [totalItems]="page.totalElements" [itemsPerPage]="page.size"
+      [(ngModel)]="currentPage" [boundaryLinks]="true" firstText="&laquo;" lastText="&raquo;" nextText="&rsaquo;"
+      previousText="&lsaquo;" [rotate]="true" [maxSize]="maxSize" (pageChanged)="onPageChange($event)">
     </pagination>
   </div>
 </pcp-page-content>

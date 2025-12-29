@@ -56,12 +56,9 @@ export class SignUpComponent implements OnInit {
     });
   }
 
-
-
   public allowOnlyNumbers(event) {
     return (event.charCode >= 48 && event.charCode <= 57)
   }
-
 
   validateNumber(event){
    // Allow only numbers
@@ -94,7 +91,7 @@ export class SignUpComponent implements OnInit {
         (response) => {
           this.nuitDetails = response;
           let name
-          !!this.nuitDetails?.taxpayer?.firstName?name = this.nuitDetails?.taxpayer?.firstName:
+          !!this.nuitDetails?.taxpayer?.firstName?name = this.nuitDetails?.taxpayer?.firstName+" "+this.nuitDetails?.taxpayer?.surname:
           !!this.nuitDetails?.taxpayer?.commercialName?name = this.nuitDetails?.taxpayer?.commercialName:
           !!this.nuitDetails?.taxpayer?.taxpayerNames?name = this.nuitDetails?.taxpayer?.taxpayerNames: null;
 

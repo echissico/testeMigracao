@@ -36,6 +36,7 @@ export interface PaymentModel {
   }
 
   export interface PaymentRequestModel{
+    id: number
     status: string
     customerMSISDN: string
     businessData: string

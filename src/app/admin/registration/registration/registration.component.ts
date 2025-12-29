@@ -1,16 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
-import { PaymentService } from '../../payment/payment.service';
 import { PaymentModel } from '../../payment/payment.model';
 import { ServiceRateModel } from '../../rates/rate.model';
 import { RateService } from '../../rates/rates.service';
 import { Scenario4Service } from '../scenario4/model-and-service-scenario4/scenario4.services';
 import { Scenario3Service } from '../scenario3/model-and-service-scenario3/scenario3.services';
 import { Scenario5Service } from '../scenario5/model-and-service-scenario5/scenario5.services';
-import { RegistrationLicensePlateModel, ServiceRateEnum } from '../scenario1/model-and-service/registrationLicensePlate.model';
 import { RegistrationLicensePlateService } from '../scenario1/model-and-service/registrationLicensePlate.services';
 import { RegistrationOwnerService } from '../scenario2/registration-owner-model-service/registration-owner.service';
-import { RegistrationEmissionModel } from '../scenario6/model-and-service-registration-emission/registrationEmission.model';
 import { RegistrationEmissionService } from '../scenario6/model-and-service-registration-emission/registrationEmission.service';
 import { Scenario7Service } from '../scenario7/model-and-service-scenario7/scenario7.service';
 import { Scenario8Service } from '../scenario8/model-and-service-scenario8/scenario8.service';
@@ -18,6 +15,10 @@ import { Scenario9Service } from '../scenario9/model-and-service-scenario9/scena
 import { Scenario10Service } from '../scenario10/model-and-service-scenario10/scenario10.service';
 import { Scenario12Service } from '../scenario12/model-and-service/scenario12.service';
 import { Scenario11Service } from '../scenario11/model-and-service-scenario11/scenario11.service';
+import { Scenario15Service } from '../scenario15/model-and-service-scenario15/scenario15.service';
+import { RegistrationEmissionModel, RegistrationLicensePlateModel } from '../service-mode-registration/registration.model';
+import { ServiceRateEnum } from '../service-mode-registration/registration.enum';
+import { Scenario14Service } from '../scenario14/model-and-service-scenario14/scenario14.service';
 
 @Component({
   selector: 'app-registration',
@@ -46,6 +47,8 @@ export class RegistrationComponent implements OnInit {
   showScenario10: boolean = false;
   showScenario11: boolean = false;
   showScenario12: boolean = false;
+  showScenario14: boolean = false;
+  showScenario15: boolean = false;
 
   constructor(
     private rateService: RateService,
@@ -61,6 +64,8 @@ export class RegistrationComponent implements OnInit {
     private scenario10Service: Scenario10Service,
     private scenario11Service: Scenario11Service,
     private scenario12Service: Scenario12Service,
+    private scenario14Service: Scenario14Service,
+    private scenario15Service: Scenario15Service,
 
   ) { }
 
@@ -82,17 +87,19 @@ export class RegistrationComponent implements OnInit {
     this.scenario10Service.removeScenario10()
     this.scenario11Service.removeScenario11()
     this.scenario12Service.removeScenario12()
+    this.scenario14Service.removeScenario14()
+    this.scenario15Service.removeScenario15()
   }
 
   removeDataScenario(scenario: string){
 
-    if(scenario!=ServiceRateEnum.LICENSEPLATE_SCENARIO){
+    if(scenario!=ServiceRateEnum.SCENARIO_1){
       this.licensePlateService.removeRegistrationPlate()
     }
-    if(scenario!=ServiceRateEnum.BOOKLET_SCENARIO){
+    if(scenario!=ServiceRateEnum.SCENARIO_2){
       this.registrationOwnerService.removeRegistrationOwner()
     }
-     if(scenario!=ServiceRateEnum.EMISSION_SCENARIO){
+     if(scenario!=ServiceRateEnum.SCENARIO_6){
       this.registrationEmissionService.removeDriverData()
     }
      if(scenario!=ServiceRateEnum.SCENARIO_3){
@@ -128,6 +135,12 @@ export class RegistrationComponent implements OnInit {
     if(scenario!= ServiceRateEnum.SCENARIO_12){
       this.scenario12Service.removeScenario12()
     }
+    if(scenario!= ServiceRateEnum.SCENARIO_14){
+      this.scenario14Service.removeScenario14()
+    }
+    if(scenario!= ServiceRateEnum.SCENARIO_15){
+      this.scenario15Service.removeScenario15()
+    }
   }
 
   rateResult($event: ServiceRateModel){
@@ -151,6 +164,8 @@ export class RegistrationComponent implements OnInit {
     this.showScenario10 = false
     this.showScenario11 = false
     this.showScenario12 = false
+    this.showScenario14 = false
+    this.showScenario15 = false
     this.showRegistrationEmission = false
     this.showRegistrationMatricula = false
     this.showRegistrationOwner = false
@@ -188,6 +203,8 @@ export class RegistrationComponent implements OnInit {
     this.showScenario10 = false
     this.showScenario11 = false
     this.showScenario12 = false
+    this.showScenario14 = false
+    this.showScenario15 = false
   }
 
   previous(){
@@ -201,16 +218,16 @@ export class RegistrationComponent implements OnInit {
     this.showRegistrationMatricula=this.showRegistrationOwner= this.showPayment=
     this.showRate=false;
 
-    if(this.selectedServiceRate.scenario == ServiceRateEnum.LICENSEPLATE_SCENARIO){
-      this.removeDataScenario(ServiceRateEnum.LICENSEPLATE_SCENARIO)
+    if(this.selectedServiceRate.scenario == ServiceRateEnum.SCENARIO_1){
+      this.removeDataScenario(ServiceRateEnum.SCENARIO_1)
       this.showRegistrationMatricula=true
     }
-    if(this.selectedServiceRate.scenario == ServiceRateEnum.BOOKLET_SCENARIO){
-      this.removeDataScenario(ServiceRateEnum.BOOKLET_SCENARIO)
+    if(this.selectedServiceRate.scenario == ServiceRateEnum.SCENARIO_2){
+      this.removeDataScenario(ServiceRateEnum.SCENARIO_2)
       this.showRegistrationOwner=true
     }
-    if(this.selectedServiceRate.scenario == ServiceRateEnum.EMISSION_SCENARIO){
-      this.removeDataScenario(ServiceRateEnum.EMISSION_SCENARIO)
+    if(this.selectedServiceRate.scenario == ServiceRateEnum.SCENARIO_6){
+      this.removeDataScenario(ServiceRateEnum.SCENARIO_6)
       this.showRegistrationEmission=true
     }
     if(this.selectedServiceRate.scenario == ServiceRateEnum.SCENARIO_3){
@@ -248,6 +265,14 @@ export class RegistrationComponent implements OnInit {
     if(this.selectedServiceRate.scenario == ServiceRateEnum.SCENARIO_12){
       this.removeDataScenario(ServiceRateEnum.SCENARIO_12)
       this.showScenario12=true
+    }
+    if(this.selectedServiceRate.scenario == ServiceRateEnum.SCENARIO_14){
+      this.removeDataScenario(ServiceRateEnum.SCENARIO_14)
+      this.showScenario14=true
+    }
+    if(this.selectedServiceRate.scenario == ServiceRateEnum.SCENARIO_15){
+      this.removeDataScenario(ServiceRateEnum.SCENARIO_15)
+      this.showScenario15=true
     }
   }
 

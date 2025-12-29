@@ -1,0 +1,22 @@
+<div class="buyer-table">
+  <div class="buyer-row">
+    <span class="buyer-label">Número:</span>
+    <span class="buyer-value">
+      {{ buyerDetail?.ownerPhoneNumber | capitalize }}
+    </span>
+  </div>
+
+  <div class="buyer-row">
+    <span class="buyer-label">Nome Completo:</span>
+    <span class="buyer-value">
+      {{ buyerDetail?.ownerFullName | capitalize }}
+    </span>
+  </div>
+
+  <div class="buyer-row">
+    <span class="buyer-label">Apelido:</span>
+    <span class="buyer-value">
+      {{ buyerDetail?.ownerSurname | capitalize }}
+    </span>
+  </div>
+</div>

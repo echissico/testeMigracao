@@ -88,7 +88,7 @@ export class DirectAwardComponent implements OnInit {
     this.searchTenders();
   }
 
-  
+
   searchTenders() {
     this.tenderService
     .findDirectAwards(this.utils.cleanFilter(this.filter))

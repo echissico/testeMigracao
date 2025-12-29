@@ -1,16 +1,12 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
-import { CitizenPaymentService } from '../../citizen-payment/citizen-payment.service';
+import { Component, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 import { RegistrationLicensePlateModel, ServiceRateEnum } from '../citizen-registration.model';
-import { CitizenPaymentModel } from '../../citizen-payment/citizen-payment.model';
 import { CitizenServiceRateModel } from '../../citizen-rates/citizen-rate.model';
 import { CitizenService } from '../../citizen-services-list/citizen.service';
 import { CitizenRateService } from '../../citizen-rates/citizen-rates.service';
-import { UtilsService } from 'src/app/shared/services/utils.service';
 import { CodeEmitterService } from '../../services/code-emitter.service';
 import { ServiceRateModel } from 'src/app/admin/rates/rate.model';
 import { PaymentModel } from 'src/app/admin/payment/payment.model';
-import { PaymentService } from 'src/app/admin/payment/payment.service';
 import { RateService } from 'src/app/admin/rates/rates.service';
 import { RegistrationOwnerService } from 'src/app/admin/registration/scenario2/registration-owner-model-service/registration-owner.service';
 import { RegistrationLicensePlateService } from 'src/app/admin/registration/scenario1/model-and-service/registrationLicensePlate.services';
@@ -18,7 +14,6 @@ import { Scenario5Service } from 'src/app/admin/registration/scenario5/model-and
 import { Scenario7Service } from 'src/app/admin/registration/scenario7/model-and-service-scenario7/scenario7.service';
 import { Scenario8Service } from 'src/app/admin/registration/scenario8/model-and-service-scenario8/scenario8.service';
 import { Scenario9Service } from 'src/app/admin/registration/scenario9/model-and-service-scenario9/scenario9.service';
-import { Scenario4Service } from '../citizen-scenario4/citizen-model-and-service-scenario4/citizen-scenario4.services';
 import { RegistrationEmissionService } from 'src/app/admin/registration/scenario6/model-and-service-registration-emission/registrationEmission.service';
 import { Scenario3Service } from 'src/app/admin/registration/scenario3/model-and-service-scenario3/scenario3.services';
 
@@ -36,7 +31,6 @@ export class CitizenRegistrationComponent implements OnInit {
   showPayment: boolean = false;
   showRegistrationEmission:  boolean = false
   selectedServiceRate: CitizenServiceRateModel | ServiceRateModel;
-  payment: CitizenPaymentModel | PaymentModel;
   licensePlate: RegistrationLicensePlateModel;
   inatroDelegations: any[] = [];
   delegationServices: any[] = [];
@@ -50,6 +44,7 @@ export class CitizenRegistrationComponent implements OnInit {
   showScenario7: boolean = false;
   showScenario8: boolean = false;
   showScenario9: boolean = false;
+  showScenario10: boolean = false;
 
 
 
@@ -57,17 +52,13 @@ export class CitizenRegistrationComponent implements OnInit {
   form: FormGroup;
 
   constructor(
-    private paymentService: CitizenPaymentService,
     private delegationsService: CitizenService,
     private rateService: CitizenRateService,
-    private utils: UtilsService,
     private codeEmitterService: CodeEmitterService,
-    private paymentServiceAdmin: PaymentService,
     private rateServiceAdmin: RateService,
     private licensePlateService: RegistrationLicensePlateService,
     private registrationOwnerService: RegistrationOwnerService,
     private registrationEmissionService: RegistrationEmissionService,
-    private scenario4Service: Scenario4Service,
     private scenario3Service: Scenario3Service,
     private scenario5Service: Scenario5Service,
     private scenario7Service: Scenario7Service,
@@ -78,9 +69,9 @@ export class CitizenRegistrationComponent implements OnInit {
 
     ngOnInit(): void {
     // Subscrição para esconder opção de delegação
-    this.codeEmitterService.currentHideDelegationOption.subscribe(
-      option => this.hideDelegationSelect = option
-    );
+    // this.codeEmitterService.currentHideDelegationOption.subscribe(
+    //   option => this.hideDelegationSelect = option
+    // );
 
     // Carrega delegações do INATRO
     this.delegationsService.getINATRODelegations().subscribe(
@@ -102,11 +93,11 @@ export class CitizenRegistrationComponent implements OnInit {
 
 
   removeData(){
+
     this.rateService.removeRate()
     this.licensePlateService.removeRegistrationPlate()
     this.registrationOwnerService.removeRegistrationOwner()
     this.registrationEmissionService.removeDriverData()
-    this.scenario4Service.removeScenario4()
     this.scenario3Service.removeScenario3()
     this.scenario5Service.removeScenario5()
     this.scenario7Service.removeScenario7()
@@ -117,21 +108,19 @@ export class CitizenRegistrationComponent implements OnInit {
 
   removeDataScenario(scenario: string){
 
-    if(scenario!=ServiceRateEnum.LICENSEPLATE_SCENARIO){
+    if(scenario!=ServiceRateEnum.SCENARIO_1){
       this.licensePlateService.removeRegistrationPlate()
     }
-    if(scenario!=ServiceRateEnum.BOOKLET_SCENARIO){
+    if(scenario!=ServiceRateEnum.SCENARIO_2){
       this.registrationOwnerService.removeRegistrationOwner()
     }
-     if(scenario!=ServiceRateEnum.EMISSION_SCENARIO){
+     if(scenario!=ServiceRateEnum.SCENARIO_6){
       this.registrationEmissionService.removeDriverData()
     }
     if(scenario!=ServiceRateEnum.SCENARIO_3){
       this.scenario3Service.removeScenario3()
     }
-     if(scenario!= ServiceRateEnum.SCENARIO_4){
-      this.scenario4Service.removeScenario4()
-    }
+
      if(scenario!= ServiceRateEnum.SCENARIO_5){
       this.scenario5Service.removeScenario5()
     }
@@ -160,9 +149,9 @@ export class CitizenRegistrationComponent implements OnInit {
     this.checkTemplateForm();
   }
 
-  paymentResult($event: CitizenPaymentModel | PaymentModel) {
-    this.payment = $event;
-  }
+  // paymentResult($event: CitizenPaymentModel | PaymentModel) {
+  //   this.payment = $event;
+  // }
 
   onGoToPayment($event: any){
     this.licensePlate = $event
@@ -216,8 +205,8 @@ export class CitizenRegistrationComponent implements OnInit {
 
   checkTemplateForm(){
 
-    if(this.selectedServiceRate.scenario == ServiceRateEnum.LICENSEPLATE_SCENARIO){
-      this.removeDataScenario(ServiceRateEnum.LICENSEPLATE_SCENARIO)
+    if(this.selectedServiceRate.scenario == ServiceRateEnum.SCENARIO_1){
+      this.removeDataScenario(ServiceRateEnum.SCENARIO_1)
       this.showScenario3=false
       this.showScenario4=false
       this.showScenario5=false
@@ -230,8 +219,8 @@ export class CitizenRegistrationComponent implements OnInit {
       this.showPayment=false
       this.showRate=false
     }
-    if(this.selectedServiceRate.scenario == ServiceRateEnum.BOOKLET_SCENARIO){
-      this.removeDataScenario(ServiceRateEnum.BOOKLET_SCENARIO)
+    if(this.selectedServiceRate.scenario == ServiceRateEnum.SCENARIO_2){
+      this.removeDataScenario(ServiceRateEnum.SCENARIO_2)
       this.showScenario3=false
       this.showScenario4=false
       this.showScenario5=false
@@ -244,8 +233,8 @@ export class CitizenRegistrationComponent implements OnInit {
       this.showPayment=false
       this.showRate=false
     }
-    if(this.selectedServiceRate.scenario == ServiceRateEnum.EMISSION_SCENARIO){
-      this.removeDataScenario(ServiceRateEnum.EMISSION_SCENARIO)
+    if(this.selectedServiceRate.scenario == ServiceRateEnum.SCENARIO_6){
+      this.removeDataScenario(ServiceRateEnum.SCENARIO_6)
       this.showScenario3=false
       this.showScenario4=false
       this.showScenario5=false
@@ -361,7 +350,7 @@ export class CitizenRegistrationComponent implements OnInit {
   // Mudança de delegação
   onDelegationChange(delegacaoId: number) {
     this.selectedDelegationCode = this.inatroDelegations.filter(d => d.id == delegacaoId)[0].code;
-    
+
     this.selectedDelegationDescription = this.inatroDelegations.filter(d => d.id == delegacaoId)[0].description;
 
     console.log("Código da delegação selecionada:", this.selectedDelegationDescription);

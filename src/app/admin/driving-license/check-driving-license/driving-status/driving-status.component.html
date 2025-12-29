@@ -1,0 +1,28 @@
+<div class="row small px-3">
+  <div class="col">
+    <div>
+      <span class="font-weight-bold">Estado da Carta:</span>
+      <span class="text-muted"> {{suspension?.suspensionStatus}}</span>
+    </div>
+    <div>
+      <span class="font-weight-bold">Restrições do condutor:</span>
+      <span class="text-muted"> {{suspension?.driverRestrictions}}</span>
+    </div>
+    <div *ngIf="suspension?.suspensionRestrictions">
+      <span class="font-weight-bold">Restrições do Condutor:</span>
+      <span class="text-muted"> {{suspension?.suspensionRestrictions}}</span>
+    </div>
+    <div>
+      <span class="font-weight-bold">Data Inicial da Suspensão:</span>
+      <span class="text-muted"> {{suspension?.suspensionStartDate | date:'dd-MM-yyyy HH:mm:ss'}}</span>
+    </div>
+    <div>
+      <span class="font-weight-bold">Data Final da Suspensão:</span>
+      <span class="text-muted"> {{suspension?.suspensionEndDate | date:'dd-MM-yyyy HH:mm:ss'}}</span>
+    </div>
+    <div>
+      <span class="font-weight-bold">Referência da Suspensão:</span>
+      <span class="text-muted"> {{suspension?.suspensionReason}}</span>
+    </div>
+  </div>
+</div>

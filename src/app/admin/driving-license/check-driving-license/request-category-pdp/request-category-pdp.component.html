@@ -1,0 +1,24 @@
+<div>
+  <table class="table table-striped text-center small">
+    <thead>
+      <tr>
+        <th scope="col">Categoria PDP</th>
+        <th scope="col">Data de Validade</th>
+        <th scope="col">Data de Solicitação</th>
+        <th scope="col">Estado do Certificado</th>
+        <th scope="col">Nome da Escola de Condução</th>
+        <th scope="col">Data do Processo</th>
+      </tr>
+    </thead>
+    <tbody class="text-muted">
+      <tr *ngFor="let rc of requestCategoryPDP">
+        <td>{{ rc.categoryCode }}</td>
+        <td>{{ rc.expirationDate | date:'dd-MM-yyyy' }}</td>
+        <td>{{ rc.requestDate }}</td>
+        <td>{{ rc.licenseStatusCode}}</td>
+        <td>{{ rc.schoolName}}</td>
+        <td>{{ rc.issueDate | date:'dd-MM-yyyy HH:mm:ss' }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -10,7 +10,7 @@ import { RateModel, ServiceRateModel } from './rate.model';
 })
 export class RateService {
 
-    private readonly ResourceUrl = '/licensingws/service-rate';
+    private readonly ResourceUrl = '/paymentws/service-rate';
     private readonly url: string;
 
     constructor(
@@ -22,6 +22,10 @@ export class RateService {
 
     getRateServices(unitCode: string): Observable<ServiceRateModel[]> {
       return this.http.get<ServiceRateModel[]>(`${this.url}/find-by-unit-code/${unitCode}`);
+    }
+
+    getRateServicesBycode(code: string): Observable<ServiceRateModel> {
+      return this.http.get<ServiceRateModel>(`${this.url}/find-by-code/${code}`);
     }
 
     findEffectives(): Observable<any[]> {
@@ -39,48 +43,6 @@ export class RateService {
     removeRate(){
       sessionStorage.removeItem('serviceRate');
     }
-
-
-    // getRateServices(delegation: string): Observable<any[]> {
-    //     let rate = [
-    //       {
-    //         "id":1,
-    //         "description": "Atribuição da Matrícula",
-    //         "amount":"--",
-    //         "rateType":"form1",
-    //         "select":""
-    //       },
-    //       {
-    //         "id":2,
-    //         "description": "Taxa de Matrícula Industrial ",
-    //         "amount":"1050.00",
-    //         "rateType":"form1",
-    //         "select":""
-    //       },
-    //       {
-    //         "id":3,
-    //         "description": "Multa de Pesado (PB > 3500 Kg)",
-    //         "amount":"140.00",
-    //         "rateType":"form2",
-    //         "select":""
-    //       },
-    //       {
-    //         "id":4,
-    //         "description": "Multa de Ligeiro (PB <= 3500 Kg)",
-    //         "amount":"270.00",
-    //         "rateType":"form2",
-    //         "select":""
-    //       },
-    //       {
-    //         "id":5,
-    //         "description": "Teste Prático (C,CE)",
-    //         "amount":"3000.00",
-    //         "rateType":"form2",
-    //         "select":""
-    //       }
-    //     ]
-    //     return of(rate);
-    // }
 
 
 }

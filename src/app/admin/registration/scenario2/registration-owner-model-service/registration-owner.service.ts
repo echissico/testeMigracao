@@ -9,7 +9,7 @@ import { CarModel,  DetailedDriverModel, DriverModel, DrivingLicenseRecord } fro
 })
 export class RegistrationOwnerService {
 
-  private readonly moztiztUrl = '/licensingws/moztiz';
+  private readonly moztiztUrl = '/paymentws/moztiz';
   private url;
 
   constructor(
