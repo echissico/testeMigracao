@@ -20,9 +20,9 @@ export class MoztisDriverLicenseService {
       this.url = this.config.paymentUrl(this.ResourceUrl);
   }
 
-  public findByDriverLicenseNumber(driverLicenseNumber: string, docType: String): Observable<MoztisDriverDTO> {
+  public findByDriverLicenseNumber(driverLicenseNumber: string, docType: string): Observable<MoztisDriverDTO> {
     return this.http.get<MoztisDriverDTO>(
-      this.url+`/driverLicenseNumber/${driverLicenseNumber}/docType/${docType}`
+      this.url + `/driverLicenseNumber/${driverLicenseNumber}/docType/${docType}`
      );
   }
 

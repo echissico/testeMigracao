@@ -1,99 +1,107 @@
-<div class="row small px-3">
-  <div class="col">
-    <div>
-      <span class="font-weight-bold">Tipo de ID:</span>
-      <span class="text-muted"> {{driverDetail?.docType | capitalize}}</span>
-    </div>
-    <div>
-      <span class="font-weight-bold">País Emissor:</span>
-      <span class="text-muted"> {{driverDetail?.issuedCountry | capitalize}}</span>
-    </div>
-    <div>
-      <span class="font-weight-bold">Número ID:</span>
-      <span class="text-muted"> {{driverDetail?.docNumber}}</span>
-    </div>
-    <div>
-      <span class="font-weight-bold">Categoria do Condutor:</span>
-      <span class="text-muted"> {{driverDetail?.driverCategory | capitalize}}</span>
-    </div>
-    <div>
-      <span class="font-weight-bold">Apelido:</span>
-      <span class="text-muted"> {{driverDetail?.surname | capitalize}}</span>
-    </div>
-    <div>
-      <span class="font-weight-bold">Outros Nomes:</span>
-      <span class="text-muted"> {{driverDetail?.fullName | capitalize}}</span>
-    </div>
-    <div>
-      <span class="font-weight-bold">Sexo:</span>
-      <span class="text-muted"> {{driverDetail?.gender | capitalize}}</span>
-    </div>
-    <div>
-      <span class="font-weight-bold">Data de Nascimento:</span>
-      <span class="text-muted"> {{driverDetail?.birthDate | date :'dd-MM-yyyy'}}</span>
-    </div>
-    <div>
-      <span class="font-weight-bold">Idade:</span>
-      <span class="text-muted"> {{driverDetail?.age}}</span>
-    </div>
-    <div>
-      <span class="font-weight-bold">País de Nascimento:</span>
-      <span class="text-muted"> {{driverDetail?.birthCountry | capitalize}}</span>
-    </div>
-    <div>
-      <span class="font-weight-bold">Estado Civil:</span>
-      <span class="text-muted"> {{driverDetail?.maritalStatus | capitalize}}</span>
-    </div>
-  </div>
-  <div class="col">
-    <div>
-      <span class="font-weight-bold">Profissão:</span>
-      <span class="text-muted"> {{driverDetail?.profession | capitalize}}</span>
-    </div>
-    <div>
-      <span class="font-weight-bold">Naturalidade:</span>
-      <span class="text-muted"> {{driverDetail?.placeOfOrigin | capitalize}}</span>
-    </div>
-    <div>
-      <span class="font-weight-bold">Localidade:</span>
-      <span class="text-muted"> {{driverDetail?.locality | capitalize}}</span>
-    </div>
-    <div>
-      <span class="font-weight-bold">Distrito:</span>
-      <span class="text-muted"> {{driverDetail?.district | capitalize}}</span>
-    </div>
-    <div>
-      <span class="font-weight-bold">Província:</span>
-      <span class="text-muted"> {{driverDetail?.province}}</span>
-    </div>
-    <div>
-      <span class="font-weight-bold">Telefone:</span>
-      <span class="text-muted"> {{driverDetail?.phone}}</span>
-    </div>
-    <!-- <div>
-      <span class="font-weight-bold">Número do Ficheiro:</span>
-      <span class="text-muted"> {{driverDetail?.gender}}</span>
-    </div> -->
-    <div>
-      <span class="font-weight-bold">Número de Código de Barra:</span>
-      <span class="text-muted"> {{driverDetail?.driverLicenseNumber}}</span>
+<fieldset class="fieldset-card info-card" *ngIf="driverDetail">
+  <legend class="fieldset-title">Dados Pessoais do Utente</legend>
+
+  <div class="info-grid">
+
+    <div class="info-item">
+      <span class="label">Tipo de ID:</span>
+      <span class="value">{{ driverDetail?.docType | capitalize }}</span>
     </div>
 
-    <div>
-      <span class="font-weight-bold">Av./Rua/Quarteirão:</span>
-      <span class="text-muted"> {{driverDetail?.streetOrBlock}}</span>
+    <div class="info-item">
+      <span class="label">Profissão:</span>
+      <span class="value">{{ driverDetail?.profession | capitalize }}</span>
     </div>
-    <div>
-      <span class="font-weight-bold">N°. da Casa:</span>
-      <span class="text-muted"> {{driverDetail?.houseNumber}}</span>
+
+    <div class="info-item">
+      <span class="label">País Emissor:</span>
+      <span class="value">{{ driverDetail?.issuedCountry | capitalize }}</span>
     </div>
-    <div>
-      <span class="font-weight-bold">Bairro:</span>
-      <span class="text-muted"> {{driverDetail?.neighborhood | capitalize}}</span>
+
+    <div class="info-item">
+      <span class="label">Naturalidade:</span>
+      <span class="value">{{ driverDetail?.placeOfOrigin | capitalize }}</span>
     </div>
-    <div>
-      <span class="font-weight-bold">Cidade:</span>
-      <span class="text-muted"> {{driverDetail?.city | capitalize}}</span>
+
+    <div class="info-item">
+      <span class="label">Nº ID:</span>
+      <span class="value">{{ driverDetail?.docNumber }}</span>
     </div>
+
+    <div class="info-item">
+      <span class="label">Distrito:</span>
+      <span class="value">{{ driverDetail?.district | capitalize }}</span>
+    </div>
+
+    <div class="info-item">
+      <span class="label">Categoria do Condutor:</span>
+      <span class="value">{{ driverDetail?.driverCategory | capitalize }}</span>
+    </div>
+
+    <div class="info-item">
+      <span class="label">Província:</span>
+      <span class="value">{{ driverDetail?.province }}</span>
+    </div>
+
+    <div class="info-item">
+      <span class="label">Apelido:</span>
+      <span class="value">{{ driverDetail?.surname | capitalize }}</span>
+    </div>
+
+    <div class="info-item">
+      <span class="label">Telefone:</span>
+      <span class="value">{{ driverDetail?.phone }}</span>
+    </div>
+
+    <div class="info-item">
+      <span class="label">Outros Nomes:</span>
+      <span class="value">{{ driverDetail?.fullName | capitalize }}</span>
+    </div>
+
+    <div class="info-item">
+      <span class="label">Código de Barra:</span>
+      <span class="value">{{ driverDetail?.driverLicenseNumber }}</span>
+    </div>
+
+    <div class="info-item">
+      <span class="label">Sexo:</span>
+      <span class="value">{{ driverDetail?.gender | capitalize }}</span>
+    </div>
+
+    <div class="info-item">
+      <span class="label">Av./Rua:</span>
+      <span class="value">{{ driverDetail?.streetOrBlock }}</span>
+    </div>
+
+    <div class="info-item">
+      <span class="label">Data Nasc.:</span>
+      <span class="value">{{ driverDetail?.birthDate | date:'dd-MM-yyyy' }}</span>
+    </div>
+
+    <div class="info-item">
+      <span class="label">Nº Casa:</span>
+      <span class="value">{{ driverDetail?.houseNumber }}</span>
+    </div>
+
+    <div class="info-item">
+      <span class="label">Idade:</span>
+      <span class="value">{{ driverDetail?.age }}</span>
+    </div>
+
+    <div class="info-item">
+      <span class="label">Bairro:</span>
+      <span class="value">{{ driverDetail?.neighborhood | capitalize }}</span>
+    </div>
+
+    <div class="info-item">
+      <span class="label">Estado Civil:</span>
+      <span class="value">{{ driverDetail?.maritalStatus | capitalize }}</span>
+    </div>
+
+    <div class="info-item">
+      <span class="label">Cidade:</span>
+      <span class="value">{{ driverDetail?.city | capitalize }}</span>
+    </div>
+
   </div>
-</div>
+</fieldset>

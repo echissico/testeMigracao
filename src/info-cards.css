@@ -1,0 +1,41 @@
+.fieldset-card {
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  padding: 1.5rem 2.5rem;
+  background-color: #ffffff;
+}
+
+.fieldset-title {
+  color: rgb(92, 95, 92);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0 0.5rem;
+  text-transform: uppercase;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem 2rem;
+}
+
+.info-item {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  align-items: start;
+}
+
+.info-item .label {
+  font-weight: 600;
+  color: #343a40;
+}
+
+.info-item .value {
+  color: #495057;
+}
+
+@media (min-width: 992px) {
+  .info-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

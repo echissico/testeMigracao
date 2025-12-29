@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import {Component, ElementRef, Input, OnInit, ViewChild} from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { DrivingLicenseDocTypeList, MoztisDriverDTO } from '../model-and-services/moztis-driving-license.model';
 import { MoztisDriverLicenseService } from '../model-and-services/moztis-driver-license.service';
@@ -12,12 +12,11 @@ import { UtilsService } from 'src/app/shared/services/utils.service';
 export class CheckDrivingLicenseComponent implements OnInit {
 
   readonly documentTypes = DrivingLicenseDocTypeList;
+  @ViewChild('resultCard') resultCard!: ElementRef;
 
   form: FormGroup;
-
-  activeTab: string = 'personalTab';
-  loading: boolean = false
-  moztisDriver = {} as MoztisDriverDTO
+  loading = false;
+  moztisDriver = {} as MoztisDriverDTO;
 
   constructor(
     private moztisDriverLicenseService: MoztisDriverLicenseService,
@@ -25,7 +24,7 @@ export class CheckDrivingLicenseComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-     this.initForm()
+     this.initForm();
   }
 
   private initForm(): void {
@@ -36,23 +35,35 @@ export class CheckDrivingLicenseComponent implements OnInit {
   }
 
   onSearchingDrivingLicense(){
-    this.moztisDriver = {} as MoztisDriverDTO
+    this.moztisDriver = {} as MoztisDriverDTO;
     this.moztisDriverLicenseService.findByDriverLicenseNumber(this.form.get('idNumber')?.value, this.form.get('docType')?.value).subscribe(
-      (response)=>{
-        this.moztisDriver = response
-        console.log(this.moztisDriver)
+      (response) => {
+        this.moztisDriver = response;
+        console.log(this.moztisDriver);
+        this.loading = false;
+
+        setTimeout(() => {
+          this.resultCard?.nativeElement.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        });
       },
-      (error)=>{
-        console.error(error)
+      (error) => {
+        console.error(error);
         // this.alert.showError(error?.error?.rawMessage)
       }
-    )
+    );
 
   }
 
   clean(){
-    this.moztisDriver = {} as MoztisDriverDTO
-    this.form.reset()
+    this.moztisDriver = {} as MoztisDriverDTO;
+    this.form.reset();
   }
 
+  isInvalid(controlName: string): boolean {
+    const c = this.form.get(controlName);
+    return !!(c && c.invalid && c.touched);
+  }
 }

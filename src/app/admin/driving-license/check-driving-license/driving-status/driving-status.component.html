@@ -1,28 +1,39 @@
-<div class="row small px-3">
-  <div class="col">
-    <div>
-      <span class="font-weight-bold">Estado da Carta:</span>
-      <span class="text-muted"> {{suspension?.suspensionStatus}}</span>
+<fieldset class="fieldset-card info-card" *ngIf="suspension">
+  <legend class="fieldset-title">Estado do Utente</legend>
+
+  <div class="info-grid">
+    <div class="info-item">
+      <span class="label">Estado da Carta:</span>
+      <span class="value">{{ suspension?.suspensionStatus }}</span>
     </div>
-    <div>
-      <span class="font-weight-bold">Restrições do condutor:</span>
-      <span class="text-muted"> {{suspension?.driverRestrictions}}</span>
+
+    <div class="info-item">
+      <span class="label">Data Inicial:</span>
+      <span class="value">
+        {{ suspension?.suspensionStartDate | date:'dd-MM-yyyy HH:mm' }}
+      </span>
     </div>
-    <div *ngIf="suspension?.suspensionRestrictions">
-      <span class="font-weight-bold">Restrições do Condutor:</span>
-      <span class="text-muted"> {{suspension?.suspensionRestrictions}}</span>
+
+    <div class="info-item">
+      <span class="label">Restrições:</span>
+      <span class="value">{{ suspension?.driverRestrictions }}</span>
     </div>
-    <div>
-      <span class="font-weight-bold">Data Inicial da Suspensão:</span>
-      <span class="text-muted"> {{suspension?.suspensionStartDate | date:'dd-MM-yyyy HH:mm:ss'}}</span>
+
+    <div class="info-item">
+      <span class="label">Data Final:</span>
+      <span class="value">
+        {{ suspension?.suspensionEndDate | date:'dd-MM-yyyy HH:mm' }}
+      </span>
     </div>
-    <div>
-      <span class="font-weight-bold">Data Final da Suspensão:</span>
-      <span class="text-muted"> {{suspension?.suspensionEndDate | date:'dd-MM-yyyy HH:mm:ss'}}</span>
+
+    <div class="info-item" *ngIf="suspension?.suspensionRestrictions">
+      <span class="label">Restrições Específicas:</span>
+      <span class="value">{{ suspension?.suspensionRestrictions }}</span>
     </div>
-    <div>
-      <span class="font-weight-bold">Referência da Suspensão:</span>
-      <span class="text-muted"> {{suspension?.suspensionReason}}</span>
+
+    <div class="info-item">
+      <span class="label">Referência:</span>
+      <span class="value">{{ suspension?.suspensionReason }}</span>
     </div>
   </div>
-</div>
+</fieldset>
