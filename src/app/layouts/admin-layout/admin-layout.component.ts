@@ -116,6 +116,21 @@ export class AdminLayoutComponent implements OnInit {
 
         ]
       },
+
+      {
+        code: '12322',
+        label: 'Consultas',
+        routerLink: '',
+        items: [
+          {
+            code: 'fa fa-vehicle',
+            label: 'Consultar Dados de Veículo',
+            routerLink: 'veiculo',
+          },
+        ],
+      },
+
     ];
   }
 }
+
