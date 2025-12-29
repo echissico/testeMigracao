@@ -11,7 +11,7 @@ import { AuthenticationResponse, Menu } from 'src/app/security/security.model';
 export class AdminLayoutComponent implements OnInit {
   principal: any;
   menus: Menu[];
-  year = new Date().getFullYear()
+  year = new Date().getFullYear();
 
   constructor(private authService: AuthService, private router: Router) {
   }
@@ -30,72 +30,68 @@ export class AdminLayoutComponent implements OnInit {
 
     this.menus = [
       {
-        "code": "1231",
-        "label": "Pagamento",
-        "routerLink": "",
-        "items": [
+        code: '1231',
+        label: 'Pagamento',
+        routerLink: '',
+        items: [
           {
-            "code": "fa fa-user",
-            "label": "Serviços",
-            "routerLink": "servicos",
+            code: 'fa fa-user',
+            label: 'Serviços',
+            routerLink: 'servicos',
           },
-
-        ]
+        ],
       },
 
       {
-        "code": "12314",
-        "label": "Consultar Processo",
-        "routerLink": "",
-        "items": [
+        code: '12314',
+        label: 'Consultar Processo',
+        routerLink: '',
+        items: [
           // {
           //   "code": "fa fa-user",
           //   "label": "Estágio do Processo",
           //   "routerLink": null,
           // }
-
-        ]
+        ],
       },
 
       {
-        "code": "12315",
-        "label": "Carta de Condução",
-        "routerLink": "",
-        "items": [
+        code: '12315',
+        label: 'Carta de Condução',
+        routerLink: '',
+        items: [
           {
-            "code": "fa fa-user",
-            "label": "Consultar Carta de Condução",
-            "routerLink":  "carta",
-          }
-
-        ]
+            code: 'fa fa-user',
+            label: 'Consultar Carta de Condução',
+            routerLink: 'carta',
+          },
+        ],
       },
 
       {
-        "code": "12321",
-        "label": "Relatório",
-        "routerLink": "",
-        "items": [
-
+        code: '12321',
+        label: 'Relatório',
+        routerLink: '',
+        items: [
           // {
           //   "code": "fa fa-user",
           //   "label": "Emissão do Certificado de Matricula",
           //   "routerLink": "",
           // },
           {
-            "code": "fa fa-user",
-            "label": "Emissão da 2ª Via de Recibo de Pagamento",
-            "routerLink": "consular-pagamento",
+            code: 'fa fa-user',
+            label: 'Emissão da 2ª Via de Recibo de Pagamento',
+            routerLink: 'consular-pagamento',
           },
           {
-            "code": "fa fa-user",
-            "label": "Emissão do Certificado de Matrícula",
-            "routerLink": "certificate",
+            code: 'fa fa-user',
+            label: 'Emissão do Certificado de Matrícula',
+            routerLink: 'certificate',
           },
           {
-            "code": "fa fa-user",
-            "label": "Pagamento de Serviços",
-            "routerLink": "report",
+            code: 'fa fa-user',
+            label: 'Pagamento de Serviços',
+            routerLink: 'report',
           },
 
 
@@ -120,6 +116,6 @@ export class AdminLayoutComponent implements OnInit {
 
         ]
       },
-    ]
+    ];
   }
 }

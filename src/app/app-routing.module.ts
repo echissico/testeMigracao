@@ -59,6 +59,7 @@ import { AdminEditUserComponent } from './security/admin-edit-user/admin-edit-us
 import { LoginCitizenComponent } from './security/login-citizen/login-citizen.component';
 import { AuthGuard } from './security/auth.guard';
 import { AddAppointmentsComponent } from './appointments/add-appointments/add-appointments.component';
+import { SearchVehicleComponent } from './admin/vehicle/search-vehicle/search-vehicle.component';
 
 const routes: Routes = [
   {
@@ -73,12 +74,18 @@ const routes: Routes = [
       { path: 'ajustes-directos', component: DirectAwardComponent },
       { path: 'contratos', component: ContractsComponent },
       { path: 'consultar-bens-e-servicos', component: CatalogComponent },
-      { path: 'solicitar-inclusao-de-novo-item', component: RequestItemInclusionComponent},
+      {
+        path: 'solicitar-inclusao-de-novo-item',
+        component: RequestItemInclusionComponent,
+      },
       { path: 'precos-de-referencia', component: ReferencePricesComponent },
       { path: 'cadastro-unico', component: SupplierRegistrationComponent },
       { path: 'consultar-inscricao', component: SuppliersComponent },
-      { path: 'fornecedores-impedidos', component: PreventedSuppliersComponent},
-      { path: 'beneficiarios-efetivos', component: BeneficiaryReportComponent},
+      {
+        path: 'fornecedores-impedidos',
+        component: PreventedSuppliersComponent,
+      },
+      { path: 'beneficiarios-efetivos', component: BeneficiaryReportComponent },
       { path: 'servicos-disponiveis', component: AboutComponent },
       { path: 'contacte-nos', component: ContactComponent },
       { path: 'legislacao', component: LegislationComponent },
@@ -100,10 +107,10 @@ const routes: Routes = [
       { path: '', component: WelcomeComponent },
       { path: 'servicos', component: RegistrationComponent },
       { path: 'cenario1', component: RegistrationMatriculaComponent },
-      { path:  'cenario2', component:  RegistrationEmissionComponent},
-      { path:  'cenario5', component:  Scenario5Component},
-      { path:  'cenario4', component:  Scenario4Component},
-      { path:  'cenario3', component:  Scenario3Component},
+      { path: 'cenario2', component: RegistrationEmissionComponent },
+      { path: 'cenario5', component: Scenario5Component },
+      { path: 'cenario4', component: Scenario4Component },
+      { path: 'cenario3', component: Scenario3Component },
 
       { path: 'proprietario', component: RegistrationOwnerComponent },
       { path: 'pagamento', component: PaymentComponent },
@@ -112,15 +119,18 @@ const routes: Routes = [
       { path: 'cadastrar-utilizador', component: AdminSignUpComponent },
       { path: 'manter-utilizador', component: AdminEditUserComponent },
 
-      { path:  'report', component:  PaymentReportComponent},
-      { path:  'certificate', component:  CertificatePlateNumberComponent},
-      { path:  'consular-pagamento', component:  ListPaymentComponent},
+      { path: 'report', component: PaymentReportComponent },
+      { path: 'certificate', component: CertificatePlateNumberComponent },
+      { path: 'consular-pagamento', component: ListPaymentComponent },
 
-      { path: 'registar-item', component: RequestItemInclusionComponent},
-      { path: 'registar-preco-de-mercado', component: RegisterPriceComponent},
+      { path: 'registar-item', component: RequestItemInclusionComponent },
+      { path: 'registar-preco-de-mercado', component: RegisterPriceComponent },
       { path: 'consultar-utilizadores', component: UsersComponent },
       // { path: 'cadastrar-utilizador2', component: AddUserComponent },
-      { path: 'cadastrar-representante', component: AddRepresentativeComponent},
+      {
+        path: 'cadastrar-representante',
+        component: AddRepresentativeComponent,
+      },
       { path: 'trocar-senha', component: ChangePasswordComponent },
       { path: 'definicoes', component: EditUserComponent },
       { path: 'validar-conta/:username', component: ValidateUserComponent },
@@ -131,6 +141,7 @@ const routes: Routes = [
       { path: 'adicionar-documento', component: AddDocumentComponent },
       { path: 'editar-documento/:id', component: EditDocumentComponent },
       { path: 'carta', component: CheckDrivingLicenseComponent },
+      { path: 'veiculo', component: SearchVehicleComponent },
 
       { path: 'logout', component: LogoutComponent },
     ],
@@ -143,7 +154,7 @@ const routes: Routes = [
       { path: '', component: CitizenServicesPageComponent },
       { path: 'servicos', component: CitizenRegistrationRatesComponent },
       { path: 'marcacao', component: AddAppointmentsComponent },
-      { path: 'recibo', component: CitizenPagesReceiptIssuanceComponent},
+      { path: 'recibo', component: CitizenPagesReceiptIssuanceComponent },
       { path: 'trocar-senha', component: ChangePasswordComponent },
       { path: 'logout', component: LogoutComponent },
     ],

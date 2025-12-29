@@ -1,0 +1,125 @@
+<alert></alert>
+<div class="p-2 card border border-0 shadow">
+  <h5 class="text-uppercase text-center text-muted qualquer">
+    Consultar Dados de Veículo
+  </h5>
+  <form [formGroup]="form" (ngSubmit)="onSearchingVehicle()">
+    <div class="row">
+      <div class="col-sm-5">
+        <div class="form-group">
+          <select
+            id="searchType"
+            formControlName="searchType"
+            class="form-control"
+          >
+            <option [value]="null">Selecione o Tipo de Pesquisa</option>
+            <option *ngFor="let searchType of searchTypes" [value]="searchType">
+              {{ searchType }}
+            </option>
+          </select>
+          <div
+            class="text-danger"
+            *ngIf="
+              form.get('searchType')?.invalid && form.get('searchType')?.touched
+            "
+          >
+            Campo obrigatório.
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-5">
+        <div class="form-group">
+          <input
+            class="form-control"
+            type="text"
+            id="idNumber"
+            formControlName="idNumber"
+            placeholder="Número de {{ form.get('searchType')?.value }}"
+          />
+          <div
+            class="text-danger"
+            *ngIf="
+              form.get('idNumber')?.invalid && form.get('idNumber')?.touched
+            "
+          >
+            Campo obrigatório.
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-2 mb-2 ml-0 p-0">
+        <div hidden>a</div>
+        <button
+          *ngIf="!loading"
+          type="submit"
+          class="btn btn-info mr-1"
+          [disabled]="form.invalid"
+        >
+          Pesquisar
+        </button>
+        <button *ngIf="loading" type="button" class="btn btn-info mr-1">
+          <span
+            class="spinner-grow spinner-grow-sm"
+            role="status"
+            aria-hidden="true"
+          ></span>
+          <span class="sr-only">Buscar...</span>
+        </button>
+        <button type="reset" class="btn btn-warning" (click)="clean()">
+          Limpar
+        </button>
+      </div>
+    </div>
+    <br />
+    <div class="m-0 p-0" *ngIf="moztisVehicle?.registrationNumber">
+      <!-- Abas Menu -->
+      <ul class="nav nav-tabs">
+        <li class="nav-item">
+          <a
+            class="nav-link small"
+            [class.active]="activeTab === 'importerTab'"
+            (click)="activeTab = 'importerTab'"
+            >Dados do Importador</a
+          >
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link small"
+            [class.active]="activeTab === 'buyerDataTab'"
+            (click)="activeTab = 'buyerDataTab'"
+            >Dados do Proprietário</a
+          >
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link small"
+            [class.active]="activeTab === 'vehicleDataTab'"
+            (click)="activeTab = 'vehicleDataTab'"
+            >Dados do Veiculo</a
+          >
+        </li>
+      </ul>
+
+      <!-- Abas content -->
+      <div class="bg-white">
+        <!-- Aba Dados do Importador -->
+        <div [hidden]="activeTab !== 'importerTab'">
+          <app-owner-details
+            [ownerDetail]="moztisVehicle?.owner"
+          ></app-owner-details>
+        </div>
+        <!-- Aba Dados do Veiculo -->
+        <div [hidden]="activeTab !== 'vehicleDataTab'">
+          <app-vehicle-details
+            [vehicleDetails]="moztisVehicle"
+          ></app-vehicle-details>
+        </div>
+        <!-- Aba Dados do Proprietario -->
+        <div [hidden]="activeTab !== 'buyerDataTab'">
+          <app-buyer-details
+            [buyerDetail]="moztisVehicle?.buyer"
+          ></app-buyer-details>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

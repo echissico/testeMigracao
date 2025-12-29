@@ -1,0 +1,30 @@
+.buyer-table {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem; /* small */
+  text-transform: uppercase;
+}
+
+.buyer-row {
+  display: table-row;
+}
+
+.buyer-label,
+.buyer-value {
+  display: table-cell;
+  padding: 6px 12px;
+  vertical-align: middle;
+}
+
+.buyer-label {
+  font-weight: 600;
+  color: #4a4a4a; /* cinzento escuro */
+  width: 25%;
+  white-space: nowrap;
+}
+
+.buyer-value {
+  color: #6c757d; /* text-muted */
+  text-transform: uppercase;
+}
