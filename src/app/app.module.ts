@@ -78,7 +78,8 @@ import { HttpInterceptorService } from './shared/services/spinner-interceptor.se
 import { SearchVehicleComponent } from './admin/vehicle/search-vehicle/search-vehicle.component';
 import { OwnerDetailsComponent } from './admin/vehicle/search-vehicle/owner-details/owner-details.component';
 import { VehicleDetailsComponent } from './admin/vehicle/search-vehicle/vehicle-details/vehicle-details.component';
-import { BuyerDetailsComponent } from './admin/vehicle/search-vehicle/buyer-details/buyer-details.component';import { AddAppointmentsComponent } from './appointments/add-appointments/add-appointments.component';
+import { BuyerDetailsComponent } from './admin/vehicle/search-vehicle/buyer-details/buyer-details.component';
+import { AddAppointmentsComponent } from './appointments/add-appointments/add-appointments.component';
 import { PaymentProcessingComponent } from './admin/payment/payment-processing/payment-processing.component';
 
 
@@ -129,7 +130,7 @@ import { PaymentProcessingComponent } from './admin/payment/payment-processing/p
     RequestCategoryPDPComponent,
     OwnerDetailsComponent,
     BuyerDetailsComponent,
-    VehicleDetailsComponent,,
+    VehicleDetailsComponent,
     AddAppointmentsComponent,
     PaymentProcessingComponent
   ],
