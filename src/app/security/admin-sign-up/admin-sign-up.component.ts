@@ -30,15 +30,19 @@ export class AdminSignUpComponent implements OnInit {
 
   ngOnInit(): void {
     this.initForm();
-    this.onGetLookUp()
+  }
+
+  ngAfterViewInit() {
+    // resolve o erro do ExpressionChangedAfterItHasBeenCheckedError
+    setTimeout(() => this.onGetLookUp());
   }
 
   onGetLookUp(){
-    this.citizenService.getINATRODelegations().subscribe(
-      (response) => {
-        this.delegationsList = response;
-      },
-    );
+      this.citizenService.getINATRODelegations().subscribe(
+        (response) => {
+          this.delegationsList = response;
+        },
+      );
     this.citizenService.getProfiles().subscribe(
       (response) => {
         this.profilesList = response;

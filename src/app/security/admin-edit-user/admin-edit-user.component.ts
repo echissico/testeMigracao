@@ -28,7 +28,6 @@ export class AdminEditUserComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    // this.onGetLookUp()
     this.signupForm = new FormGroup({
       'username': new FormControl(null, [Validators.required, Validators.minLength(9), Validators.maxLength(9)]),
       'name': new FormControl(null, [Validators.required]),
@@ -39,9 +38,7 @@ export class AdminEditUserComponent implements OnInit {
       'accessProfileCode': new FormControl(null, [Validators.required]),
       'accessLevelCode': new FormControl(null),
     });
-
   }
-
 
   ngAfterViewInit() {
     // resolve o erro do ExpressionChangedAfterItHasBeenCheckedError
@@ -57,8 +54,6 @@ export class AdminEditUserComponent implements OnInit {
     this.citizenService.getProfiles().subscribe(
       (response) => {
         this.profilesList = response;
-        console.log("profiles",response);
-
       },
     );
   }
@@ -110,6 +105,18 @@ export class AdminEditUserComponent implements OnInit {
         this.utils.giveFeedack(
           'Conta Actualizada com sucesso. A conta ficará activa após a validacão.'
         );
+        this.signupForm.reset();
+        this.signupForm.controls.username.enable();
+        this.signupRequestPayload = {} as AdminSignupModel;
+      },
+      });
+  }
+
+  deactivateAccount(){
+    this.signupRequestPayload.active =  !this.signupRequestPayload.active
+    this.authService.userUpdate(this.signupRequestPayload).subscribe({
+      next: (data) => {
+        this.utils.giveFeedack('Operação realizada com sucesso.')
         this.signupForm.reset();
         this.signupForm.controls.username.enable();
         this.signupRequestPayload = {} as AdminSignupModel;

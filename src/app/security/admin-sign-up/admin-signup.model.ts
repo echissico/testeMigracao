@@ -1,4 +1,5 @@
 export interface AdminSignupModel {
+    active: boolean;
     username: string;
     phone: string;
     email: string;

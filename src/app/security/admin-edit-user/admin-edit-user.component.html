@@ -125,11 +125,13 @@
             </div>
           </div>
 
-
           <div class="text-lg-start mt-4 pt-2">
             <button type="submit" class="btn btn-primary btn-pcp" [disabled]="!validateFields()"
               style="padding-left: 2.5rem; padding-right: 2.5rem;">Actualizar</button>
-            <button class="btn btn-warning mx-1" [disabled]="!validateFields()">Inactivar</button>
+            <button *ngIf="signupRequestPayload?.active" type="button" class="btn btn-secondary mx-1"
+              [disabled]="!validateFields()" (click)="deactivateAccount()">Inactivar</button>
+            <button *ngIf="!signupRequestPayload?.active" type="button" class="btn btn-warning mx-1"
+              [disabled]="!validateFields()" (click)="deactivateAccount()">Activar</button>
           </div>
 
         </form>
