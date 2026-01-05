@@ -1,6 +1,11 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { NgModule, ErrorHandler, LOCALE_ID, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import {
+  NgModule,
+  ErrorHandler,
+  LOCALE_ID,
+  CUSTOM_ELEMENTS_SCHEMA,
+} from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { AuthInterceptor } from './security/interceptors/auth-interceptor';
@@ -34,7 +39,7 @@ import { RegistrationComponent } from './admin/registration/registration/registr
 import { NuitComponent } from './admin/commom/nuit/nuit.component';
 import { FilterPipe } from './shared/pipes/Filter.pipe';
 import { PaymentComponent } from './admin/payment/payment/payment.component';
-import { AlertModule } from "./shared/components/alert/alert.module";
+import { AlertModule } from './shared/components/alert/alert.module';
 import { ToastrComponent } from './shared/components/toastr/toastr.component';
 import { CitizenRateComponent } from './citizen-pages/citizen-rates/citizen-rate/citizen-rate.component';
 import { CitizenRegistrationComponent } from './citizen-pages/citizen-registration/citizen-registration/citizen-registration.component';
@@ -70,7 +75,10 @@ import { RequestForTypeComponent } from './admin/driving-license/check-driving-l
 import { RequestCategoryPDPComponent } from './admin/driving-license/check-driving-license/request-category-pdp/request-category-pdp.component';
 import { CapitalizePipe } from './shared/pipes/capitalize.pipe';
 import { HttpInterceptorService } from './shared/services/spinner-interceptor.service';
-
+import { SearchVehicleComponent } from './admin/vehicle/search-vehicle/search-vehicle.component';
+import { OwnerDetailsComponent } from './admin/vehicle/search-vehicle/owner-details/owner-details.component';
+import { VehicleDetailsComponent } from './admin/vehicle/search-vehicle/vehicle-details/vehicle-details.component';
+import { BuyerDetailsComponent } from './admin/vehicle/search-vehicle/buyer-details/buyer-details.component';
 
 @NgModule({
   declarations: [
@@ -109,18 +117,19 @@ import { HttpInterceptorService } from './shared/services/spinner-interceptor.se
     Scenario14Component,
     CitizenRegistrationRatesComponent,
     CheckDrivingLicenseComponent,
+    SearchVehicleComponent,
     DrivingLicensePersonDetailComponent,
     DrivingStatusComponent,
     DocIssuedComponent,
     DriverLicenseComponent,
     RequestProcessStatusComponent,
     RequestForTypeComponent,
-    RequestCategoryPDPComponent
+    RequestCategoryPDPComponent,
+    OwnerDetailsComponent,
+    BuyerDetailsComponent,
+    VehicleDetailsComponent,
   ],
-  exports: [
-    RateComponent,
-    NuitComponent
-  ],
+  exports: [RateComponent, NuitComponent],
   imports: [
     BrowserModule,
     BrowserAnimationsModule,
@@ -143,8 +152,8 @@ import { HttpInterceptorService } from './shared/services/spinner-interceptor.se
     FontAwesomeModule,
     PcpAdminModule,
     ReactiveFormsModule,
-    AlertModule
-],
+    AlertModule,
+  ],
   providers: [
     ToastrComponent,
 

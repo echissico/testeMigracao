@@ -52,12 +52,11 @@
 
 </div>
 
-<br>
+<br />
 
 <div class="card shadow-sm card-highlight" *ngIf="moztisDriver?.driverLicenseNumber" #resultCard>
   <div class="card-body info-card">
       <app-driving-license-person-detail [driverDetail]="moztisDriver"></app-driving-license-person-detail>
       <app-driving-status [suspension]="moztisDriver?.suspension"></app-driving-status>
   </div>
-
 </div>
