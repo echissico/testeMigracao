@@ -14,29 +14,19 @@ export class AdminLayoutComponent implements OnInit {
   year = new Date().getFullYear();
 
   constructor(private authService: AuthService, private router: Router) {
-    // this.authService.getPrincipal().subscribe((response) => {
-    //   // this.principal = response;
-    // });
-    //console.log(this.principal);
   }
 
   ngOnInit(): void {
-    this.principal = this.authService.getPrincipal();
-    if (this.principal == null) {
-      this.router.navigate(['/login']);
-    } else {
-      if (!this.principal?.organicCode) {
-        this.authService.logout();
+
+      this.principal = this.authService.getPrincipal();
+      if (this.principal == null) {
         this.router.navigate(['/login']);
+      } else {
+        if (!this.principal?.organicCode) {
+          this.authService.logout();
+          this.router.navigate(['/login']);
+        }
       }
-
-      console.log(this.principal?.firstLogin);
-
-      // Verifique se é o primeiro acesso
-      // if (this.principal?.firstLogin) {
-      //   this.router.navigate(['/trocar-senha']); // Redirecione para a tela de primeiro acesso
-      // }
-    }
 
     this.menus = [
       {
@@ -103,7 +93,28 @@ export class AdminLayoutComponent implements OnInit {
             label: 'Pagamento de Serviços',
             routerLink: 'report',
           },
-        ],
+
+
+        ]
+      },
+
+      {
+        "code": "12316",
+        "label": "Manutenção do Cadastro",
+        "routerLink": "",
+        "items": [
+          {
+            "code": "fa fa-user",
+            "label": "Criar Utilizador",
+            "routerLink":  "cadastrar-utilizador",
+          },
+          {
+            "code": "fa fa-user",
+            "label": "Manter Utilizador",
+            "routerLink":  "manter-utilizador",
+          }
+
+        ]
       },
 
       {
@@ -118,6 +129,8 @@ export class AdminLayoutComponent implements OnInit {
           },
         ],
       },
+
     ];
   }
 }
+

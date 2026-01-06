@@ -450,7 +450,7 @@ export class PaymentComponent implements OnInit {
     this.payment.unitCode = localStorage.getItem('selectedDelegationCode'):
     this.payment.unitCode = this.authservice.getPrincipal()?.organicCode;
 
-    this.payment.paymentMethod = PaymentMethodEnum.CARTAO
+    this.payment.paymentMethod = PaymentMethodEnum.CARD
     this.inputEmola?this.payment.paymentMethod = PaymentMethodEnum.EMOLA:null;
     this.inputMpesa?this.payment.paymentMethod = PaymentMethodEnum.MPESA:null;
     this.inputMkesh?this.payment.paymentMethod = PaymentMethodEnum.MKESH:null;

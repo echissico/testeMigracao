@@ -22,12 +22,16 @@ export class ClientService {
     return `${this.serouceServerUrl}${context}`;
   }
 
+    public authUrl(context: string): string {
+      return this.url(`/authws${context}`);
+    }
+
   public paymentUrl(context: string): string {
     return this.url(`/paymentws${context}`);
   }
 
-  public authUrl(context: string): string {
-    return this.url(`/authws${context}`);
+  public appointmentUrl(context: string): string {
+    return this.url(`/appointmentsws${context}`);
   }
 
   public moztisUrl(context: string): string {

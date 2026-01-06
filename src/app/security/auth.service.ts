@@ -29,7 +29,6 @@ export class AuthService {
   private loggedIn = new BehaviorSubject<boolean>(false);
 
   // private principal = new BehaviorSubject<AuthenticationResponse>(null);
-  private principal: any;
 
   constructor(
     private config: ClientService,
@@ -37,7 +36,6 @@ export class AuthService {
     private router: Router
   ) {
     this.url = this.config.url(this.ebauAuthResourceUrl);
-    this.principal = null;
   }
 
   signup(signupRequestPayload: SignupRequestPayload): Observable<any> {
@@ -57,13 +55,16 @@ export class AuthService {
     return this.http.post(`${this.url}/users/create-internal`, signupRequestPayload);
   }
 
-  addRepresentative(
-    signupRequestPayload: SignupRequestPayload
-  ): Observable<any> {
-    return this.http.post(
-      `${this.url}/add-representative`,
-      signupRequestPayload
-    );
+  userUpdate(signupRequestPayload: AdminSignupModel): Observable<any> {
+    return this.http.put(`${this.url}/users/update`, signupRequestPayload);
+  }
+
+  getUserByNuit(nuit: number): Observable<AdminSignupModel> {
+    return this.http.get<AdminSignupModel>(`${this.url}/users/nuit/${nuit}`);
+  }
+
+  addRepresentative(signupRequestPayload: SignupRequestPayload){
+    return null;
   }
 
   login(signinRequestPayload: SigninRequestPayload): Observable<any> {
@@ -78,18 +79,13 @@ export class AuthService {
     return this.http.post(`${this.url}/change-password`, signinRequestPayload);
   }
 
-//   changeUserPassword(nuit: string, newPassword: string): Observable<any> {
-//     return this.http.post(`${this.url}/users/changePassword/${nuit}`, { newPassword });
-// }
+  changeUserPassword(nuit: string, newPassword: string): Observable<any> {
+    console.log('Chegou')
+    return this.http.get(`${this.url}/users/changePassword/${nuit}/${newPassword}`);
+  }
 
-changeUserPassword(nuit: string, newPassword: string): Observable<any> {
-  console.log('Chegou')
-  return this.http.get(`${this.url}/users/changePassword/${nuit}/${newPassword}`);
-}
-  
   getPrincipal() {
-    this.principal = JSON.parse(sessionStorage.getItem('sespeCli'));
-    return this.principal;
+    return JSON.parse(sessionStorage.getItem('sespeCli'));
   }
 
   setPrincipal(loginDTO: any) {
@@ -98,17 +94,15 @@ changeUserPassword(nuit: string, newPassword: string): Observable<any> {
   }
 
   get isAuthenticated() {
-
     if (
-      this.principal != null &&
-      !this.jwtService.isTokenExpired(this.principal.access_token)
+      this.getPrincipal() != null &&
+      !this.jwtService.isTokenExpired(this.getPrincipal()?.access_token)
     ) {
       this.loggedIn.next(true);
     } else {
       this.loggedIn.next(false);
       sessionStorage.removeItem('sespeCli');
     }
-
     return this.loggedIn.asObservable();
   }
 
@@ -131,7 +125,6 @@ changeUserPassword(nuit: string, newPassword: string): Observable<any> {
   }
 
   isAdmin() {
-
     return this.getPrincipal().role == 'ADMIN';
   }
 

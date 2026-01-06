@@ -24,7 +24,7 @@ import { SharedModule } from './shared/shared.module';
 import { PagesModule } from './pages/pages.module';
 import { SecurityModule } from './security/security.module';
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
-import { ContractingPlanModule } from './contracting-plan/contracting-plan.module';
+// import { ContractingPlanModule } from './contracting-plan/contracting-plan.module';
 import { ReferencePricesModule } from './reference-prices/reference-prices.module';
 import { NetworkInterceptor } from './shared/interceptors/network.interceptor';
 import { PcpAdminModule } from './pcp-admin/pcp-admin.module';
@@ -79,6 +79,9 @@ import { SearchVehicleComponent } from './admin/vehicle/search-vehicle/search-ve
 import { OwnerDetailsComponent } from './admin/vehicle/search-vehicle/owner-details/owner-details.component';
 import { VehicleDetailsComponent } from './admin/vehicle/search-vehicle/vehicle-details/vehicle-details.component';
 import { BuyerDetailsComponent } from './admin/vehicle/search-vehicle/buyer-details/buyer-details.component';
+import { AddAppointmentsComponent } from './appointments/add-appointments/add-appointments.component';
+import { PaymentProcessingComponent } from './admin/payment/payment-processing/payment-processing.component';
+
 
 @NgModule({
   declarations: [
@@ -128,6 +131,8 @@ import { BuyerDetailsComponent } from './admin/vehicle/search-vehicle/buyer-deta
     OwnerDetailsComponent,
     BuyerDetailsComponent,
     VehicleDetailsComponent,
+    AddAppointmentsComponent,
+    PaymentProcessingComponent
   ],
   exports: [RateComponent, NuitComponent],
   imports: [
@@ -147,7 +152,7 @@ import { BuyerDetailsComponent } from './admin/vehicle/search-vehicle/buyer-deta
     SecurityModule,
     HttpClientModule,
     FormsModule,
-    ContractingPlanModule,
+    // ContractingPlanModule,
     ReferencePricesModule,
     FontAwesomeModule,
     PcpAdminModule,

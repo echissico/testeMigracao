@@ -1,28 +1,17 @@
 <nav class="navbar navbar-expand-lg navbar-light">
   <div class="container">
     <a class="nav-link" [routerLink]="isLoggedIn ? '/cidadao' : '/'">
-      <img
-        style="height: 80px; width: 170px;"
-        src="./../assets/images/inatro-logo.png"
-        alt="INATRO"
-        class="float-left mr-1"
-      />
+      <img style="height: 60px; width: 150px;" src="./../assets/images/inatro-logo.png" alt="INATRO"
+        class="float-left mr-1" />
     </a>
 
     <div *ngIf="principal != null" class="user-details">
       <span><b>Utilizador: </b>{{ principal.username }}</span><br>
       <span><b>Nome completo: </b>{{ principal.userFullName }}</span><br>
-      <span *ngIf="principal?.organicCode" ><b>Código do orgânico: </b>{{ principal?.organicCode }}</span>
+      <span *ngIf="principal?.organicCode"><b>Código do orgânico: </b>{{ principal?.organicCode }}</span>
     </div>
-    <button
-      class="navbar-toggler"
-      type="button"
-      data-toggle="collapse"
-      data-target="#navbarTogglerMainNav"
-      aria-controls="navbarTogglerMainNav"
-      aria-expanded="false"
-      aria-label="Toggle navigation"
-    >
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarTogglerMainNav"
+      aria-controls="navbarTogglerMainNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse d-flex" id="navbarTogglerMainNav">

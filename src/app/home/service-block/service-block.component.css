@@ -1,0 +1,58 @@
+.flip-card {
+  background-color: transparent;
+  width: 200px;
+  height: 200px;
+  perspective: 1000px;
+  border-radius: 20px;
+
+  display: flex;
+  flex-direction: column;   /* ícone em cima, texto embaixo */
+  justify-content: center;  /* centraliza verticalmente */
+  align-items: center;      /* centraliza horizontalmente */
+  text-align: center;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  /* box-shadow: 0 2px 5px rgba(0,0,0,0.3); */
+  /* box-shadow: rgba(0, 0, 0, 0.1) 0px 10px 50px; */
+  box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+  border-radius: 20px;
+}
+
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  cursor: pointer;
+
+}
+
+.flip-card-front {
+  background-color: #fff;
+  color: rgb(59, 59, 59);
+  border-radius: 20px;
+  font-size: 20px;
+  padding-top: 20px;
+}
+
+.flip-card-back {
+  background-color: #28a745;
+  color: white;
+  transform: rotateY(180deg);
+  border-radius: 20px;
+  padding: 20px;
+
+}
+
