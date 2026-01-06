@@ -6,7 +6,7 @@
 
   <groupId>cedsif-sespe-cli-web</groupId>
   <artifactId>PPS-PORTAL-WEB-CONTAINER</artifactId>
-  <version>v.01.11.06</version>
+  <version>v.01.11.07</version>
   <packaging>jar</packaging>
 
   <name>cedsif-sespe-cli-web</name>
@@ -64,7 +64,7 @@
   </profiles>
 
   <build>
-    <finalName>sespe-front-web-01.11.06</finalName>
+    <finalName>sespe-front-web-01.11.07</finalName>
     <plugins>
       <plugin>
         <groupId>org.springframework.boot</groupId>
