@@ -41,14 +41,18 @@ export class RateComponent implements OnInit {
       this.showSelected = true
     }
 
-    this.rateService.getRateServices(this.authService.getPrincipal().organicCode).subscribe(
-      (response)=>{
-        this.rates = response.sort((a, b) => (a.description > b.description ? 1 : -1))
-        this.utils.checkResponse(response,"")
-      },
-      (error)=>{
-      }
-    )
+  }
+
+  ngAfterViewInit() {
+    // resolve o erro do ExpressionChangedAfterItHasBeenCheckedError
+    setTimeout(() =>
+      this.rateService.getRateServices(this.authService.getPrincipal().organicCode).subscribe(
+        (response)=>{
+          this.rates = response.sort((a, b) => (a.description > b.description ? 1 : -1))
+          this.utils.checkResponse(response,"")
+        },
+      )
+    );
   }
 
   onSelectRate($event: any){

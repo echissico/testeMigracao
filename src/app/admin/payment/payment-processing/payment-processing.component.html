@@ -1,0 +1,197 @@
+<form [formGroup]="form">
+  <div>
+
+    <fieldset class="text-uppercase">
+      <legend class="w-auto text-muted mb-0" style="font-size: large;">AVISO DE PAGAMENTO </legend>
+      <hr class="mt-0 shadow">
+      <pre></pre>
+
+      <div class="row">
+        <div class="col-xl-9 col-lg-9 col-md-12 col-sm-12 col-12">
+          <div class="invoice-details">
+            <address>
+              <strong>DESCRIÇÃO DO SERVIÇO: </strong>
+              {{serviceRateDescription}}<br>
+            </address>
+          </div>
+        </div>
+      </div>
+
+      <table class="table table-sm" *ngIf="rates!=null">
+        <thead>
+          <tr class="bg-light m-0 p-0">
+            <th scope="col">TAXAS</th>
+            <th scope="col">VALOR </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let r of rates">
+            <td>
+              <p class="text-muted mb-0">{{r.description}}</p>
+            </td>
+            <td class="text-muted mb-0">{{r.amount | number:'1.0'}} MT</td>
+          </tr>
+          <tr>
+            <td>
+              <p class="text-muted mb-0 font-weight-bold"> Total:</p>
+            </td>
+            <td class="text-muted mb-0 font-weight-bold">{{total | number:'1.0'}} MT</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div>
+        <button type="button" class="btn btn-primary mr-1" (click)="generateReference()"
+          *ngIf="!showReference && !formSuccess">Pagar a
+          Posterior</button>
+        <button class="btn btn-danger mr-1" type="button" (click)="showFormPayment()"
+          *ngIf="!showReference && !formSuccess"> Pagar
+          Agora</button>
+        <button class="btn btn-info mr-1" (click)="reportInv()" *ngIf="showReference">Emitir Aviso de Pagamento</button>
+        <button type="button" class="btn btn-secondary mr-1" *ngIf="formSuccess" (click)="reportRecipt()">Gerar
+          Recibo</button>
+        <button type="button" class="btn btn-secondary" (click)="previuos()" *ngIf="!showReference">Voltar</button>
+        <button type="button" class="btn btn-link btn-lg float-right bg-light" routerLink="/admin"> Fechar</button>
+      </div>
+
+    </fieldset>
+
+    <fieldset class="font-weight-bold shadow m-3" *ngIf="formPayment && !showReference && !formSuccess">
+      <legend class="w-auto text-muted m-3" style="font-size: large; ">MODO DE PAGAMENTO</legend>
+      <label class="ml-2 text-muted ">Selecione o método de pagamento</label>
+
+      <pre></pre>
+
+      <div class="row ml-4">
+        <div class="col-sm-3">
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios1"
+              (click)="showInputPaymentMethod(PaymentMethodEnum.MPESA)">
+            <span for="exampleRadios1">
+              <img class="smallImgTwice" src="../assets/images/M-pesa.png">
+            </span>
+          </div>
+        </div>
+
+        <div class="col-sm-3">
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios1"
+              (click)="showInputPaymentMethod(PaymentMethodEnum.EMOLA)">
+            <span for="exampleRadios1">
+              <img class="smallImgTwice" src="../assets/images/e-mola.png">
+            </span>
+          </div>
+        </div>
+
+        <div class="col-sm-3">
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios1"
+              (click)="showInputPaymentMethod(PaymentMethodEnum.MKESH)">
+            <span for="exampleRadios1">
+              <img class="smallImgTwice" src="../assets/images/mkesh_2.png">
+            </span>
+          </div>
+        </div>
+
+        <div class="col-sm-3">
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="exampleRadios" id="exampleRadios1"
+              (click)="showInputPaymentMethod(PaymentMethodEnum.CARD)">
+            <span for="exampleRadios1">
+              <img class="smallImg" src="../assets/images/cards.png">
+            </span>
+          </div>
+        </div>
+
+        <div class="col-md-10 m-1"
+          *ngIf="inputMobileWallet=='MPESA' || inputMobileWallet=='EMOLA' || inputMobileWallet=='MKESH'">
+          <div class="input-group mb-4">
+            <div class="input-group-prepend">
+              <span class="input-group-text" id="basic-addon1">+258</span>
+            </div>
+            <input type="number" class="form-control" formControlName="customerMSISDN" maxlength="9"
+              [placeholder]="placeholderMsisdn" inputmode="numeric" pattern="^(84|85|86|87)[0-9]{7}$"
+              oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');">
+          </div>
+          <span *ngIf="!form.get('customerMSISDN').valid && form.get('customerMSISDN').touched "
+            class="help-block text-danger">
+            Introduza um Numero válido!
+          </span>
+        </div>
+
+        <div class="col-md-10 m-1" *ngIf="inputMobileWallet=='CARD'">
+          <div class="input-group mb-4">
+            <div class="input-group-prepend">
+              <span class="input-group-text" id="basic-addon1">@</span>
+            </div>
+            <input type="email" class="form-control" formControlName="email" placeholder="email@example.com">
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-12 mb-2"
+        *ngIf="inputMobileWallet=='MPESA' || inputMobileWallet=='EMOLA' || inputMobileWallet=='MKESH'">
+        <button type="button" class="btn btn-danger mr-1" (click)="pay()"
+          [disabled]="!form.get('customerMSISDN').valid">Efectuar
+          Pagamento</button>
+        <button type="button" class="btn btn-secondary" (click)="showInputPaymentMethod('CLOSE')">Fechar</button>
+      </div>
+
+      <div class="col-md-12 mb-2" *ngIf="inputMobileWallet=='CARD'">
+        <button type="button" class="btn btn-danger" (click)="pay()"
+          [disabled]="!form.get('email').valid">Prosseguir</button>
+        <button type="button" class="btn btn-secondary" (click)="showInputPaymentMethod('CLOSE')">Fechar</button>
+      </div>
+
+    </fieldset>
+
+
+
+
+    <!-- *ngIf="formSuccess" -->
+    <pre></pre>
+    <pre></pre>
+    <div class="alert alert-light alert-dismissible fade show shadow text-secondary" *ngIf="formSuccess" role="alert">
+      <div class="text-success" style="font-size: x-large;">
+        <button type="button" class="close text-dark" data-dismiss="alert" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+        <strong>Pagamento Efectuado com Sucesso! <i class="fa fa-check"></i></strong>
+      </div>
+      <!-- <p *ngIf="showInputCard==true && paymentResponse?.paymentStateDescription=='NAO PAGO'"> Link: <a
+          [href]="paymentResponse?.url" target="_blank"> {{paymentResponse?.url}}</a></p>
+      <p *ngIf="showInputCard==true && paymentResponse?.paymentStateDescription=='NAO PAGO'"> Estado do Pagamento:
+        <strong class="text-danger">NÃO PAGO</strong>
+      </p>
+      <p *ngIf="showInputCard==true && paymentResponse?.paymentStateDescription=='PAGO'"> Estado do Pagamento: <strong
+          class="text-success">PAGO</strong></p> -->
+    </div>
+
+    <div class="alert alert-light alert-dismissible fade show shadow" *ngIf="formErro" role="alert">
+
+      <button type="button" class="close text-dark" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+      </button>
+
+      <div style="font-size: x-large;">
+        <p class="mb-0"><span class="text-danger ">Erro: </span><span class="text-secondary"> Pagamento Não
+            Efectuado!</span></p>
+        <p><span class="text-danger">Messagem: </span><span class="text-secondary">
+            {{paymentResponse.responseDescription}}</span></p>
+      </div>
+    </div>
+
+    <div class="alert alert-light alert-dismissible fade show shadow" *ngIf="formPendingMkesh" role="alert">
+
+      <button type="button" class="close text-dark" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+      </button>
+
+      <div style="font-size: x-large;">
+        <p class="mb-0"><span class="text-warning">Pagamento Pendente de Actualização: </span></p>
+        <button type="button" class="btn btn-primary mr-1" (click)="checkPaymentStatus()">Actualizar Agora</button>
+      </div>
+    </div>
+
+  </div>
+</form>

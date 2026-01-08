@@ -15,8 +15,8 @@
       </div>
       <p class="user-profile ">
         <!-- <strong>Perfil:</strong> Agente de Pagamento -->
-        <small><strong>Perfil:</strong> {{ principal?.accessProfileDescription }} </small><br>
-        <small><strong>Delegação:</strong> {{ principal?.organicDescription }} </small><br>
+        <small><strong>Perfil:</strong> {{ principal?.accessProfileCode }} </small><br>
+        <small><strong>Delegação:</strong> {{ principal?.organicCode }} </small><br>
       </p>
     </div>
 
@@ -51,12 +51,12 @@
       </ng-template>
       <hr class="sidebar-divider my-0" />
     </li>
-    <li class="nav-item">
+    <!-- <li class="nav-item">
       <a class="nav-link" routerLink="/admin/cadastrar-utilizador" routerLinkActive="active"
         [routerLinkActiveOptions]="{ exact: true }" *ngIf="principal?.accessProfileCode=='AS'">
         <i class="fas fa-fw fa-tachometer-alt"></i>
         <span>Cadastrar Utilizador</span></a>
-    </li>
+    </li> -->
     <!-- Nav Item - Charts -->
     <li class="nav-item">
       <a class="nav-link" routerLink="/admin/logout"> <span>Sair</span></a>
@@ -114,7 +114,7 @@
       <div class="container my-auto">
         <div class="copyright text-center my-auto">
           <small>Copyright &copy; {{year}} INATRO | Todos os
-            direitos reservados | (Desenvolvido por: CEDSIF <b class="text-success">v.01.11.06</b> )</small>
+            direitos reservados | (Desenvolvido por: CEDSIF <b class="text-success">v.01.11.07</b> )</small>
         </div>
       </div>
     </footer>

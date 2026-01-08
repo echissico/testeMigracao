@@ -1,8 +1,9 @@
 <alert></alert>
 <div class="p-2 card border border-0 shadow">
-  <h5 class="text-uppercase text-center text-muted">Consultar Carta de Condução</h5>
-  <form [formGroup]=" form" (ngSubmit)="onSearchingDrivingLicense()">
-
+  <h5 class="text-uppercase text-center text-muted">
+    Consultar Carta de Condução
+  </h5>
+  <form [formGroup]="form" (ngSubmit)="onSearchingDrivingLicense()">
     <div class="row">
       <div class="col-sm-5">
         <div class="form-group">
@@ -12,81 +13,135 @@
               {{ type.label }}
             </option>
           </select>
-          <div class="text-danger" *ngIf="form.get('docType')?.invalid && form.get('docType')?.touched">
+          <div
+            class="text-danger"
+            *ngIf="form.get('docType')?.invalid && form.get('docType')?.touched"
+          >
             Campo obrigatório.
           </div>
         </div>
       </div>
       <div class="col-sm-5">
         <div class="form-group">
-          <input class="form-control" type="text" id="idNumber" formControlName="idNumber"
-            placeholder="Número de Identificação">
-          <div class="text-danger" *ngIf="form.get('idNumber')?.invalid && form.get('idNumber')?.touched">
+          <input
+            class="form-control"
+            type="text"
+            id="idNumber"
+            formControlName="idNumber"
+            placeholder="Número de Identificação"
+          />
+          <div
+            class="text-danger"
+            *ngIf="
+              form.get('idNumber')?.invalid && form.get('idNumber')?.touched
+            "
+          >
             Campo obrigatório.
           </div>
         </div>
       </div>
-      <div class="col-sm-2  mb-2 ml-0 p-0">
+      <div class="col-sm-2 mb-2 ml-0 p-0">
         <div hidden>a</div>
-        <button *ngIf="!loading" type="submit" class="btn btn-info mr-1" [disabled]="form.invalid">Pesquisar</button>
+        <button
+          *ngIf="!loading"
+          type="submit"
+          class="btn btn-info mr-1"
+          [disabled]="form.invalid"
+        >
+          Pesquisar
+        </button>
         <button *ngIf="loading" type="button" class="btn btn-info mr-1">
-          <span class="spinner-grow spinner-grow-sm" role="status" aria-hidden="true"></span>
+          <span
+            class="spinner-grow spinner-grow-sm"
+            role="status"
+            aria-hidden="true"
+          ></span>
           <span class="sr-only">Buscar...</span>
         </button>
-        <button type="reset" class="btn btn-warning" (click)="clean()">Limpar</button>
+        <button type="reset" class="btn btn-warning" (click)="clean()">
+          Limpar
+        </button>
       </div>
     </div>
-
   </form>
-
 </div>
 
-<br>
+<br />
 
 <div class="m-0 p-0" *ngIf="moztisDriver?.driverLicenseNumber">
-
   <!-- Abas Menu -->
   <ul class="nav nav-tabs">
     <li class="nav-item">
-      <a class="nav-link small" [class.active]="activeTab === 'personalTab'" (click)="activeTab = 'personalTab'">Dados
-        Pessoais Detalhados</a>
+      <a
+        class="nav-link small"
+        [class.active]="activeTab === 'personalTab'"
+        (click)="activeTab = 'personalTab'"
+        >Dados Pessoais Detalhados</a
+      >
     </li>
     <li class="nav-item">
-      <a class="nav-link small" [class.active]="activeTab === 'drivingStatusTab'"
-        (click)="activeTab = 'drivingStatusTab'">Estado do
-        Utente</a>
+      <a
+        class="nav-link small"
+        [class.active]="activeTab === 'drivingStatusTab'"
+        (click)="activeTab = 'drivingStatusTab'"
+        >Estado do Utente</a
+      >
     </li>
     <li class="nav-item">
-      <a class="nav-link small" [class.active]="activeTab === 'docTab'" (click)="activeTab = 'docTab'">Documentos
-        Emitidos</a>
+      <a
+        class="nav-link small"
+        [class.active]="activeTab === 'docTab'"
+        (click)="activeTab = 'docTab'"
+        >Documentos Emitidos</a
+      >
     </li>
     <li class="nav-item">
-      <a class="nav-link small" [class.active]="activeTab === 'requestTypeTab'"
-        (click)="activeTab = 'requestTypeTab'">Solicitação ao Tipo</a>
+      <a
+        class="nav-link small"
+        [class.active]="activeTab === 'requestTypeTab'"
+        (click)="activeTab = 'requestTypeTab'"
+        >Solicitação ao Tipo</a
+      >
     </li>
     <li class="nav-item">
-      <a class="nav-link small" [class.active]="activeTab === 'requestCategTab'"
-        (click)="activeTab = 'requestCategTab'">Solicitação de Categoria PDP</a>
+      <a
+        class="nav-link small"
+        [class.active]="activeTab === 'requestCategTab'"
+        (click)="activeTab = 'requestCategTab'"
+        >Solicitação de Categoria PDP</a
+      >
     </li>
     <li class="nav-item">
-      <a class="nav-link small" [class.active]="activeTab === 'licenseTab'" (click)="activeTab = 'licenseTab'">Carta</a>
+      <a
+        class="nav-link small"
+        [class.active]="activeTab === 'licenseTab'"
+        (click)="activeTab = 'licenseTab'"
+        >Carta</a
+      >
     </li>
     <li class="nav-item">
-      <a class="nav-link small" [class.active]="activeTab === 'requestProcessTab'"
-        (click)="activeTab = 'requestProcessTab'">Estado do Processo da Solicitação </a>
+      <a
+        class="nav-link small"
+        [class.active]="activeTab === 'requestProcessTab'"
+        (click)="activeTab = 'requestProcessTab'"
+        >Estado do Processo da Solicitação
+      </a>
     </li>
   </ul>
 
   <!-- Abas content -->
   <div class="bg-white">
-
     <!-- Aba Dados Pessoais -->
     <div [hidden]="activeTab !== 'personalTab'">
-      <app-driving-license-person-detail [driverDetail]="moztisDriver"></app-driving-license-person-detail>
+      <app-driving-license-person-detail
+        [driverDetail]="moztisDriver"
+      ></app-driving-license-person-detail>
     </div>
     <!-- Aba estado do utente -->
     <div [hidden]="activeTab !== 'drivingStatusTab'">
-      <app-driving-status [suspension]="moztisDriver?.suspension"></app-driving-status>
+      <app-driving-status
+        [suspension]="moztisDriver?.suspension"
+      ></app-driving-status>
     </div>
     <!-- Aba Documento -->
     <div [hidden]="activeTab !== 'docTab'">
@@ -94,22 +149,27 @@
     </div>
     <!-- Aba solicitacao ao tipo -->
     <div [hidden]="activeTab !== 'requestTypeTab'">
-      <app-request-for-type [requestForType]="moztisDriver?.requestForTheType"></app-request-for-type>
+      <app-request-for-type
+        [requestForType]="moztisDriver?.requestForTheType"
+      ></app-request-for-type>
     </div>
     <!-- Aba solicitacao de categoria PDP-->
     <div [hidden]="activeTab !== 'requestCategTab'">
-      <app-request-category-pdp [requestCategoryPDP]="moztisDriver?.categoryRequestPDP"></app-request-category-pdp>
+      <app-request-category-pdp
+        [requestCategoryPDP]="moztisDriver?.categoryRequestPDP"
+      ></app-request-category-pdp>
     </div>
     <!-- Aba carta -->
     <div [hidden]="activeTab !== 'licenseTab'">
-      <app-driver-license [driverLicenses]="moztisDriver?.driverLicenseStatus"></app-driver-license>
+      <app-driver-license
+        [driverLicenses]="moztisDriver?.driverLicenseStatus"
+      ></app-driver-license>
     </div>
     <!-- Aba estado do processo da solicitacao -->
     <div [hidden]="activeTab !== 'requestProcessTab'">
       <app-request-process-status
-        [requestProcessStatus]="moztisDriver?.orderProcessStatus"></app-request-process-status>
+        [requestProcessStatus]="moztisDriver?.orderProcessStatus"
+      ></app-request-process-status>
     </div>
-
   </div>
-
 </div>

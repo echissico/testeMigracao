@@ -1,0 +1,22 @@
+<div class="owner-table">
+  <div class="owner-row">
+    <span class="owner-label">Número:</span>
+    <span class="owner-value">
+      {{ ownerDetail?.ownerPhoneNumber | capitalize }}
+    </span>
+  </div>
+
+  <div class="owner-row">
+    <span class="owner-label">Nome Completo:</span>
+    <span class="owner-value">
+      {{ ownerDetail?.ownerFullName | capitalize }}
+    </span>
+  </div>
+
+  <div class="owner-row">
+    <span class="owner-label">Apelido:</span>
+    <span class="owner-value">
+      {{ ownerDetail?.ownerSurname | capitalize }}
+    </span>
+  </div>
+</div>

@@ -5,49 +5,62 @@
 
   <!-- Campo de pesquisa -->
   <div class="row">
-      <div class="col-md-12">
-          <div class="mb-10">
-              <form>
-                  <div class="input-group">
-                      <!-- Ícone de pesquisa -->
-                      <span class="input-group-text d-none">
-                          <i class="icon font-search"></i>
-                      </span>
+    <div class="col-md-12">
+      <div class="mb-10">
+        <form>
+          <div class="input-group">
+            <!-- Ícone de pesquisa -->
+            <span class="input-group-text d-none">
+              <i class="icon font-search"></i>
+            </span>
 
-                      <!-- Campo de pesquisa -->
-                      <input
-                          type="search"
-                          name="search"
-                          ngModel
-                          class="form-control form-control-lg background-secundary-color"
-                          placeholder="Procure um serviço"
-                          autocomplete="off"
-                      />
-                  </div>
-              </form>
+            <!-- Campo de pesquisa -->
+            <input type="search" name="search" ngModel class="form-control form-control-lg background-secundary-color"
+              placeholder="Procure um serviço" autocomplete="off" />
           </div>
+        </form>
       </div>
+    </div>
   </div>
 
   <!-- Card com link para outra página -->
   <div class="row my-5 justify-content-center">
 
-      <div class="col-md-2">
-          <div class="card mt-10 service-card" style="cursor: pointer;" (click)="navigateToService()">
-              <div class="card-body text-center">
-                  <img src="assets/images/servicos-gear.jpg" alt="Serviços" width="100px" class="text-center">
-                  <h5 class="card-title text-center">Serviços</h5>
-              </div>
+    <div class="col-3" (click)="loginCitizen('/marcacao', '0001')">
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <!-- <img src="img_avatar.png" alt="Avatar" style="width:300px;height:300px;"> -->
+            <i class="fa fa-search fa-5x"></i>
+            <h6 class="font-weight-bold text-muted">Consulta de Multa</h6>
           </div>
-      </div>
-
-      <div class="col-md-2">
-        <div class="card mt-10 service-card" style="cursor: pointer;" (click)="navigateToIssuePayment()">
-            <div class="card-body text-center">
-                <img src="assets/images/issuePayment.png" alt="Serviços" width="100px" class="text-center">
-                <h6 class="card-title text-center">Emissão do Recibo de Pagamento</h6>
-            </div>
+          <div class="flip-card-back">
+            <p>
+              Serviço relacionado a consulta e pagamento de multas atribuídas aos condutores
+              <button class="btn btn-outline-light">Consultar</button>
+            </p>
+          </div>
         </div>
+      </div>
+    </div>
+
+
+    <div class="col-md-2">
+      <div class="card mt-10 service-card" style="cursor: pointer;" (click)="navigateToService()">
+        <div class="card-body text-center">
+          <img src="assets/images/servicos-gear.jpg" alt="Serviços" width="100px" class="text-center">
+          <h5 class="card-title text-center">Serviços</h5>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-2">
+      <div class="card mt-10 service-card" style="cursor: pointer;" (click)="navigateToIssuePayment()">
+        <div class="card-body text-center">
+          <img src="assets/images/issuePayment.png" alt="Serviços" width="100px" class="text-center">
+          <h6 class="card-title text-center">Emissão do Recibo de Pagamento</h6>
+        </div>
+      </div>
     </div>
 
   </div>
@@ -55,4 +68,3 @@
 
 
 </div>
-

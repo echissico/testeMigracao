@@ -24,11 +24,7 @@ export class AddRepresentativeComponent implements OnInit {
   repDgiPerson = {} as DgiPersonModel;
   signupRequestPayload = {} as SignupRequestPayload;
   signupForm: FormGroup;
-  roles = [
-    { code: 'ADMIN', name: 'Administrador' },
-    { code: 'USER', name: 'Utilizador Interno' },
-    { code: 'ECONOMIC_AGENT', name: 'Agente Economico' },
-  ];
+
   isAdmin = false;
   selected = null;
   provinces: ProvinceModel[] = [];
@@ -118,8 +114,6 @@ export class AddRepresentativeComponent implements OnInit {
         this.stepper.previous();
       },
       error: (error) => {
-        //console.log(error.error['prettyMessage']);
-        //this.utils.showError(error.error['prettyMessage']);
       },
     });
   }

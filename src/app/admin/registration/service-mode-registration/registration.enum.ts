@@ -40,7 +40,7 @@ export enum ProfileEnum {
 }
 
 export enum PaymentMethodEnum {
-  CARTAO = 'CARD',
+  CARD = 'CARD',
   EMOLA = 'EMOLA',
   MPESA = 'MPESA',
   MKESH = 'MKESH'

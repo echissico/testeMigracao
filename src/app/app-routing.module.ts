@@ -2,7 +2,7 @@ import { CertificatePlateNumberComponent } from './report/certificate-plate-numb
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { HomeComponent } from './home/home.component';
-import { ContractingPlanComponent } from './contracting-plan/contracting-plan.component';
+// import { ContractingPlanComponent } from './contracting-plan/contracting-plan.component';
 import { TendersComponent } from './tenders/tenders.component';
 import { ViewTenderComponent } from './tenders/view-tender/view-tender.component';
 import { ContractsComponent } from './contracts/contracts.component';
@@ -55,6 +55,11 @@ import { RegistrationEmissionComponent } from './admin/registration/scenario6/re
 import { CitizenPagesReceiptIssuanceComponent } from './citizen-pages/citizen-pages-receipt-issuance/citizen-pages-receipt-issuance.component';
 import { CitizenRegistrationRatesComponent } from './citizen-pages/citizen-registration-rates/citizen-registration-rates.component';
 import { CheckDrivingLicenseComponent } from './admin/driving-license/check-driving-license/check-driving-license.component';
+import { AdminEditUserComponent } from './security/admin-edit-user/admin-edit-user.component';
+import { LoginCitizenComponent } from './security/login-citizen/login-citizen.component';
+import { AuthGuard } from './security/auth.guard';
+import { AddAppointmentsComponent } from './appointments/add-appointments/add-appointments.component';
+import { SearchVehicleComponent } from './admin/vehicle/search-vehicle/search-vehicle.component';
 
 const routes: Routes = [
   {
@@ -63,27 +68,33 @@ const routes: Routes = [
     //pathMatch: 'full',
     children: [
       { path: '', component: HomeComponent, pathMatch: 'full' },
-      { path: 'plano-de-contratacao', component: ContractingPlanComponent },
+      // { path: 'plano-de-contratacao', component: ContractingPlanComponent },
       { path: 'concursos', component: TendersComponent },
       { path: 'concursos/:number', component: ViewTenderComponent },
       { path: 'ajustes-directos', component: DirectAwardComponent },
       { path: 'contratos', component: ContractsComponent },
       { path: 'consultar-bens-e-servicos', component: CatalogComponent },
-      { path: 'solicitar-inclusao-de-novo-item', component: RequestItemInclusionComponent},
+      {
+        path: 'solicitar-inclusao-de-novo-item',
+        component: RequestItemInclusionComponent,
+      },
       { path: 'precos-de-referencia', component: ReferencePricesComponent },
       { path: 'cadastro-unico', component: SupplierRegistrationComponent },
       { path: 'consultar-inscricao', component: SuppliersComponent },
-      { path: 'fornecedores-impedidos', component: PreventedSuppliersComponent},
-      { path: 'beneficiarios-efetivos', component: BeneficiaryReportComponent},
+      {
+        path: 'fornecedores-impedidos',
+        component: PreventedSuppliersComponent,
+      },
+      { path: 'beneficiarios-efetivos', component: BeneficiaryReportComponent },
       { path: 'servicos-disponiveis', component: AboutComponent },
       { path: 'contacte-nos', component: ContactComponent },
       { path: 'legislacao', component: LegislationComponent },
       { path: 'perguntas-frequentes', component: FaqComponent },
       { path: 'criar-conta', component: SignUpComponent },
       { path: 'login', component: LoginComponent },
+      { path: 'login-utente', component: LoginCitizenComponent },
       { path: 'recuperar-senha', component: RecoverPasswordComponent },
       { path: 'trocar-senha', component: ChangePasswordComponent },
-
 
       { path: 'logout', component: LogoutComponent },
     ],
@@ -91,28 +102,35 @@ const routes: Routes = [
   {
     path: 'admin',
     component: AdminLayoutComponent,
-    //canActivate: [AuthGuard],
+    canActivate: [AuthGuard],
     children: [
       { path: '', component: WelcomeComponent },
       { path: 'servicos', component: RegistrationComponent },
       { path: 'cenario1', component: RegistrationMatriculaComponent },
-      { path:  'cenario2', component:  RegistrationEmissionComponent},
-      { path:  'cenario5', component:  Scenario5Component},
-      { path:  'cenario4', component:  Scenario4Component},
-      { path:  'cenario3', component:  Scenario3Component},
+      { path: 'cenario2', component: RegistrationEmissionComponent },
+      { path: 'cenario5', component: Scenario5Component },
+      { path: 'cenario4', component: Scenario4Component },
+      { path: 'cenario3', component: Scenario3Component },
 
       { path: 'proprietario', component: RegistrationOwnerComponent },
       { path: 'pagamento', component: PaymentComponent },
-      { path: 'cadastrar-utilizador', component: AdminSignUpComponent },
-      { path:  'report', component:  PaymentReportComponent},
-      { path:  'certificate', component:  CertificatePlateNumberComponent},
-      { path:  'consular-pagamento', component:  ListPaymentComponent},
 
-      { path: 'registar-item', component: RequestItemInclusionComponent},
-      { path: 'registar-preco-de-mercado', component: RegisterPriceComponent},
+      // users
+      { path: 'cadastrar-utilizador', component: AdminSignUpComponent },
+      { path: 'manter-utilizador', component: AdminEditUserComponent },
+
+      { path: 'report', component: PaymentReportComponent },
+      { path: 'certificate', component: CertificatePlateNumberComponent },
+      { path: 'consular-pagamento', component: ListPaymentComponent },
+
+      { path: 'registar-item', component: RequestItemInclusionComponent },
+      { path: 'registar-preco-de-mercado', component: RegisterPriceComponent },
       { path: 'consultar-utilizadores', component: UsersComponent },
-      { path: 'cadastrar-utilizador', component: AddUserComponent },
-      { path: 'cadastrar-representante', component: AddRepresentativeComponent},
+      // { path: 'cadastrar-utilizador2', component: AddUserComponent },
+      {
+        path: 'cadastrar-representante',
+        component: AddRepresentativeComponent,
+      },
       { path: 'trocar-senha', component: ChangePasswordComponent },
       { path: 'definicoes', component: EditUserComponent },
       { path: 'validar-conta/:username', component: ValidateUserComponent },
@@ -123,6 +141,7 @@ const routes: Routes = [
       { path: 'adicionar-documento', component: AddDocumentComponent },
       { path: 'editar-documento/:id', component: EditDocumentComponent },
       { path: 'carta', component: CheckDrivingLicenseComponent },
+      { path: 'veiculo', component: SearchVehicleComponent },
 
       { path: 'logout', component: LogoutComponent },
     ],
@@ -130,11 +149,12 @@ const routes: Routes = [
   {
     path: 'cidadao',
     component: CitizenLayoutComponent,
-    //canActivate: [AuthGuard],
+    canActivate: [AuthGuard],
     children: [
       { path: '', component: CitizenServicesPageComponent },
       { path: 'servicos', component: CitizenRegistrationRatesComponent },
-      { path: 'recibo', component: CitizenPagesReceiptIssuanceComponent},
+      { path: 'marcacao', component: AddAppointmentsComponent },
+      { path: 'recibo', component: CitizenPagesReceiptIssuanceComponent },
       { path: 'trocar-senha', component: ChangePasswordComponent },
       { path: 'logout', component: LogoutComponent },
     ],
