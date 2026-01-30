@@ -57,6 +57,10 @@ export class PaymentService {
       return this.http.post(this.config.url(`${this.ResourceUrl}`) + `/receipt`, licensePlateReport, {responseType: 'arraybuffer'});
     }
 
+    // public reportReciptByTransactionReference(transactionReference: any){
+    //   return this.http.post(this.config.url(`${this.ResourceUrlNew}`) + `/receipt`,transactionReference, {responseType: 'arraybuffer'});
+    // }
+
     public generateCertificate(moztizRequestDTO: MoztizRequestDTO): Observable<any> {
       return this.http.post(
         `${this.config.url(this.ResourceUrl)}/find-by/numberPlateOrChassi`,

@@ -60,6 +60,9 @@ import { LoginCitizenComponent } from './security/login-citizen/login-citizen.co
 import { AuthGuard } from './security/auth.guard';
 import { AddAppointmentsComponent } from './appointments/add-appointments/add-appointments.component';
 import { SearchVehicleComponent } from './admin/vehicle/search-vehicle/search-vehicle.component';
+import { ListAppointmentsComponent } from './appointments/list-appointments/list-appointments.component';
+
+const listAppointmentStatus = { path: 'consultar-marcacao', component: ListAppointmentsComponent };
 
 const routes: Routes = [
   {
@@ -95,7 +98,6 @@ const routes: Routes = [
       { path: 'login-utente', component: LoginCitizenComponent },
       { path: 'recuperar-senha', component: RecoverPasswordComponent },
       { path: 'trocar-senha', component: ChangePasswordComponent },
-
       { path: 'logout', component: LogoutComponent },
     ],
   },
@@ -143,6 +145,8 @@ const routes: Routes = [
       { path: 'carta', component: CheckDrivingLicenseComponent },
       { path: 'veiculo', component: SearchVehicleComponent },
 
+      listAppointmentStatus,
+
       { path: 'logout', component: LogoutComponent },
     ],
   },
@@ -154,6 +158,7 @@ const routes: Routes = [
       { path: '', component: CitizenServicesPageComponent },
       { path: 'servicos', component: CitizenRegistrationRatesComponent },
       { path: 'marcacao', component: AddAppointmentsComponent },
+      listAppointmentStatus,
       { path: 'recibo', component: CitizenPagesReceiptIssuanceComponent },
       { path: 'trocar-senha', component: ChangePasswordComponent },
       { path: 'logout', component: LogoutComponent },

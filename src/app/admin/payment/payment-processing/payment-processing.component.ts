@@ -6,8 +6,9 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { AuthService } from 'src/app/security/auth.service';
 import { UtilsService } from 'src/app/shared/services/utils.service';
 import { PaymentService } from '../payment.service';
-import { PaymentModel, PaymentRequestModel } from '../payment.model';
+import { PayerModel, PaymentModel, PaymentRequestModel } from '../payment.model';
 import { RateService } from '../../rates/rates.service';
+import { SaonAppointmentResponseModel } from 'src/app/appointments/appointment.model';
 
 @Component({
   selector: 'app-payment-processing',
@@ -18,6 +19,8 @@ export class PaymentProcessingComponent implements OnInit {
 
   @Input()  rates: RateModel[] =[];
   @Input()  organicCode: string;
+  @Input()  appointment = {} as SaonAppointmentResponseModel;
+  @Input()  payer = {} as PayerModel;
   @Output() paymentResult = new EventEmitter<PaymentModel>();
 
   paymentResponse= {} as PaymentModel;
@@ -74,10 +77,13 @@ export class PaymentProcessingComponent implements OnInit {
   }
 
   generateReference(){
+
+    const appointmentId = this.appointment?.localAppointmentId ? this.appointment.localAppointmentId : null;
+
     this.paymentService.requestReference({
       unitCode: this.organicCode,
-      payerIdentificationType: "NUIT",
-      payerIdentificationNumber: "Null",
+      payerIdentificationType: this.payer.documentType,
+      payerIdentificationNumber: this.payer.documentNumber,
       paymentMethod: PaymentMethodEnum.CARD,
       rates: this.rates,
       id: null,
@@ -85,7 +91,8 @@ export class PaymentProcessingComponent implements OnInit {
       customerMSISDN: '',
       businessData: '',
       businessDataTemplete: '',
-      email: ''
+      email: '',
+      appointmentId: appointmentId
     }).subscribe(
       (response) => {
         this.paymentResponse = response;
@@ -108,12 +115,14 @@ export class PaymentProcessingComponent implements OnInit {
 
 
   pay(){
-    this.form.get('customerMSISDN')?.value
+
+    const appointmentId = this.appointment?.localAppointmentId ? this.appointment.localAppointmentId : null;
+
     this.paymentService.paymentByMobileWallet(
       {
         unitCode: this.organicCode,
-        payerIdentificationType: "NUIT",
-        payerIdentificationNumber: "Null",
+        payerIdentificationType: this.payer.documentType,
+        payerIdentificationNumber: this.payer.documentNumber,
         paymentMethod: this.inputMobileWallet,
         rates: this.rates,
         id: null,
@@ -121,7 +130,8 @@ export class PaymentProcessingComponent implements OnInit {
         customerMSISDN: "258"+this.form.get('customerMSISDN')?.value,
         businessData: null,
         businessDataTemplete: null,
-        email: this.form.get('email')?.value
+        email: this.form.get('email')?.value,
+        appointmentId: appointmentId
       }
     ).subscribe(
       (response) => {

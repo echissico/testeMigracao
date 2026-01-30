@@ -7,6 +7,10 @@ import { AuthService } from 'src/app/security/auth.service';
 import { UtilsService } from 'src/app/shared/services/utils.service';
 import { RateService } from 'src/app/admin/rates/rates.service';
 import { RateModel } from 'src/app/admin/rates/rate.model';
+import { PayerModel } from 'src/app/admin/payment/payment.model';
+import { MoztisDriverLicenseService } from 'src/app/admin/driving-license/model-and-services/moztis-driver-license.service';
+import { DrivingLicenseDocTypeList, MoztisDriverDTO } from 'src/app/admin/driving-license/model-and-services/moztis-driving-license.model';
+import DateHolidays from 'date-holidays';
 
 @Component({
   selector: 'app-add-appointments',
@@ -26,17 +30,20 @@ export class AddAppointmentsComponent implements OnInit {
   slotOfTime: String[];
   principal: any;
   appointmented: SaonAppointmentResponseModel;
+  payer = {} as PayerModel
 
   showSubmit: boolean = false;
   showPayment: boolean = false;
   rateCode: string;
   rates: RateModel[] = [];
+  moztisDriverDTO = {} as MoztisDriverDTO;
 
   constructor(
     private appointmentService: AppointmentService,
     private rateService: RateService,
     private util: UtilsService,
-    private authservice: AuthService
+    private authservice: AuthService,
+    private moztisDriverLicenseService: MoztisDriverLicenseService
   ) {
     this.todayDate = formatDate(this.now, 'yyyy-MM-dd', 'en-US');
     this.principal = this.authservice.getPrincipal();
@@ -50,6 +57,8 @@ export class AddAppointmentsComponent implements OnInit {
 
   ngOnInit(): void {
     this.initForm();
+    this.payer.documentNumber = this.principal.username;
+    this.payer.documentType = 'DRIVER_LICENSE';
   }
 
   getService(){
@@ -61,6 +70,23 @@ export class AddAppointmentsComponent implements OnInit {
         this.rateCode = response.code;
       }
     });
+
+    const docTypeCode = DrivingLicenseDocTypeList
+      .find(docType => docType.label === 'Carta de Condução')
+      ?.code;
+
+    this.moztisDriverLicenseService.findByDriverLicenseNumber(this.principal?.username, docTypeCode).subscribe(
+      response => {
+        this.moztisDriverDTO = response;
+        if(response?.suspension?.suspensionStatus=="Suspenso"){
+          this.showSubmit=true
+        }
+      });
+
+      const hd = new DateHolidays('BR'); // Brasil
+      const holidays = hd.getHolidays(new Date().getFullYear());
+      console.log('feriados',holidays);
+
   }
 
   getDelegation(serviceCode: string){
@@ -147,10 +173,12 @@ export class AddAppointmentsComponent implements OnInit {
   }
 
 
-
   onSubmit(): void {
 
-    // console.log('Form submitted:', this.appointmentForm.get("selectedTime").value,);
+    if(this.moztisDriverDTO?.suspension?.suspensionStatus=="Suspenso"){
+          this.util.warning("Não é possível Efectuar o agendamento...")
+          return
+    }
 
     this.appointmentService.createAppointment({
       appointmentDate: this.appointmentForm.get("selectedTime").value,
@@ -164,9 +192,6 @@ export class AddAppointmentsComponent implements OnInit {
       this.appointmented = response
       console.log(response, 'Appointment without payment created successfully' );
       this.showPayment = true;
-    },
-    error => {
-      // this.appointmentForm.get('selectedTime').disable();
     });
   }
 

@@ -1,0 +1,130 @@
+<div class="p-3 card border border-0 shadow">
+  <h3 class="text-muted text-center">Consultar Estado do Agendamento do Serviço
+  </h3>
+
+  <div class="row mt-3 justify-content-md-center" *ngIf="user?.accessProfileCode=='CID'">
+    <div class="col-md-3">
+      <div class="form-group">
+        <label class="form-label" for="categoryCode">Tipo de Serviço</label>
+        <select id="serviceCode" class="form-control" [(ngModel)]="service" required
+          (change)="onChangeField($event.target.value)">
+          <option [value]="null" disabled selected>Selecione o Tipo de Serviço</option>
+          <option *ngFor="let service of serviceList" [value]="service"> {{service}}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="form-group">
+        <label class="form-label" for="categoryCode">Estado de Agendamento</label>
+        <select id="serviceCode" class="form-control" [(ngModel)]="service" required
+          (change)="onChangeField($event.target.value)">
+          <option [value]="null" disabled selected>Selecione o Estado de Agendamento</option>
+          <option *ngFor="let status of statusList" [value]="status"> {{status}}</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="row mt-3 justify-content-md-center" *ngIf="user?.accessProfileCode!='CID'">
+
+    <div class="col-sm-5">
+      <div class="form-group">
+        <select id="docType" [(ngModel)]="searchType" class="form-control">
+          <option [value]="null" disabled selected>Selecione o Critério de Pesquisa </option>
+          <option [value]="null">Carta de Condução</option>
+          <option [value]="null">Número de Telefone</option>
+          <option [value]="null">Email</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="col-sm-5">
+      <div class="form-group">
+        <input class="form-control" type="text" id="idNumber" [(ngModel)]="searchValue"
+          placeholder="dados da pesquisa" />
+      </div>
+    </div>
+    <div class="col-sm-2 mb-2 ml-0 p-0">
+      <div hidden>a</div>
+      <button type="submit" class="btn btn-info mr-1" (click)="searchAppointments()">
+        Pesquisar
+      </button>
+
+    </div>
+
+  </div>
+
+  <alert></alert>
+
+
+  <div class="row p-3" *ngIf="pagerService?.pagedItems">
+    <div class="col-md-10">
+      <input type="text" class="form-control" [(ngModel)]="searchFilter" (keyup)="pagerService.onSearch(searchFilter)"
+        placeholder="Filtro local">
+    </div>
+
+    <div class="col-md-2">
+      <select class="form-control form-control" [(ngModel)]="pagerService.pageItems"
+        (change)="pagerService.setPage(pagerService.page)" [disabled]="!pagerService.showPageOption">
+        <option [value]="5">5</option>
+        <option [value]="10">10</option>
+        <option [value]="15">15</option>
+      </select>
+      <div class="form-text float-right">Número de Linhas</div>
+    </div>
+  </div>
+
+  <div *ngIf="pagerService?.pagedItems">
+    <table class="table table-striped table-sm">
+      <thead class="">
+        <tr>
+          <th scope="col">SERVIÇO</th>
+          <th scope="col">VALOR</th>
+          <th scope="col">VALIDADE DA REFERÊNCIA</th>
+          <th scope="col">DELEGAÇÃO</th>
+          <th scope="col">LOCAL DO AGENDAMENTO</th>
+          <th scope="col">DATA E HORA DO AGENDAMENTO</th>
+          <th scope="col">ESTADO DO AGENDAMENTO</th>
+          <th scope="col">ESTADO DO PAGAMENTO</th>
+          <!-- <th scope="col">VALOR</th> -->
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let appointments of appointmentList | filter: searchFilter: ['service','amount', 'referenceExpirationDate',
+            'organic','local','data','status','statusPayment']">
+          <td>{{ appointments?.service }}</td>
+          <td>{{ appointments?.amount | currency:' ' }}</td>
+          <td>{{ appointments?.referenceExpirationDate | date:'medium' }}</td>
+          <td>{{ appointments?.organic }}</td>
+          <td>{{ appointments?.local }}</td>
+          <td>{{ appointments?.data | date: 'dd/MM/yyyy'}}</td>
+          <td>{{ appointments?.status }}</td>
+          <td>{{ appointments?.statusPayment }}</td>
+          <td *ngIf="appointments?.statusPayment=='PAGO'">
+            <button class="btn btn-secondary" (click)="reportRecipt(appointments?.transactionReference)">
+              <i _ngcontent-uwd-c139="" class="fa fa-download"></i>
+              <i class="nc-icon nc-single-copy-04"></i>
+              <i class="nc-icon nc-button-play"></i>
+            </button>
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+
+  <div>
+    <app-pager-controls [pager]="pagerService.pager" (pageSetter)="pagerService.setPage($event)">
+    </app-pager-controls>
+  </div>
+
+  <div class="card-footer">
+    <div class="pull-left">
+    </div>
+    <div class="clearfix">
+    </div>
+  </div>
+
+</div>

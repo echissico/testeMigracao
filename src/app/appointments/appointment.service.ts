@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { ClientService } from '../security/client.service';
-import { DelegationModel, SaonAppointmentRequestModel,
+import { AppointmentListModel, DelegationModel, SaonAppointmentRequestModel,
   SaonAppointmentResponseModel, SaonLocationModel, SaonServiceModel } from './appointment.model';
 
 @Injectable({
@@ -31,6 +31,10 @@ export class AppointmentService {
     return this.http.get<SaonLocationModel[]>(`${this.url}/location/${code}`);
   }
 
+  getAppointmentList(driverLicenseNumber: string): Observable<AppointmentListModel[]> {
+    return this.http.get<AppointmentListModel[]>(`${this.url}/list/${driverLicenseNumber}`);
+  }
+
   getAvailableSlots(serviceCode: string, locationCode: string, date: string): Observable<String[]> {
     const params = new HttpParams()
     .set('serviceCode', serviceCode)
@@ -42,6 +46,11 @@ export class AppointmentService {
 
   createAppointment(requestAppointment: SaonAppointmentRequestModel): Observable<SaonAppointmentResponseModel> {
     return this.http.post<SaonAppointmentResponseModel>(`${this.url}`, requestAppointment);
+  }
+
+
+  public appointmentReportByTransactionReference(licensePlateReport: any){
+    return this.http.post(`${this.url}` + `/receipt`, licensePlateReport, {responseType: 'arraybuffer'});
   }
 
 }
