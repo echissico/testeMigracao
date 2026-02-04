@@ -48,6 +48,7 @@ export interface PaymentModel {
     rates: RateModel[]
     unitCode: string
     appointmentId?: number
+    transactionReference?: string
   }
 
 export interface PaymentReportModel{

@@ -13,7 +13,7 @@
   <div class="container" style="width: 100%; margin: 0 auto;">
     <div class="row">
 
-      <div class="col-3" (click)="loginCitizen('/marcacao', '0001')">
+      <div class="col-3" (click)="loginCitizen('/marcacao', '')">
         <div class="flip-card">
           <div class="flip-card-inner">
             <div class="flip-card-front">
@@ -30,23 +30,25 @@
           </div>
         </div>
       </div>
-      <div class="col-3" (click)="loginCitizen('/marcacao', '0001')">
+      <div class="col-3" (click)="loginCitizen('/consultar-marcacao', '')">
         <div class="flip-card">
           <div class="flip-card-inner">
             <div class="flip-card-front">
-              <i class="fa fa-search fa-5x"></i>
-              <h6 class="font-weight-bold text-muted">Consulta de Multa</h6>
+              <!-- <img src="img_avatar.png" alt="Avatar" style="width:300px;height:300px;"> -->
+              <i class="fa fa-search fa-4x"></i>
+              <h6 class="font-weight-bold text-muted">Consulta de Agendamento</h6>
             </div>
             <div class="flip-card-back">
-              <p>
-                Serviço relacionado a consulta e pagamento de multas atribuídas aos condutores
-                <button class="btn btn-outline-light">Consultar</button>
+              <p class="p-0 m-0">
+                Consulta de agendamento efectuados pelo utente
               </p>
+              <button class="btn btn-outline-light">Consultar</button>
+
             </div>
           </div>
         </div>
       </div>
-      <div class="col-3" (click)="loginCitizen('/marcacao', '0001')">
+      <!-- <div class="col-3" (click)="loginCitizen('/marcacao', '0001')">
         <div class="flip-card">
           <div class="flip-card-inner">
             <div class="flip-card-front">
@@ -60,8 +62,8 @@
             </div>
           </div>
         </div>
-      </div>
-      <div class="col-3" (click)="loginCitizen('/marcacao', '0001')">
+      </div> -->
+      <!-- <div class="col-3" (click)="loginCitizen('/marcacao', '0001')">
         <div class="flip-card">
           <div class="flip-card-inner">
             <div class="flip-card-front">
@@ -75,12 +77,12 @@
             </div>
           </div>
         </div>
-      </div>
+      </div> -->
 
     </div>
   </div>
 
-  <div class="container overflow-hidden">
+  <!-- <div class="container overflow-hidden">
     <div class="row my-5">
       <div class="col-md-6 col-sm-12">
         <a href="/login" style="text-decoration: none;">
@@ -105,5 +107,5 @@
         </a>
       </div>
     </div>
-  </div>
+  </div> -->
 </section>

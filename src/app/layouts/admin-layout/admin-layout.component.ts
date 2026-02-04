@@ -13,11 +13,13 @@ export class AdminLayoutComponent implements OnInit {
   menus: Menu[];
   year = new Date().getFullYear();
 
-  constructor(private authService: AuthService, private router: Router) {
+  constructor(
+    private authService: AuthService,
+    private router: Router
+  ) {
   }
 
   ngOnInit(): void {
-
       this.principal = this.authService.getPrincipal();
       if (this.principal == null) {
         this.router.navigate(['/login']);
@@ -28,122 +30,32 @@ export class AdminLayoutComponent implements OnInit {
         }
       }
 
-    this.menus = [
-      {
-        code: '1231',
-        label: 'Pagamento',
-        routerLink: '',
-        items: [
-          {
-            code: 'fa fa-user',
-            label: 'Serviços',
-            routerLink: 'servicos',
-          },
-        ],
-      },
 
-      {
-        code: '12314',
-        label: 'Consultar Processo',
-        routerLink: '',
-        items: [
-          // {
-          //   "code": "fa fa-user",
-          //   "label": "Estágio do Processo",
-          //   "routerLink": null,
-          // }
-        ],
-      },
+      this.authService.getPermissionByProfileCode(this.principal?.accessProfileCode).subscribe(
+        response=>{
 
-      {
-        code: '12315',
-        label: 'Carta de Condução',
-        routerLink: '',
-        items: [
-          {
-            code: 'fa fa-user',
-            label: 'Consultar Carta de Condução',
-            routerLink: 'carta',
-          },
-        ],
-      },
+          const transformMenu = (apiResponse) => {
+            return apiResponse.map(item => {
+              return {
+                code: item.parent.code, // O código do menu pai
+                label: item.parent.label, // O label do menu pai
+                routerLink: item.parent.routerLink || '', // O routerLink do menu pai
+                items: [
+                  {
+                    code: item.iconType, // O ícone do submenu
+                    label: item.label, // O label do submenu
+                    routerLink: item.routerLink, // O routerLink do submenu
+                  }
+                ]
+              };
+            });
+          };
 
-      {
-        code: '12321',
-        label: 'Relatório',
-        routerLink: '',
-        items: [
-          // {
-          //   "code": "fa fa-user",
-          //   "label": "Emissão do Certificado de Matricula",
-          //   "routerLink": "",
-          // },
-          {
-            code: 'fa fa-user',
-            label: 'Emissão da 2ª Via de Recibo de Pagamento',
-            routerLink: 'consular-pagamento',
-          },
-          {
-            code: 'fa fa-user',
-            label: 'Emissão do Certificado de Matrícula',
-            routerLink: 'certificate',
-          },
-          {
-            code: 'fa fa-user',
-            label: 'Pagamento de Serviços',
-            routerLink: 'report',
-          },
+          this.menus = transformMenu(response);
+          console.log(this.menus, 'menus');
 
-
-        ]
-      },
-
-      {
-        "code": "12316",
-        "label": "Manutenção do Cadastro",
-        "routerLink": "",
-        "items": [
-          {
-            "code": "fa fa-user",
-            "label": "Criar Utilizador",
-            "routerLink":  "cadastrar-utilizador",
-          },
-          {
-            "code": "fa fa-user",
-            "label": "Manter Utilizador",
-            "routerLink":  "manter-utilizador",
-          }
-
-        ]
-      },
-
-      {
-        code: '12322',
-        label: 'Veículo',
-        routerLink: '',
-        items: [
-          {
-            code: 'fa fa-vehicle',
-            label: 'Consultar Dados de Veículo',
-            routerLink: 'veiculo',
-          },
-        ],
-      },
-
-      {
-        code: '12323',
-        label: 'Agendamento',
-        routerLink: '',
-        items: [
-          {
-            code: 'fa fa-vehicle',
-            label: 'Consultar Estado do Agendamento',
-            routerLink: 'consultar-marcacao',
-          },
-        ],
-      },
-
-    ];
+        }
+      )
   }
 }
 

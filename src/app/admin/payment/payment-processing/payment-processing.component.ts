@@ -21,6 +21,7 @@ export class PaymentProcessingComponent implements OnInit {
   @Input()  organicCode: string;
   @Input()  appointment = {} as SaonAppointmentResponseModel;
   @Input()  payer = {} as PayerModel;
+
   @Output() paymentResult = new EventEmitter<PaymentModel>();
 
   paymentResponse= {} as PaymentModel;
@@ -117,6 +118,11 @@ export class PaymentProcessingComponent implements OnInit {
   pay(){
 
     const appointmentId = this.appointment?.localAppointmentId ? this.appointment.localAppointmentId : null;
+    let transactionReference = "";
+
+    if(this.appointment?.transactionReference){
+      transactionReference = this.appointment?.transactionReference;
+    }
 
     this.paymentService.paymentByMobileWallet(
       {
@@ -131,7 +137,8 @@ export class PaymentProcessingComponent implements OnInit {
         businessData: null,
         businessDataTemplete: null,
         email: this.form.get('email')?.value,
-        appointmentId: appointmentId
+        appointmentId: appointmentId,
+        transactionReference: transactionReference
       }
     ).subscribe(
       (response) => {

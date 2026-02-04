@@ -39,7 +39,7 @@ export interface AuthenticationResponse {
 export interface Menu {
   code: string;
   label: string;
-  routerLink: string;
+  routerLink?: string;
   items: MenuItem[];
 }
 

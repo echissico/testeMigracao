@@ -22,8 +22,7 @@ export class AuthService {
 
   jwtService: JwtHelperService = new JwtHelperService();
 
-  private readonly authResourceUrl = '/users';
-  private readonly ebauAuthResourceUrl = '/authws';
+  private readonly authResourceUrl = '/authws';
   private readonly url: string;
 
   private loggedIn = new BehaviorSubject<boolean>(false);
@@ -35,7 +34,7 @@ export class AuthService {
     private http: HttpClient,
     private router: Router
   ) {
-    this.url = this.config.url(this.ebauAuthResourceUrl);
+    this.url = this.config.url(this.authResourceUrl);
   }
 
   signup(signupRequestPayload: SignupRequestPayload): Observable<any> {
@@ -61,6 +60,10 @@ export class AuthService {
 
   getUserByNuit(nuit: number): Observable<AdminSignupModel> {
     return this.http.get<AdminSignupModel>(`${this.url}/users/nuit/${nuit}`);
+  }
+
+  getPermissionByProfileCode(profileCode: string): Observable<Menu[]> {
+    return this.http.get<Menu[]>(`${this.url}/profiles/transactions/${profileCode}`);
   }
 
   addRepresentative(signupRequestPayload: SignupRequestPayload){

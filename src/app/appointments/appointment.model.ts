@@ -64,6 +64,7 @@ export interface SaonAppointmentResponseModel {
   local: string | null;
   localCode: string | null;
   localAppointmentId?: number | null;
+  transactionReference: string | null;
 }
 
 export interface SaonServiceSettingModel {
@@ -100,9 +101,11 @@ export interface SaonUserModel {
 export interface AppointmentListModel {
   license: string;
   service: string;
+  serviceCode: string;
   amount: number;
   referenceExpirationDate: string; // ISO date
-  organic: string;
+  organicDescription: string;
+  organicCode: string;
   local: string;
   data: string; // ISO datetime
   status: string;

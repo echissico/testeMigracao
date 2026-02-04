@@ -11,6 +11,7 @@ import { PayerModel } from 'src/app/admin/payment/payment.model';
 import { MoztisDriverLicenseService } from 'src/app/admin/driving-license/model-and-services/moztis-driver-license.service';
 import { DrivingLicenseDocTypeList, MoztisDriverDTO } from 'src/app/admin/driving-license/model-and-services/moztis-driving-license.model';
 import DateHolidays from 'date-holidays';
+import flatpickr from 'flatpickr';
 
 @Component({
   selector: 'app-add-appointments',
@@ -29,7 +30,7 @@ export class AddAppointmentsComponent implements OnInit {
   todayDate: string;
   slotOfTime: String[];
   principal: any;
-  appointmented: SaonAppointmentResponseModel;
+  appointment: SaonAppointmentResponseModel;
   payer = {} as PayerModel
 
   showSubmit: boolean = false;
@@ -37,6 +38,23 @@ export class AddAppointmentsComponent implements OnInit {
   rateCode: string;
   rates: RateModel[] = [];
   moztisDriverDTO = {} as MoztisDriverDTO;
+  blockedDatesList: String[];
+
+    // Datas bloqueadas
+    blockedDates: Date[] = [
+      new Date(2026, 1, 5),
+      new Date(2026, 1, 10),
+      new Date(2026, 1, 15)
+    ];
+
+    // Configuração do datepicker
+    bsConfig = {
+      dateInputFormat: 'DD/MM/YYYY',
+      showWeekNumbers: false,
+      isAnimated: true,
+      datesDisabled: this.blockedDates
+    };
+
 
   constructor(
     private appointmentService: AppointmentService,
@@ -52,6 +70,14 @@ export class AddAppointmentsComponent implements OnInit {
   ngAfterViewInit() {
     // resolve o erro do ExpressionChangedAfterItHasBeenCheckedError
     setTimeout(() => this.getService());
+    // flatpickr('#selectedDate', {
+    //   disable: [
+    //     '2026-02-05',
+    //     '2026-02-10',
+    //     '2026-02-15'
+    //   ],
+    //   dateFormat: 'Y-m-d'
+    // });
   }
 
 
@@ -82,11 +108,6 @@ export class AddAppointmentsComponent implements OnInit {
           this.showSubmit=true
         }
       });
-
-      const hd = new DateHolidays('BR'); // Brasil
-      const holidays = hd.getHolidays(new Date().getFullYear());
-      console.log('feriados',holidays);
-
   }
 
   getDelegation(serviceCode: string){
@@ -97,8 +118,6 @@ export class AddAppointmentsComponent implements OnInit {
     error => {
       this.appointmentForm.get('delegationCode').disable();
     });
-
-    console.log(serviceCode);
 
     this.rateService.getRateServicesBycode(serviceCode).subscribe(
       response=>{
@@ -119,7 +138,8 @@ export class AddAppointmentsComponent implements OnInit {
   enableSelectedDate(){
     if  (this.appointmentForm.get('serviceCode').valid &&
       this.appointmentForm.get('delegationCode').valid &&
-      this.appointmentForm.get('locationCode').valid) {
+      this.appointmentForm.get('locationCode').valid
+    ) {
       this.appointmentForm.get('selectedDate').enable();
     }else {
       this.appointmentForm.get('selectedDate').disable();
@@ -129,6 +149,25 @@ export class AddAppointmentsComponent implements OnInit {
 
 
   getSlotOfTime(){
+    this.appointmentService.getWeekendBlockedDates(
+      this.appointmentForm.get("serviceCode").value,
+      this.appointmentForm.get("delegationCode").value,
+    ).subscribe(response => {
+      this.blockedDatesList = response
+      console.log(this.blockedDatesList);
+
+      const exists = this.blockedDatesList.some((date: string) => {
+        return new Date(date).toISOString().split('T')[0] === this.appointmentForm.get("selectedDate").value;
+      });
+
+      if (exists) {
+        this.appointmentForm.get('selectedTime').disable();
+        this.appointmentForm.get('selectedTime').setValue(null);
+        this.util.warning('Data selecionada não está disponível!');
+        return;
+      }
+    });
+
     this.appointmentService.getAvailableSlots(
       this.appointmentForm.get("serviceCode").value,
       this.appointmentForm.get("locationCode").value,
@@ -141,10 +180,11 @@ export class AddAppointmentsComponent implements OnInit {
       this.appointmentForm.get('selectedTime').disable();
       this.appointmentForm.get('selectedTime').setValue(null);
     });
+
+
   }
 
   showSubmitMethod(s: string){
-
     if (s === 'showSubmit') {
       this.showSubmit = true;
       this.appointmentForm.disable();
@@ -189,7 +229,7 @@ export class AddAppointmentsComponent implements OnInit {
       delegationCode: this.appointmentForm.get("delegationCode").value,
     }).subscribe(
     response => {
-      this.appointmented = response
+      this.appointment = response
       console.log(response, 'Appointment without payment created successfully' );
       this.showPayment = true;
     });

@@ -38,6 +38,7 @@
     "cedsif-pcp-web": "file:",
     "chart.js": "^2.9.3",
     "date-holidays": "^3.26.7",
+    "flatpickr": "^4.6.13",
     "font-awesome": "^4.7.0",
     "jquery": "^3.5.1",
     "ng2-charts": "^2.4.0",

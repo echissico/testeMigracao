@@ -1,8 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from 'src/app/security/auth.service';
 import { AppointmentService } from '../appointment.service';
-import { AppointmentListModel } from '../appointment.model';
+import { AppointmentListModel, SaonAppointmentResponseModel, SaonServiceModel } from '../appointment.model';
 import { PagerService } from 'src/app/shared/pager/pager.service';
+import { PayerModel } from 'src/app/admin/payment/payment.model';
+import { RateService } from 'src/app/admin/rates/rates.service';
+import { RateModel } from 'src/app/admin/rates/rate.model';
+import { UtilsService } from 'src/app/shared/services/utils.service';
 
 @Component({
   selector: 'app-list-appointments',
@@ -17,19 +21,29 @@ export class ListAppointmentsComponent implements OnInit {
 
   public searchFilter: string = '';
 
-  service: any;
+  service: any = null;
   user: any;
   serviceList: string [] = [];
   statusList: string [] = [];
-  showResult: boolean = false;
+  rates: RateModel[] = [];
   appointmentList: AppointmentListModel [] = [];
+  showResult: boolean = false;
+  showPayment: boolean = false;
+  organicCode: string;
+
   searchValue: any;
   searchType: string = null;
+  payer = {} as PayerModel
+  appointment = {} as SaonAppointmentResponseModel;
+
+
 
   constructor(
     private authservice: AuthService,
     private appointmentService: AppointmentService,
+    private rateService: RateService,
     public pagerService: PagerService,
+    private util: UtilsService,
   ) { }
 
   ngAfterViewInit() {
@@ -38,6 +52,8 @@ export class ListAppointmentsComponent implements OnInit {
 
   ngOnInit(): void {
     this.user = this.authservice.getPrincipal();
+    this.payer.documentNumber = this.user.username;
+    this.payer.documentType = 'DRIVER_LICENSE';
   }
 
   getAppointmentList(){
@@ -49,6 +65,9 @@ export class ListAppointmentsComponent implements OnInit {
     this.appointmentService.getAppointmentList(searchValue).subscribe({
       next: (response) => {
         this.appointmentList = response;
+
+        response.length==0?this.util.showError("Nenhum agendamento encontrado!") : null;
+
         response.forEach(appointment => {
           appointment.statusPayment = appointment?.statusPayment=="PROCESSED"?"PAGO":"NÃO PAGO";
           appointment.status = appointment?.statusPayment=="CONFIRMED"?"CONFIRMADO":"NÃO CONFIRMADO";
@@ -67,11 +86,23 @@ export class ListAppointmentsComponent implements OnInit {
         });
       },
       error: (err) => {
-        console.log(err);
+        this.util.showError("Nenhum agendamento encontrado! "+ err)
       }
     });
   }
 
+  pay(serviceCode: string, organicCode: string, appointment: SaonAppointmentResponseModel) {
+    this.organicCode = organicCode;
+    this.appointment = appointment;
+
+    this.rateService.getRateServicesBycode(serviceCode).subscribe(
+      response=>{
+        this.rates = response?.categories[0]?.rates
+        this.showPayment = true;
+
+      });
+
+  }
   reportRecipt(transactionReference: string ) {
 
     let invoiceRequest = {
@@ -106,5 +137,8 @@ export class ListAppointmentsComponent implements OnInit {
       }
     );
   }
+
+
+
 
 }
