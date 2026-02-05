@@ -33,27 +33,28 @@ export class AdminLayoutComponent implements OnInit {
 
       this.authService.getPermissionByProfileCode(this.principal?.accessProfileCode).subscribe(
         response=>{
-
-          const transformMenu = (apiResponse) => {
-            return apiResponse.map(item => {
-              return {
-                code: item.parent.code, // O código do menu pai
-                label: item.parent.label, // O label do menu pai
-                routerLink: item.parent.routerLink || '', // O routerLink do menu pai
-                items: [
-                  {
-                    code: item.iconType, // O ícone do submenu
-                    label: item.label, // O label do submenu
-                    routerLink: item.routerLink, // O routerLink do submenu
-                  }
-                ]
-              };
+          const transformMenu = (apiResponse: any[]) => {
+            const menuMap = new Map<string, any>();
+            apiResponse.forEach(item => {
+              const parent = item.parent;
+              if (!menuMap.has(parent.code)) {
+                menuMap.set(parent.code, {
+                  code: parent.code, 
+                  label: parent.label,
+                  routerLink: parent.routerLink || '', 
+                  items: [] 
+                });
+              }
+              menuMap.get(parent.code)?.items.push({
+                code: item.iconType, 
+                label: item.label, 
+                routerLink: item.routerLink,
+              });
             });
+            return Array.from(menuMap.values());
           };
 
           this.menus = transformMenu(response);
-          console.log(this.menus, 'menus');
-
         }
       )
   }
