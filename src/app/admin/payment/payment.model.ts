@@ -47,6 +47,8 @@ export interface PaymentModel {
     paymentMethod: string
     rates: RateModel[]
     unitCode: string
+    appointmentId?: number
+    transactionReference?: string
   }
 
 export interface PaymentReportModel{
@@ -84,4 +86,19 @@ enum PaymentMethod {
   MKESH = 'MKESH',
   EMOLA = 'EMOLA',
   CARD = 'CARD'
+}
+
+export enum PayerTypeEnum {
+  INDIVIDUAL = 'INDIVIDUAL',
+  COMPANY = 'COMPANY'
+}
+
+export interface PayerModel {
+  name: string;
+  surname: string;
+  payerType: PayerTypeEnum;
+  documentType: string;
+  documentNumber: string;
+  phoneNumber: string;
+  email: string;
 }

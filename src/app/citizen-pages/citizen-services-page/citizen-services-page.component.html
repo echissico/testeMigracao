@@ -26,19 +26,38 @@
   <!-- Card com link para outra página -->
   <div class="row my-5 justify-content-center">
 
-    <div class="col-3" (click)="loginCitizen('/marcacao', '0001')">
+    <div class="col-3" (click)="loginCitizen('/marcacao')">
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <i class="fa fa-undo fa-5x"></i>
+            <h6 class="font-weight-bold text-muted">Renovação da Carta</h6>
+          </div>
+          <div class="flip-card-back">
+            <p>
+              Serviço relacionado a obtenção de uma nova carta de condução
+              <button class="btn btn-outline-light">Renovar</button>
+            </p>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-3" (click)="loginCitizen('/consultar-marcacao')">
       <div class="flip-card">
         <div class="flip-card-inner">
           <div class="flip-card-front">
             <!-- <img src="img_avatar.png" alt="Avatar" style="width:300px;height:300px;"> -->
-            <i class="fa fa-search fa-5x"></i>
-            <h6 class="font-weight-bold text-muted">Consulta de Multa</h6>
+            <i class="fa fa-search fa-4x"></i>
+            <h6 class="font-weight-bold text-muted">Consulta de Agendamento</h6>
           </div>
           <div class="flip-card-back">
-            <p>
-              Serviço relacionado a consulta e pagamento de multas atribuídas aos condutores
-              <button class="btn btn-outline-light">Consultar</button>
+            <p class="p-0 m-0">
+              Consulta de agendamento efectuados pelo utente
             </p>
+            <button class="btn btn-outline-light">Consultar</button>
+
           </div>
         </div>
       </div>

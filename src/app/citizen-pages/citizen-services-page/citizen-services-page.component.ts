@@ -23,7 +23,7 @@ export class CitizenServicesPageComponent implements OnInit {
     this.router.navigate(['cidadao/recibo']);
   }
 
-  loginCitizen(url: string, code: string): void {
-    this.router.navigate(['cidadao/marcacao']);
+  loginCitizen(url: string): void {
+    this.router.navigate(['cidadao/'+url]);
   }
 }

@@ -7,6 +7,11 @@ import { AuthService } from 'src/app/security/auth.service';
 import { UtilsService } from 'src/app/shared/services/utils.service';
 import { RateService } from 'src/app/admin/rates/rates.service';
 import { RateModel } from 'src/app/admin/rates/rate.model';
+import { PayerModel } from 'src/app/admin/payment/payment.model';
+import { MoztisDriverLicenseService } from 'src/app/admin/driving-license/model-and-services/moztis-driver-license.service';
+import { DrivingLicenseDocTypeList, MoztisDriverDTO } from 'src/app/admin/driving-license/model-and-services/moztis-driving-license.model';
+import DateHolidays from 'date-holidays';
+import flatpickr from 'flatpickr';
 
 @Component({
   selector: 'app-add-appointments',
@@ -25,18 +30,38 @@ export class AddAppointmentsComponent implements OnInit {
   todayDate: string;
   slotOfTime: String[];
   principal: any;
-  appointmented: SaonAppointmentResponseModel;
+  appointment: SaonAppointmentResponseModel;
+  payer = {} as PayerModel
 
   showSubmit: boolean = false;
   showPayment: boolean = false;
   rateCode: string;
   rates: RateModel[] = [];
+  moztisDriverDTO = {} as MoztisDriverDTO;
+  blockedDatesList: String[];
+
+    // Datas bloqueadas
+    blockedDates: Date[] = [
+      new Date(2026, 1, 5),
+      new Date(2026, 1, 10),
+      new Date(2026, 1, 15)
+    ];
+
+    // Configuração do datepicker
+    bsConfig = {
+      dateInputFormat: 'DD/MM/YYYY',
+      showWeekNumbers: false,
+      isAnimated: true,
+      datesDisabled: this.blockedDates
+    };
+
 
   constructor(
     private appointmentService: AppointmentService,
     private rateService: RateService,
     private util: UtilsService,
-    private authservice: AuthService
+    private authservice: AuthService,
+    private moztisDriverLicenseService: MoztisDriverLicenseService
   ) {
     this.todayDate = formatDate(this.now, 'yyyy-MM-dd', 'en-US');
     this.principal = this.authservice.getPrincipal();
@@ -45,11 +70,21 @@ export class AddAppointmentsComponent implements OnInit {
   ngAfterViewInit() {
     // resolve o erro do ExpressionChangedAfterItHasBeenCheckedError
     setTimeout(() => this.getService());
+    // flatpickr('#selectedDate', {
+    //   disable: [
+    //     '2026-02-05',
+    //     '2026-02-10',
+    //     '2026-02-15'
+    //   ],
+    //   dateFormat: 'Y-m-d'
+    // });
   }
 
 
   ngOnInit(): void {
     this.initForm();
+    this.payer.documentNumber = this.principal.username;
+    this.payer.documentType = 'DRIVER_LICENSE';
   }
 
   getService(){
@@ -61,6 +96,18 @@ export class AddAppointmentsComponent implements OnInit {
         this.rateCode = response.code;
       }
     });
+
+    const docTypeCode = DrivingLicenseDocTypeList
+      .find(docType => docType.label === 'Carta de Condução')
+      ?.code;
+
+    this.moztisDriverLicenseService.findByDriverLicenseNumber(this.principal?.username, docTypeCode).subscribe(
+      response => {
+        this.moztisDriverDTO = response;
+        if(response?.suspension?.suspensionStatus=="Suspenso"){
+          this.showSubmit=true
+        }
+      });
   }
 
   getDelegation(serviceCode: string){
@@ -71,8 +118,6 @@ export class AddAppointmentsComponent implements OnInit {
     error => {
       this.appointmentForm.get('delegationCode').disable();
     });
-
-    console.log(serviceCode);
 
     this.rateService.getRateServicesBycode(serviceCode).subscribe(
       response=>{
@@ -93,7 +138,8 @@ export class AddAppointmentsComponent implements OnInit {
   enableSelectedDate(){
     if  (this.appointmentForm.get('serviceCode').valid &&
       this.appointmentForm.get('delegationCode').valid &&
-      this.appointmentForm.get('locationCode').valid) {
+      this.appointmentForm.get('locationCode').valid
+    ) {
       this.appointmentForm.get('selectedDate').enable();
     }else {
       this.appointmentForm.get('selectedDate').disable();
@@ -103,6 +149,25 @@ export class AddAppointmentsComponent implements OnInit {
 
 
   getSlotOfTime(){
+    this.appointmentService.getWeekendBlockedDates(
+      this.appointmentForm.get("serviceCode").value,
+      this.appointmentForm.get("delegationCode").value,
+    ).subscribe(response => {
+      this.blockedDatesList = response
+      console.log(this.blockedDatesList);
+
+      const exists = this.blockedDatesList.some((date: string) => {
+        return new Date(date).toISOString().split('T')[0] === this.appointmentForm.get("selectedDate").value;
+      });
+
+      if (exists) {
+        this.appointmentForm.get('selectedTime').disable();
+        this.appointmentForm.get('selectedTime').setValue(null);
+        this.util.warning('Data selecionada não está disponível!');
+        return;
+      }
+    });
+
     this.appointmentService.getAvailableSlots(
       this.appointmentForm.get("serviceCode").value,
       this.appointmentForm.get("locationCode").value,
@@ -115,10 +180,11 @@ export class AddAppointmentsComponent implements OnInit {
       this.appointmentForm.get('selectedTime').disable();
       this.appointmentForm.get('selectedTime').setValue(null);
     });
+
+
   }
 
   showSubmitMethod(s: string){
-
     if (s === 'showSubmit') {
       this.showSubmit = true;
       this.appointmentForm.disable();
@@ -147,10 +213,12 @@ export class AddAppointmentsComponent implements OnInit {
   }
 
 
-
   onSubmit(): void {
 
-    // console.log('Form submitted:', this.appointmentForm.get("selectedTime").value,);
+    if(this.moztisDriverDTO?.suspension?.suspensionStatus=="Suspenso"){
+          this.util.warning("Não é possível Efectuar o agendamento...")
+          return
+    }
 
     this.appointmentService.createAppointment({
       appointmentDate: this.appointmentForm.get("selectedTime").value,
@@ -161,12 +229,9 @@ export class AddAppointmentsComponent implements OnInit {
       delegationCode: this.appointmentForm.get("delegationCode").value,
     }).subscribe(
     response => {
-      this.appointmented = response
+      this.appointment = response
       console.log(response, 'Appointment without payment created successfully' );
       this.showPayment = true;
-    },
-    error => {
-      // this.appointmentForm.get('selectedTime').disable();
     });
   }
 

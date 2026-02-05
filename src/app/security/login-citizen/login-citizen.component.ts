@@ -25,6 +25,13 @@ export class LoginCitizenComponent implements OnInit {
   }
 
   ngOnInit(): void {
+
+    if(this.authService.getPrincipal()){
+      this.router.navigate(['/cidadao/servicos']);
+      console.log("aaaa");
+
+      return;
+    }
     this.signinForm = new FormGroup({
       driverLicenseNumber: new FormControl('', Validators.minLength(8)),
       birthdate: new FormControl('', Validators.minLength(6)),
@@ -35,7 +42,6 @@ export class LoginCitizenComponent implements OnInit {
 
     this.signinRequestPayload.username = this.signinForm.get('driverLicenseNumber').value;
     this.signinRequestPayload.password = this.signinForm.get('birthdate').value;
-    console.log(this.signinRequestPayload, "user");
     this.authService.login(this.signinRequestPayload).subscribe({
       next: (data) => {
           this.utils.giveFeedack('Utilizador logado com sucesso');

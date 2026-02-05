@@ -13,11 +13,13 @@ export class AdminLayoutComponent implements OnInit {
   menus: Menu[];
   year = new Date().getFullYear();
 
-  constructor(private authService: AuthService, private router: Router) {
+  constructor(
+    private authService: AuthService,
+    private router: Router
+  ) {
   }
 
   ngOnInit(): void {
-
       this.principal = this.authService.getPrincipal();
       if (this.principal == null) {
         this.router.navigate(['/login']);
@@ -28,109 +30,33 @@ export class AdminLayoutComponent implements OnInit {
         }
       }
 
-    this.menus = [
-      {
-        code: '1231',
-        label: 'Pagamento',
-        routerLink: '',
-        items: [
-          {
-            code: 'fa fa-user',
-            label: 'Serviços',
-            routerLink: 'servicos',
-          },
-        ],
-      },
 
-      {
-        code: '12314',
-        label: 'Consultar Processo',
-        routerLink: '',
-        items: [
-          // {
-          //   "code": "fa fa-user",
-          //   "label": "Estágio do Processo",
-          //   "routerLink": null,
-          // }
-        ],
-      },
+      this.authService.getPermissionByProfileCode(this.principal?.accessProfileCode).subscribe(
+        response=>{
+          const transformMenu = (apiResponse: any[]) => {
+            const menuMap = new Map<string, any>();
+            apiResponse.forEach(item => {
+              const parent = item.parent;
+              if (!menuMap.has(parent.code)) {
+                menuMap.set(parent.code, {
+                  code: parent.code, 
+                  label: parent.label,
+                  routerLink: parent.routerLink || '', 
+                  items: [] 
+                });
+              }
+              menuMap.get(parent.code)?.items.push({
+                code: item.iconType, 
+                label: item.label, 
+                routerLink: item.routerLink,
+              });
+            });
+            return Array.from(menuMap.values());
+          };
 
-      {
-        code: '12315',
-        label: 'Carta de Condução',
-        routerLink: '',
-        items: [
-          {
-            code: 'fa fa-user',
-            label: 'Consultar Carta de Condução',
-            routerLink: 'carta',
-          },
-        ],
-      },
-
-      {
-        code: '12321',
-        label: 'Relatório',
-        routerLink: '',
-        items: [
-          // {
-          //   "code": "fa fa-user",
-          //   "label": "Emissão do Certificado de Matricula",
-          //   "routerLink": "",
-          // },
-          {
-            code: 'fa fa-user',
-            label: 'Emissão da 2ª Via de Recibo de Pagamento',
-            routerLink: 'consular-pagamento',
-          },
-          {
-            code: 'fa fa-user',
-            label: 'Emissão do Certificado de Matrícula',
-            routerLink: 'certificate',
-          },
-          {
-            code: 'fa fa-user',
-            label: 'Pagamento de Serviços',
-            routerLink: 'report',
-          },
-
-
-        ]
-      },
-
-      {
-        "code": "12316",
-        "label": "Manutenção do Cadastro",
-        "routerLink": "",
-        "items": [
-          {
-            "code": "fa fa-user",
-            "label": "Criar Utilizador",
-            "routerLink":  "cadastrar-utilizador",
-          },
-          {
-            "code": "fa fa-user",
-            "label": "Manter Utilizador",
-            "routerLink":  "manter-utilizador",
-          }
-
-        ]
-      },
-
-      {
-        code: '12322',
-        label: 'Consultas',
-        routerLink: '',
-        items: [
-          {
-            code: 'fa fa-vehicle',
-            label: 'Consultar Dados de Veículo',
-            routerLink: 'veiculo',
-          },
-        ],
-      },
-
-    ];
+          this.menus = transformMenu(response);
+        }
+      )
   }
 }
 

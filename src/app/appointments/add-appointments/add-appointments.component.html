@@ -18,12 +18,25 @@
 
           <div class="row mb-2">
             <div class="col">
+              <p class=" alert alert-danger " *ngIf="moztisDriverDTO?.suspension?.suspensionStatus=='Suspenso'">
+                Não é possível Efectuar o agendamento do
+                serviço, pelo facto de existirem multas em aberto.
+                O utente deve regularizar as multas, por via da
+                funcionalidade consultar
+                multas
+                <b></b>
+                Suspensão: {{moztisDriverDTO?.suspension?.suspensionReason}}
+              </p>
+
               <p class="text-muted m-0 p-0">Número da Carta: <span>{{principal?.username}}</span></p>
               <p class="text-muted m-0 p-0">Nome do Condutor: <span>{{principal?.userFullName}}</span></p>
-              <p class="text-muted m-0 p-0">Período de Validade da Carta:
+              <!-- <p class="text-muted m-0 p-0">Período de Validade da Carta:
                 <span>Data Inicio - 12/08/2021</span>
                 <span>Data Fim - 12/02/2025</span>
-              </p>
+              </p> -->
+
+
+
             </div>
           </div>
 
@@ -137,8 +150,8 @@
       </div>
 
       <div class="col-md-12">
-        <app-payment-processing [rates]="rates" [organicCode]="appointmentForm.get('delegationCode').value"
-          *ngIf="showPayment"></app-payment-processing>
+        <app-payment-processing [rates]="rates" [payer]="payer" [appointment]="appointment"
+          [organicCode]="appointmentForm.get('delegationCode').value" *ngIf="showPayment"></app-payment-processing>
       </div>
 
     </div>

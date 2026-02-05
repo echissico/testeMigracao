@@ -7,6 +7,7 @@ import { StatusToStringPipe, StatusDisplayColorPipe, TenderStatusToStringPipe } 
 import { CommonModule } from '@angular/common';
 import { ProgressBarComponent } from './components/progress-bar/progress-bar.component';
 import { ToastrComponent } from './components/toastr/toastr.component';
+import { PagerControlsComponent } from './pager/pager-controls/pager-controls.component';
 
 @NgModule({
     declarations: [
@@ -17,6 +18,7 @@ import { ToastrComponent } from './components/toastr/toastr.component';
         StatusDisplayColorPipe,
         TenderStatusToStringPipe,
         ProgressBarComponent,
+        PagerControlsComponent,
         ToastrComponent
     ],
     exports: [
@@ -26,6 +28,7 @@ import { ToastrComponent } from './components/toastr/toastr.component';
         StatusToStringPipe,
         StatusDisplayColorPipe,
         TenderStatusToStringPipe,
+        PagerControlsComponent,
         ToastrComponent
     ],
     imports: [

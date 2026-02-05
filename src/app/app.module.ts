@@ -81,6 +81,7 @@ import { VehicleDetailsComponent } from './admin/vehicle/search-vehicle/vehicle-
 import { BuyerDetailsComponent } from './admin/vehicle/search-vehicle/buyer-details/buyer-details.component';
 import { AddAppointmentsComponent } from './appointments/add-appointments/add-appointments.component';
 import { PaymentProcessingComponent } from './admin/payment/payment-processing/payment-processing.component';
+import { ListAppointmentsComponent } from './appointments/list-appointments/list-appointments.component';
 
 
 @NgModule({
@@ -132,7 +133,8 @@ import { PaymentProcessingComponent } from './admin/payment/payment-processing/p
     BuyerDetailsComponent,
     VehicleDetailsComponent,
     AddAppointmentsComponent,
-    PaymentProcessingComponent
+    PaymentProcessingComponent,
+    ListAppointmentsComponent
   ],
   exports: [RateComponent, NuitComponent],
   imports: [
