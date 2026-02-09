@@ -10,8 +10,7 @@ import { RateModel } from 'src/app/admin/rates/rate.model';
 import { PayerModel } from 'src/app/admin/payment/payment.model';
 import { MoztisDriverLicenseService } from 'src/app/admin/driving-license/model-and-services/moztis-driver-license.service';
 import { DrivingLicenseDocTypeList, MoztisDriverDTO } from 'src/app/admin/driving-license/model-and-services/moztis-driving-license.model';
-import DateHolidays from 'date-holidays';
-import flatpickr from 'flatpickr';
+
 
 @Component({
   selector: 'app-add-appointments',
