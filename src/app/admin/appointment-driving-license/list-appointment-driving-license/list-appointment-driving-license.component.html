@@ -1,42 +1,29 @@
 <div class="p-3 card border border-0 shadow">
   <h3 class="text-muted text-center">
-  Agendamentos de Renovação / 2ª Via da Carta de Condução
-</h3>
-
+    Agendamentos de Renovação / 2ª Via da Carta de Condução
+  </h3>
 
   <div *ngIf="loading" class="text-center mt-3">
     <span class="text-muted">Carregando agendamentos...</span>
   </div>
 
   <!-- FILTRO -->
-<div class="mb-4">
-<div class="mb-4 d-flex flex-wrap align-items-center gap-3">
+  <div class="mb-4">
+    <div class="mb-4 d-flex flex-wrap align-items-center gap-3">
+      <input type="text" class="form-control" style="max-width: 300px" placeholder="🔍 Código ou carta"
+        [(ngModel)]="searchTerm" />
 
-  <input
-    type="text"
-    class="form-control"
-    style="max-width: 300px;"
-    placeholder="🔍 Código ou carta"
-    [(ngModel)]="searchTerm"
-  />
+      <button class="btn btn-primary px-4" (click)="applyFilter()">
+        Pesquisar
+      </button>
 
-  <button class="btn btn-primary px-4" (click)="applyFilter()">
-    Pesquisar
-  </button>
+      <button class="btn btn-outline-secondary px-4" (click)="clearFilter()">
+        Limpar
+      </button>
+    </div>
+  </div>
 
-  <button class="btn btn-outline-secondary px-4" (click)="clearFilter()">
-    Limpar
-  </button>
-
-</div>
-
-</div>
-
-
-  <p
-    *ngIf="!loading && filteredAppointments.length === 0"
-    class="text-center text-muted alert alert-warning mt-3"
-  >
+  <p *ngIf="!loading && filteredAppointments.length === 0" class="text-center text-muted alert alert-warning mt-3">
     Nenhum agendamento encontrado.
   </p>
 
@@ -64,22 +51,17 @@
           <td>{{ appointment.transactionReference }}</td>
           <td>{{ appointment.appointmentDate | date: 'dd-MM-yyyy / HH:mm:ss' }}</td>
           <td>
-            <span
-              class="badge"
-              [ngClass]="{
-                'bg-success': appointment.paymentStatus === 'PAGO',
-                'bg-warning text-dark': appointment.paymentStatus === 'NAO_PAGO'
-              }"
-            >
+            <span class="badge fw-bold" [ngClass]="
+                appointment.paymentStatus === 'PAGO'
+                  ? 'bg-success'
+                  : 'bg-warning text-dark'
+              ">
               {{ appointment.paymentStatus === 'PAGO' ? 'PAGO' : 'NÃO PAGO' }}
             </span>
           </td>
           <td>
-            <button
-              class="btn btn-sm btn-info"
-              (click)="captureData(appointment)"
-            >
-              Captar Dados
+            <button class="btn btn-sm btn-info" (click)="captureData(appointment)">
+              <strong>Captar Dados</strong>
             </button>
           </td>
         </tr>

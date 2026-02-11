@@ -255,21 +255,39 @@
       </div>
 
       <!-- ========== FOOTER ========== -->
-     <div class="card-footer bg-light d-flex justify-content-between">
-  <button type="button" class="btn btn-secondary btn-sm" (click)="voltar()">Voltar</button>
-  <div class="d-flex gap-2">
-    <button type="button" class="btn btn-success btn-sm" (click)="abrirModal('fotoModal')">
-      Captar Foto
-    </button>
-    <button type="button" class="btn btn-warning btn-sm" (click)="abrirModal('fingerModal')">
-      Captar FingerPrint
-    </button>
-    <button type="button" class="btn btn-info btn-sm" (click)="abrirModal('assinaturaModal')">
-      Captar Assinatura
-    </button>
-    <button type="submit" class="btn btn-primary btn-sm">Salvar</button>
-  </div>
-</div>
+      <div class="card-footer bg-light d-flex justify-content-between">
+        <button
+          type="button"
+          class="btn btn-secondary btn-sm"
+          (click)="voltar()"
+        >
+          Voltar
+        </button>
+        <div class="d-flex gap-2">
+          <button
+            type="button"
+            class="btn btn-success btn-sm"
+            (click)="abrirModal('fotoModal')"
+          >
+            Captar Foto
+          </button>
+          <button
+            type="button"
+            class="btn btn-warning btn-sm"
+            (click)="abrirModal('fingerModal')"
+          >
+            Captar FingerPrint
+          </button>
+          <button
+            type="button"
+            class="btn btn-info btn-sm"
+            (click)="abrirModal('assinaturaModal')"
+          >
+            Captar Assinatura
+          </button>
+          <button type="submit" class="btn btn-primary btn-sm">Salvar</button>
+        </div>
+      </div>
     </div>
   </form>
 </div>
@@ -279,17 +297,45 @@
     <div class="modal-content">
       <div class="modal-header">
         <h6 class="modal-title">Captura de Foto</h6>
-        <button type="button" class="btn-close" (click)="fecharModal('fotoModal')"></button>
+        <button
+          type="button"
+          class="btn-close"
+          (click)="fecharModal('fotoModal')"
+        ></button>
       </div>
       <div class="modal-body text-center">
-        <video #videoFoto autoplay width="100%" class="border rounded mb-2"></video>
+        <video
+          #videoFoto
+          autoplay
+          width="100%"
+          class="border rounded mb-2"
+        ></video>
         <canvas #canvasFoto class="d-none"></canvas>
-        <img *ngIf="capturedPhoto" [src]="capturedPhoto" class="img-fluid mb-2"/>
-        <button class="btn btn-success btn-sm" (click)="tirarFoto(videoFoto, canvasFoto)">Tirar Foto</button>
+        <img
+          *ngIf="capturedPhoto"
+          [src]="capturedPhoto"
+          class="img-fluid mb-2"
+        />
+        <button
+          class="btn btn-success btn-sm"
+          (click)="tirarFoto(videoFoto, canvasFoto)"
+        >
+          Tirar Foto
+        </button>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-primary btn-sm" (click)="salvarFoto(); fecharModal('fotoModal')">Salvar</button>
-        <button class="btn btn-secondary btn-sm" (click)="fecharModal('fotoModal')">Cancelar</button>
+        <button
+          class="btn btn-primary btn-sm"
+          (click)="salvarFoto(); fecharModal('fotoModal')"
+        >
+          Salvar
+        </button>
+        <button
+          class="btn btn-secondary btn-sm"
+          (click)="fecharModal('fotoModal')"
+        >
+          Cancelar
+        </button>
       </div>
     </div>
   </div>
@@ -301,20 +347,42 @@
     <div class="modal-content">
       <div class="modal-header">
         <h6 class="modal-title">Captura de FingerPrint</h6>
-        <button type="button" class="btn-close" (click)="fecharModal('fingerModal')"></button>
+        <button
+          type="button"
+          class="btn-close"
+          (click)="fecharModal('fingerModal')"
+        ></button>
       </div>
       <div class="modal-body text-center">
         <p>Aqui você pode adicionar a interface para digitalizar os dedos.</p>
         <input type="file" (change)="onFingerPrintSelected($event, 'left')" />
         <input type="file" (change)="onFingerPrintSelected($event, 'right')" />
         <div class="mt-2 d-flex gap-2 justify-content-center">
-          <img *ngIf="biometricForm.get('leftFingerPrint')?.value" [src]="biometricForm.get('leftFingerPrint')?.value" width="100"/>
-          <img *ngIf="biometricForm.get('rightFingerPrint')?.value" [src]="biometricForm.get('rightFingerPrint')?.value" width="100"/>
+          <img
+            *ngIf="biometricForm.get('leftFingerPrint')?.value"
+            [src]="biometricForm.get('leftFingerPrint')?.value"
+            width="100"
+          />
+          <img
+            *ngIf="biometricForm.get('rightFingerPrint')?.value"
+            [src]="biometricForm.get('rightFingerPrint')?.value"
+            width="100"
+          />
         </div>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-primary btn-sm" (click)="fecharModal('fingerModal')">Salvar</button>
-        <button class="btn btn-secondary btn-sm" (click)="fecharModal('fingerModal')">Cancelar</button>
+        <button
+          class="btn btn-primary btn-sm"
+          (click)="fecharModal('fingerModal')"
+        >
+          Salvar
+        </button>
+        <button
+          class="btn btn-secondary btn-sm"
+          (click)="fecharModal('fingerModal')"
+        >
+          Cancelar
+        </button>
       </div>
     </div>
   </div>
@@ -326,17 +394,41 @@
     <div class="modal-content">
       <div class="modal-header">
         <h6 class="modal-title">Captura de Assinatura</h6>
-        <button type="button" class="btn-close" (click)="fecharModal('assinaturaModal')"></button>
+        <button
+          type="button"
+          class="btn-close"
+          (click)="fecharModal('assinaturaModal')"
+        ></button>
       </div>
       <div class="modal-body text-center">
-        <canvas #assinaturaCanvas class="border rounded" width="300" height="150"></canvas>
+        <canvas
+          #assinaturaCanvas
+          class="border rounded"
+          width="300"
+          height="150"
+        ></canvas>
         <div class="mt-2">
-          <button class="btn btn-success btn-sm" (click)="salvarAssinatura(assinaturaCanvas)">Salvar Assinatura</button>
-          <button class="btn btn-warning btn-sm" (click)="limparAssinatura(assinaturaCanvas)">Limpar</button>
+          <button
+            class="btn btn-success btn-sm"
+            (click)="salvarAssinatura(assinaturaCanvas)"
+          >
+            Salvar Assinatura
+          </button>
+          <button
+            class="btn btn-warning btn-sm"
+            (click)="limparAssinatura(assinaturaCanvas)"
+          >
+            Limpar
+          </button>
         </div>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-secondary btn-sm" (click)="fecharModal('assinaturaModal')">Fechar</button>
+        <button
+          class="btn btn-secondary btn-sm"
+          (click)="fecharModal('assinaturaModal')"
+        >
+          Fechar
+        </button>
       </div>
     </div>
   </div>

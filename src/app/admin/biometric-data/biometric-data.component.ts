@@ -3,7 +3,7 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import * as bootstrap from 'bootstrap';
 import { MoztisDriverDTO } from '../driving-license/model-and-services/moztis-driving-license.model';
 import { MoztisDriverLicenseService } from '../driving-license/model-and-services/moztis-driver-license.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-biometric-data',
@@ -26,6 +26,7 @@ export class BiometricDataComponent implements OnInit {
     private fb: FormBuilder,
     private moztisDriverLicenseService: MoztisDriverLicenseService,
     private route: ActivatedRoute,
+     private router: Router
   ) {}
 
   ngOnInit(): void {
@@ -213,7 +214,8 @@ export class BiometricDataComponent implements OnInit {
     }
   }
 
-  voltar(): void {
-    console.log('Voltar');
-  }
+voltar(): void {
+  this.router.navigate(['/admin/listar-agendamentos']);
+}
+
 }
