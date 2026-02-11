@@ -15,7 +15,7 @@ export class BiometricDataComponent implements OnInit {
   capturedPhoto: string | null = null;
   licenseNumber!: string;
   moztisDriver!: MoztisDriverDTO;
-
+  loading = false;
   modais: { [key: string]: bootstrap.Modal } = {};
 
   @ViewChild('videoFoto') videoFoto!: ElementRef<HTMLVideoElement>;
@@ -29,53 +29,62 @@ export class BiometricDataComponent implements OnInit {
      private router: Router
   ) {}
 
-  ngOnInit(): void {
-    this.biometricForm = this.fb.group({
-      firstName: [''],
-      lastName: [''],
-      identificationType: [''],
-      identificationNumber: [''],
-      gender: [''],
-      age: [''],
-      dateOfBirth: [''],
-      certificateExpiry: [''],
-      licenseClass: [''],
-      licenseCategory: [''],
-      contact: [''],
-      alternateContact: [''],
-      address: [''],
-      vehicleRestriction: [''],
-      driverRestriction: [''],
-      photo: [''],
-      leftFingerPrint: [''],
-      rightFingerPrint: [''],
-      signature: [''],
+ngOnInit(): void {
+  this.biometricForm = this.fb.group({
+    firstName: [''],
+    lastName: [''],
+    identificationType: [''],
+    identificationNumber: [''],
+    gender: [''],
+    age: [''],
+    dateOfBirth: [''],
+    certificateExpiry: [''],
+    licenseClass: [''],
+    licenseCategory: [''],
+    contact: [''],
+    alternateContact: [''],
+    address: [''],
+    vehicleRestriction: [''],
+    driverRestriction: [''],
+    photo: [''],
+    leftFingerPrint: [''],
+    rightFingerPrint: [''],
+    signature: [''],
+  });
+
+
+  this.route.params.subscribe((params) => {
+    this.licenseNumber = params['licenseNumber'];
+
+    if (this.licenseNumber) {
+      this.loading = true;
+      this.onSearchingDrivingLicense();
+    }
+  });
+}
+
+
+
+onSearchingDrivingLicense(): void {
+  if (!this.licenseNumber) return;
+
+  this.loading = true;
+
+  this.moztisDriverLicenseService
+    .findByDriverLicenseNumber(this.licenseNumber, '07')
+    .subscribe({
+      next: (response) => {
+        this.moztisDriver = response;
+        console.log('Moztis Driver Data:', this.moztisDriver);
+        this.setData();
+        this.loading = false;
+      },
+      error: (error) => {
+        console.error(error);
+        this.loading = false;
+      },
     });
-
-    this.route.params.subscribe((params) => {
-      this.licenseNumber = params['licenseNumber'];
-      if (this.licenseNumber) {
-        this.onSearchingDrivingLicense();
-      }
-    });
-  }
-
-  onSearchingDrivingLicense(): void {
-    if (!this.licenseNumber) return;
-
-    this.moztisDriverLicenseService
-      .findByDriverLicenseNumber(this.licenseNumber, '07')
-      .subscribe({
-        next: (response) => {
-          this.moztisDriver = response;
-          console.log('Moztis Driver Data:', this.moztisDriver);
-          this.setData();
-        },
-        error: (error) => {
-          console.error(error);
-        },
-      });
-  }
+}
 
   setData() {
     const driver = this.moztisDriver;

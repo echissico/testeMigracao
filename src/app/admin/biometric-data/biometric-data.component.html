@@ -1,4 +1,6 @@
-<div class="container-fluid p-3">
+
+<div [class.opacity-50]="loading" [class.pointer-events-none]="loading">
+  <div class="container-fluid p-3">
   <form [formGroup]="biometricForm" (ngSubmit)="salvar()">
     <div class="card shadow-sm">
       <div class="card-body">
@@ -290,6 +292,9 @@
       </div>
     </div>
   </form>
+</div>
+
+
 </div>
 <!-- ========== MODAL FOTO ========== -->
 <div class="modal fade" id="fotoModal" tabindex="-1" aria-hidden="true">
