@@ -113,3 +113,13 @@ export interface MoztisCategoryRequestPDPEntity {
   issueDate: Date;
 }
 
+export interface DrivingLicenseAppointmentModel {
+  id: number;
+  code: string;
+   fullName: string;
+  driverLicenseNumber: string;
+  transactionReference: string;
+  serviceDescription: string;
+  appointmentDate: string;
+   paymentStatus: string;
+}

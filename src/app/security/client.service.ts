@@ -37,4 +37,8 @@ export class ClientService {
   public moztisUrl(context: string): string {
     return this.url(`/moztisws${context}`);
   }
+
+    public drivingLicenseUrl(context: string): string {
+    return this.url(`/drivinglicensews${context}`);
+  }
 }

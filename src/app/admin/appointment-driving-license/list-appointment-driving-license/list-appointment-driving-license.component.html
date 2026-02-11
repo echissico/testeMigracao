@@ -1,0 +1,89 @@
+<div class="p-3 card border border-0 shadow">
+  <h3 class="text-muted text-center">
+  Agendamentos de Renovação / 2ª Via da Carta de Condução
+</h3>
+
+
+  <div *ngIf="loading" class="text-center mt-3">
+    <span class="text-muted">Carregando agendamentos...</span>
+  </div>
+
+  <!-- FILTRO -->
+<div class="mb-4">
+<div class="mb-4 d-flex flex-wrap align-items-center gap-3">
+
+  <input
+    type="text"
+    class="form-control"
+    style="max-width: 300px;"
+    placeholder="🔍 Código ou carta"
+    [(ngModel)]="searchTerm"
+  />
+
+  <button class="btn btn-primary px-4" (click)="applyFilter()">
+    Pesquisar
+  </button>
+
+  <button class="btn btn-outline-secondary px-4" (click)="clearFilter()">
+    Limpar
+  </button>
+
+</div>
+
+</div>
+
+
+  <p
+    *ngIf="!loading && filteredAppointments.length === 0"
+    class="text-center text-muted alert alert-warning mt-3"
+  >
+    Nenhum agendamento encontrado.
+  </p>
+
+  <div *ngIf="!loading && filteredAppointments.length > 0">
+    <table class="table table-striped table-sm mt-3">
+      <thead>
+        <tr>
+          <th>CÓDIGO_AGENDAMENTO</th>
+          <th>NÚMERO DA CARTA</th>
+          <th>NOME DO CONDUTOR</th>
+          <th>SERVIÇO</th>
+          <th>REFERÊNCIA</th>
+          <th>DATA / HORA DA MARCAÇÃO</th>
+          <th>ESTADO DE PAGAMENTO</th>
+          <th>AÇÃO</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let appointment of filteredAppointments">
+          <td>{{ appointment.code }}</td>
+          <td>{{ appointment.driverLicenseNumber }}</td>
+          <td>{{ appointment.fullName }}</td>
+          <td>{{ appointment.serviceDescription }}</td>
+          <td>{{ appointment.transactionReference }}</td>
+          <td>{{ appointment.appointmentDate | date: 'dd-MM-yyyy / HH:mm:ss' }}</td>
+          <td>
+            <span
+              class="badge"
+              [ngClass]="{
+                'bg-success': appointment.paymentStatus === 'PAGO',
+                'bg-warning text-dark': appointment.paymentStatus === 'NAO_PAGO'
+              }"
+            >
+              {{ appointment.paymentStatus === 'PAGO' ? 'PAGO' : 'NÃO PAGO' }}
+            </span>
+          </td>
+          <td>
+            <button
+              class="btn btn-sm btn-info"
+              (click)="captureData(appointment)"
+            >
+              Captar Dados
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

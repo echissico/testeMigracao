@@ -61,8 +61,12 @@ import { AuthGuard } from './security/auth.guard';
 import { AddAppointmentsComponent } from './appointments/add-appointments/add-appointments.component';
 import { SearchVehicleComponent } from './admin/vehicle/search-vehicle/search-vehicle.component';
 import { ListAppointmentsComponent } from './appointments/list-appointments/list-appointments.component';
+import { ListAppointmentDrivingLicenseComponent } from './admin/appointment-driving-license/list-appointment-driving-license/list-appointment-driving-license.component';
 
-const listAppointmentStatus = { path: 'consultar-marcacao', component: ListAppointmentsComponent };
+const listAppointmentStatus = {
+  path: 'consultar-marcacao',
+  component: ListAppointmentsComponent,
+};
 
 const routes: Routes = [
   {
@@ -97,7 +101,8 @@ const routes: Routes = [
       { path: 'login', component: LoginComponent },
       { path: 'login-utente', component: LoginCitizenComponent },
       { path: 'recuperar-senha', component: RecoverPasswordComponent },
-      { path: 'trocar-senha', component: ChangePasswordComponent },
+
+      { path: 'logout', component: LogoutComponent },
       { path: 'logout', component: LogoutComponent },
     ],
   },
@@ -128,6 +133,10 @@ const routes: Routes = [
       { path: 'registar-item', component: RequestItemInclusionComponent },
       { path: 'registar-preco-de-mercado', component: RegisterPriceComponent },
       { path: 'consultar-utilizadores', component: UsersComponent },
+      {
+        path: 'listar-agendamentos',
+        component: ListAppointmentDrivingLicenseComponent,
+      },
       // { path: 'cadastrar-utilizador2', component: AddUserComponent },
       {
         path: 'cadastrar-representante',
