@@ -83,6 +83,7 @@ import { AddAppointmentsComponent } from './appointments/add-appointments/add-ap
 import { PaymentProcessingComponent } from './admin/payment/payment-processing/payment-processing.component';
 import { ListAppointmentsComponent } from './appointments/list-appointments/list-appointments.component';
 import { ListAppointmentDrivingLicenseComponent } from './admin/appointment-driving-license/list-appointment-driving-license/list-appointment-driving-license.component';
+import { BiometricDataComponent } from './admin/biometric-data/biometric-data.component';
 
 
 @NgModule({
@@ -136,7 +137,8 @@ import { ListAppointmentDrivingLicenseComponent } from './admin/appointment-driv
     AddAppointmentsComponent,
     PaymentProcessingComponent,
     ListAppointmentsComponent,
-    ListAppointmentDrivingLicenseComponent
+    ListAppointmentDrivingLicenseComponent,
+    BiometricDataComponent
   ],
   exports: [RateComponent, NuitComponent],
   imports: [

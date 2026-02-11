@@ -62,6 +62,7 @@ import { AddAppointmentsComponent } from './appointments/add-appointments/add-ap
 import { SearchVehicleComponent } from './admin/vehicle/search-vehicle/search-vehicle.component';
 import { ListAppointmentsComponent } from './appointments/list-appointments/list-appointments.component';
 import { ListAppointmentDrivingLicenseComponent } from './admin/appointment-driving-license/list-appointment-driving-license/list-appointment-driving-license.component';
+import { BiometricDataComponent } from './admin/biometric-data/biometric-data.component';
 
 const listAppointmentStatus = {
   path: 'consultar-marcacao',
@@ -136,6 +137,10 @@ const routes: Routes = [
       {
         path: 'listar-agendamentos',
         component: ListAppointmentDrivingLicenseComponent,
+      },
+       {
+        path: 'dados-biometricos',
+        component: BiometricDataComponent,
       },
       // { path: 'cadastrar-utilizador2', component: AddUserComponent },
       {

@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { InatroDrivingLicenseService } from '../../driving-license/model-and-services/inatro-driving-license.service';
 import { DrivingLicenseAppointmentModel } from '../../driving-license/model-and-services/moztis-driving-license.model';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-list-appointment-driving-license',
@@ -13,7 +14,9 @@ export class ListAppointmentDrivingLicenseComponent implements OnInit {
   loading = false;
   searchTerm: string = ''; // campo de busca
 
-  constructor(private drivingLicenseService: InatroDrivingLicenseService) {}
+  constructor(private drivingLicenseService: InatroDrivingLicenseService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
     this.loadAppointments();
@@ -50,9 +53,9 @@ export class ListAppointmentDrivingLicenseComponent implements OnInit {
 
   captureData(appointment: DrivingLicenseAppointmentModel): void {
   console.log('Captando dados do agendamento:', appointment);
-  // aqui você pode chamar outro serviço ou abrir modal
+    this.router.navigate([
+    '/admin/dados-biometricos'
+  ]);
 }
-
-
 
 }
