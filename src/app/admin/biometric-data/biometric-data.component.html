@@ -117,50 +117,41 @@
           </div>
 
           <!-- ========== RIGHT SIDE (FOTO, IMPRESSÕES, ASSINATURA) ========== -->
-          <div class="col-md-8">
-            <!-- FOTO -->
-            <div class="card mb-3">
-              <div class="card-header py-1 small text-muted">Foto</div>
-              <div class="card-body text-center">
-                <div class="border rounded d-flex align-items-center justify-content-center" style="height:180px">
-                  <span class="text-muted" *ngIf="!biometricForm.get('photo')?.value">Sem Foto</span>
-                  <img *ngIf="biometricForm.get('photo')?.value" [src]="biometricForm.get('photo')?.value" class="img-fluid" style="max-height:180px"/>
-                </div>
-              </div>
-            </div>
+        <div class="col-md-8 d-flex flex-column gap-3">
+  <!-- FOTO -->
+  <div class="card flex-grow-1">
+    <div class="card-header py-1 small text-muted">Foto</div>
+    <div class="card-body d-flex align-items-center justify-content-center">
+      <span *ngIf="!biometricForm.get('photo')?.value">Sem Foto</span>
+      <img *ngIf="biometricForm.get('photo')?.value" [src]="biometricForm.get('photo')?.value" class="img-fluid" style="max-height:180px"/>
+    </div>
+  </div>
 
-            <!-- IMPRESSÕES DIGITAIS -->
-            <div class="card mb-3">
-              <div class="card-header py-1 small text-muted">Impressões Digitais</div>
-              <div class="card-body">
-                <div class="row">
-                  <div class="col-md-6">
-                    <div class="border rounded text-center p-5">
-                      <span *ngIf="!biometricForm.get('leftFingerPrint')?.value">Indicador Esquerdo</span>
-                      <img *ngIf="biometricForm.get('leftFingerPrint')?.value" [src]="biometricForm.get('leftFingerPrint')?.value" class="img-fluid"/>
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div class="border rounded text-center p-5">
-                      <span *ngIf="!biometricForm.get('rightFingerPrint')?.value">Indicador Direito</span>
-                      <img *ngIf="biometricForm.get('rightFingerPrint')?.value" [src]="biometricForm.get('rightFingerPrint')?.value" class="img-fluid"/>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+  <!-- IMPRESSÕES DIGITAIS -->
+  <div class="card flex-grow-1">
+    <div class="card-header py-1 small text-muted">Impressões Digitais</div>
+    <div class="card-body d-flex gap-2">
+      <div class="border rounded text-center flex-fill p-3 d-flex align-items-center justify-content-center">
+        <span *ngIf="!biometricForm.get('leftFingerPrint')?.value">Indicador Esquerdo</span>
+        <img *ngIf="biometricForm.get('leftFingerPrint')?.value" [src]="biometricForm.get('leftFingerPrint')?.value" class="img-fluid"/>
+      </div>
+      <div class="border rounded text-center flex-fill p-3 d-flex align-items-center justify-content-center">
+        <span *ngIf="!biometricForm.get('rightFingerPrint')?.value">Indicador Direito</span>
+        <img *ngIf="biometricForm.get('rightFingerPrint')?.value" [src]="biometricForm.get('rightFingerPrint')?.value" class="img-fluid"/>
+      </div>
+    </div>
+  </div>
 
-            <!-- ASSINATURA -->
-            <div class="card">
-              <div class="card-header py-1 small text-muted">Assinatura</div>
-              <div class="card-body text-center">
-                <div class="border rounded p-4">
-                  <span *ngIf="!biometricForm.get('signature')?.value">Sem Assinatura</span>
-                  <img *ngIf="biometricForm.get('signature')?.value" [src]="biometricForm.get('signature')?.value" class="img-fluid"/>
-                </div>
-              </div>
-            </div>
-          </div>
+  <!-- ASSINATURA -->
+  <div class="card flex-grow-1">
+    <div class="card-header py-1 small text-muted">Assinatura</div>
+    <div class="card-body d-flex align-items-center justify-content-center">
+      <span *ngIf="!biometricForm.get('signature')?.value">Sem Assinatura</span>
+      <img *ngIf="biometricForm.get('signature')?.value" [src]="biometricForm.get('signature')?.value" class="img-fluid"/>
+    </div>
+  </div>
+</div>
+
 
         </div>
       </div>
