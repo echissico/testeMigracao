@@ -138,8 +138,8 @@ const routes: Routes = [
         path: 'listar-agendamentos',
         component: ListAppointmentDrivingLicenseComponent,
       },
-       {
-        path: 'dados-biometricos',
+      {
+        path: 'dados-biometricos/:licenseNumber',
         component: BiometricDataComponent,
       },
       // { path: 'cadastrar-utilizador2', component: AddUserComponent },

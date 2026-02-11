@@ -21,6 +21,8 @@ export class MoztisDriverLicenseService {
   }
 
   public findByDriverLicenseNumber(driverLicenseNumber: string, docType: String): Observable<MoztisDriverDTO> {
+
+    console.log('Consultando dados do motorista com número de carta:', driverLicenseNumber, 'e tipo de documento:', docType);
     return this.http.get<MoztisDriverDTO>(
       this.url+`/driverLicenseNumber/${driverLicenseNumber}/docType/${docType}`
      );

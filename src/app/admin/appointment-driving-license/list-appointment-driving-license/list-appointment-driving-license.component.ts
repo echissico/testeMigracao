@@ -51,11 +51,14 @@ export class ListAppointmentDrivingLicenseComponent implements OnInit {
     this.filteredAppointments = [...this.appointmentList];
   }
 
-  captureData(appointment: DrivingLicenseAppointmentModel): void {
+captureData(appointment: DrivingLicenseAppointmentModel): void {
   console.log('Captando dados do agendamento:', appointment);
-    this.router.navigate([
-    '/admin/dados-biometricos'
+
+  this.router.navigate([
+    '/admin/dados-biometricos',
+    appointment.driverLicenseNumber
   ]);
 }
+
 
 }

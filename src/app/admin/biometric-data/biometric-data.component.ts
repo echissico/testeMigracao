@@ -1,6 +1,9 @@
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import * as bootstrap from 'bootstrap';
+import { MoztisDriverDTO } from '../driving-license/model-and-services/moztis-driving-license.model';
+import { MoztisDriverLicenseService } from '../driving-license/model-and-services/moztis-driver-license.service';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-biometric-data',
@@ -10,17 +13,20 @@ import * as bootstrap from 'bootstrap';
 export class BiometricDataComponent implements OnInit {
   biometricForm!: FormGroup;
   capturedPhoto: string | null = null;
-
+  licenseNumber!: string;
+  moztisDriver!: MoztisDriverDTO;
 
   modais: { [key: string]: bootstrap.Modal } = {};
 
-
   @ViewChild('videoFoto') videoFoto!: ElementRef<HTMLVideoElement>;
-
 
   private stream!: MediaStream;
 
-  constructor(private fb: FormBuilder) {}
+  constructor(
+    private fb: FormBuilder,
+    private moztisDriverLicenseService: MoztisDriverLicenseService,
+    private route: ActivatedRoute,
+  ) {}
 
   ngOnInit(): void {
     this.biometricForm = this.fb.group({
@@ -44,17 +50,87 @@ export class BiometricDataComponent implements OnInit {
       rightFingerPrint: [''],
       signature: [''],
     });
+
+    this.route.params.subscribe((params) => {
+      this.licenseNumber = params['licenseNumber'];
+      if (this.licenseNumber) {
+        this.onSearchingDrivingLicense();
+      }
+    });
   }
 
+  onSearchingDrivingLicense(): void {
+    if (!this.licenseNumber) return;
 
-  abrirModal(modalId: string) {
+    this.moztisDriverLicenseService
+      .findByDriverLicenseNumber(this.licenseNumber, '07')
+      .subscribe({
+        next: (response) => {
+          this.moztisDriver = response;
+          console.log('Moztis Driver Data:', this.moztisDriver);
+          this.setData();
+        },
+        error: (error) => {
+          console.error(error);
+        },
+      });
+  }
+
+  setData() {
+    const driver = this.moztisDriver;
+    const request = driver.requestForTheType?.[0];
+
+    this.biometricForm.patchValue({
+      firstName: driver.fullName ?? '',
+      lastName: driver.surname ?? '',
+      identificationType: driver.docType ?? '',
+      identificationNumber: driver.docNumber ?? '',
+      gender: driver.gender ?? '',
+      age: driver.age ?? '',
+      dateOfBirth: this.formatDate(driver.birthDate),
+      contact: driver.phone ?? '',
+      address: [
+        driver.streetOrBlock ? `Rua: ${driver.streetOrBlock}` : null,
+        driver.houseNumber ? `Casa: ${driver.houseNumber}` : null,
+        driver.neighborhood ? `Bairro: ${driver.neighborhood}` : null,
+        driver.city ? `Cidade: ${driver.city}` : null,
+      ]
+        .filter(Boolean)
+        .join(', '),
+      driverRestriction: driver.suspension?.driverRestrictions ?? '',
+      vehicleRestriction: request?.vehicleRestrictions ?? '',
+      licenseClass: request?.driverLicenseClass ?? '',
+      certificateExpiry: this.formatDate(request?.expirationDate),
+    });
+    this.disableFilledFields();
+  }
+
+  disableFilledFields() {
+  Object.keys(this.biometricForm.controls).forEach((key) => {
+    const control = this.biometricForm.get(key);
+    if (control?.value !== null && control?.value !== '') {
+      control.disable();
+    }
+  });
+}
+
+
+  private formatDate(date: Date | string | undefined): string {
+    if (!date) return '';
+
+    const d = new Date(date);
+    return d.toISOString().split('T')[0];
+  }
+
+  abrirModal(modalId: string): void {
     const modalEl = document.getElementById(modalId);
+
     if (modalEl) {
       if (!this.modais[modalId]) {
         this.modais[modalId] = new bootstrap.Modal(modalEl);
       }
-      this.modais[modalId].show();
 
+      this.modais[modalId].show();
 
       if (modalId === 'fotoModal') {
         this.abrirCamera();
@@ -62,10 +138,9 @@ export class BiometricDataComponent implements OnInit {
     }
   }
 
-  fecharModal(modalId: string) {
+  fecharModal(modalId: string): void {
     if (this.modais[modalId]) {
       this.modais[modalId].hide();
-
 
       if (modalId === 'fotoModal') {
         this.pararCamera();
@@ -73,8 +148,7 @@ export class BiometricDataComponent implements OnInit {
     }
   }
 
-
-  async abrirCamera() {
+  async abrirCamera(): Promise<void> {
     try {
       this.stream = await navigator.mediaDevices.getUserMedia({ video: true });
       this.videoFoto.nativeElement.srcObject = this.stream;
@@ -84,14 +158,13 @@ export class BiometricDataComponent implements OnInit {
     }
   }
 
-  pararCamera() {
+  pararCamera(): void {
     if (this.stream) {
-      this.stream.getTracks().forEach(track => track.stop());
+      this.stream.getTracks().forEach((track) => track.stop());
     }
   }
 
-
-  tirarFoto(video: HTMLVideoElement, canvas: HTMLCanvasElement) {
+  tirarFoto(video: HTMLVideoElement, canvas: HTMLCanvasElement): void {
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
     const ctx = canvas.getContext('2d')!;
@@ -99,42 +172,48 @@ export class BiometricDataComponent implements OnInit {
     this.capturedPhoto = canvas.toDataURL('image/png');
   }
 
-  salvarFoto() {
+  salvarFoto(): void {
     this.biometricForm.patchValue({ photo: this.capturedPhoto });
     this.capturedPhoto = null;
   }
 
-
-  onFingerPrintSelected(event: any, lado: 'left' | 'right') {
+  onFingerPrintSelected(event: any, lado: 'left' | 'right'): void {
     const file = event.target.files[0];
+    if (!file) return;
+
     const reader = new FileReader();
     reader.onload = () => {
-      if (lado === 'left') this.biometricForm.patchValue({ leftFingerPrint: reader.result });
-      else this.biometricForm.patchValue({ rightFingerPrint: reader.result });
+      if (lado === 'left') {
+        this.biometricForm.patchValue({ leftFingerPrint: reader.result });
+      } else {
+        this.biometricForm.patchValue({ rightFingerPrint: reader.result });
+      }
     };
+
     reader.readAsDataURL(file);
   }
 
-
-  salvarAssinatura(canvas: HTMLCanvasElement) {
+  salvarAssinatura(canvas: HTMLCanvasElement): void {
     const dataUrl = canvas.toDataURL('image/png');
     this.biometricForm.patchValue({ signature: dataUrl });
   }
 
-  limparAssinatura(canvas: HTMLCanvasElement) {
+  limparAssinatura(canvas: HTMLCanvasElement): void {
     const ctx = canvas.getContext('2d')!;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
   }
 
+  salvar(): void {
+    const formValue = this.biometricForm.getRawValue();
 
-  salvar() {
-    if (this.biometricForm.valid)
-      console.log('Dados do formulário:', this.biometricForm.value);
-    else
+    if (this.biometricForm.valid) {
+      console.log('Dados do formulário:', formValue);
+    } else {
       console.log('Formulário inválido!');
+    }
   }
 
-  voltar() {
+  voltar(): void {
     console.log('Voltar');
   }
 }
