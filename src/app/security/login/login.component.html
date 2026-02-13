@@ -2,34 +2,27 @@
 <pcp-page-content>
   <div class="row">
     <div class="col-md-6 offset-md-3">
-      <div class="card">
-        <div class="card-body">
+      <div class="">
+        <div class="">
           <form [formGroup]="signinForm" (ngSubmit)="signin()">
             <div class="form-group">
-              <label for="username">NUIT</label>
-              <input type="text" maxlength="9" class="form-control" id="username" name="username"
-                [formControlName]="'username'" placeholder="Introduz o seu NUIT" required />
+              <select id="profile" class="form-control" formControlName="profile" required (change)="selectProfile()">
+                <option [value]="null" disabled selected>Selecione um Perfil</option>
+                <option [value]="'STUDENT'">Estudante</option>
+                <option [value]="'DRIVER'">Condutor</option>
+                <option [value]="'EMPLOYEE'">Funcionário</option>
+                <option [value]="'COMPANY'">Empresa</option>
+              </select>
             </div>
-            <div class="form-group">
-              <label for="password">Senha</label>
-              <input type="password" class="form-control" id="password" name="password" [formControlName]="'password'"
-                placeholder="Introduz a sua senha" required />
-            </div>
-            <button type="submit" [disabled]="!validateFiels()" class="btn btn-primary btn-pcp">
-              Entrar
-            </button>
           </form>
-          <div class="mt-2">
-            Ainda não está registado?
-            <a routerLink="/criar-conta">Registe-se</a>
-          </div>
-          <div class="mt-2">
-            Esqueceu a senha?
-            <a routerLink="/recuperar-senha">Recuperar senha</a>
-          </div>
         </div>
       </div>
     </div>
   </div>
+
+  <app-login-admin
+    *ngIf="signinForm.get('profile')?.value=='EMPLOYEE' || signinForm.get('profile')?.value=='COMPANY'"></app-login-admin>
+  <app-login-citizen
+    *ngIf="signinForm.get('profile')?.value=='STUDENT' || signinForm.get('profile')?.value=='DRIVER'"></app-login-citizen>
   <alert></alert>
 </pcp-page-content>

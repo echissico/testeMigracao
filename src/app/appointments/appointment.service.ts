@@ -44,8 +44,8 @@ export class AppointmentService {
     return this.http.get<string[]>(`${this.url}/availableTime`, { params });
   }
 
-  getWeekendBlockedDates(serviceCode: string, delegationCode: string): Observable<String[]> {
-    return this.http.get<String[]>(`${this.url}/blockedDates/weekends/${serviceCode}/${delegationCode}`);
+  getWeekendBlockedDates(serviceCode: string, delegationCode: string): Observable<string[]> {
+    return this.http.get<string[]>(`${this.url}/blockedDates/weekends/${serviceCode}/${delegationCode}`);
   }
 
   createAppointment(requestAppointment: SaonAppointmentRequestModel): Observable<SaonAppointmentResponseModel> {

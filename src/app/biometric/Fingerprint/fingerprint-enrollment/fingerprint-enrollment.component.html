@@ -1,0 +1,17 @@
+<button class="btn btn-primary" (click)="startCapture()" [disabled]="loading">
+  {{ buttonLabel }}
+</button>
+
+
+<div class="row" *ngIf="rightFingerprint">
+  <div class="col-md-6">
+    <h4>Mão Direita - Indicador</h4>
+    <img *ngIf="rightFingerprint.imageBase64" [src]="'data:image/png;base64,' + rightFingerprint.imageBase64"
+      style="border:1px solid #000; margin-top:10px;">
+  </div>
+  <div class="col-md-6" *ngIf="leftFingerprint">
+    <h4>Mão Esquerda - Indicador</h4>
+    <img *ngIf="leftFingerprint.imageBase64" [src]="'data:image/png;base64,' + leftFingerprint.imageBase64"
+      style="border:1px solid #000; margin-top:10px;">
+  </div>
+</div>

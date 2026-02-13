@@ -1,0 +1,60 @@
+/* Estilo do botão do dropdown */
+.dropdown-toggle {
+  background-color: #008c64; /* Azul mais moderno */
+  color: white;              /* Cor do texto */
+  padding: 5px 20px;        /* Espaçamento interno */
+  border-radius: 2px;       /* Bordas mais arredondadas */
+  /* text-transform: uppercase; */
+  letter-spacing: 1px;       /* Espaçamento entre as letras */
+  transition: background-color 0.3s ease, transform 0.3s ease; /* Transição suave */
+  cursor: pointer;           /* Cursor de mão */
+}
+
+/* Efeito de hover no botão */
+.dropdown-toggle:hover {
+  background-color: #019e72; /* Cor mais escura ao passar o mouse */
+  transform: scale(1.05);     /* Leve aumento no tamanho para um efeito de clique */
+}
+
+/* Estilo do menu dropdown */
+.dropdown-menu {
+  background-color: #fff;  /* Fundo branco para o menu */
+  /* border-radius: 10px;  */
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1); /* Sombra suave */
+  border: none;             /* Retira a borda padrão do Bootstrap */
+  padding: 10px 0;          /* Ajusta o padding do menu */
+  min-width: 200px;         /* Largura mínima do menu */
+  opacity: 0;               /* Começa invisível */
+  visibility: hidden;       /* Começa invisível */
+  transform: translateY(-10px); /* Começa com um leve deslocamento para cima */
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease; /* Transições suaves */
+}
+
+/* Exibe o menu quando o botão é ativado */
+.dropdown:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0); /* O menu se move para sua posição original */
+}
+
+/* Estilo das opções dentro do dropdown */
+.dropdown-item {
+  padding: 12px 20px;          /* Espaçamento interno das opções */
+  color: #333;                 /* Cor do texto */
+  font-size: 14px;             /* Tamanho da fonte */
+  font-weight: 500;            /* Peso da fonte */
+  /* text-transform: capitalize;   */
+  border-radius: 5px;          /* Bordas arredondadas para cada item */
+  transition: background-color 0.3s ease, color 0.3s ease; /* Transições suaves */
+}
+
+/* Efeito de hover nas opções do menu */
+.dropdown-item:hover {
+  background-color: #f0f0f0; /* Fundo cinza claro ao passar o mouse */
+  color: #019e72;             /* Cor azul do texto */
+}
+
+/* Remover borda no último item */
+.dropdown-item:last-child {
+  border-bottom: none;
+}
