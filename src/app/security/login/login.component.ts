@@ -13,6 +13,7 @@ import {
   templateUrl: './login.component.html',
 })
 export class LoginComponent implements OnInit {
+
   //isLoggedIn: boolean;
   signinForm: FormGroup;
   signinRequestPayload: SigninRequestPayload;
@@ -27,7 +28,8 @@ export class LoginComponent implements OnInit {
 
   ngOnInit(): void {
     this.signinForm = new FormGroup({
-      username: new FormControl('', Validators.minLength(9)),
+      profile: new FormControl(null),
+      username: new FormControl('', Validators.minLength(6)),
       password: new FormControl('', Validators.minLength(6)),
     });
   }
@@ -38,7 +40,7 @@ export class LoginComponent implements OnInit {
     this.authService.login(this.signinRequestPayload).subscribe({
       next: (data) => {
           console.log(data, "utilizador logado");
-          
+
           this.utils.giveFeedack('Utilizador logado com sucesso');
           this.signinForm.reset();
           this.authService.setPrincipal(data);
@@ -54,8 +56,15 @@ export class LoginComponent implements OnInit {
 
   validateFiels(): boolean {
     return (
+      this.signinForm.get('profile').valid &&
       this.signinForm.get('username').valid &&
       this.signinForm.get('password').valid
     );
   }
+
+
+  selectProfile() {
+  }
+
+
 }

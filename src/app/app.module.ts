@@ -82,6 +82,8 @@ import { BuyerDetailsComponent } from './admin/vehicle/search-vehicle/buyer-deta
 import { AddAppointmentsComponent } from './appointments/add-appointments/add-appointments.component';
 import { PaymentProcessingComponent } from './admin/payment/payment-processing/payment-processing.component';
 import { ListAppointmentsComponent } from './appointments/list-appointments/list-appointments.component';
+import { FingerprintEnrollmentComponent } from './biometric/Fingerprint/fingerprint-enrollment/fingerprint-enrollment.component';
+import { FacialCaptureComponent } from './biometric/facial-structure/facial-capture/facial-capture.component';
 
 
 @NgModule({
@@ -134,7 +136,9 @@ import { ListAppointmentsComponent } from './appointments/list-appointments/list
     VehicleDetailsComponent,
     AddAppointmentsComponent,
     PaymentProcessingComponent,
-    ListAppointmentsComponent
+    ListAppointmentsComponent,
+    FingerprintEnrollmentComponent,
+    FacialCaptureComponent
   ],
   exports: [RateComponent, NuitComponent],
   imports: [
@@ -160,6 +164,7 @@ import { ListAppointmentsComponent } from './appointments/list-appointments/list
     PcpAdminModule,
     ReactiveFormsModule,
     AlertModule,
+    BsDatepickerModule.forRoot()
   ],
   providers: [
     ToastrComponent,

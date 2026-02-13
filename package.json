@@ -33,6 +33,7 @@
     "@fortawesome/fontawesome-svg-core": "^1.2.30",
     "@fortawesome/free-solid-svg-icons": "^5.14.0",
     "@ng-select/ng-select": "^5.0.1",
+    "@popperjs/core": "^2.11.8",
     "bootstrap": "^4.5.0",
     "bs-stepper": "^1.7.0",
     "cedsif-pcp-web": "file:",
