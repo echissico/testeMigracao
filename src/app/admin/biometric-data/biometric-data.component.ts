@@ -4,6 +4,7 @@ import * as bootstrap from 'bootstrap';
 import { MoztisDriverDTO } from '../driving-license/model-and-services/moztis-driving-license.model';
 import { MoztisDriverLicenseService } from '../driving-license/model-and-services/moztis-driver-license.service';
 import { ActivatedRoute, Router } from '@angular/router';
+import { BiometricSdkService } from './biometric-sdk.service';
 
 @Component({
   selector: 'app-biometric-data',
@@ -18,6 +19,13 @@ export class BiometricDataComponent implements OnInit {
   loading = false;
   modais: { [key: string]: bootstrap.Modal } = {};
 
+  // Biometric Capture State
+  captureStatus: 'idle' | 'initializing' | 'waiting' | 'capturing' | 'success' | 'error' = 'idle';
+  currentFingerInstructions: string = '';
+  currentFinger: 'left' | 'right' | null = null;
+  capturedLeftFinger: string | null = null;
+  capturedRightFinger: string | null = null;
+
   @ViewChild('videoFoto') videoFoto!: ElementRef<HTMLVideoElement>;
 
   private stream!: MediaStream;
@@ -26,65 +34,66 @@ export class BiometricDataComponent implements OnInit {
     private fb: FormBuilder,
     private moztisDriverLicenseService: MoztisDriverLicenseService,
     private route: ActivatedRoute,
-     private router: Router
-  ) {}
+    private router: Router,
+    private biometricSdk: BiometricSdkService
+  ) { }
 
-ngOnInit(): void {
-  this.biometricForm = this.fb.group({
-    firstName: [''],
-    lastName: [''],
-    identificationType: [''],
-    identificationNumber: [''],
-    gender: [''],
-    age: [''],
-    dateOfBirth: [''],
-    certificateExpiry: [''],
-    licenseClass: [''],
-    licenseCategory: [''],
-    contact: [''],
-    alternateContact: [''],
-    address: [''],
-    vehicleRestriction: [''],
-    driverRestriction: [''],
-    photo: [''],
-    leftFingerPrint: [''],
-    rightFingerPrint: [''],
-    signature: [''],
-  });
-
-
-  this.route.params.subscribe((params) => {
-    this.licenseNumber = params['licenseNumber'];
-
-    if (this.licenseNumber) {
-      this.loading = true;
-      this.onSearchingDrivingLicense();
-    }
-  });
-}
-
-
-
-onSearchingDrivingLicense(): void {
-  if (!this.licenseNumber) return;
-
-  this.loading = true;
-
-  this.moztisDriverLicenseService
-    .findByDriverLicenseNumber(this.licenseNumber, '07')
-    .subscribe({
-      next: (response) => {
-        this.moztisDriver = response;
-        console.log('Moztis Driver Data:', this.moztisDriver);
-        this.setData();
-        this.loading = false;
-      },
-      error: (error) => {
-        console.error(error);
-        this.loading = false;
-      },
+  ngOnInit(): void {
+    this.biometricForm = this.fb.group({
+      firstName: [''],
+      lastName: [''],
+      identificationType: [''],
+      identificationNumber: [''],
+      gender: [''],
+      age: [''],
+      dateOfBirth: [''],
+      certificateExpiry: [''],
+      licenseClass: [''],
+      licenseCategory: [''],
+      contact: [''],
+      alternateContact: [''],
+      address: [''],
+      vehicleRestriction: [''],
+      driverRestriction: [''],
+      photo: [''],
+      leftFingerPrint: [''],
+      rightFingerPrint: [''],
+      signature: [''],
     });
-}
+
+
+    this.route.params.subscribe((params) => {
+      this.licenseNumber = params['licenseNumber'];
+
+      if (this.licenseNumber) {
+        this.loading = true;
+        this.onSearchingDrivingLicense();
+      }
+    });
+  }
+
+
+
+  onSearchingDrivingLicense(): void {
+    if (!this.licenseNumber) return;
+
+    this.loading = true;
+
+    this.moztisDriverLicenseService
+      .findByDriverLicenseNumber(this.licenseNumber, '07')
+      .subscribe({
+        next: (response) => {
+          this.moztisDriver = response;
+          console.log('Moztis Driver Data:', this.moztisDriver);
+          this.setData();
+          this.loading = false;
+        },
+        error: (error) => {
+          console.error(error);
+          this.loading = false;
+        },
+      });
+  }
 
   setData() {
     const driver = this.moztisDriver;
@@ -116,13 +125,13 @@ onSearchingDrivingLicense(): void {
   }
 
   disableFilledFields() {
-  Object.keys(this.biometricForm.controls).forEach((key) => {
-    const control = this.biometricForm.get(key);
-    if (control?.value !== null && control?.value !== '') {
-      control.disable();
-    }
-  });
-}
+    Object.keys(this.biometricForm.controls).forEach((key) => {
+      const control = this.biometricForm.get(key);
+      if (control?.value !== null && control?.value !== '') {
+        control.disable();
+      }
+    });
+  }
 
 
   private formatDate(date: Date | string | undefined): string {
@@ -145,6 +154,10 @@ onSearchingDrivingLicense(): void {
       if (modalId === 'fotoModal') {
         this.abrirCamera();
       }
+
+      if (modalId === 'fingerModal') {
+        this.startBiometricCaptureSequence();
+      }
     }
   }
 
@@ -155,8 +168,94 @@ onSearchingDrivingLicense(): void {
       if (modalId === 'fotoModal') {
         this.pararCamera();
       }
+      if (modalId === 'fingerModal') {
+        this.resetCaptureState();
+      }
     }
   }
+
+  // --- Biometric Capture Logic ---
+
+  startBiometricCaptureSequence() {
+    this.resetCaptureState();
+    this.captureStatus = 'initializing';
+    this.currentFingerInstructions = 'Inicializando scanner...';
+
+    this.biometricSdk.initialize().subscribe({
+      next: () => {
+        this.startLeftFingerCapture();
+      },
+      error: (err) => {
+        console.error('Error initializing SDK', err);
+        this.captureStatus = 'error';
+        this.currentFingerInstructions = 'Erro ao conectar com o scanner.';
+      }
+    });
+  }
+
+  startLeftFingerCapture() {
+    this.currentFinger = 'left';
+    this.captureStatus = 'waiting';
+    this.currentFingerInstructions = 'Por favor, coloque o dedo INDICADOR ESQUERDO no scanner.';
+
+    this.biometricSdk.captureFinger('INDICADOR ESQUERDO').subscribe({
+      next: (imageData) => {
+        this.capturedLeftFinger = imageData;
+        this.currentFingerInstructions = 'Captura do indicador esquerdo realizada com sucesso!';
+        this.captureStatus = 'success';
+
+        // Short delay before moving to next finger for better UX
+        setTimeout(() => {
+          this.startRightFingerCapture();
+        }, 1500);
+      },
+      error: (err) => {
+        console.error('Error capturing left finger', err);
+        this.captureStatus = 'error';
+        this.currentFingerInstructions = 'Erro na captura. Tente novamente.';
+      }
+    });
+  }
+
+  startRightFingerCapture() {
+    this.currentFinger = 'right';
+    this.captureStatus = 'waiting';
+    this.currentFingerInstructions = 'Por favor, coloque o dedo INDICADOR DIREITO no scanner.';
+
+    this.biometricSdk.captureFinger('INDICADOR DIREITO').subscribe({
+      next: (imageData) => {
+        this.capturedRightFinger = imageData;
+        this.currentFingerInstructions = 'Captura dos dois dedos concluída com sucesso!';
+        this.captureStatus = 'success';
+        this.currentFinger = null; // Sequence finished
+      },
+      error: (err) => {
+        console.error('Error capturing right finger', err);
+        this.captureStatus = 'error';
+        this.currentFingerInstructions = 'Erro na captura. Tente novamente.';
+      }
+    });
+  }
+
+  resetCaptureState() {
+    this.captureStatus = 'idle';
+    this.currentFinger = null;
+    this.currentFingerInstructions = '';
+    this.capturedLeftFinger = null;
+    this.capturedRightFinger = null;
+  }
+
+  saveBiometricData() {
+    if (this.capturedLeftFinger && this.capturedRightFinger) {
+      this.biometricForm.patchValue({
+        leftFingerPrint: this.capturedLeftFinger,
+        rightFingerPrint: this.capturedRightFinger
+      });
+      this.fecharModal('fingerModal');
+    }
+  }
+
+  // ------------------------------
 
   async abrirCamera(): Promise<void> {
     try {
@@ -187,6 +286,7 @@ onSearchingDrivingLicense(): void {
     this.capturedPhoto = null;
   }
 
+  // Legacy file input handler (kept for fallback or testing if needed, though hidden in new UI)
   onFingerPrintSelected(event: any, lado: 'left' | 'right'): void {
     const file = event.target.files[0];
     if (!file) return;
@@ -223,8 +323,8 @@ onSearchingDrivingLicense(): void {
     }
   }
 
-voltar(): void {
-  this.router.navigate(['/admin/listar-agendamentos']);
-}
+  voltar(): void {
+    this.router.navigate(['/admin/listar-agendamentos']);
+  }
 
 }

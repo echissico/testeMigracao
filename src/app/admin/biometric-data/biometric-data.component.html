@@ -1,298 +1,187 @@
-
 <div [class.opacity-50]="loading" [class.pointer-events-none]="loading">
   <div class="container-fluid p-3">
-  <form [formGroup]="biometricForm" (ngSubmit)="salvar()">
-    <div class="card shadow-sm">
-      <div class="card-body">
-        <div class="row">
-          <!-- ========== LEFT SIDE (DADOS BIOMÉTRICOS) ========== -->
-          <div class="col-md-4 border-end">
-            <h6 class="text-muted mb-3">Dados Biométricos</h6>
+    <form [formGroup]="biometricForm" (ngSubmit)="salvar()">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="row">
+            <!-- ========== LEFT SIDE (DADOS BIOMÉTRICOS) ========== -->
+            <div class="col-md-4 border-end">
+              <h6 class="text-muted mb-3">Dados Biométricos</h6>
 
-            <!-- Nome -->
-            <div class="mb-2">
-              <label class="form-label d-block mb-1">Nome</label>
-              <input
-                type="text"
-                class="form-control form-control-sm"
-                formControlName="firstName"
-              />
-            </div>
-
-            <!-- Apelido -->
-            <div class="mb-2">
-              <label class="form-label d-block mb-1">Apelido</label>
-              <input
-                type="text"
-                class="form-control form-control-sm"
-                formControlName="lastName"
-              />
-            </div>
-
-            <!-- Tipo Identificação e Número lado a lado -->
-            <div class="row mb-2">
-              <div class="col">
-                <label class="form-label d-block mb-1"
-                  >Tipo Identificação</label
-                >
-                <input
-                  type="text"
-                  class="form-control form-control-sm"
-                  formControlName="identificationType"
-                />
+              <!-- Nome -->
+              <div class="mb-2">
+                <label class="form-label d-block mb-1">Nome</label>
+                <input type="text" class="form-control form-control-sm" formControlName="firstName" />
               </div>
-              <div class="col">
-                <label class="form-label d-block mb-1">Número</label>
-                <input
-                  type="text"
-                  class="form-control form-control-sm"
-                  formControlName="identificationNumber"
-                />
-              </div>
-            </div>
 
-            <!-- Sexo e Idade lado a lado -->
-            <div class="row mb-2">
-              <div class="col">
-                <label class="form-label d-block mb-1">Sexo</label>
-                <select
-                  class="form-control form-control-sm"
-                  formControlName="gender"
-                >
-                  <option value="Masculino">Masculino</option>
-                  <option value="Feminino">Feminino</option>
+              <!-- Apelido -->
+              <div class="mb-2">
+                <label class="form-label d-block mb-1">Apelido</label>
+                <input type="text" class="form-control form-control-sm" formControlName="lastName" />
+              </div>
+
+              <!-- Tipo Identificação e Número lado a lado -->
+              <div class="row mb-2">
+                <div class="col">
+                  <label class="form-label d-block mb-1">Tipo Identificação</label>
+                  <input type="text" class="form-control form-control-sm" formControlName="identificationType" />
+                </div>
+                <div class="col">
+                  <label class="form-label d-block mb-1">Número</label>
+                  <input type="text" class="form-control form-control-sm" formControlName="identificationNumber" />
+                </div>
+              </div>
+
+              <!-- Sexo e Idade lado a lado -->
+              <div class="row mb-2">
+                <div class="col">
+                  <label class="form-label d-block mb-1">Sexo</label>
+                  <select class="form-control form-control-sm" formControlName="gender">
+                    <option value="Masculino">Masculino</option>
+                    <option value="Feminino">Feminino</option>
+                  </select>
+                </div>
+                <div class="col">
+                  <label class="form-label d-block mb-1">Idade</label>
+                  <input type="number" class="form-control form-control-sm" formControlName="age" />
+                </div>
+              </div>
+
+              <!-- Data de Nascimento e Validade do Atestado lado a lado -->
+              <div class="row mb-2">
+                <div class="col">
+                  <label class="form-label d-block mb-1">Data de Nascimento</label>
+                  <input type="date" class="form-control form-control-sm" formControlName="dateOfBirth" />
+                </div>
+                <div class="col">
+                  <label class="form-label d-block mb-1">Validade do Atestado</label>
+                  <input type="date" class="form-control form-control-sm" formControlName="certificateExpiry" />
+                </div>
+              </div>
+
+              <!-- Classe da Carta e Categoria lado a lado -->
+              <div class="row mb-2">
+                <div class="col">
+                  <label class="form-label d-block mb-1">Classe da Carta</label>
+                  <input type="text" class="form-control form-control-sm" formControlName="licenseClass" />
+                </div>
+                <div class="col">
+                  <label class="form-label d-block mb-1">Categoria</label>
+                  <input type="text" class="form-control form-control-sm" formControlName="licenseCategory" />
+                </div>
+              </div>
+
+              <!-- Contacto e Contacto Alternativo lado a lado -->
+              <div class="row mb-2">
+                <div class="col">
+                  <label class="form-label d-block mb-1">Contacto</label>
+                  <input type="text" class="form-control form-control-sm" formControlName="contact" />
+                </div>
+                <div class="col">
+                  <label class="form-label d-block mb-1">Contacto Alternativo</label>
+                  <input type="text" class="form-control form-control-sm" formControlName="alternateContact" />
+                </div>
+              </div>
+
+              <!-- Endereço -->
+              <div class="mb-2">
+                <label class="form-label d-block mb-1">Endereço</label>
+                <textarea class="form-control form-control-sm" rows="2" formControlName="address"></textarea>
+              </div>
+
+              <!-- ========== RESTRIÇÕES ========== -->
+              <h6 class="text-muted mt-4 mb-3">Restrições</h6>
+
+              <div class="mb-2">
+                <label class="form-label d-block mb-1">Restrição de Veículos</label>
+                <select class="form-control form-control-sm" formControlName="vehicleRestriction">
+                  <option value="">Selecione...</option>
+                  <option value="Nenhuma">Nenhuma</option>
+                  <option value="Leve">Leve</option>
+                  <option value="Pesado">Pesado</option>
+                  <option value="Especial">Especial</option>
                 </select>
               </div>
-              <div class="col">
-                <label class="form-label d-block mb-1">Idade</label>
-                <input
-                  type="number"
-                  class="form-control form-control-sm"
-                  formControlName="age"
-                />
+
+              <div class="mb-2">
+                <label class="form-label d-block mb-1">Restrição de Condutores</label>
+                <select class="form-control form-control-sm" formControlName="driverRestriction">
+                  <option value="">Selecione...</option>
+                  <option value="Nenhuma">Nenhuma</option>
+                  <option value="Iniciante">Iniciante</option>
+                  <option value="Experiente">Experiente</option>
+                  <option value="Profissional">Profissional</option>
+                </select>
               </div>
             </div>
 
-            <!-- Data de Nascimento e Validade do Atestado lado a lado -->
-            <div class="row mb-2">
-              <div class="col">
-                <label class="form-label d-block mb-1"
-                  >Data de Nascimento</label
-                >
-                <input
-                  type="date"
-                  class="form-control form-control-sm"
-                  formControlName="dateOfBirth"
-                />
-              </div>
-              <div class="col">
-                <label class="form-label d-block mb-1"
-                  >Validade do Atestado</label
-                >
-                <input
-                  type="date"
-                  class="form-control form-control-sm"
-                  formControlName="certificateExpiry"
-                />
-              </div>
-            </div>
-
-            <!-- Classe da Carta e Categoria lado a lado -->
-            <div class="row mb-2">
-              <div class="col">
-                <label class="form-label d-block mb-1">Classe da Carta</label>
-                <input
-                  type="text"
-                  class="form-control form-control-sm"
-                  formControlName="licenseClass"
-                />
-              </div>
-              <div class="col">
-                <label class="form-label d-block mb-1">Categoria</label>
-                <input
-                  type="text"
-                  class="form-control form-control-sm"
-                  formControlName="licenseCategory"
-                />
-              </div>
-            </div>
-
-            <!-- Contacto e Contacto Alternativo lado a lado -->
-            <div class="row mb-2">
-              <div class="col">
-                <label class="form-label d-block mb-1">Contacto</label>
-                <input
-                  type="text"
-                  class="form-control form-control-sm"
-                  formControlName="contact"
-                />
-              </div>
-              <div class="col">
-                <label class="form-label d-block mb-1"
-                  >Contacto Alternativo</label
-                >
-                <input
-                  type="text"
-                  class="form-control form-control-sm"
-                  formControlName="alternateContact"
-                />
-              </div>
-            </div>
-
-            <!-- Endereço -->
-            <div class="mb-2">
-              <label class="form-label d-block mb-1">Endereço</label>
-              <textarea
-                class="form-control form-control-sm"
-                rows="2"
-                formControlName="address"
-              ></textarea>
-            </div>
-
-            <!-- ========== RESTRIÇÕES ========== -->
-            <h6 class="text-muted mt-4 mb-3">Restrições</h6>
-
-            <div class="mb-2">
-              <label class="form-label d-block mb-1"
-                >Restrição de Veículos</label
-              >
-              <select
-                class="form-control form-control-sm"
-                formControlName="vehicleRestriction"
-              >
-                <option value="">Selecione...</option>
-                <option value="Nenhuma">Nenhuma</option>
-                <option value="Leve">Leve</option>
-                <option value="Pesado">Pesado</option>
-                <option value="Especial">Especial</option>
-              </select>
-            </div>
-
-            <div class="mb-2">
-              <label class="form-label d-block mb-1"
-                >Restrição de Condutores</label
-              >
-              <select
-                class="form-control form-control-sm"
-                formControlName="driverRestriction"
-              >
-                <option value="">Selecione...</option>
-                <option value="Nenhuma">Nenhuma</option>
-                <option value="Iniciante">Iniciante</option>
-                <option value="Experiente">Experiente</option>
-                <option value="Profissional">Profissional</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- ========== RIGHT SIDE (FOTO, IMPRESSÕES, ASSINATURA) ========== -->
-          <div class="col-md-8 d-flex flex-column gap-3">
-            <!-- FOTO -->
-            <div class="card flex-grow-1">
-              <div class="card-header py-1 small text-muted">Foto</div>
-              <div
-                class="card-body d-flex align-items-center justify-content-center"
-              >
-                <span *ngIf="!biometricForm.get('photo')?.value">Sem Foto</span>
-                <img
-                  *ngIf="biometricForm.get('photo')?.value"
-                  [src]="biometricForm.get('photo')?.value"
-                  class="img-fluid"
-                  style="max-height: 180px"
-                />
-              </div>
-            </div>
-
-            <!-- IMPRESSÕES DIGITAIS -->
-            <div class="card flex-grow-1">
-              <div class="card-header py-1 small text-muted">
-                Impressões Digitais
-              </div>
-              <div class="card-body d-flex gap-2">
-                <div
-                  class="border rounded text-center flex-fill p-3 d-flex align-items-center justify-content-center"
-                >
-                  <span *ngIf="!biometricForm.get('leftFingerPrint')?.value"
-                    >Indicador Esquerdo</span
-                  >
-                  <img
-                    *ngIf="biometricForm.get('leftFingerPrint')?.value"
-                    [src]="biometricForm.get('leftFingerPrint')?.value"
-                    class="img-fluid"
-                  />
-                </div>
-                <div
-                  class="border rounded text-center flex-fill p-3 d-flex align-items-center justify-content-center"
-                >
-                  <span *ngIf="!biometricForm.get('rightFingerPrint')?.value"
-                    >Indicador Direito</span
-                  >
-                  <img
-                    *ngIf="biometricForm.get('rightFingerPrint')?.value"
-                    [src]="biometricForm.get('rightFingerPrint')?.value"
-                    class="img-fluid"
-                  />
+            <!-- ========== RIGHT SIDE (FOTO, IMPRESSÕES, ASSINATURA) ========== -->
+            <div class="col-md-8 d-flex flex-column gap-3">
+              <!-- FOTO -->
+              <div class="card flex-grow-1">
+                <div class="card-header py-1 small text-muted">Foto</div>
+                <div class="card-body d-flex align-items-center justify-content-center">
+                  <span *ngIf="!biometricForm.get('photo')?.value">Sem Foto</span>
+                  <img *ngIf="biometricForm.get('photo')?.value" [src]="biometricForm.get('photo')?.value"
+                    class="img-fluid" style="max-height: 180px" />
                 </div>
               </div>
-            </div>
 
-            <!-- ASSINATURA -->
-            <div class="card flex-grow-1">
-              <div class="card-header py-1 small text-muted">Assinatura</div>
-              <div
-                class="card-body d-flex align-items-center justify-content-center"
-              >
-                <span *ngIf="!biometricForm.get('signature')?.value"
-                  >Sem Assinatura</span
-                >
-                <img
-                  *ngIf="biometricForm.get('signature')?.value"
-                  [src]="biometricForm.get('signature')?.value"
-                  class="img-fluid"
-                />
+              <!-- IMPRESSÕES DIGITAIS -->
+              <div class="card flex-grow-1">
+                <div class="card-header py-1 small text-muted">
+                  Impressões Digitais
+                </div>
+                <div class="card-body d-flex gap-2">
+                  <div
+                    class="border rounded text-center flex-fill p-3 d-flex align-items-center justify-content-center">
+                    <span *ngIf="!biometricForm.get('leftFingerPrint')?.value">Indicador Esquerdo</span>
+                    <img *ngIf="biometricForm.get('leftFingerPrint')?.value"
+                      [src]="biometricForm.get('leftFingerPrint')?.value" class="img-fluid" />
+                  </div>
+                  <div
+                    class="border rounded text-center flex-fill p-3 d-flex align-items-center justify-content-center">
+                    <span *ngIf="!biometricForm.get('rightFingerPrint')?.value">Indicador Direito</span>
+                    <img *ngIf="biometricForm.get('rightFingerPrint')?.value"
+                      [src]="biometricForm.get('rightFingerPrint')?.value" class="img-fluid" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- ASSINATURA -->
+              <div class="card flex-grow-1">
+                <div class="card-header py-1 small text-muted">Assinatura</div>
+                <div class="card-body d-flex align-items-center justify-content-center">
+                  <span *ngIf="!biometricForm.get('signature')?.value">Sem Assinatura</span>
+                  <img *ngIf="biometricForm.get('signature')?.value" [src]="biometricForm.get('signature')?.value"
+                    class="img-fluid" />
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- ========== FOOTER ========== -->
-      <div class="card-footer bg-light d-flex justify-content-between">
-        <button
-          type="button"
-          class="btn btn-secondary btn-sm"
-          (click)="voltar()"
-        >
-          Voltar
-        </button>
-        <div class="d-flex gap-2">
-          <button
-            type="button"
-            class="btn btn-success btn-sm"
-            (click)="abrirModal('fotoModal')"
-          >
-            Captar Foto
+        <!-- ========== FOOTER ========== -->
+        <div class="card-footer bg-light d-flex justify-content-between">
+          <button type="button" class="btn btn-secondary btn-sm" (click)="voltar()">
+            Voltar
           </button>
-          <button
-            type="button"
-            class="btn btn-warning btn-sm"
-            (click)="abrirModal('fingerModal')"
-          >
-            Captar FingerPrint
-          </button>
-          <button
-            type="button"
-            class="btn btn-info btn-sm"
-            (click)="abrirModal('assinaturaModal')"
-          >
-            Captar Assinatura
-          </button>
-          <button type="submit" class="btn btn-primary btn-sm">Salvar</button>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-success btn-sm" (click)="abrirModal('fotoModal')">
+              Captar Foto
+            </button>
+            <button type="button" class="btn btn-warning btn-sm" (click)="abrirModal('fingerModal')">
+              Captar FingerPrint
+            </button>
+            <button type="button" class="btn btn-info btn-sm" (click)="abrirModal('assinaturaModal')">
+              Captar Assinatura
+            </button>
+            <button type="submit" class="btn btn-primary btn-sm">Salvar</button>
+          </div>
         </div>
       </div>
-    </div>
-  </form>
-</div>
+    </form>
+  </div>
 
 
 </div>
@@ -302,43 +191,21 @@
     <div class="modal-content">
       <div class="modal-header">
         <h6 class="modal-title">Captura de Foto</h6>
-        <button
-          type="button"
-          class="btn-close"
-          (click)="fecharModal('fotoModal')"
-        ></button>
+        <button type="button" class="btn-close" (click)="fecharModal('fotoModal')"></button>
       </div>
       <div class="modal-body text-center">
-        <video
-          #videoFoto
-          autoplay
-          width="100%"
-          class="border rounded mb-2"
-        ></video>
+        <video #videoFoto autoplay width="100%" class="border rounded mb-2"></video>
         <canvas #canvasFoto class="d-none"></canvas>
-        <img
-          *ngIf="capturedPhoto"
-          [src]="capturedPhoto"
-          class="img-fluid mb-2"
-        />
-        <button
-          class="btn btn-success btn-sm"
-          (click)="tirarFoto(videoFoto, canvasFoto)"
-        >
+        <img *ngIf="capturedPhoto" [src]="capturedPhoto" class="img-fluid mb-2" />
+        <button class="btn btn-success btn-sm" (click)="tirarFoto(videoFoto, canvasFoto)">
           Tirar Foto
         </button>
       </div>
       <div class="modal-footer">
-        <button
-          class="btn btn-primary btn-sm"
-          (click)="salvarFoto(); fecharModal('fotoModal')"
-        >
+        <button class="btn btn-primary btn-sm" (click)="salvarFoto(); fecharModal('fotoModal')">
           Salvar
         </button>
-        <button
-          class="btn btn-secondary btn-sm"
-          (click)="fecharModal('fotoModal')"
-        >
+        <button class="btn btn-secondary btn-sm" (click)="fecharModal('fotoModal')">
           Cancelar
         </button>
       </div>
@@ -347,47 +214,90 @@
 </div>
 
 <!-- ========== MODAL IMPRESSÃO DIGITAL ========== -->
-<div class="modal fade" id="fingerModal" tabindex="-1" aria-hidden="true">
+<div class="modal fade" id="fingerModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static"
+  data-bs-keyboard="false">
   <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
       <div class="modal-header">
-        <h6 class="modal-title">Captura de FingerPrint</h6>
-        <button
-          type="button"
-          class="btn-close"
-          (click)="fecharModal('fingerModal')"
-        ></button>
+        <h6 class="modal-title">
+          <i class="fa fa-fingerprint me-2"></i>
+          Captura de FingerPrint
+        </h6>
       </div>
       <div class="modal-body text-center">
-        <p>Aqui você pode adicionar a interface para digitalizar os dedos.</p>
-        <input type="file" (change)="onFingerPrintSelected($event, 'left')" />
-        <input type="file" (change)="onFingerPrintSelected($event, 'right')" />
-        <div class="mt-2 d-flex gap-2 justify-content-center">
-          <img
-            *ngIf="biometricForm.get('leftFingerPrint')?.value"
-            [src]="biometricForm.get('leftFingerPrint')?.value"
-            width="100"
-          />
-          <img
-            *ngIf="biometricForm.get('rightFingerPrint')?.value"
-            [src]="biometricForm.get('rightFingerPrint')?.value"
-            width="100"
-          />
+
+        <!-- Instructions & Status -->
+        <h4 class="mb-3">{{ currentFingerInstructions }}</h4>
+
+        <div class="d-flex justify-content-center align-items-center mb-4" style="min-height: 80px;">
+          <!-- Waiting/Capturing -->
+          <div *ngIf="captureStatus === 'waiting' || captureStatus === 'capturing'"
+            class="d-flex flex-column align-items-center">
+            <div class="spinner-border text-primary mb-2" role="status" style="width: 3rem; height: 3rem;"></div>
+            <span class="text-muted blink-text">Aguardando dedo...</span>
+          </div>
+
+          <!-- Error -->
+          <div *ngIf="captureStatus === 'error'" class="text-danger">
+            <i class="fa fa-exclamation-circle fa-4x"></i>
+          </div>
+
+          <!-- Success (Sequence Complete) -->
+          <div *ngIf="captureStatus === 'success' && capturedLeftFinger && capturedRightFinger" class="text-success">
+            <i class="fa fa-check-circle fa-4x mb-2"></i>
+            <div>Captura Concluída</div>
+          </div>
         </div>
+
+
+        <!-- Fingerprint Display Area -->
+        <div class="d-flex gap-4 justify-content-center">
+          <!-- Left Finger -->
+          <div class="card p-2" [class.border-primary]="currentFinger === 'left'"
+            [class.bg-light]="currentFinger !== 'left'">
+            <div class="card-body text-center">
+              <h6 class="card-title">Indicador Esquerdo</h6>
+              <div class="fingerprint-box">
+                <img *ngIf="capturedLeftFinger" [src]="capturedLeftFinger" class="img-fluid" style="max-height: 100%;">
+                <i *ngIf="!capturedLeftFinger" class="fa fa-fingerprint fa-3x text-muted opacity-25"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Finger -->
+          <div class="card p-2" [class.border-primary]="currentFinger === 'right'"
+            [class.bg-light]="currentFinger !== 'right'">
+            <div class="card-body text-center">
+              <h6 class="card-title">Indicador Direito</h6>
+              <div class="fingerprint-box">
+                <img *ngIf="capturedRightFinger" [src]="capturedRightFinger" class="img-fluid"
+                  style="max-height: 100%;">
+                <i *ngIf="!capturedRightFinger" class="fa fa-fingerprint fa-3x text-muted opacity-25"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
-      <div class="modal-footer">
-        <button
-          class="btn btn-primary btn-sm"
-          (click)="fecharModal('fingerModal')"
-        >
-          Salvar
-        </button>
-        <button
-          class="btn btn-secondary btn-sm"
-          (click)="fecharModal('fingerModal')"
-        >
-          Cancelar
-        </button>
+      <div class="modal-footer justify-content-between">
+        <!-- Left Side Actions -->
+        <div>
+          <button class="btn btn-warning btn-sm" (click)="startBiometricCaptureSequence()"
+            [disabled]="captureStatus === 'capturing'">
+            <i class="fa fa-sync-alt me-1"></i> Recapturar Tudo
+          </button>
+        </div>
+
+        <!-- Right Side Actions -->
+        <div>
+          <button class="btn btn-primary btn-sm me-2" [disabled]="!capturedLeftFinger || !capturedRightFinger"
+            (click)="saveBiometricData()">
+            Salvar
+          </button>
+          <button class="btn btn-secondary btn-sm" (click)="fecharModal('fingerModal')">
+            Cancelar
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -399,39 +309,21 @@
     <div class="modal-content">
       <div class="modal-header">
         <h6 class="modal-title">Captura de Assinatura</h6>
-        <button
-          type="button"
-          class="btn-close"
-          (click)="fecharModal('assinaturaModal')"
-        ></button>
+        <button type="button" class="btn-close" (click)="fecharModal('assinaturaModal')"></button>
       </div>
       <div class="modal-body text-center">
-        <canvas
-          #assinaturaCanvas
-          class="border rounded"
-          width="300"
-          height="150"
-        ></canvas>
+        <canvas #assinaturaCanvas class="border rounded" width="300" height="150"></canvas>
         <div class="mt-2">
-          <button
-            class="btn btn-success btn-sm"
-            (click)="salvarAssinatura(assinaturaCanvas)"
-          >
+          <button class="btn btn-success btn-sm" (click)="salvarAssinatura(assinaturaCanvas)">
             Salvar Assinatura
           </button>
-          <button
-            class="btn btn-warning btn-sm"
-            (click)="limparAssinatura(assinaturaCanvas)"
-          >
+          <button class="btn btn-warning btn-sm" (click)="limparAssinatura(assinaturaCanvas)">
             Limpar
           </button>
         </div>
       </div>
       <div class="modal-footer">
-        <button
-          class="btn btn-secondary btn-sm"
-          (click)="fecharModal('assinaturaModal')"
-        >
+        <button class="btn btn-secondary btn-sm" (click)="fecharModal('assinaturaModal')">
           Fechar
         </button>
       </div>
