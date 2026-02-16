@@ -26,7 +26,7 @@ export class AddAppointmentsComponent implements OnInit {
   locationList: SaonLocationModel [];
 
   now = new Date();
-  todayDate: string;
+  // todayDate: string;
   slotOfTime: String[];
   principal: any;
   appointment: SaonAppointmentResponseModel;
@@ -37,23 +37,8 @@ export class AddAppointmentsComponent implements OnInit {
   rateCode: string;
   rates: RateModel[] = [];
   moztisDriverDTO = {} as MoztisDriverDTO;
-  blockedDatesList: String[];
-
-    // Datas bloqueadas
-    blockedDates: Date[] = [
-      new Date(2026, 1, 5),
-      new Date(2026, 1, 10),
-      new Date(2026, 1, 15)
-    ];
-
-    // Configuração do datepicker
-    bsConfig = {
-      dateInputFormat: 'DD/MM/YYYY',
-      showWeekNumbers: false,
-      isAnimated: true,
-      datesDisabled: this.blockedDates
-    };
-
+  blockedDatesList: string[] = [];
+  bsConfig: any;
 
   constructor(
     private appointmentService: AppointmentService,
@@ -62,12 +47,10 @@ export class AddAppointmentsComponent implements OnInit {
     private authservice: AuthService,
     private moztisDriverLicenseService: MoztisDriverLicenseService
   ) {
-    this.todayDate = formatDate(this.now, 'yyyy-MM-dd', 'en-US');
     this.principal = this.authservice.getPrincipal();
   }
 
   ngAfterViewInit() {
-    // resolve o erro do ExpressionChangedAfterItHasBeenCheckedError
     setTimeout(() => this.getService());
     // flatpickr('#selectedDate', {
     //   disable: [
@@ -134,7 +117,22 @@ export class AddAppointmentsComponent implements OnInit {
     });
   }
 
-  enableSelectedDate(){
+  enableSelectDate(){
+    this.appointmentService.getWeekendBlockedDates(
+      this.appointmentForm.get("serviceCode").value,
+      this.appointmentForm.get("delegationCode").value,
+    ).subscribe(response => {
+      this.blockedDatesList = response
+
+      this.bsConfig = {
+        ...this.bsConfig,
+        minDate: new Date(),
+        datesDisabled: this.blockedDatesList.map(date => new Date(date))
+      };
+
+    });
+
+
     if  (this.appointmentForm.get('serviceCode').valid &&
       this.appointmentForm.get('delegationCode').valid &&
       this.appointmentForm.get('locationCode').valid
@@ -148,24 +146,19 @@ export class AddAppointmentsComponent implements OnInit {
 
 
   getSlotOfTime(){
-    this.appointmentService.getWeekendBlockedDates(
-      this.appointmentForm.get("serviceCode").value,
-      this.appointmentForm.get("delegationCode").value,
-    ).subscribe(response => {
-      this.blockedDatesList = response
-      console.log(this.blockedDatesList);
 
-      const exists = this.blockedDatesList.some((date: string) => {
-        return new Date(date).toISOString().split('T')[0] === this.appointmentForm.get("selectedDate").value;
-      });
+    console.log("data selecionada", this.appointmentForm.get("selectedDate").value);
 
-      if (exists) {
-        this.appointmentForm.get('selectedTime').disable();
-        this.appointmentForm.get('selectedTime').setValue(null);
-        this.util.warning('Data selecionada não está disponível!');
-        return;
-      }
+    const exists = this.blockedDatesList.some((date: string) => {
+      return new Date(date).toISOString().split('T')[0] === this.appointmentForm.get("selectedDate").value;
     });
+
+    if (exists) {
+      this.appointmentForm.get('selectedTime').disable();
+      this.appointmentForm.get('selectedTime').setValue(null);
+      this.util.warning('Data selecionada não está disponível!');
+      return;
+    }
 
     this.appointmentService.getAvailableSlots(
       this.appointmentForm.get("serviceCode").value,

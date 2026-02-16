@@ -34,6 +34,10 @@ export class ClientService {
     return this.url(`/appointmentsws${context}`);
   }
 
+  public biometricUrl(context: string): string {
+    return this.url(`/biometricws${context}`);
+  }
+
   public moztisUrl(context: string): string {
     return this.url(`/moztisws${context}`);
   }

@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { Observable } from 'rxjs/internal/Observable';
 import { AuthService } from 'src/app/security/auth.service';
-import { AuthenticationResponse } from 'src/app/security/security.model';
 
 @Component({
   selector: 'pcp-top-bar',
-  templateUrl: './top-bar.component.html'
+  templateUrl: './top-bar.component.html',
+  styleUrls: ['./top-bar.component.css']
 })
 export class TopBarComponent implements OnInit {
 

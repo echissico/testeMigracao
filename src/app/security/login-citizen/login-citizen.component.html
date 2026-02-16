@@ -1,27 +1,26 @@
-<pcp-page-header title="Autenticar Utente"></pcp-page-header>
-<pcp-page-content>
-  <div class="row">
-    <div class="col-md-6 offset-md-3">
-      <div class="card">
-        <div class="card-body">
-          <form [formGroup]="signinForm" (ngSubmit)="signin()">
-            <div class="form-group">
-              <label for="driverLicenseNumber">Nº da Carta de Condução <span class="text-danger">*</span></label>
-              <input type="text" maxlength="8" class="form-control" id="driverLicenseNumber" name="driverLicenseNumber"
-                [formControlName]="'driverLicenseNumber'" required placeholder="Número da Carta de Condução" />
-            </div>
-            <div class="form-group">
-              <label for="birthdate">Data de Nascimento <span class="text-danger">*</span></label>
-              <input type="date" class="form-control" id="password" name="password" [formControlName]="'birthdate'"
-                required />
-            </div>
-            <button type="submit" [disabled]="!validateFiels()" class="btn btn-primary btn-pcp">
-              Entrar
-            </button>
-          </form>
-        </div>
+<!-- <pcp-page-header title="Autenticar Utente"></pcp-page-header>
+<pcp-page-content> -->
+<div class="row">
+  <div class="col-md-6 offset-md-3">
+    <div class="card">
+      <div class="card-body">
+        <form [formGroup]="signinForm" (ngSubmit)="signin()">
+          <div class="form-group">
+            <label for="driverLicenseNumber">Nº da Carta de Condução <span class="text-danger">*</span></label>
+            <input type="text" maxlength="8" class="form-control" id="driverLicenseNumber" name="driverLicenseNumber"
+              [formControlName]="'driverLicenseNumber'" required placeholder="Número da Carta de Condução" />
+          </div>
+          <div class="form-group">
+            <label for="birthdate">Data de Nascimento <span class="text-danger">*</span></label>
+            <input type="date" class="form-control" id="password" name="password" [formControlName]="'birthdate'"
+              required />
+          </div>
+          <button type="submit" [disabled]="!validateFiels()" class="btn btn-primary btn-pcp">
+            Entrar
+          </button>
+        </form>
       </div>
     </div>
   </div>
-  <alert></alert>
-</pcp-page-content>
+</div>
+<!-- </pcp-page-content> -->

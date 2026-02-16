@@ -61,10 +61,13 @@ import { AuthGuard } from './security/auth.guard';
 import { AddAppointmentsComponent } from './appointments/add-appointments/add-appointments.component';
 import { SearchVehicleComponent } from './admin/vehicle/search-vehicle/search-vehicle.component';
 import { ListAppointmentsComponent } from './appointments/list-appointments/list-appointments.component';
+import { FingerprintEnrollmentComponent } from './biometric/Fingerprint/fingerprint-enrollment/fingerprint-enrollment.component';
 import { ListAppointmentDrivingLicenseComponent } from './admin/appointment-driving-license/list-appointment-driving-license/list-appointment-driving-license.component';
 import { BiometricDataComponent } from './admin/biometric-data/biometric-data.component';
 
 const listAppointmentStatus = {
+const fingerprintEnrollment = { path: 'impressao-digital', component: FingerprintEnrollmentComponent };
+
   path: 'consultar-marcacao',
   component: ListAppointmentsComponent,
 };
@@ -119,18 +122,14 @@ const routes: Routes = [
       { path: 'cenario5', component: Scenario5Component },
       { path: 'cenario4', component: Scenario4Component },
       { path: 'cenario3', component: Scenario3Component },
-
       { path: 'proprietario', component: RegistrationOwnerComponent },
       { path: 'pagamento', component: PaymentComponent },
-
       // users
       { path: 'cadastrar-utilizador', component: AdminSignUpComponent },
       { path: 'manter-utilizador', component: AdminEditUserComponent },
-
       { path: 'report', component: PaymentReportComponent },
       { path: 'certificate', component: CertificatePlateNumberComponent },
       { path: 'consular-pagamento', component: ListPaymentComponent },
-
       { path: 'registar-item', component: RequestItemInclusionComponent },
       { path: 'registar-preco-de-mercado', component: RegisterPriceComponent },
       { path: 'consultar-utilizadores', component: UsersComponent },
@@ -143,10 +142,7 @@ const routes: Routes = [
         component: BiometricDataComponent,
       },
       // { path: 'cadastrar-utilizador2', component: AddUserComponent },
-      {
-        path: 'cadastrar-representante',
-        component: AddRepresentativeComponent,
-      },
+      { path: 'cadastrar-representante', component: AddRepresentativeComponent,},
       { path: 'trocar-senha', component: ChangePasswordComponent },
       { path: 'definicoes', component: EditUserComponent },
       { path: 'validar-conta/:username', component: ValidateUserComponent },
@@ -158,10 +154,11 @@ const routes: Routes = [
       { path: 'editar-documento/:id', component: EditDocumentComponent },
       { path: 'carta', component: CheckDrivingLicenseComponent },
       { path: 'veiculo', component: SearchVehicleComponent },
+      { path: 'logout', component: LogoutComponent },
 
       listAppointmentStatus,
+      fingerprintEnrollment,
 
-      { path: 'logout', component: LogoutComponent },
     ],
   },
   {
@@ -172,10 +169,11 @@ const routes: Routes = [
       { path: '', component: CitizenServicesPageComponent },
       { path: 'servicos', component: CitizenRegistrationRatesComponent },
       { path: 'marcacao', component: AddAppointmentsComponent },
-      listAppointmentStatus,
       { path: 'recibo', component: CitizenPagesReceiptIssuanceComponent },
       { path: 'trocar-senha', component: ChangePasswordComponent },
       { path: 'logout', component: LogoutComponent },
+      listAppointmentStatus,
+      fingerprintEnrollment,
     ],
   },
   { path: '**', component: NotFoundComponent },
