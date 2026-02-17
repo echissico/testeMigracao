@@ -1,0 +1,20 @@
+<div class="camera-container">
+  <video #videoElement autoplay muted playsinline></video>
+  <canvas #canvasElement hidden></canvas>
+
+  <div class="status" [ngClass]="{valid: faceValid, invalid: !faceValid}">
+    {{ faceStatus }}
+  </div>
+
+  <button class="btn btn-primary" (click)="capture()" [disabled]="!faceValid">
+    Capturar
+  </button>
+
+
+
+  <!-- Exibir imagem capturada -->
+  <div *ngIf="capturedImage" class="captured-photo">
+    <h3>Foto Capturada:</h3>
+    <img [src]="capturedImage" alt="Foto tipo passaporte" style="width: 350px; height: 250px;">
+  </div>
+</div>
