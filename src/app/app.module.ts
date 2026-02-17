@@ -24,7 +24,6 @@ import { SharedModule } from './shared/shared.module';
 import { PagesModule } from './pages/pages.module';
 import { SecurityModule } from './security/security.module';
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
-// import { ContractingPlanModule } from './contracting-plan/contracting-plan.module';
 import { ReferencePricesModule } from './reference-prices/reference-prices.module';
 import { NetworkInterceptor } from './shared/interceptors/network.interceptor';
 import { PcpAdminModule } from './pcp-admin/pcp-admin.module';
@@ -62,7 +61,7 @@ import { Scenario11Component } from './admin/registration/scenario11/scenario11.
 import { Scenario12Component } from './admin/registration/scenario12/scenario12.component';
 import { CitizenPagesReceiptIssuanceComponent } from './citizen-pages/citizen-pages-receipt-issuance/citizen-pages-receipt-issuance.component';
 import { Scenario15Component } from './admin/registration/scenario15/scenario15.component';
-import { LocationStrategy, HashLocationStrategy } from '@angular/common';
+import { LocationStrategy, HashLocationStrategy, CommonModule } from '@angular/common';
 import { Scenario14Component } from './admin/registration/scenario14/scenario14.component';
 import { CitizenRegistrationRatesComponent } from './citizen-pages/citizen-registration-rates/citizen-registration-rates.component';
 import { CheckDrivingLicenseComponent } from './admin/driving-license/check-driving-license/check-driving-license.component';
@@ -83,7 +82,8 @@ import { AddAppointmentsComponent } from './appointments/add-appointments/add-ap
 import { PaymentProcessingComponent } from './admin/payment/payment-processing/payment-processing.component';
 import { ListAppointmentsComponent } from './appointments/list-appointments/list-appointments.component';
 import { FingerprintEnrollmentComponent } from './biometric/Fingerprint/fingerprint-enrollment/fingerprint-enrollment.component';
-import { FacialCaptureComponent } from './biometric/facial-structure/facial-capture/facial-capture.component';
+import { SignatureCaptureComponent } from './biometric/signature/signature-capture/signature-capture.component';
+import { FaceCaptureComponent } from './biometric/facial-recognition/face-capture/face-capture.component';
 
 
 @NgModule({
@@ -138,7 +138,8 @@ import { FacialCaptureComponent } from './biometric/facial-structure/facial-capt
     PaymentProcessingComponent,
     ListAppointmentsComponent,
     FingerprintEnrollmentComponent,
-    FacialCaptureComponent
+    SignatureCaptureComponent,
+    FaceCaptureComponent,
   ],
   exports: [RateComponent, NuitComponent],
   imports: [

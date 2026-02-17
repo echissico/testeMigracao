@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="pt">
+
 <head>
   <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="pragma" content="no-cache" />
@@ -11,7 +12,26 @@
   <link rel="icon" type="image/x-icon" href="../../assets/images/inatro-logo.png">
 
 </head>
+
 <body>
   <app-root></app-root>
+
+
+  <script src="assets/topaz/SigWebTablet.js"></script>
+
+  <script>
+    var ctx = document.getElementById('cnv').getContext('2d');
+    SetDisplayXSize(438);
+    SetDisplayYSize(150);
+    ClearTablet();
+    SetTabletState(1, ctx, 50);
+
+    function saveSignature() {
+      var sigStr = GetSigString();
+      console.log(sigStr);
+    }
+  </script>
+
 </body>
+
 </html>

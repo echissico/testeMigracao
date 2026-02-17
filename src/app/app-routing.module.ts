@@ -62,9 +62,13 @@ import { AddAppointmentsComponent } from './appointments/add-appointments/add-ap
 import { SearchVehicleComponent } from './admin/vehicle/search-vehicle/search-vehicle.component';
 import { ListAppointmentsComponent } from './appointments/list-appointments/list-appointments.component';
 import { FingerprintEnrollmentComponent } from './biometric/Fingerprint/fingerprint-enrollment/fingerprint-enrollment.component';
+import { FaceCaptureComponent } from './biometric/facial-recognition/face-capture/face-capture.component';
+import { SignatureCaptureComponent } from './biometric/signature/signature-capture/signature-capture.component';
 
 const listAppointmentStatus = { path: 'consultar-marcacao', component: ListAppointmentsComponent };
-const fingerprintEnrollment = { path: 'impressao-digital', component: FingerprintEnrollmentComponent };
+const fingerprintEnrollment = { path: 'capturar-impressao-digital', component: FingerprintEnrollmentComponent };
+const facialCapture = { path: 'capturar-face', component: FaceCaptureComponent };
+const signatureCapture = { path: 'capturar-assinatura', component: SignatureCaptureComponent };
 
 
 const routes: Routes = [
@@ -80,17 +84,11 @@ const routes: Routes = [
       { path: 'ajustes-directos', component: DirectAwardComponent },
       { path: 'contratos', component: ContractsComponent },
       { path: 'consultar-bens-e-servicos', component: CatalogComponent },
-      {
-        path: 'solicitar-inclusao-de-novo-item',
-        component: RequestItemInclusionComponent,
-      },
+      { path: 'solicitar-inclusao-de-novo-item', component: RequestItemInclusionComponent},
       { path: 'precos-de-referencia', component: ReferencePricesComponent },
       { path: 'cadastro-unico', component: SupplierRegistrationComponent },
       { path: 'consultar-inscricao', component: SuppliersComponent },
-      {
-        path: 'fornecedores-impedidos',
-        component: PreventedSuppliersComponent,
-      },
+      { path: 'fornecedores-impedidos', component: PreventedSuppliersComponent},
       { path: 'beneficiarios-efetivos', component: BeneficiaryReportComponent },
       { path: 'servicos-disponiveis', component: AboutComponent },
       { path: 'contacte-nos', component: ContactComponent },
@@ -144,6 +142,8 @@ const routes: Routes = [
 
       listAppointmentStatus,
       fingerprintEnrollment,
+      facialCapture,
+      signatureCapture
 
     ],
   },

@@ -1,0 +1,25 @@
+<table border="1" cellpadding="0" width="500">
+  <tr>
+    <td height="100" width="500">
+      <canvas #canvasTablet width="500" height="100"></canvas>
+    </td>
+  </tr>
+</table>
+
+<br>
+
+<canvas #canvasSigImg width="500" height="100"></canvas>
+<p id="sigWebVrsnNote" style="font-family: Arial;">{{ sigWebNote }}</p>
+
+<div>
+  <button (click)="onSign()">Sign</button>
+  <button (click)="onClear()">Clear</button>
+  <button (click)="onDone()">Done</button>
+</div>
+
+<br>
+
+<textarea rows="10" cols="50" [(ngModel)]="sigStringData">SigString:</textarea>
+<textarea rows="10" cols="50" [(ngModel)]="sigImageData">Base64 String:</textarea>
+
+<p>{{ daysUntilExp }}</p>
